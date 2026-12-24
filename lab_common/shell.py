@@ -34,6 +34,7 @@ class LabApp:
     PAGES: dict = {}                          # key -> class of the page, in the order of the tabs
     SOURCES: dict = {}                        # key of a page -> data and method sources it uses (for the report)
     RECENT = 8                                # files in File → Recent files
+    CLOSE_WAIT = 10.0                         # seconds the window waits, saying so, for a calculation to stop when it is closed
     HELP = ("", "")                           # Turkish, English
     commands = None                           # module with parse(sentence) and vocabulary(language)
 
@@ -596,7 +597,10 @@ class LabApp:
                 self.q.put((job, page, "finished", None))
             except Exception as exc:
                 self.q.put((job, page, "error", f"{type(exc).__name__}: {exc}"))
+            finally:
+                _RUNNING.pop(threading.current_thread(), None)
         self.worker = threading.Thread(target=run, daemon=True)
+        _RUNNING[self.worker] = flag
         self.worker.start()
 
     def loop(self):
@@ -629,12 +633,39 @@ class LabApp:
         self._after = self.root.after(max(12, int(1000 * (time.time() - t0) * 0.6)), self.loop)
 
     def close(self):
+        if getattr(self, "_closing", False):
+            return
+        self._closing = True
+        busy = self.worker is not None and self.worker.is_alive()
         self.stop(quiet=True)
         if self._after is not None:
             self.root.after_cancel(self._after)
         if self.recorder is not None:
             self.recorder.stop()
+        if busy:
+            self.wait_for_workers()
         self.root.destroy()
+
+    def wait_for_workers(self) -> float:
+        """A calculation that is still running is told to stop; the window says so and waits for it (CLOSE_WAIT at most), so
+        that the program does not end inside the numerical library. Returns the seconds waited."""
+        t0 = time.time()
+        alive = lambda: [t for t in list(_RUNNING) if t.is_alive()]  # noqa: E731
+        if not alive():
+            return 0.0
+        try:
+            self.status.configure(text=self.t("closing_wait"), fg=self.pal["warn"])
+            self.root.configure(cursor="watch")
+            self.root.update()
+        except tk.TclError:
+            pass
+        while alive() and time.time() - t0 < self.CLOSE_WAIT:
+            try:
+                self.root.update()
+            except tk.TclError:
+                break
+            time.sleep(0.05)
+        return time.time() - t0
 
     # ---------------------------------------------------------------- commands
     def command(self, sentence: str) -> list:
@@ -807,6 +838,22 @@ class LabApp:
 
 
 _CLICK = None
+# calculation threads still running, with their stop flags. When the program ends, each is told to stop and given time to
+# leave the numerical library: a thread killed inside OpenBLAS while the library shuts down leaves the process hanging at
+# exit (seen in the tests, and possible when a window is closed during a calculation).
+_RUNNING: dict = {}
+
+
+def _finish_workers(limit: float = 30.0) -> None:
+    end = time.time() + limit
+    for t, flag in list(_RUNNING.items()):
+        flag.set()
+        t.join(max(0.0, end - time.time()))
+
+
+import atexit  # noqa: E402
+
+atexit.register(_finish_workers)
 
 
 def _open_file(path) -> None:

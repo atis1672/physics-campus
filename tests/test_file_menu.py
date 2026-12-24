@@ -233,6 +233,77 @@ for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"))
     check(f"{lab}: no error in the window", not errors, errors)
     app.close()
 
+# ---------------------------------------------------------------- a calculation still running when the window closes or the program ends
+import subprocess  # noqa: E402
+import threading  # noqa: E402
+import time  # noqa: E402
+script = r"""
+import os, sys, tempfile, threading
+sys.path.insert(0, sys.argv[1])
+os.environ["PHYSICS_CAMPUS_SETTINGS_DIR"] = tempfile.mkdtemp()
+import numpy as np, tkinter as tk
+from lab_common import shell
+from particle_lab.gui import App
+root = tk.Tk(); app = App(root); root.update()
+started = threading.Event()
+def fn(put, stopped):
+    a = np.random.default_rng(1).random((1200, 1200)) + 1200 * np.eye(1200)   # big enough to keep the OpenBLAS threads busy
+    started.set()
+    while not stopped():
+        np.linalg.inv(a)
+app.work(app.page, fn)
+started.wait(10)
+print("exiting", len(shell._RUNNING), flush=True)
+sys.exit(0)
+"""
+times = []
+for _ in range(4):
+    t0 = time.time()
+    try:
+        r = subprocess.run([sys.executable, "-c", script, str(ROOT)], capture_output=True, text=True, timeout=90)
+        times.append((r.returncode, round(time.time() - t0, 1), r.stdout.strip()))
+    except subprocess.TimeoutExpired:
+        times.append(("hung", 90, ""))
+check("a calculation still running at the end is stopped, and the program exits (no hang in the numerical library)",
+      all(rc == 0 and out == "exiting 1" and dt < 60 for rc, dt, out in times), times)
+
+from particle_lab.gui import App as _Particle  # noqa: E402
+for slow, wait in ((1.5, 10.0), (30.0, 1.0)):            # stops after 1.5 s; does not look at its stop flag for 30 s
+    root = tk.Tk()
+    app = _Particle(root)
+    root.update()
+    app.CLOSE_WAIT = wait
+    go, release = threading.Event(), threading.Event()
+
+    def fn(put, stopped, slow=slow):
+        go.set()
+        t0 = time.time()
+        while time.time() - t0 < slow and not release.is_set():
+            time.sleep(0.01)
+        while not stopped():
+            time.sleep(0.01)
+    app.work(app.page, fn)
+    go.wait(5)
+    seen = []
+    root.after(200, lambda: seen.append(app.status.cget("text")))
+    t0 = time.time()
+    app.close()
+    took = time.time() - t0
+    release.set()
+    gone = True
+    try:
+        root.winfo_exists()
+        gone = False
+    except tk.TclError:
+        pass
+    if slow < wait:
+        check("closing during a calculation: the window says that it is stopping it, waits for it, then closes",
+              seen == [COMMON["closing_wait"][0]] and 1.0 < took < 5.0 and gone, (seen, round(took, 1), gone))
+    else:
+        check("closing during a calculation that does not stop: the window waits CLOSE_WAIT at most, saying so, then closes",
+              seen == [COMMON["closing_wait"][0]] and wait - 0.2 < took < wait + 2 and gone, (seen, round(took, 1), gone))
+shell._finish_workers(0.1)
+
 # ---------------------------------------------------------------- clipping at 125 % (1536 x 864), both languages, dark theme
 from lab_common.settings import write_settings  # noqa: E402
 write_settings(theme="dark")

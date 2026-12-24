@@ -2,6 +2,12 @@
 
 ## 1.0.0 (hazırlanıyor / in preparation)
 
+- **Kapanışta takılma (pls-5b):** Pencere bir hesap sürerken kapatılınca hesaba durması söylenir; pencere bunu yazar ve en
+  çok 10 saniye bekler. Program biterken süren hesaplar beklenir. Önceden süreç OpenBLAS kapanırken kilitlenebiliyordu
+  (testlerde görüldü). / *Hang at exit (pls-5b): closing a window during a calculation tells it to stop; the window says
+  so and waits up to 10 seconds. Calculations still running when the program ends are waited for. Before, the process could
+  lock up while OpenBLAS shut down (seen in the tests).*
+
 - **Dosya menüsü ve deney raporu (pls-5):** Pencerenin üstünde bir menü satırı: **Dosya**, **Deney**, **Yardım**. Dosya: Yeni deney (Ctrl+N), Aç (Ctrl+O), Son
   dosyalar (8), Kaydet (Ctrl+S, açılan ya da kaydedilen dosyaya yazar), Farklı kaydet (Ctrl+Shift+S), Dışa aktar (rapor,
   resim, animasyon, veri), Kapat. Yardım: komutlar (F1), föyler, atıf metnini kopyala. Pencere başlığında açık dosyanın adı. **Rapor** (Markdown): program sürümü, bütün
