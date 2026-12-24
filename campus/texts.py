@@ -26,6 +26,8 @@ TEXTS = {
     "v_ready": ("Hazır: {d}", "Ready: {d}"),
     "v_none": ("Model yok, bir kez indirilmesi gerekir.", "No model yet; it has to be downloaded once."),
     "v_libs": ("Eksik paket: {p}. Install.bat'ı yeniden çalıştırıp sesli komut sorusuna E deyin.", "Missing packages: {p}. Run Install.bat again and answer Y to the voice question."),
+    "v_frozen": ("Bu kurulumda sesli komut yok: yaklaşık 300 MB ek paket ister. Sesli komut için programı kaynaktan kurun (Install.bat).",
+                 "This installation has no voice commands: they need about 300 MB of extra packages. For voice commands, install from the source (Install.bat)."),
     "v_off_note": ("Sesli komut kapalı. Laboratuvarda Ctrl+Space basılı tutularak konuşulur.", "Voice commands are off. In a laboratory, hold Ctrl+Space and speak."),
     "v_loading": ("İndiriliyor: {a:.0f} / {b:.0f} MB", "Downloading: {a:.0f} / {b:.0f} MB"),
     "v_done": ("İndirildi.", "Downloaded."),

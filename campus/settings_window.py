@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import queue
 import threading
+import sys
 import tkinter as tk
 from tkinter import ttk
 
@@ -52,8 +53,14 @@ class SettingsWindow:
         r += 1
         ttk.Separator(f).grid(row=r, column=0, columnspan=2, sticky="ew", pady=8)
         r += 1
-        s = VM.load_settings()
         ttk.Label(f, text=self.t("s_voice"), font=(theme.FONT, 9, "bold")).grid(row=r, column=0, sticky="nw", pady=4)
+        if getattr(sys, "frozen", False):                  # the installed program is built without the voice packages
+            self.voice_status = ttk.Label(f, text=self.t("v_frozen"), style="Muted.TLabel", wraplength=300, justify="left")
+            self.voice_status.grid(row=r, column=1, sticky="w", pady=4)
+            r += 1
+            ttk.Button(f, text=self.t("close"), command=self.close).grid(row=r, column=1, sticky="e", pady=(10, 0))
+            return
+        s = VM.load_settings()
         self.engine_var = tk.StringVar(value=s["engine"])
         box = ttk.Frame(f)
         box.grid(row=r, column=1, sticky="w")

@@ -1,0 +1,107 @@
+name: release
+
+# Builds the Windows installer on every push to main (so that a broken build shows at once), tests the built and the
+# installed program, and on a tag v* that matches lab_common/version.py publishes it as a GitHub release.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows-installer:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+      - name: Build
+        shell: cmd
+        run: packaging\build_windows.bat
+      - name: Test the built program
+        shell: pwsh
+        run: |
+          $d = "dist\PhysicsCampus"
+          $expected = (python -c "from lab_common.version import __version__; print(__version__)").Trim()
+          $got = (& "$d\Physics Campus (console).exe" --version | Select-Object -Last 1).Trim()
+          if ($got -ne $expected) { throw "built version '$got' is not '$expected'" }
+          foreach ($p in "Particle Lab", "Optics Lab") {
+            & "$d\$p (console).exe" --selftest
+            if ($LASTEXITCODE -ne 0) { throw "selftest of $p failed with exit code $LASTEXITCODE" }
+          }
+          & "$d\Physics Campus (console).exe" --guitest
+          if ($LASTEXITCODE -ne 0) { throw "window test failed with exit code $LASTEXITCODE" }
+      - name: Checksum
+        shell: pwsh
+        run: |
+          Get-ChildItem dist_installer\*.exe | ForEach-Object {
+            $h = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
+            "$h  $($_.Name)" | Out-File -Encoding ascii "$($_.FullName).sha256"
+            "{0}: {1:N0} MB" -f $_.Name, ($_.Length / 1MB)
+          }
+      - name: Install silently, with and without the crystal page, and test the installed program
+        shell: pwsh
+        run: |
+          $setup = (Get-ChildItem dist_installer\*.exe | Select-Object -First 1).FullName
+          foreach ($case in @(@{ dir = "full"; args = @() }, @{ dir = "nocrystal"; args = @("/COMPONENTS=main") })) {
+            $target = Join-Path $env:RUNNER_TEMP ("campus_" + $case.dir)
+            $p = Start-Process -FilePath $setup -ArgumentList (@("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-", "/DIR=$target") + $case.args) -Wait -PassThru
+            if ($p.ExitCode -ne 0) { throw "silent install ($($case.dir)) failed with exit code $($p.ExitCode)" }
+            $out = & (Join-Path $target "Particle Lab (console).exe") --selftest
+            if ($LASTEXITCODE -ne 0) { throw "selftest of the installed Particle Lab ($($case.dir)) failed" }
+            $skipped = [bool]($out | Select-String -SimpleMatch "skipped: crystal")
+            if ($case.dir -eq "full" -and $skipped) { throw "the full installation has no crystal page" }
+            if ($case.dir -eq "nocrystal" -and -not $skipped) { throw "the installation without the crystal page still has ase" }
+            & (Join-Path $target "Physics Campus (console).exe") --guitest
+            if ($LASTEXITCODE -ne 0) { throw "window test of the installed program ($($case.dir)) failed" }
+            "installed ($($case.dir)): OK"
+          }
+      - name: Upload installer
+        uses: actions/upload-artifact@v7
+        with:
+          name: PhysicsCampus-windows-installer
+          path: |
+            dist_installer/*.exe
+            dist_installer/*.sha256
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: windows-installer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Check the tag, the version and the release files
+        run: |
+          VER=$(python -c "from lab_common.version import __version__; print(__version__)")
+          test "v$VER" = "${GITHUB_REF_NAME}" || { echo "Tag ${GITHUB_REF_NAME} != version v$VER"; exit 1; }
+          python tools/release.py --check "$VER"
+      - name: Download the installer
+        uses: actions/download-artifact@v8
+        with:
+          name: PhysicsCampus-windows-installer
+          path: installer_files
+      - name: Compose the release notes with the checksum
+        run: |
+          VER=$(python -c "from lab_common.version import __version__; print(__version__)")
+          python tools/release.py --notes "$VER" > release_body.md
+          for f in installer_files/*.sha256; do
+            printf '\n\nSHA-256 (%s): %s\n' "$(basename "$f" .sha256)" "$(cut -d' ' -f1 "$f")" >> release_body.md
+          done
+          tail -4 release_body.md
+      - name: Publish release
+        uses: softprops/action-gh-release@v3
+        with:
+          body_path: release_body.md
+          files: |
+            installer_files/*.exe
+            installer_files/*.sha256

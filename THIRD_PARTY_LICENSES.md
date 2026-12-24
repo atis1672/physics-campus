@@ -18,6 +18,13 @@ data are reformatted, numbers unchanged. The full list of methods and sources of
 | sounddevice (optional) | MIT (ships PortAudio, MIT) | voice commands |
 | faster-whisper, CTranslate2 (optional) | MIT | voice commands |
 
+**Windows installer** (`Physics_Campus_Setup_*.exe`). It carries, as unchanged files: Python (PSF License), Tcl/Tk,
+NumPy and SciPy (with the OpenBLAS (BSD-3-Clause) and GCC runtime libraries (GPL-3.0 with the GCC Runtime Library
+Exception) of their wheels), Pillow, and, if the crystal box is ticked, ASE as a folder of its own (`_internal\extras\ase`)
+that can be replaced or removed, as the LGPL asks. Matplotlib and the voice packages are not in it. It is built with
+PyInstaller (GPL-2.0-or-later with its bootloader exception, which allows any licence for the built program) and
+Inno Setup (Inno Setup licence); neither is part of the program.
+
 Voice-command models are not bundled; the one chosen in Settings is downloaded by the program: Vosk small models
 (alphacephei.com, Apache-2.0) and Systran faster-whisper models (Hugging Face, MIT, converted from OpenAI Whisper, MIT).
 

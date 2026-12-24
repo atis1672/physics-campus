@@ -30,6 +30,7 @@ COMMON = {
     "nothing": ("Kaydedilecek sonuç yok.", "There is no result to save."),
     "voice_off": ("Sesli komut kapalı. Physics Campus başlangıç ekranında Ayarlar'dan bir kez açın.", "Voice commands are off. Turn them on once in Settings on the Physics Campus start screen."),
     "voice_missing": ("Ses tanıma için eksik: {p}. Install.bat'ı yeniden çalıştırıp sesli komut sorusuna E deyin.", "Missing for speech recognition: {p}. Run Install.bat again and answer Y to the voice question."),
+    "voice_frozen": ("Bu kurulumda sesli komut yok; kaynaktan kurulumda (Install.bat) var.", "This installation has no voice commands; the source installation (Install.bat) has them."),
     "voice_none": ("Bir şey duyulmadı.", "Nothing was heard."),
     "voice_heard": ("Duyulan: “{t}”", "Heard: “{t}”"),
     "seed": ("Rastgele tohum:", "Random seed:"),

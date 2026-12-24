@@ -1,0 +1,184 @@
+"""The Windows build and the release, checked without building: the PyInstaller spec, the Inno Setup script, the build
+script and the release workflow agree with each other and with campus/labs.py; check_bundle finds what a broken build
+lacks; tools/release.py writes the version and date only when asked and the workflow refuses a tag without them; the
+installed program (sys.frozen) finds the optional ase in extras/ and says that it has no voice commands.
+The real build runs on GitHub (release.yml, windows-latest)."""
+import ast
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+os.environ["PHYSICS_CAMPUS_SETTINGS_DIR"] = tempfile.mkdtemp()
+os.environ["PHYSICS_CAMPUS_LANG"] = "tr"
+
+from campus.labs import LABS  # noqa: E402
+from lab_common.version import __version__  # noqa: E402
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(errors="replace")
+results = []
+
+
+def check(name, ok, info=""):
+    results.append(bool(ok))
+    print(("PASS " if ok else "FAIL ") + name + ("" if ok else f"  [{str(info)[:400]}]"), flush=True)
+
+
+def read(rel):
+    return (ROOT / rel).read_text(encoding="utf-8")
+
+
+# ------------------------------------------------------------------------------------------------------------ spec
+spec = read("packaging/physics_campus.spec")
+try:
+    ast.parse(spec)
+    check("spec: is Python", True)
+except SyntaxError as exc:
+    check("spec: is Python", False, exc)
+check("spec: one program per laboratory from campus/labs.py, plus the start screen", "for lab in LABS" in spec and '"launch_campus.py", "Physics Campus"' in spec)
+check("spec: every program also with a console (for --selftest)", '" (console)"' in spec and "for console in (False, True)" in spec)
+check("spec: ase goes to extras/, not into the programs", 'os.path.join("extras", *parts)' in spec and 'm[0].startswith("ase.")' in spec)
+check("spec: no voice packages and no matplotlib", all(f'"{p}"' in spec for p in ("vosk", "faster_whisper", "ctranslate2", "matplotlib")))
+for lab in LABS:
+    check(f"spec: icon of {lab.key} exists", (ROOT / "assets" / "icons" / f"{lab.icon}.ico").is_file())
+check("spec: icon of the start screen exists", (ROOT / "assets" / "icons" / "physics-campus.ico").is_file())
+for name in re.findall(r'"([A-Z_]+\.(?:md|cff))"|"(LICENSE)"', spec):
+    n = next(x for x in name if x)
+    check(f"spec: {n} exists", (ROOT / n).is_file())
+for launcher in ["launch_campus.py"] + [lab.launcher for lab in LABS]:
+    check(f"{launcher}: the installed program adds extras/ to the search path", 'getattr(sys, "frozen", False)' in read(launcher) and '"extras"' in read(launcher))
+
+# ------------------------------------------------------------------------------------------------------------ installer
+iss = read("packaging/windows/PhysicsCampus.iss")
+check("installer: for the current user, no administrator rights", "PrivilegesRequired=lowest" in iss)
+check("installer: file name carries the version", "OutputBaseFilename=Physics_Campus_Setup_{#MyAppVersion}" in iss)
+check("installer: Turkish and English", 'Name: "turkish"' in iss and 'Name: "english"' in iss)
+check("installer: the crystal page is a component of its own, on by default", re.search(r'Name: "crystal";.*Types: full', iss)
+      and 'Excludes: "\\_internal\\extras\\*"' in iss and 'DestDir: "{app}\\_internal\\extras"; Components: crystal' in iss)
+check("installer: an older ase is removed before installing", 'Type: filesandordirs; Name: "{app}\\_internal\\extras"' in iss)
+for lab in LABS:
+    check(f"installer: Start menu entry for {lab.exe}", f'Filename: "{{app}}\\{lab.exe}.exe"' in iss)
+check("installer: Start menu entry for the worksheets", "GUIDED_EXPERIMENTS_{code:GuideLang}.md" in iss)
+check("installer: the AppId is a fixed GUID (updates replace, not duplicate)", re.search(r"AppId=\{\{[0-9A-F-]{36}\}", iss))
+for rel in ("LICENSE", "assets/icons/physics-campus.ico"):
+    check(f"installer: {rel} exists", (ROOT / rel).is_file())
+
+bat = read("packaging/build_windows.bat")
+check("build script: builds, checks, packs", "physics_campus.spec" in bat and "check_bundle.py" in bat and "PhysicsCampus.iss" in bat)
+check("build script: pinned PyInstaller", re.fullmatch(r"pyinstaller==\d+\.\d+\.\d+\n?", read("packaging/requirements-build.txt")) is not None)
+check("build script: Windows line ends in the checkout (.gitattributes)", "*.bat" in read(".gitattributes") and "crlf" in read(".gitattributes").lower())
+
+# ------------------------------------------------------------------------------------------------------------ workflow
+wf = read(".github/workflows/release.yml")
+try:
+    import yaml
+    jobs = yaml.safe_load(wf)["jobs"]
+    check("release workflow: two jobs, the release only after the installer", list(jobs) == ["windows-installer", "release"] and jobs["release"]["needs"] == "windows-installer")
+except ImportError:
+    check("release workflow: two jobs (text)", "windows-installer:" in wf and "needs: windows-installer" in wf)
+check("release workflow: builds on every push to main and on v* tags", "branches: [main]" in wf and 'tags: ["v*"]' in wf)
+check("release workflow: tests the built programs", all(s in wf for s in ("--version", "--selftest", "--guitest", "Particle Lab", "Optics Lab")))
+check("release workflow: installs with and without the crystal page and checks which has ase", "/COMPONENTS=main" in wf and "skipped: crystal" in wf)
+check("release workflow: refuses a tag that is not the version or not ready", 'test "v$VER" = "${GITHUB_REF_NAME}"' in wf and "tools/release.py --check" in wf)
+check("release workflow: checksum in the release text", "Get-FileHash" in wf and "SHA-256" in wf)
+
+# ------------------------------------------------------------------------------------------------------------ check_bundle
+sys.path.insert(0, str(ROOT / "packaging"))
+import check_bundle as CB  # noqa: E402
+
+fake = Path(tempfile.mkdtemp()) / "PhysicsCampus"
+for name in CB.PROGRAMS:
+    for n in (name, name + " (console)"):
+        (fake / (n + ".exe")).parent.mkdir(parents=True, exist_ok=True)
+        (fake / (n + ".exe")).write_bytes(b"MZ")
+for rel in CB.DATA:
+    p = fake / "_internal" / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text("x", encoding="utf-8")
+check("check_bundle: a complete folder passes", CB.problems(fake, True) == [], CB.problems(fake, True))
+(fake / "Optics Lab (console).exe").unlink()
+(fake / "_internal" / "matplotlib").mkdir()
+(fake / "_internal" / "extras" / "ase" / "test").mkdir()
+bad = CB.problems(fake, True)
+check("check_bundle: finds a missing program, a package that should not be there and ase's tests",
+      any("Optics Lab (console)" in b for b in bad) and any("matplotlib" in b for b in bad) and any("tests" in b for b in bad), bad)
+
+# ------------------------------------------------------------------------------------------------------------ release
+sys.path.insert(0, str(ROOT / "tools"))
+import release as R  # noqa: E402
+
+check("release: the repository is not marked as released yet", R.ready(__version__) != [] and "date-released:" not in read("CITATION.cff"))
+copy = Path(tempfile.mkdtemp())
+for rel in ("CHANGELOG.md", "CITATION.cff", "lab_common/version.py"):
+    (copy / rel).parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy(ROOT / rel, copy / rel)
+try:
+    R.prepare("9.9.9", "2027-01-05", copy)
+    check("release: refuses a version that lab_common/version.py does not have", False)
+except SystemExit:
+    check("release: refuses a version that lab_common/version.py does not have", True)
+R.prepare(__version__, "2027-01-05", copy)
+c, f = (copy / "CHANGELOG.md").read_text(encoding="utf-8"), (copy / "CITATION.cff").read_text(encoding="utf-8")
+check("release: writes the date into CHANGELOG.md and CITATION.cff", f"## {__version__} (2027-01-05)" in c and f'version: "{__version__}"' in f and 'date-released: "2027-01-05"' in f)
+check("release: then --check passes", R.ready(__version__, copy) == [], R.ready(__version__, copy))
+check("release: the release text is the CHANGELOG section", "pls-3" in R.notes(__version__, copy) and "## " not in R.notes(__version__, copy))
+try:
+    R.prepare(__version__, "2027-01-06", copy)
+    check("release: cannot be written twice", False)
+except SystemExit:
+    check("release: cannot be written twice", True)
+check("release: the repository itself was not changed", "date-released:" not in read("CITATION.cff") and "(hazırlanıyor / in preparation)" in read("CHANGELOG.md"))
+out = subprocess.run([sys.executable, str(ROOT / "tools" / "release.py"), "--check", __version__], cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8",
+                     errors="replace")
+check("release: --check refuses the repository as it is now", out.returncode == 1 and "not ready" in out.stdout, out.stdout)
+
+# ------------------------------------------------------------------------------------------------------------ frozen
+try:
+    import tkinter as tk
+    tk.Tk().destroy()
+    window = True
+except Exception as exc:
+    window = False
+    print(f"SKIP windows ({exc})")
+if window:
+    sys.frozen = True                         # what PyInstaller sets in the installed program
+    try:
+        from campus import labs
+        real, folder = sys.executable, Path(tempfile.mkdtemp())
+        ext = ".exe" if sys.platform.startswith("win") else ""
+        for name in ["Physics Campus"] + [lab.exe for lab in LABS]:
+            (folder / (name + ext)).write_bytes(b"MZ")
+        sys.executable = str(folder / ("Physics Campus" + ext))
+        try:
+            cmd = labs.command("optics", "laser")
+            check("frozen: a laboratory is started as its own program beside the start screen", cmd == [str((folder / ("Optics Lab" + ext)).resolve()), "--page", "laser"], cmd)
+        finally:
+            sys.executable = real
+        from campus.start import StartWindow
+        from campus.settings_window import SettingsWindow
+        from campus.texts import TEXTS
+        root = tk.Tk()
+        start = StartWindow(root, popen=lambda *a, **k: None)
+        w = SettingsWindow(start)
+        root.update()
+        check("frozen: Settings says that this installation has no voice commands", w.voice_status.cget("text") == TEXTS["v_frozen"][0], w.voice_status.cget("text"))
+        w.close()
+        root.destroy()
+        root = tk.Tk()
+        from particle_lab.gui import App
+        app = App(root)
+        root.update()
+        app.listen()
+        check("frozen: the microphone button says the same in a laboratory", app.status.cget("text").startswith("Bu kurulumda sesli komut yok"), app.status.cget("text"))
+        app.close()
+    finally:
+        del sys.frozen
+
+print(f"\n{sum(results)}/{len(results)} passed")
+sys.exit(0 if all(results) else 1)

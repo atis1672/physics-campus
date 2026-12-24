@@ -512,6 +512,9 @@ class LabApp:
         if self.recorder is not None:
             self.recorder.finished.set()
             return
+        if getattr(sys, "frozen", False):                  # the installed program is built without the voice packages
+            self.say(self.t("voice_frozen"), error=True)
+            return
         s = VM.load_settings()
         if s["engine"] == "off" or not VM.model_ready(s["engine"], self.lang, s["whisper_size"]):
             self.say(self.t("voice_off"), error=True)

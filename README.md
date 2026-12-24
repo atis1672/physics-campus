@@ -34,6 +34,12 @@ FLUKA kullanın), lazer güvenlik sınıfı, izin verilen maruziyet ya da güven
 
 ### Kurulum (Windows)
 
+**Kurulum dosyasıyla (önerilen):** GitHub'daki Releases sayfasından `Physics_Campus_Setup_<sürüm>.exe` dosyasını indirip
+açın. Python gerekmez, yönetici hakkı istemez. Kristal sayfası (ase) kurulumda bir onay kutusudur. Bu sürümde sesli
+komut yoktur; sesli komut için aşağıdaki kaynak kurulumunu kullanın.
+
+**Kaynaktan:**
+
 1. Python 3.10 ya da yenisi kurulu olmalı (python.org, "tcl/tk" seçili).
 2. `Install.bat` dosyasına çift tıklayın. Kristal sayfası için `ase` ve sesli komut paketleri isteğe bağlıdır; kurulum sorar.
 3. `Physics_Campus.bat` ile açın. Laboratuvarlar doğrudan `Particle_Lab.bat` ve `Optics_Lab.bat` ile de açılır.
@@ -72,6 +78,12 @@ Methods, checks and limits: [`PARTICLE_LAB.md`](PARTICLE_LAB.md), [`OPTICS_LAB.m
 class, permissible exposure or safe distance; do not choose goggles with it.
 
 ### Installation (Windows)
+
+**With the installer (recommended):** download `Physics_Campus_Setup_<version>.exe` from the Releases page on GitHub and
+run it. No Python and no administrator rights are needed. The crystal page (ase) is a box in the installer. This build has
+no voice commands; for those use the installation from the source below.
+
+**From the source:**
 
 1. Python 3.10 or newer (python.org, with "tcl/tk").
 2. Double-click `Install.bat`. `ase` (crystal page) and the voice packages are optional; it asks.

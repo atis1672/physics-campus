@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TESTS = ["test_campus.py", "test_lab_independence.py", "test_particle_lab.py", "test_optics_lab.py", "test_no_ase.py", "test_experiment_file.py", "test_guided.py"]
+TESTS = ["test_campus.py", "test_lab_independence.py", "test_particle_lab.py", "test_optics_lab.py", "test_no_ase.py", "test_experiment_file.py", "test_guided.py", "test_packaging.py"]
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(errors="replace")

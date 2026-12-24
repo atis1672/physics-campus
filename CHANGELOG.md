@@ -2,6 +2,17 @@
 
 ## 1.0.0 (hazırlanıyor / in preparation)
 
+- **Windows kurulum dosyası (pls-4):** `Physics_Campus_Setup_<sürüm>.exe`: Python gerektirmez, yalnız o kullanıcı için
+  kurulur, Başlat menüsünde Physics Campus, Particle Lab, Optics Lab ve rehberli deney föyü. Kristal sayfası (ase) bir
+  onay kutusudur ve ayrı bir klasöre kurulur; sesli komut bu kurulumda yoktur (Install.bat ile vardır). GitHub'da her
+  gönderimde kurulum dosyası yapılır, kurulmuş program kristalli ve kristalsiz olarak sınanır; `v*` etiketiyle yayımlanır.
+  Sürüm günü için `tools/release.py`: CHANGELOG ve CITATION.cff'e sürümü ve tarihi yazar. /
+  *Windows installer (pls-4): no Python needed, installs for one user, Start menu entries for Physics Campus, both
+  laboratories and the worksheets. The crystal page (ase) is a box and goes into a folder of its own; this build has no
+  voice commands (Install.bat has them). GitHub builds the installer on every push and tests the installed program with
+  and without the crystal page; a `v*` tag publishes it. `tools/release.py` writes the version and the date into
+  CHANGELOG.md and CITATION.cff on the day of the release.*
+
 - **Rehberli deneyler ve güvenlik satırları (pls-3):** Her sekmede bir rehberli deney, toplam 13 (Parçacık 6, Optik 7):
   Rutherford en yakın yaklaşma, Bragg tepesi, Z kütle tepesi, FODO kararlılık sınırı, ondülatör harmoniği, elektronun
   bakıra verdiği enerji; rezonatör kararlılığı, KD*P yarım dalga gerilimi, Airy diski, MgF2 yansıma önleyici, lazer eşiği,
