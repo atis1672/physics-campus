@@ -1,13 +1,11 @@
-"""Voice command settings and models of the laboratories (no tkinter): a copy of core/voice/models.py, so that the
-laboratories need nothing from the Workbench. Until the laboratories have their own settings folder they read the
-same voice.json and voice_models/ as the Workbench, so a model downloaded once serves both.
+"""Voice command settings and models of Physics Campus (no tkinter; tested without a display).
 
-The Workbench text follows.
-
-The engine is chosen in Tools > Voice Commands: off (the default), Vosk (small and quick, about 40 MB per
+The engine is chosen in Settings on the start screen: off (the default), Vosk (small and quick, about 40 MB per
 language) or faster-whisper (more accurate, larger: tiny 75 MB, base 145 MB, small 485 MB). Models do not come
-with the installer: the one chosen is downloaded once, with progress, into <settings>/voice_models/, and from then
-on recognition works without the internet. Settings live in <settings>/voice.json.
+with the program: the one chosen is downloaded once, with progress, into <settings>/voice_models/, and from then
+on recognition works without the internet. Settings live in <settings>/voice.json (<settings> as in lab_common.settings).
+A model that MLIP Workbench has already downloaded (~/.mlip_studio/voice_models) is used as it is, read only: it is
+never downloaded again, changed or deleted from here.
 """
 from __future__ import annotations
 
@@ -28,7 +26,7 @@ WHISPER_SIZES = ("tiny", "base", "small")
 # Windows Start menu before the program sees it)
 PTT_KEYS = ("Ctrl+Space", "F8", "F9", "F10", "F12")
 DEFAULTS = {"engine": "off", "whisper_size": "base", "ptt_key": "Ctrl+Space",
-            "ai_free": "off"}     # "on": words that are no fixed command go to the AI provider (stage 42a)
+            "ai_free": "off"}     # kept for the file format of the Workbench; not used here
 
 VOSK_URL = "https://alphacephei.com/vosk/models/"
 VOSK_MODELS = {"tr": ("vosk-model-small-tr-0.3", 35), "en": ("vosk-model-small-en-us-0.15", 40)}      # name, ~MB
@@ -46,6 +44,12 @@ class Cancelled(Exception):
 
 
 def settings_dir() -> Path:
+    from lab_common import settings
+    return settings.settings_dir()
+
+
+def workbench_dir() -> Path:
+    """Settings folder of MLIP Workbench, whose downloaded voice models are used read only when present."""
     root = os.environ.get("MLIP_STUDIO_SETTINGS_DIR")
     return Path(root).expanduser() if root else Path.home() / ".mlip_studio"
 
@@ -92,13 +96,13 @@ def save_settings(**changes) -> dict:
 
 
 def frozen() -> bool:
-    """The packaged program (setup .exe) leaves the voice packages out; they come with Install.bat (MLIP Start)."""
+    """The packaged program (setup .exe) may leave the voice packages out; Install.bat adds them on request."""
     import sys
     return bool(getattr(sys, "frozen", False))
 
 
 def libs_missing(engine: str) -> list[str]:
-    """The Python packages the engine needs that are not installed (Install.bat puts them in the interface env)."""
+    """The Python packages the engine needs that are not installed (Install.bat adds them on request)."""
     out = []
     for m in LIBS.get(engine, ()):
         try:
@@ -109,15 +113,31 @@ def libs_missing(engine: str) -> list[str]:
     return out
 
 
-def model_dir(engine: str, lang: str, size: str = "base") -> Path:
-    base = settings_dir() / "voice_models"
+def _model_in(base: Path, engine: str, lang: str, size: str) -> Path:
     if engine == "vosk":
-        return base / VOSK_MODELS.get(lang, VOSK_MODELS["en"])[0]
-    return base / f"faster-whisper-{size}"
+        return base / "voice_models" / VOSK_MODELS.get(lang, VOSK_MODELS["en"])[0]
+    return base / "voice_models" / f"faster-whisper-{size}"
+
+
+def own_model_dir(engine: str, lang: str, size: str = "base") -> Path:
+    """Where this program downloads the model."""
+    return _model_in(settings_dir(), engine, lang, size)
+
+
+def model_dir(engine: str, lang: str, size: str = "base") -> Path:
+    """The model to use: this program's own, or else a complete one of MLIP Workbench."""
+    own = own_model_dir(engine, lang, size)
+    if _ready_at(own, engine):
+        return own
+    wb = _model_in(workbench_dir(), engine, lang, size)
+    return wb if _ready_at(wb, engine) else own
 
 
 def model_ready(engine: str, lang: str, size: str = "base") -> bool:
-    d = model_dir(engine, lang, size)
+    return _ready_at(model_dir(engine, lang, size), engine)
+
+
+def _ready_at(d: Path, engine: str) -> bool:
     if engine == "vosk":
         return (d / "am").is_dir() and ((d / "conf").is_dir() or (d / "graph").is_dir())
     if engine == "whisper":
@@ -142,7 +162,7 @@ def sources(engine: str, lang: str, size: str = "base") -> list[tuple[str, str, 
 
 def _fetch(url: str, dest: Path, progress: Callable[[int, int], None] | None, cancel: Callable[[], bool] | None,
            done_before: int, total_hint: int, opener=urllib.request.urlopen) -> int:
-    req = urllib.request.Request(url, headers={"User-Agent": "MLIP-Studio"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Physics-Campus"})
     with opener(req, timeout=60) as r:
         size = int(r.headers.get("Content-Length") or 0)
         got = 0
@@ -164,7 +184,7 @@ def download(engine: str, lang: str, size: str = "base", progress: Callable[[int
              cancel: Callable[[], bool] | None = None, opener=urllib.request.urlopen) -> Path:
     """Downloads the model into a temporary folder and moves it into place only when every required file has come
     (a cut download leaves nothing half-made behind). Returns the model folder."""
-    target = model_dir(engine, lang, size)
+    target = own_model_dir(engine, lang, size)              # never the Workbench's folder
     target.parent.mkdir(parents=True, exist_ok=True)
     work = Path(tempfile.mkdtemp(prefix="voice_", dir=str(target.parent)))
     total = model_mb(engine, lang, size) * 1_000_000
@@ -192,7 +212,7 @@ def download(engine: str, lang: str, size: str = "base", progress: Callable[[int
         shutil.move(str(src), str(target))
         for leftover in target.glob("*.zip"):
             leftover.unlink()
-        if not model_ready(engine, lang, size):
+        if not _ready_at(target, engine):
             raise RuntimeError(f"the model folder is incomplete: {target}")
         return target
     finally:

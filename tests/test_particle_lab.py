@@ -8,10 +8,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-os.environ["MLIP_STUDIO_SETTINGS_DIR"] = tempfile.mkdtemp()
-os.environ["MLIP_STUDIO_LANG"] = "tr"
+os.environ["PHYSICS_CAMPUS_SETTINGS_DIR"] = tempfile.mkdtemp()
+os.environ["PHYSICS_CAMPUS_LANG"] = "tr"
 import numpy as np
 
+from particle_lab import crystal as _crystal
+
+if _crystal.ase_missing():                     # the crystal page and its checks need the optional ase (tests/test_no_ase.py runs without it)
+    print(f"FAIL this test needs ase: pip install {_crystal.ASE_PIN}")
+    sys.exit(1)
 from particle_lab import accelerator as A
 from particle_lab import crystal as X
 from particle_lab import events as V

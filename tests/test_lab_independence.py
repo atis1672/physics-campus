@@ -1,10 +1,8 @@
-"""The laboratories (Particle Lab, Optics & Laser Lab) stand on their own (stage 47): no import of the Workbench's packages
-(core, ui, services, gui, active_learning, plugins), checked in the source and in a fresh interpreter; the copies in lab_common
-(theme, copy menu words, settings) match the Workbench's originals; and, with a display, both windows open with F11, the
-right-click menu, the stored language and theme, and still without any Workbench module loaded.
+"""Each laboratory stands on its own: it imports only lab_common and its own package (never another laboratory, never the
+start screen), checked in the source and in a fresh interpreter; and, with a display, its window opens with its own icon,
+F11, the right-click menu, the stored language and theme, and still without any other laboratory loaded.
 
-Each laboratory is checked in its own child process (python tests/test_lab_independence.py --child particle|optics), so
-the modules this test itself imports from the Workbench cannot hide a missing piece."""
+Each laboratory is checked in its own child process (python tests/test_lab_independence.py --child <key>)."""
 import ast
 import json
 import os
@@ -15,9 +13,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-FORBIDDEN = ("core", "ui", "services", "gui", "active_learning", "plugins")
-LAB_DIRS = ("lab_common", "particle_lab", "optics_lab")
-LAUNCHERS = ("launch_particle_lab.py", "launch_optics_lab.py")
+
+from campus.labs import LABS  # noqa: E402
+
+PACKAGES = [lab.package for lab in LABS]
+SHARED = ("lab_common",)
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(errors="replace")
@@ -29,53 +29,60 @@ def check(name, ok, info=""):
     print(("PASS " if ok else "FAIL ") + name + ("" if ok else f"  [{info}]"), flush=True)
 
 
-def loaded_forbidden() -> list:
-    return sorted(m for m in sys.modules if m.split(".")[0] in FORBIDDEN)
+def foreign(own: str) -> list:
+    """Modules loaded now that belong to another laboratory or to the start screen."""
+    return sorted(m for m in sys.modules if m.split(".")[0] in set(PACKAGES + ["campus"]) - {own})
 
 
-def lab_files():
-    for d in LAB_DIRS:
-        yield from sorted((ROOT / d).rglob("*.py"))
-    for name in LAUNCHERS:
-        yield ROOT / name
+def imports_of(f: Path) -> list:
+    tree = ast.parse(f.read_text(encoding="utf-8"), str(f))
+    out = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            out += [(node.lineno, a.name) for a in node.names]
+        elif isinstance(node, ast.ImportFrom) and not node.level:
+            out.append((node.lineno, node.module or ""))
+    return out
 
 
 # ------------------------------------------------------------------------------------------------ child: one laboratory
-def child(lab: str) -> int:
-    """Runs in a fresh interpreter: imports every module of the laboratory, then opens its window (when there is a display)."""
+def child(key: str) -> int:
     import importlib
     import pkgutil
 
-    pkgs = ("lab_common", lab + "_lab")
-    for pkg in pkgs:
+    lab = next(x for x in LABS if x.key == key)
+    for name in [m for m in sys.modules if m.split(".")[0] == "campus"]:     # loaded by this test file itself, not by the laboratory
+        del sys.modules[name]
+    for pkg in ("lab_common", lab.package):
         mod = importlib.import_module(pkg)
         for info in pkgutil.walk_packages(mod.__path__, pkg + "."):
             importlib.import_module(info.name)
-    check(f"{lab}: every module of {' and '.join(pkgs)} imports without a Workbench module", not loaded_forbidden(), loaded_forbidden())
+    check(f"{key}: every module of lab_common and {lab.package} imports without another laboratory", not foreign(lab.package), foreign(lab.package))
 
     from lab_common import theme
     from lab_common.settings import get_language, read_settings
-    check(f"{lab}: language and theme come from the settings file", get_language() == "en" and theme.get_mode() == "dark"
-          and read_settings().get("theme") == "dark", (get_language(), theme.get_mode()))
+    check(f"{key}: language and theme come from the settings file", get_language() == "en" and theme.get_mode() == "dark", (get_language(), theme.get_mode()))
 
     try:
         import tkinter as tk
         root = tk.Tk()
     except Exception as exc:
-        print(f"SKIP {lab}: window ({exc})")
+        print(f"SKIP {key}: window ({exc})")
         return 0 if all(results) else 1
 
-    App = importlib.import_module(lab + "_lab.gui").App
+    App = importlib.import_module(lab.package + ".gui").App
     errors = []
     root.report_callback_exception = lambda *e: errors.append(repr(e[1]))
     app = App(root)
     root.update()
-    check(f"{lab}: window opens without an error", app.failed is None and not errors, (app.failed, errors))
-    check(f"{lab}: window helpers installed (no hidden error)", theme.FOLLOW_ERROR is None, repr(theme.FOLLOW_ERROR))
-    check(f"{lab}: dark theme as stored", app.pal["bg"] == theme.DARK["bg"], app.pal.get("bg"))
+    check(f"{key}: window opens without an error", app.failed is None and not errors, (app.failed, errors))
+    check(f"{key}: window helpers installed (no hidden error)", theme.FOLLOW_ERROR is None, repr(theme.FOLLOW_ERROR))
+    check(f"{key}: dark theme as stored", app.pal["bg"] == theme.DARK["bg"], app.pal.get("bg"))
+    check(f"{key}: its own icon", App.ICON == lab.icon and bool(getattr(root, "_app_icon_ref", None)), App.ICON)
+    check(f"{key}: Physics Campus in the title", "Physics Campus" in root.title(), root.title())
+    check(f"{key}: the tabs are the ones the start screen knows", list(App.PAGES) == list(lab.pages), (list(App.PAGES), lab.pages))
 
-    # F11: whole screen and back (the key is bound once for every window)
-    check(f"{lab}: F11 is bound", bool(root.bind_all("<F11>")))
+    check(f"{key}: F11 is bound", bool(root.bind_all("<F11>")))
     root.geometry("900x600+0+0")
     root.update()
     app.info_box.focus_force()
@@ -86,17 +93,15 @@ def child(lab: str) -> int:
     app.info_box.event_generate("<F11>")
     root.update()
     back = getattr(root, "_before_full", None) is None and root.state() != "zoomed"
-    check(f"{lab}: F11 fills the screen and gives the size back", full and back, (full, back, root.geometry()))
+    check(f"{key}: F11 fills the screen and gives the size back", full and back, (full, back, root.geometry()))
 
-    # right-click menu on the results box, in the window's language, and again after a language switch
-    check(f"{lab}: right click is bound for text boxes and entries", bool(root.bind_class("Text", "<Button-3>")) and bool(root.bind_class("TEntry", "<Button-3>")))
-    box = app.info_box
+    check(f"{key}: right click is bound for text boxes and entries", bool(root.bind_class("Text", "<Button-3>")) and bool(root.bind_class("TEntry", "<Button-3>")))
     words = {}
     for lang in ("en", "tr"):
         if app.lang != lang:
             app.set_language(lang)
             root.update()
-            box = app.info_box
+        box = app.info_box
         box.configure(state="normal")
         box.delete("1.0", "end")
         box.insert("1.0", "laboratory 123")
@@ -104,25 +109,24 @@ def child(lab: str) -> int:
         root.update()
         box.event_generate("<Button-3>", x=5, y=5, rootx=box.winfo_rootx() + 5, rooty=box.winfo_rooty() + 5)
         root.update()
-        menu = getattr(box, "_copy_menu", None)
-        labels = []
+        menu, labels = getattr(box, "_copy_menu", None), []
         if menu is not None:
             for i in range((menu.index("end") or 0) + 1):
                 if menu.type(i) == "command":
                     labels.append(menu.entrycget(i, "label"))
             menu.unpost()
         words[lang] = labels
-    check(f"{lab}: right click opens the copy menu in English", "Copy" in words["en"] and "Select all" in words["en"], words["en"])
-    check(f"{lab}: and in Turkish after the language switch", "Kopyala" in words["tr"] and "Tümünü seç" in words["tr"], words["tr"])
-    check(f"{lab}: the choice is kept in the settings file", read_settings().get("language") == "tr")
+    check(f"{key}: right click opens the copy menu in English", "Copy" in words["en"] and "Select all" in words["en"], words["en"])
+    check(f"{key}: and in Turkish after the language switch", "Kopyala" in words["tr"] and "Tümünü seç" in words["tr"], words["tr"])
+    check(f"{key}: the choice is kept in the settings file", read_settings().get("language") == "tr")
 
     app.close()
     try:
         root.destroy()
     except Exception:
         pass
-    check(f"{lab}: still no Workbench module after using the window", not loaded_forbidden(), loaded_forbidden())
-    check(f"{lab}: no error in the window", not errors, errors)
+    check(f"{key}: still no other laboratory loaded after using the window", not foreign(lab.package), foreign(lab.package))
+    check(f"{key}: no error in the window", not errors, errors)
     return 0 if all(results) else 1
 
 
@@ -131,46 +135,38 @@ if len(sys.argv) > 2 and sys.argv[1] == "--child":
 
 # ------------------------------------------------------------------------------------------------ source
 bad = []
-for f in lab_files():
-    tree = ast.parse(f.read_text(encoding="utf-8"), str(f))
-    for node in ast.walk(tree):
-        names = [a.name for a in node.names] if isinstance(node, ast.Import) else [node.module or ""] if isinstance(node, ast.ImportFrom) and not node.level else []
-        bad += [f"{f.relative_to(ROOT)}:{node.lineno} {n}" for n in names if n.split(".")[0] in FORBIDDEN]
-check("source: the laboratories import nothing from core, ui, services, gui, active_learning or plugins", not bad, bad)
-
-# ------------------------------------------------------------------------------------------------ copies match the originals
-from lab_common import clipboard as lab_clip  # noqa: E402
-from lab_common import theme as lab_theme  # noqa: E402
-from ui import theme as wb_theme  # noqa: E402
-
-check("theme: the same light and dark palettes as the Workbench", lab_theme.LIGHT == wb_theme.LIGHT and lab_theme.DARK == wb_theme.DARK)
-check("theme: the same font", lab_theme.FONT == wb_theme.FONT)
-from services.i18n.strings import STRINGS  # noqa: E402
-
-_cp = {k: (STRINGS[k]["tr"], STRINGS[k]["en"]) if isinstance(STRINGS[k], dict) else tuple(STRINGS[k]) for k in lab_clip.WORDS if k in STRINGS}
-check("copy menu: the same eight words in Turkish and English as the Workbench", len(lab_clip.WORDS) == 8 and _cp == lab_clip.WORDS, {k: (_cp.get(k), v) for k, v in lab_clip.WORDS.items() if _cp.get(k) != v})
-check("tcl names of the helpers differ from the Workbench's", lab_clip.FLAG != "::mlip_clipboard")
+everyone = set(PACKAGES + ["campus"])
+for lab in LABS:
+    allowed = set(SHARED) | {lab.package}
+    for f in sorted((ROOT / lab.package).rglob("*.py")) + [ROOT / lab.launcher]:
+        bad += [f"{f.relative_to(ROOT)}:{n} {m}" for n, m in imports_of(f) if m.split(".")[0] in everyone - allowed]
+for f in sorted((ROOT / "lab_common").rglob("*.py")):
+    bad += [f"{f.relative_to(ROOT)}:{n} {m}" for n, m in imports_of(f) if m.split(".")[0] in everyone]
+check("source: no laboratory imports another laboratory or the start screen; lab_common imports none of them", not bad, bad)
 
 # ------------------------------------------------------------------------------------------------ the launchers
-for name in LAUNCHERS:
-    out = subprocess.run([sys.executable, str(ROOT / name), "--version"], cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
-    from lab_common.version import __version__ as lab_version  # noqa: E402
-    check(f"{name} --version gives the laboratories' own version", out.returncode == 0 and out.stdout.strip().splitlines()[-1:] == [lab_version], (out.returncode, out.stdout, out.stderr[-300:]))
+from lab_common.version import __version__ as version  # noqa: E402
+
+for lab in LABS:
+    out = subprocess.run([sys.executable, str(ROOT / lab.launcher), "--version"], cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8",
+                         errors="replace", timeout=120)
+    check(f"{lab.launcher} --version gives the program's version", out.returncode == 0 and out.stdout.strip().splitlines()[-1:] == [version],
+          (out.returncode, out.stdout, out.stderr[-300:]))
 
 # ------------------------------------------------------------------------------------------------ each laboratory alone
 settings_dir = tempfile.mkdtemp()
-Path(settings_dir, "settings.json").write_text(json.dumps({"language": "en", "theme": "dark"}), encoding="utf-8")
-env = dict(os.environ, MLIP_STUDIO_SETTINGS_DIR=settings_dir, PYTHONIOENCODING="utf-8")
-env.pop("MLIP_STUDIO_LANG", None)
-for lab in ("particle", "optics"):
+env = dict(os.environ, PHYSICS_CAMPUS_SETTINGS_DIR=settings_dir, PYTHONIOENCODING="utf-8")
+env.pop("PHYSICS_CAMPUS_LANG", None)
+for lab in LABS:
     Path(settings_dir, "settings.json").write_text(json.dumps({"language": "en", "theme": "dark"}), encoding="utf-8")
-    p = subprocess.run([sys.executable, __file__, "--child", lab], cwd=str(ROOT), env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600)
+    p = subprocess.run([sys.executable, __file__, "--child", lab.key], cwd=str(ROOT), env=env, capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", timeout=600)
     lines = [ln for ln in p.stdout.splitlines() if ln.startswith(("PASS ", "FAIL ", "SKIP "))]
     for ln in lines:
         print(ln)
         if ln.startswith(("PASS ", "FAIL ")):
             results.append(ln.startswith("PASS "))
-    check(f"{lab}: child process ended cleanly", p.returncode == 0 and lines, (p.returncode, p.stderr[-800:]))
+    check(f"{lab.key}: child process ended cleanly", p.returncode == 0 and lines, (p.returncode, p.stderr[-800:]))
 
 print(f"\n{sum(results)}/{len(results)} passed")
 sys.exit(0 if all(results) else 1)

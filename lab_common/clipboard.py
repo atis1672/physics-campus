@@ -1,5 +1,4 @@
-"""Copy, select all and the right-click menu of the laboratories (a copy of ui/clipboard.py, so that they need nothing
-from the Workbench; the words come from lab_common.settings in the laboratory's language).
+"""Copy, select all and the right-click menu of every Physics Campus window (the words follow the window's language).
 
 Class bindings, installed once per Tk interpreter by lab_common.theme: text boxes, entries, tables, lists and labels get them without any code in the
 windows. A widget with a right-click menu or Ctrl+C of its own keeps it."""

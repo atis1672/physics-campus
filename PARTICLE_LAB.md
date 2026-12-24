@@ -1,6 +1,6 @@
 # Parçacık Laboratuvarı / Particle Lab
 
-*Türkçe:* `Particle_Lab.bat` (Linux/macOS: `bash Particle_Lab.sh`), başlangıç ekranındaki **Fizik laboratuvarları** kartı ya da Workbench'te *Araçlar > Parçacık Laboratuvarı*. / *English:* `Particle_Lab.bat` (Linux/macOS: `bash Particle_Lab.sh`), the **Physics laboratories** card of the start screen, or *Tools > Particle Lab* in the Workbench.
+*Türkçe:* Physics Campus başlangıç ekranındaki **Parçacık ve Hızlandırıcı Laboratuvarı** kartı ya da `Particle_Lab.bat` (Linux/macOS: `./Particle_Lab.sh`). / *English:* the **Particle & Accelerator Lab** card on the Physics Campus start screen, or `Particle_Lab.bat` (Linux/macOS: `./Particle_Lab.sh`).
 
 ## Türkçe
 

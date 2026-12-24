@@ -1,0 +1,85 @@
+"""The laboratories of Physics Campus. A laboratory is a package of its own (particle_lab, optics_lab, ...) with a launcher
+script next to it; adding one means adding its folder, its launcher, its icons and one entry in LABS, nothing in the
+others. A radar laboratory is planned as the third one (after v1.0.0).
+
+Each laboratory starts as a separate program: from source as ``python launch_<key>_lab.py``, in the installed build as
+``<exe>.exe`` next to the start screen's own program."""
+from __future__ import annotations
+
+import subprocess
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@dataclass(frozen=True)
+class Lab:
+    key: str                                   # short name, also used on the command line (--lab particle)
+    package: str                               # the laboratory's own package
+    launcher: str                              # script in the repository root that starts its window
+    exe: str                                   # name of its program in the installed build (without .exe)
+    icon: str                                  # assets/icons/<icon>-icon-*.png and <icon>.ico
+    name: tuple                                # (Turkish, English)
+    desc: tuple                                # one sentence for the card (Turkish, English)
+    pages: tuple                               # keys of its tabs (--page)
+    accent: str                                # its colour on the card (the logo's main colour)
+
+
+LABS: tuple = (
+    Lab("particle", "particle_lab", "launch_particle_lab.py", "Particle Lab", "particle-lab",
+        ("Parçacık ve Hızlandırıcı Laboratuvarı", "Particle & Accelerator Lab"),
+        ("Çekirdek ve bozunma, maddeden geçiş, çarpışmalar, FODO hızlandırıcısı, ışık kaynakları ve kristale çarpma.",
+         "Nuclei and decays, particles through matter, collisions, a FODO accelerator, light sources and a hit on a crystal."),
+        ("nuclear", "matter", "events", "ring", "light", "crystal"), "#F28468"),
+    Lab("optics", "optics_lab", "launch_optics_lab.py", "Optics Lab", "optics-laser-lab",
+        ("Optik ve Lazer Laboratuvarı", "Optics & Laser Lab"),
+        ("Gauss demetleri, polarizasyon, kırınım ve girişim, ince filmler, lazer, ikinci harmonik ve fotonik.",
+         "Gaussian beams, polarisation, diffraction and interference, thin films, lasers, second harmonic and photonics."),
+        ("beam", "polar", "waves", "film", "laser", "shg", "photon"), "#4DAFE8"),
+)
+
+
+def by_key(key: str) -> Lab:
+    for lab in LABS:
+        if lab.key == key:
+            return lab
+    raise KeyError(f"no laboratory '{key}'; there are: {', '.join(x.key for x in LABS)}")
+
+
+def is_frozen() -> bool:
+    return bool(getattr(sys, "frozen", False))
+
+
+def command(key: str, page: str | None = None) -> list[str]:
+    """The command that starts a laboratory in its own process."""
+    lab = by_key(key)
+    if is_frozen():
+        exe = Path(sys.executable).resolve().parent / (lab.exe + (".exe" if sys.platform.startswith("win") else ""))
+        if not exe.exists():
+            raise FileNotFoundError(f"{lab.exe} was not found next to this program: {exe}")
+        cmd = [str(exe)]
+    else:
+        script = ROOT / lab.launcher
+        if not script.exists():
+            raise FileNotFoundError(f"{lab.launcher} was not found: {script}")
+        py = Path(sys.executable)
+        if sys.platform.startswith("win") and py.name.lower() == "python.exe" and (py.parent / "pythonw.exe").exists():
+            py = py.parent / "pythonw.exe"           # no console window behind the laboratory
+        cmd = [str(py), str(script)]
+    if page:
+        if page not in lab.pages:
+            raise ValueError(f"{lab.key} has no page '{page}'; it has: {', '.join(lab.pages)}")
+        cmd += ["--page", page]
+    return cmd
+
+
+def open_lab(key: str, page: str | None = None, popen=subprocess.Popen):
+    """Start a laboratory as a separate program and return its process."""
+    cmd = command(key, page)
+    flags = 0
+    if sys.platform.startswith("win"):
+        flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+    cwd = Path(cmd[0]).resolve().parent if is_frozen() else ROOT
+    return popen(cmd, cwd=str(cwd), creationflags=flags, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, close_fds=True)

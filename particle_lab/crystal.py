@@ -7,6 +7,7 @@ Left out: energy lost to electrons (small below some 100 eV, not in a keV cascad
 good to some 10 eV, not better."""
 from __future__ import annotations
 
+import importlib.util
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -41,6 +42,17 @@ def nrt_defects(t_ev: float, ed_ev: float, z: int, a: float) -> dict:
     t_dam = t_ev / (1 + k * (3.4008 * eps ** (1 / 6) + 0.40244 * eps ** 0.75 + eps))
     n = 0.0 if t_dam < ed_ev else 1.0 if t_dam < 2.5 * ed_ev else 0.4 * t_dam / ed_ev
     return {"damage_ev": float(t_dam), "pairs": float(n)}
+
+
+ASE_PIN = "ase==3.30.0"                     # the version the tests run with (ase's private EMT functions are used below)
+
+
+def ase_missing() -> bool:
+    """ase is an optional package (pip extra "crystal"): without it this page cannot run, every other page can."""
+    try:
+        return importlib.util.find_spec("ase") is None
+    except (ImportError, ValueError):
+        return True
 
 
 def knock_on(beam: str, t_mev: float, metal: str) -> float:

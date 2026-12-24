@@ -1,0 +1,41 @@
+"""Words of the start screen and its settings window (Turkish, English)."""
+from __future__ import annotations
+
+TEXTS = {
+    "title": ("Physics Campus", "Physics Campus"),
+    "tagline": ("Fizik laboratuvarları: canlı 3B deneyler, yazılı ve sesli komut. Her laboratuvar kendi penceresinde açılır.",
+                "Physics laboratories: live 3D experiments, typed and spoken commands. Each laboratory opens in its own window."),
+    "open": ("Aç ›", "Open ›"),
+    "settings": ("Ayarlar", "Settings"),
+    "opened": ("{n} açılıyor…", "Opening {n}…"),
+    "open_failed": ("{n} açılamadı: {e}", "{n} could not be opened: {e}"),
+    "limits": ("Öğretim ve gösterim içindir: doz ve zırh hesabı yapmaz, lazer güvenlik sınıfı vermez.",
+               "For teaching and demonstration: no dose or shielding work, no laser safety class."),
+    "version": ("Sürüm {v}", "Version {v}"),
+    # settings window
+    "s_title": ("Ayarlar", "Settings"),
+    "s_lang": ("Dil", "Language"),
+    "s_theme": ("Tema", "Theme"),
+    "light": ("Açık", "Light"), "dark": ("Koyu", "Dark"), "system": ("Windows'a uy", "Follow Windows"),
+    "s_voice": ("Sesli komut", "Voice commands"),
+    "v_off": ("Kapalı", "Off"), "v_vosk": ("Vosk (küçük, hızlı)", "Vosk (small, quick)"), "v_whisper": ("Whisper (daha doğru, daha büyük)", "Whisper (more accurate, larger)"),
+    "s_size": ("Whisper modeli", "Whisper model"),
+    "s_download": ("Modeli indir ({mb} MB)", "Download the model ({mb} MB)"),
+    "s_download_plain": ("Modeli indir", "Download the model"),
+    "s_cancel": ("Durdur", "Stop"),
+    "v_ready": ("Hazır: {d}", "Ready: {d}"),
+    "v_none": ("Model yok, bir kez indirilmesi gerekir.", "No model yet; it has to be downloaded once."),
+    "v_libs": ("Eksik paket: {p}. Install.bat'ı yeniden çalıştırıp sesli komut sorusuna E deyin.", "Missing packages: {p}. Run Install.bat again and answer Y to the voice question."),
+    "v_off_note": ("Sesli komut kapalı. Laboratuvarda Ctrl+Space basılı tutularak konuşulur.", "Voice commands are off. In a laboratory, hold Ctrl+Space and speak."),
+    "v_loading": ("İndiriliyor: {a:.0f} / {b:.0f} MB", "Downloading: {a:.0f} / {b:.0f} MB"),
+    "v_done": ("İndirildi.", "Downloaded."),
+    "v_failed": ("İndirilemedi: {e}", "Download failed: {e}"),
+    "s_note": ("Açık laboratuvarlar yeni dil ve temayı bir sonraki açılışta alır.", "Laboratories that are open take the new language and theme the next time they open."),
+    "close": ("Kapat", "Close"),
+}
+
+
+def text(key: str, lang: str, **kw) -> str:
+    tr, en = TEXTS[key]
+    s = tr if lang == "tr" else en
+    return s.format(**kw) if kw else s

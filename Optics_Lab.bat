@@ -1,19 +1,17 @@
 @echo off
-rem Optics Lab - programi baslatir.
+rem Optics Lab - programi baslatir / starts the program.
 rem Hata ayiklamak icin / for debugging: Optics_Lab.bat console
 cd /d "%~dp0"
-set "MLIP_GUI=%LOCALAPPDATA%\MLIPStudioNext\envs\gui\Scripts"
-if not exist "%MLIP_GUI%\python.exe" (
-    echo Optics Lab henuz kurulmamis. Once Install.bat dosyasina cift tiklayin.
+set "PC_PY=%LOCALAPPDATA%\PhysicsCampus\env\Scripts"
+if not exist "%PC_PY%\python.exe" (
+    echo Physics Campus henuz kurulmamis / not installed yet. Once Install.bat / run Install.bat first.
     pause
     exit /b 1
 )
-set "MLIP_DBG="
-if /i "%~1"=="console" set "MLIP_DBG=1"
-if /i "%~1"=="konsol" set "MLIP_DBG=1"
-if defined MLIP_DBG (
-    "%MLIP_GUI%\python.exe" "%~dp0launch_optics_lab.py"
-    pause
-    exit /b
-)
-start "" "%MLIP_GUI%\pythonw.exe" "%~dp0launch_optics_lab.py"
+if /i "%~1"=="console" goto console
+if /i "%~1"=="konsol" goto console
+start "" "%PC_PY%\pythonw.exe" "%~dp0launch_optics_lab.py" %*
+exit /b
+:console
+"%PC_PY%\python.exe" "%~dp0launch_optics_lab.py"
+pause

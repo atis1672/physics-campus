@@ -1,10 +1,7 @@
-"""Language and theme of the laboratories, read and written without the Workbench.
-
-Until the laboratories move to their own package they keep the Workbench's file, ``~/.mlip_studio/settings.json``
-(or ``$MLIP_STUDIO_SETTINGS_DIR/settings.json``), with the same keys ``language`` and ``theme``, so they open in the
-language and theme the other windows use, exactly as before. The new package changes only SETTINGS_ENV and SETTINGS_DIR.
-Two languages: Turkish and English; anything else counts as English. Nothing here raises: a settings file that cannot be
-read or written never stops a window."""
+"""Language and theme of Physics Campus (start screen and every laboratory): ``~/.physics_campus/settings.json``, or
+``$PHYSICS_CAMPUS_SETTINGS_DIR/settings.json``, keys ``language`` (tr, en) and ``theme`` (light, dark, system). With no
+stored theme the windows follow the Windows light/dark switch (system). Two languages: Turkish and English; anything
+else counts as English. Nothing here raises: a settings file that cannot be read or written never stops a window."""
 from __future__ import annotations
 
 import json
@@ -12,9 +9,10 @@ import locale
 import os
 from pathlib import Path
 
-SETTINGS_ENV = "MLIP_STUDIO_SETTINGS_DIR"        # a folder for the settings file (tests use a temporary one)
-SETTINGS_DIR = ".mlip_studio"                    # under the home folder when SETTINGS_ENV is not set
-LANG_ENV = "MLIP_STUDIO_LANG"                    # tr or en, before anything stored
+SETTINGS_ENV = "PHYSICS_CAMPUS_SETTINGS_DIR"     # a folder for the settings file (tests use a temporary one)
+SETTINGS_DIR = ".physics_campus"                 # under the home folder when SETTINGS_ENV is not set
+LANG_ENV = "PHYSICS_CAMPUS_LANG"                 # tr or en, before anything stored
+THEMES = ("light", "dark", "system")
 SUPPORTED = ("tr", "en")
 
 
@@ -97,7 +95,19 @@ def save_language(lang: str) -> None:
     set_language(lang)
 
 
+def settings_dir() -> Path:
+    return settings_path().parent
+
+
 def theme_mode() -> str:
-    """The stored theme: 'light' (default), 'dark' or 'system'."""
-    val = str(read_settings().get("theme", "light")).lower()
-    return val if val in ("light", "dark", "system") else "light"
+    """The stored theme: 'light', 'dark' or 'system' (the default: follow Windows)."""
+    val = str(read_settings().get("theme", "system")).lower()
+    return val if val in THEMES else "system"
+
+
+def set_theme_mode(mode: str) -> str:
+    mode = str(mode or "").lower()
+    if mode in THEMES:
+        write_settings(theme=mode)
+        return mode
+    return theme_mode()

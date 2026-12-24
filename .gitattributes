@@ -1,0 +1,6 @@
+# Shell scripts must keep LF line endings; Windows batch files CRLF.
+*.sh text eol=lf
+*.command text eol=lf
+*.bat text eol=crlf
+*.png binary
+*.ico binary

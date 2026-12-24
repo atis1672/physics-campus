@@ -1,4 +1,4 @@
-"""Timers left behind by closed laboratory windows (a copy of sweep_timers and install_timer_sweep from ui/widgets.py)."""
+"""Timers left behind by closed windows."""
 from __future__ import annotations
 
 import tkinter as tk

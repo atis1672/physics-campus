@@ -1,6 +1,6 @@
-"""Light / dark / system theme of the laboratories: a trimmed copy of ui/theme.py, so that they need nothing from the
-Workbench. The palettes are the same as the Workbench's; the choice is read from lab_common.settings (for now the same
-file and key as the Workbench, so every window opens in the same theme).
+"""Light / dark / system theme of Physics Campus (start screen and laboratories). The palettes come from MLIP Workbench
+(the same family of programs); the choice is read from lab_common.settings. 'system' follows the Windows "apps use light
+theme" switch; elsewhere it means light.
 
 ``apply_ttk`` also installs, once per Tk interpreter, what every laboratory window gets: dark title bars, colours for
 child windows, F11 / the maximize button (lab_common.maximize), copy and the right-click menu (lab_common.clipboard) and
@@ -47,11 +47,19 @@ FONT = "Segoe UI" if sys.platform.startswith("win") else "DejaVu Sans"
 
 
 def get_mode() -> str:
-    """The stored choice: 'light' (default), 'dark' or 'system'."""
+    """The stored choice: 'light', 'dark' or 'system' (default)."""
     try:
         return settings.theme_mode()
     except Exception:
-        return "light"
+        return "system"
+
+
+def set_mode(mode: str) -> str:
+    """Store the choice for every window. Never raises."""
+    try:
+        return settings.set_theme_mode(mode)
+    except Exception:
+        return get_mode()
 
 
 def _windows_light() -> bool | None:
@@ -222,7 +230,7 @@ def recolor_tree(root, pal: dict | None = None, old: dict | None = None) -> None
 
     With ``old`` (the palette the widgets were built with) only colours of that palette are swapped, background
     colours for backgrounds and text colours for text, so badges, white text on a blue button and other states keep
-    their colours. Without it every plain widget gets the base colours (the old Workbench behaviour). Widgets marked
+    their colours. Without it every plain widget gets the base colours (the plain behaviour). Widgets marked
     with ``keep`` (and their children) are never touched."""
     import tkinter as tk
 

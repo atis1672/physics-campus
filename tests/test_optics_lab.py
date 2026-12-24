@@ -9,8 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-os.environ["MLIP_STUDIO_SETTINGS_DIR"] = tempfile.mkdtemp()
-os.environ["MLIP_STUDIO_LANG"] = "tr"
+os.environ["PHYSICS_CAMPUS_SETTINGS_DIR"] = tempfile.mkdtemp()
+os.environ["PHYSICS_CAMPUS_LANG"] = "tr"
 import numpy as np
 
 from optics_lab import beams as B

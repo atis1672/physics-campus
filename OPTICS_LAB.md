@@ -1,6 +1,6 @@
 # Optik ve Lazer Laboratuvarı / Optics & Laser Lab
 
-*Türkçe:* `Optics_Lab.bat` (Linux/macOS: `bash Optics_Lab.sh`), başlangıç ekranındaki **Fizik laboratuvarları** kartı ya da Workbench'te *Araçlar > Optik ve Lazer Laboratuvarı*. / *English:* `Optics_Lab.bat` (Linux/macOS: `bash Optics_Lab.sh`), the **Physics laboratories** card of the start screen, or *Tools > Optics & Laser Lab* in the Workbench.
+*Türkçe:* Physics Campus başlangıç ekranındaki **Optik ve Lazer Laboratuvarı** kartı ya da `Optics_Lab.bat` (Linux/macOS: `./Optics_Lab.sh`). / *English:* the **Optics & Laser Lab** card on the Physics Campus start screen, or `Optics_Lab.bat` (Linux/macOS: `./Optics_Lab.sh`).
 
 ## Türkçe
 

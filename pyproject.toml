@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "physics-campus"
+version = "1.0.0"
+description = "Physics laboratories for teaching: particles and accelerators, optics and lasers; live 3D experiments, typed and spoken commands."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_LICENSES.md"]
+authors = [{ name = "Serdar Önen" }, { name = "Emre Genc" }]
+requires-python = ">=3.10"
+dependencies = ["numpy==2.5.5", "scipy==1.18.1", "pillow==13.0.0"]
+keywords = ["physics education", "particle physics", "accelerator physics", "optics", "lasers", "simulation"]
+classifiers = ["Programming Language :: Python :: 3", "Topic :: Education", "Topic :: Scientific/Engineering :: Physics", "Operating System :: OS Independent"]
+
+[project.optional-dependencies]
+crystal = ["ase==3.30.0", "matplotlib==3.11.2"]
+voice = ["vosk==0.3.45", "sounddevice==0.5.6", "faster-whisper==1.2.1"]
+
+[project.urls]
+Repository = "https://github.com/atis1672/physics-campus"
+
+[tool.setuptools]
+packages = { find = { include = ["campus*", "lab_common*", "particle_lab*", "optics_lab*"] } }
+py-modules = ["launch_campus", "launch_particle_lab", "launch_optics_lab"]

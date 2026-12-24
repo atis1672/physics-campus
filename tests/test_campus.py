@@ -1,0 +1,202 @@
+"""Physics Campus as a package: the list of laboratories, starting them in their own processes, the start screen in both
+themes and both languages (one card per laboratory, nothing cut off at 1536 x 864 with 125 % scaling), the settings window,
+voice models (own folder first, MLIP Workbench's read only), and the release files (version, licence, citation, pinned
+requirements)."""
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+SETTINGS = tempfile.mkdtemp()
+os.environ["PHYSICS_CAMPUS_SETTINGS_DIR"] = SETTINGS
+os.environ.pop("PHYSICS_CAMPUS_LANG", None)
+WORKBENCH = tempfile.mkdtemp()
+os.environ["MLIP_STUDIO_SETTINGS_DIR"] = WORKBENCH
+
+from campus import labs  # noqa: E402
+from lab_common import icon, settings  # noqa: E402
+from lab_common.version import __version__  # noqa: E402
+from lab_common.voice import models as VM  # noqa: E402
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(errors="replace")
+results = []
+
+
+def check(name, ok, info=""):
+    results.append(bool(ok))
+    print(("PASS " if ok else "FAIL ") + name + ("" if ok else f"  [{info}]"), flush=True)
+
+
+def read(name):
+    return (ROOT / name).read_text(encoding="utf-8")
+
+
+# ---- the list of laboratories -------------------------------------------------------------------------------------
+keys = [lab.key for lab in labs.LABS]
+check("two laboratories, unique keys", keys == ["particle", "optics"] and len(set(keys)) == len(keys), keys)
+for lab in labs.LABS:
+    check(f"{lab.key}: package, launcher and Windows starter are there", (ROOT / lab.package / "__init__.py").exists() and (ROOT / lab.launcher).exists()
+          and (ROOT / f"{lab.exe.replace(' ', '_')}.bat").exists(), lab)
+    miss = [p.name for p in [icon.icon_png(lab.icon, s) for s in (32, 48, 128, 256)] + [icon.icon_ico(lab.icon)] if not p.exists()]
+    check(f"{lab.key}: icons (32, 48, 128, 256 px and .ico)", not miss, miss)
+    check(f"{lab.key}: names and card text in both languages", all(lab.name) and all(lab.desc) and lab.name[0] != lab.name[1])
+    cmd = labs.command(lab.key)
+    check(f"{lab.key}: started from source as python + its launcher", Path(cmd[-1]) == ROOT / lab.launcher and "python" in Path(cmd[0]).name.lower(), cmd)
+    check(f"{lab.key}: a page can be asked for", labs.command(lab.key, lab.pages[-1])[-2:] == ["--page", lab.pages[-1]])
+try:
+    labs.command("optics", "nope")
+    check("an unknown page is refused", False)
+except ValueError:
+    check("an unknown page is refused", True)
+try:
+    labs.by_key("radar")
+    check("an unknown laboratory is refused (radar is planned, not there yet)", False)
+except KeyError:
+    check("an unknown laboratory is refused (radar is planned, not there yet)", True)
+miss = [p.name for p in [icon.icon_png("physics-campus", s) for s in (32, 48, 128, 256)] + [icon.icon_ico("physics-campus")] if not p.exists()]
+check("start screen icons", not miss, miss)
+
+calls = []
+labs.open_lab("optics", popen=lambda cmd, **kw: calls.append((cmd, kw)))
+check("open_lab: its own process, no console streams, from the program folder", calls and calls[0][0] == labs.command("optics")
+      and Path(calls[0][1]["cwd"]) == ROOT and calls[0][1]["stdin"] == subprocess.DEVNULL, calls)
+sys.frozen = True
+_exe = sys.executable
+try:
+    try:
+        labs.command("particle")
+        check("installed build: a missing program is said by name", False)
+    except FileNotFoundError as exc:
+        check("installed build: a missing program is said by name", "Particle Lab" in str(exc))
+finally:
+    del sys.frozen
+
+# ---- settings and voice models ------------------------------------------------------------------------------------
+check("settings: own folder (PHYSICS_CAMPUS_SETTINGS_DIR)", settings.settings_path() == Path(SETTINGS) / "settings.json")
+check("theme: nothing stored follows Windows (system)", settings.theme_mode() == "system")
+settings.set_theme_mode("dark")
+check("theme: stored", settings.theme_mode() == "dark" and json.loads(read_text := (Path(SETTINGS) / "settings.json").read_text(encoding="utf-8"))["theme"] == "dark")
+settings.set_theme_mode("pink")
+check("theme: an unknown value is ignored", settings.theme_mode() == "dark")
+settings.write_settings(theme="light")
+
+wb = Path(WORKBENCH) / "voice_models" / "faster-whisper-tiny"
+wb.mkdir(parents=True)
+for f in VM.WHISPER_FILES:
+    (wb / f).write_bytes(b"x")
+check("voice: a complete Workbench model is used, read only", VM.model_ready("whisper", "tr", "tiny") and VM.model_dir("whisper", "tr", "tiny") == wb)
+check("voice: downloads always go to the own folder", VM.own_model_dir("whisper", "tr", "tiny") == Path(SETTINGS) / "voice_models" / "faster-whisper-tiny")
+own = VM.own_model_dir("whisper", "tr", "tiny")
+own.mkdir(parents=True)
+for f in VM.WHISPER_FILES:
+    (own / f).write_bytes(b"y")
+check("voice: the own model comes first", VM.model_dir("whisper", "tr", "tiny") == own)
+check("voice: settings in the own folder", VM.settings_path() == Path(SETTINGS) / "voice.json")
+check("voice: no Workbench model for another size", not VM.model_ready("whisper", "tr", "small"))
+
+# ---- release files ------------------------------------------------------------------------------------------------
+pyproject, cff, lic, third, readme, changelog = (read(n) for n in ("pyproject.toml", "CITATION.cff", "LICENSE", "THIRD_PARTY_LICENSES.md", "README.md", "CHANGELOG.md"))
+check("version is x.y.z", re.fullmatch(r"\d+\.\d+\.\d+", __version__) is not None, __version__)
+check("pyproject, CITATION.cff and CHANGELOG have the same version", f'version = "{__version__}"' in pyproject and f'version: "{__version__}"' in cff and f"## {__version__}" in changelog)
+check("launch_campus.py --version", subprocess.run([sys.executable, str(ROOT / "launch_campus.py"), "--version"], capture_output=True, text=True, encoding="utf-8",
+                                                     timeout=120).stdout.strip() == __version__)
+check("LICENSE: MIT, Copyright (c) 2026 Serdar Önen and no one else", lic.startswith("MIT License") and "Copyright (c) 2026 Serdar Önen\n" in lic and lic.count("Copyright") == 1)
+check("CITATION.cff: Physics Campus by Serdar Önen and Emre Genc", "title: \"Physics Campus\"" in cff and "Önen" in cff and "Genc" in cff and "license: MIT" in cff)
+check("no .zenodo.json (Zenodo would ignore CITATION.cff)", not (ROOT / ".zenodo.json").exists())
+need = ["NUBASE2020", "CC BY 3.0", "NIST", "Particle Data Group", "ASE", "LGPL", "Schott", "Malitson", "Kato", "Zelmon", "Kirby", "Corning SMF-28", "MPB", "Outfit"]
+check("THIRD_PARTY_LICENSES: data sources of both laboratories and the libraries", all(n in third for n in need), [n for n in need if n not in third])
+check("README in Turkish and English, with the limits of use", "Türkçe" in readme and "English" in readme and "doz" in readme and "dose" in readme and "lazer güvenlik" in readme)
+for name in ("requirements.txt", "requirements-crystal.txt", "requirements-voice.txt"):
+    lines = [ln.strip() for ln in read(name).splitlines() if ln.strip() and not ln.startswith("#")]
+    check(f"{name}: every package pinned with ==", lines and all(re.fullmatch(r"[A-Za-z0-9_.\-]+==[0-9][\w.]*", ln) for ln in lines), lines)
+check("ase only in the optional crystal list", "ase==" in read("requirements-crystal.txt") and "ase" not in read("requirements.txt").lower())
+check("pyproject: extras crystal and voice", re.search(r"crystal\s*=\s*\[", pyproject) and re.search(r"voice\s*=\s*\[", pyproject))
+check("Windows install and start files", all((ROOT / n).exists() for n in ("Install.bat", "Physics_Campus.bat", "install.sh", "Physics_Campus.sh")))
+check("Windows batch files keep CRLF in git, shell scripts LF", "*.bat text eol=crlf" in read(".gitattributes") and "*.sh text eol=lf" in read(".gitattributes"))
+
+# ---- the start screen ---------------------------------------------------------------------------------------------
+try:
+    import tkinter as tk
+    root = tk.Tk()
+except Exception as exc:
+    root = None
+    print(f"SKIP start screen ({exc})")
+
+if root is not None:
+    from campus.start import StartWindow
+    from lab_common import theme
+    errors = []
+    root.report_callback_exception = lambda *e: errors.append(repr(e[1]))
+    started = []
+    w = StartWindow(root, popen=lambda cmd, **kw: started.append(cmd))
+    root.update()
+
+    def inside(widget, frame) -> bool:
+        x0, y0 = frame.winfo_rootx(), frame.winfo_rooty()
+        x, y = widget.winfo_rootx(), widget.winfo_rooty()
+        return x >= x0 - 1 and y >= y0 - 1 and x + widget.winfo_width() <= x0 + frame.winfo_width() + 1 and y + widget.winfo_height() <= y0 + frame.winfo_height() + 1
+
+    for scale, label in ((None, "100 %"), (96 * 1.25 / 72, "125 %")):
+        if scale:
+            root.tk.call("tk", "scaling", scale)
+        for mode in ("light", "dark"):
+            for lang in ("tr", "en"):
+                settings.write_settings(theme=mode, language=lang)
+                settings.set_language(lang, persist=False)
+                w.changed()
+                root.geometry("")
+                for _ in range(6):
+                    root.update()
+                    time.sleep(0.02)
+                tag = f"{label}, {mode}, {lang}"
+                check(f"start screen {tag}: one card per laboratory", sorted(w.cards) == sorted(keys))
+                check(f"start screen {tag}: theme colours", w.pal["bg"] == (theme.DARK if mode == "dark" else theme.LIGHT)["bg"])
+                fits = root.winfo_width() <= 1536 and root.winfo_height() <= 864 - 48
+                check(f"start screen {tag}: the window fits a 1536 x 864 screen above the taskbar", fits, (root.winfo_width(), root.winfo_height()))
+                cut = [f"{k}.{n}" for k, c in w.cards.items() for n, part in c._parts.items() if not inside(part, c)]
+                cut += [n for n, x in (("tagline", w.tagline), ("limits", w.limits), ("settings", w.settings_btn)) if not inside(x, root)]
+                check(f"start screen {tag}: nothing cut off (cards, texts, buttons)", not cut, cut)
+                names = [c._parts["name"].cget("text") for c in w.cards.values()]
+                check(f"start screen {tag}: laboratory names in the language", names == [lab.name[0 if lang == "tr" else 1] for lab in labs.LABS], names)
+    root.tk.call("tk", "scaling", 96 / 72)
+    w.cards["particle"]._parts["button"].invoke()
+    w.cards["optics"]._parts["desc"].event_generate("<Button-1>")
+    root.update()
+    check("start screen: the button and a click on the card start their laboratory", started == [labs.command("particle"), labs.command("optics")], started)
+    check("start screen: says what it opened", "Optics" in w.status.cget("text") or "Optik" in w.status.cget("text"), w.status.cget("text"))
+
+    settings.write_settings(theme="light", language="tr")
+    settings.set_language("tr", persist=False)
+    w.changed()
+    s = w.open_settings()
+    root.update()
+    s.theme_var.set("dark")
+    s.set_theme()
+    root.update()
+    check("settings: dark theme stored and the start screen follows", settings.theme_mode() == "dark" and w.pal["bg"] == theme.DARK["bg"])
+    s.lang_var.set("en")
+    s.set_language()
+    root.update()
+    check("settings: English stored and the start screen follows", settings.read_settings().get("language") == "en" and w.settings_btn.cget("text") == "Settings")
+    s.engine_var.set("whisper")
+    s.size_var.set("tiny")
+    s.set_voice()
+    root.update()
+    check("settings: voice engine stored in voice.json", VM.load_settings()["engine"] == "whisper" and VM.load_settings()["whisper_size"] == "tiny")
+    check("settings: a ready model is shown as ready", "Ready" in s.voice_status.cget("text"), s.voice_status.cget("text"))
+    s.engine_var.set("off")
+    s.set_voice()
+    s.close()
+    root.update()
+    check("start screen and settings: no error", not errors, errors)
+    root.destroy()
+
+print(f"\n{sum(results)}/{len(results)} passed")
+sys.exit(0 if all(results) else 1)

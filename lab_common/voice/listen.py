@@ -1,5 +1,5 @@
-"""The microphone and the two recognisers of the laboratories (no tkinter): a copy of core/voice/listen.py. Everything heavy is imported only when used, so the
-Workbench starts as before when voice commands are off or the packages are not installed.
+"""The microphone and the two recognisers (no tkinter). Everything heavy is imported only when used, so the
+laboratories start as before when voice commands are off or the packages are not installed.
 
 Audio is 16 kHz mono 16-bit, as both recognisers want it. ``Recorder`` collects it between start() and stop();
 with ``auto_stop`` it also stops by itself after the speaker falls silent (0.7 s below the level of speech, once

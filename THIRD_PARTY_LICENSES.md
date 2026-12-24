@@ -1,0 +1,52 @@
+# Third-party licences / Üçüncü taraf lisansları
+
+Physics Campus is MIT-licensed (see `LICENSE`). It uses the libraries, data and fonts below. Nothing of them is changed;
+data are reformatted, numbers unchanged. The full list of methods and sources of each laboratory is in
+`PARTICLE_LAB.md` and `OPTICS_LAB.md`.
+
+## Libraries
+
+| Package | Licence | Needed for |
+|---|---|---|
+| NumPy | BSD-3-Clause | everything |
+| SciPy | BSD-3-Clause | everything |
+| Pillow | MIT-CMU (HPND) | 3D picture, saved images |
+| Tcl/Tk (tkinter, comes with Python) | Tcl/Tk licence (BSD-style) | the windows |
+| ASE (optional, `requirements-crystal.txt`) | LGPL-2.1-or-later | crystal page of the Particle Lab only; used unchanged as a separate package, EMT parameters read from it at run time |
+| Matplotlib (optional, with ASE) | Matplotlib licence (PSF-based) | needed by ASE |
+| vosk (optional, `requirements-voice.txt`) | Apache-2.0 | voice commands |
+| sounddevice (optional) | MIT (ships PortAudio, MIT) | voice commands |
+| faster-whisper, CTranslate2 (optional) | MIT | voice commands |
+
+Voice-command models are not bundled; the one chosen in Settings is downloaded by the program: Vosk small models
+(alphacephei.com, Apache-2.0) and Systran faster-whisper models (Hugging Face, MIT, converted from OpenAI Whisper, MIT).
+
+## Data in the Particle Lab
+
+- `particle_lab/nubase.py` holds the NUBASE2020 evaluation (F.G. Kondev, M. Wang, W.J. Huang, S. Naimi, G. Audi,
+  *Chinese Physics C* 45, 030001 (2021), open access, CC BY 3.0; Atomic Mass Data Center), reformatted, numbers unchanged.
+- `particle_lab/matter.py` quotes attenuation coefficients of NIST Standard Reference Database 126 (J.H. Hubbell,
+  S.M. Seltzer, X-Ray Mass Attenuation Coefficients), proton ranges of NIST PSTAR, and material constants of the
+  Particle Data Group (Review of Particle Physics).
+- Published machine values used for comparison: MAX IV, LCLS, BELLA, Sirius, ESRF-EBS, APS-U (references in `PARTICLE_LAB.md`).
+
+## Data in the Optics & Laser Lab
+
+- Refractive index formulas: BK7 (Schott data sheet); SiO₂ (I.H. Malitson, *J. Opt. Soc. Am.* 55, 1205 (1965));
+  MgF₂ (M.J. Dodge, *Appl. Opt.* 23, 1980 (1984)); Al₂O₃ (I.H. Malitson, M.J. Dodge (1972)); TiO₂ rutile
+  (J.R. DeVore, *J. Opt. Soc. Am.* 41, 416 (1951)).
+- Nonlinear and electro-optic crystals: BBO (K. Kato, *IEEE J. Quantum Electron.* 22, 1013 (1986)); KTP (K. Kato,
+  E. Takaoka, *Appl. Opt.* 41, 5040 (2002)); LiNbO₃ (D.E. Zelmon et al., *J. Opt. Soc. Am. B* 14, 3319 (1997);
+  *International Tables for Crystallography* D, 1.6); KDP (F. Zernike, *J. Opt. Soc. Am.* 54, 1215 (1964); r₆₃:
+  *Appl. Opt.* 62, 4971 (2023)); KD*P (K.W. Kirby, L.G. DeShazer, *J. Opt. Soc. Am. B* 4, 1072 (1987)).
+- Metals: Ag, Au (P.B. Johnson, R.W. Christy, *Phys. Rev. B* 6, 4370 (1972)). TGG Verdet constant (Northrop Grumman Synoptics).
+- Fibre: Corning SMF-28 data sheets. Photonic crystals: MIT MPB documentation (Data Analysis Tutorial); J.D. Joannopoulos
+  et al., *Photonic Crystals*.
+- Laser media: National Academies, *Laser Sources and Their Fundamental and Engineering Limits*, table C-3; ruby:
+  W. Koechner, *Solid-State Laser Engineering*.
+
+## Logos and fonts
+
+The Physics Campus, Particle Lab and Optics & Laser Lab logos (`assets/icons`, `docs/logo`) are part of this project
+(MIT). Their lettering uses the Outfit typeface (SIL Open Font License 1.1, `docs/logo/OFL-Outfit.txt`), converted to
+outlines; no font file is shipped.

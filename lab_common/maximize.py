@@ -1,7 +1,6 @@
-"""Every laboratory window can fill the whole screen: F11, and on Windows the □ button of the title bar
-(a copy of ui/maximize.py, so that the laboratories need nothing from the Workbench).
+"""Every window can fill the whole screen: F11, and on Windows the □ button of the title bar.
 
-Child windows are "transient" (they stay above the Workbench); Windows gives such windows no maximize button, so it is added here."""
+Child windows are "transient" (they stay above their main window); Windows gives such windows no maximize button, so it is added here."""
 from __future__ import annotations
 
 import sys

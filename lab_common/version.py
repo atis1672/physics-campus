@@ -1,2 +1,3 @@
-"""Version of the laboratories (Particle Lab, Optics & Laser Lab), separate from the Workbench's core/version.py."""
+"""Version of Physics Campus (start screen and laboratories)."""
+NAME = "Physics Campus"
 __version__ = "1.0.0"

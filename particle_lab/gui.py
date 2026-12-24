@@ -623,11 +623,16 @@ class CrystalPage(Page):
         self.knock()
 
     def knock(self):
+        if X.ase_missing():
+            self.note.configure(text=self.t("no_ase", p=X.ASE_PIN), fg=self.app.pal["err"])
+            return
         e = dict(commands.parse(self.get("beam_mev"))).get("energy")
         if e:
             self.note.configure(text=self.t("knock", e=e, p=self.t("b_" + self.get("beam")), v=fmt_energy(X.knock_on(self.get("beam"), e, self.get("metal")))))
 
     def read(self):
+        if X.ase_missing():
+            raise ValueError(self.t("no_ase", p=X.ASE_PIN))
         n = self.num
         return X.Hit(self.get("metal"), n("size", "size", X.MIN_CELLS, 14, True), n("energy_ev", "energy_ev", 0.1, 5000), self.get("direction"), n("temperature", "temperature", 0, 1000),
                      1000 * n("time_ps", "time_ps", 0.05, 20), int(np.random.default_rng().integers(1, 10 ** 6)))
@@ -639,6 +644,10 @@ class CrystalPage(Page):
     def scene(self):
         v = self.app.view
         v.clear()
+        if X.ase_missing():
+            self.info([self.t("no_ase", p=X.ASE_PIN)])
+            v.draw()
+            return
         try:
             ln = self.lattice() * (self.frames and self.size or self.num("size", "size", 1, 100))
         except ValueError:
@@ -808,6 +817,7 @@ class CrystalPage(Page):
 
 
 class App(shell.LabApp):
+    ICON = "particle-lab"
     NAME, FILES, HELP, commands = "Particle Lab", "particle_lab_", HELP, commands
     PAGES = {"nuclear": NuclearPage, "matter": MatterPage, "events": EventsPage, "ring": RingPage, "light": LightPage, "crystal": CrystalPage}
 

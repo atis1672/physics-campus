@@ -22,6 +22,7 @@ T = {
     "metal": ("Metal", "Metal"), "direction": ("Çarpma yönü", "Direction"), "energy_ev": ("Atoma verilen enerji (eV)", "Energy given to the atom (eV)"),
     "size": ("Kristal kenarı (hücre)", "Crystal edge (cells)"), "temperature": ("Sıcaklık (K)", "Temperature (K)"), "time_ps": ("Süre (ps)", "Time (ps)"),
     "threshold": ("Eşik enerjisini ara", "Search the threshold energy"), "random": ("rastgele", "random"),
+    "no_ase": ("Kristal sayfası isteğe bağlı ase kütüphanesini ister ve o kurulu değil. Kurmak için Install.bat'ı yeniden çalıştırıp kristal sorusuna E deyin ya da: pip install {p}. Diğer sayfalar ase olmadan çalışır.", "The crystal page needs the optional ase library, which is not installed. To add it, run Install.bat again and answer Y to the crystal question, or: pip install {p}. The other pages work without ase."),
     "knock": ("{e:g} MeV {p} bu atoma en çok {v} verebilir.", "A {e:g} MeV {p} can give this atom at most {v}."),
     "cells": ("Hücre sayısı", "Number of cells"), "cell_m": ("Hücre boyu (m)", "Cell length (m)"), "focal": ("Odak uzaklığı (m)", "Focal length (m)"),
     "momentum": ("Momentum (GeV/c)", "Momentum (GeV/c)"), "emit": ("Emitans (mm·mrad)", "Emittance (mm·mrad)"), "dp": ("Momentum yayılımı (%)", "Momentum spread (%)"),

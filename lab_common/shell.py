@@ -24,6 +24,7 @@ class LabApp:
     """The window of a laboratory: tabs, a form and results on the left, the picture, three graphs and a command line.
     A laboratory gives the names below, its texts and its command words."""
     NAME = "Laboratory"                       # in the title of saved files and of error messages
+    ICON = "physics-campus"                   # assets/icons/<ICON>-icon-*.png and <ICON>.ico
     FILES = "lab_"                            # start of the names of saved files
     PAGES: dict = {}                          # key -> class of the page, in the order of the tabs
     HELP = ("", "")                           # Turkish, English
@@ -52,7 +53,7 @@ class LabApp:
         self._after = None
         try:
             from lab_common.icon import apply_app_icon
-            apply_app_icon(root)
+            apply_app_icon(root, self.ICON)
         except Exception:
             pass
         root.minsize(900, 600)
@@ -75,7 +76,7 @@ class LabApp:
         self.pal = p = theme.palette()
         theme.apply_ttk(root, p)
         root.configure(bg=p["bg"])
-        root.title(self.t("title") + " · MLIP Active Learning Studio")
+        root.title(self.t("title") + " · Physics Campus")
         top = tk.Frame(root, bg=p["surface"], highlightbackground=p["line"], highlightthickness=1, padx=10, pady=6)
         top.pack(fill="x", padx=8, pady=(8, 4))
         self.tabs = {}

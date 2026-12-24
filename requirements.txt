@@ -1,0 +1,4 @@
+# Physics Campus - core packages, pinned to the versions the tests run with (Python 3.12).
+numpy==2.5.5
+scipy==1.18.1
+pillow==13.0.0
