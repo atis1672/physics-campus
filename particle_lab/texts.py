@@ -91,7 +91,7 @@ HELP = ("""KOMUTLAR (yazın ya da 🎤 / Ctrl+Boşluk ile söyleyin)
   hızlandırıcı başlat
 @L  bakıra 110 yönünde 40 eV çalıştır        eşik
   durdur, tekrar, yavaş, hızlan, yakınlaş, uzaklaş, sola dön, sağa dön, sığdır
-  resim kaydet, animasyon kaydet, veri kaydet, ses aç, ses kapat
+  resim kaydet, animasyon kaydet, veri kaydet, rapor kaydet, yeni deney, ses aç, ses kapat
 
 FARE: sol tuş döndürür, sağ tuş kaydırır, tekerlek yakınlaştırır, çift tık sığdırır.
 
@@ -114,7 +114,7 @@ NE GERÇEK, NE YALINLAŞTIRILMIŞ?
   accelerator start
 @L  copper 110 40 eV run        threshold
   stop, replay, slower, faster, zoom in, zoom out, turn left, turn right, fit
-  save picture, save animation, save data, sound on, sound off
+  save picture, save animation, save data, save report, new experiment, sound on, sound off
 
 MOUSE: left button turns, right button moves, wheel zooms, double click fits.
 

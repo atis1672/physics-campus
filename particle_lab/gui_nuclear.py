@@ -115,7 +115,7 @@ class NuclearPage(Page):
 
     def hint(self, key):
         p = self.app.pal
-        tk.Label(self.frame, text=self.t(key), bg=p["bg"], fg=p["muted"], wraplength=270, justify="left").grid(row=self._row, column=0, columnspan=2, sticky="w")
+        tk.Label(self.frame, text=self.t(key), bg=p["bg"], fg=p["muted"], wraplength=self.app.px(270), justify="left").grid(row=self._row, column=0, columnspan=2, sticky="w")
         self._row += 1
 
     def set_topic(self, k):

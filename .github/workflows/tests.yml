@@ -50,3 +50,4 @@ jobs:
       - run: xvfb-run -a python tests/test_optics_lab.py
       - run: xvfb-run -a python tests/test_experiment_file.py
       - run: xvfb-run -a python tests/test_guided.py
+      - run: xvfb-run -a python tests/test_file_menu.py

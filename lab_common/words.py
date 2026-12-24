@@ -72,6 +72,7 @@ ACTIONS = [
     ("sola don", "turn", -30), ("turn left", "turn", -30), ("saga don", "turn", 30), ("turn right", "turn", 30), ("sola cevir", "turn", -30), ("saga cevir", "turn", 30), ("surekli don", "spin", None), ("spin", "spin", None),
     ("yavas", "speed", 0.5), ("slower", "speed", 0.5), ("hizlan", "speed", 2.0), ("daha hizli", "speed", 2.0), ("faster", "speed", 2.0), ("sigdir", "fit", None), ("fit", "fit", None), ("reset view", "fit", None),
     ("resim kaydet", "save_picture", None), ("goruntuyu kaydet", "save_picture", None), ("save picture", "save_picture", None),
+    ("rapor kaydet", "save_report", None), ("raporu kaydet", "save_report", None), ("save report", "save_report", None), ("yeni deney", "new", None), ("new experiment", "new", None),
     ("animasyon kaydet", "save_animation", None), ("save animation", "save_animation", None), ("veri kaydet", "save_data", None), ("verileri kaydet", "save_data", None), ("save data", "save_data", None),
     ("ses ac", "sound", True), ("sound on", "sound", True), ("ses kapat", "sound", False), ("sesi kapat", "sound", False), ("sound off", "sound", False), ("yardim", "help", None), ("komut", "help", None), ("help", "help", None), ("commands", "help", None),
 ]

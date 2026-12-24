@@ -136,7 +136,8 @@ from particle_lab.gui import App as Particle  # noqa: E402
 app = Particle(root)
 root.update()
 check("particle: the window opens", app.failed is None and not errors, (app.failed, errors))
-check("particle: the Experiment menu is in the command bar", app.exp_button.winfo_ismapped() and app.exp_button.cget("text") == COMMON["exp"][0])
+check("particle: the Experiment menu is in the menu row at the top", app.exp_button.winfo_ismapped() and app.exp_button.cget("text") == COMMON["exp"][0]
+      and app.exp_button.master is app.menu_bar)
 
 
 def topic(t):

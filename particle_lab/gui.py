@@ -315,7 +315,7 @@ class EventsPage(Page):
         self.field("process", "process", "z_mumu", {k: p.label for k, p in V.PROCESSES.items()})
         self.field("field", "field", 2)
         self.field("n_events", "n_events", 20000)
-        tk.Label(self.frame, text=self.t("e_note"), bg=self.app.pal["bg"], fg=self.app.pal["muted"], wraplength=250, justify="left").grid(row=self._row, column=0, columnspan=2, sticky="w", pady=6)
+        tk.Label(self.frame, text=self.t("e_note"), bg=self.app.pal["bg"], fg=self.app.pal["muted"], wraplength=self.app.px(250), justify="left").grid(row=self._row, column=0, columnspan=2, sticky="w", pady=6)
         self.run, self.lines, self.age = None, None, 0.0
 
     def scene(self):
@@ -627,7 +627,7 @@ class CrystalPage(Page):
         self.field("beam", "beam", "e-", {k: t("b_" + k) for k in BEAMS})
         self.field("beam_mev", "energy", "1 MeV")
         p = self.app.pal
-        self.note = tk.Label(self.frame, bg=p["bg"], fg=p["muted"], wraplength=250, justify="left")
+        self.note = tk.Label(self.frame, bg=p["bg"], fg=p["muted"], wraplength=self.app.px(250), justify="left")
         self.note.grid(row=self._row, column=0, columnspan=2, sticky="w", pady=2)
         for k in ("metal", "beam", "beam_mev"):
             self.vars[k].trace_add("write", lambda *_a: self.knock())
@@ -835,6 +835,29 @@ class App(shell.LabApp):
     from particle_lab.guided import GUIDED
     KEY, USES_SEED = "particle", True
     PAGES = {"nuclear": NuclearPage, "matter": MatterPage, "events": EventsPage, "ring": RingPage, "light": LightPage, "crystal": CrystalPage}
+    # what each tab reads its numbers from (PARTICLE_LAB.md, Data and methods); shown in File → Export → Report
+    SOURCES = {
+        "nuclear": ("F.G. Kondev et al., NUBASE2020, *Chin. Phys. C* 45, 030001 (2021), CC BY 3.0: masses, half-lives, decay modes",
+                    "H.-S. Bosch, G.M. Hale, *Nucl. Fusion* 32, 611 (1992): fusion reactivities",
+                    "G. Royer, *J. Phys. G* 26, 1149 (2000): alpha decay; V.E. Viola et al., *Phys. Rev. C* 31, 1550 (1985): fission energies; "
+                    "G.R. Keepin et al., *Phys. Rev.* 107, 1044 (1957): delayed neutrons"),
+        "matter": ("Particle Data Group, *Atomic and Nuclear Properties of Materials*: material constants",
+                   "R.M. Sternheimer, M.J. Berger, S.M. Seltzer, *At. Data Nucl. Data Tables* 30, 261 (1984): density effect",
+                   "J.H. Hubbell, S.M. Seltzer, NIST X-Ray Mass Attenuation Coefficients (SRD 126): photon attenuation",
+                   "NIST PSTAR: proton stopping powers and ranges (comparison)",
+                   "J.F. Ziegler, J.P. Biersack, U. Littmark, *The Stopping and Range of Ions in Solids* (1985): slow helium ions"),
+        "events": ("Particle Data Group, *Review of Particle Physics*: masses, lifetimes and widths of the particles",),
+        "ring": ("Particle Data Group, *Review of Particle Physics*: masses, lifetimes and widths of the particles",),
+        "light": ("K.-J. Kim in *X-Ray Data Booklet*: undulator radiation; T. Tanaka, H. Kitamura, *J. Synchrotron Rad.* 16, 380 (2009): energy spread",
+                  "P. Elleaume et al., *Nucl. Instrum. Methods A* 455, 503 (2000): undulator gap",
+                  "A. Wolski, *Low-emittance storage rings*, arXiv:1507.02213; Z. Huang, K.-J. Kim, *Phys. Rev. ST Accel. Beams* 10, 034801 (2007) with M. Xie's fit",
+                  "W. Lu et al., *Phys. Rev. ST Accel. Beams* 10, 061301 (2007): plasma wake",
+                  "Machines for comparison: MAX IV (P.F. Tavares et al., *J. Synchrotron Rad.* 21, 862 (2014)), Sirius, ESRF, ESRF-EBS, APS-U, LCLS, BELLA "
+                  "(references in PARTICLE_LAB.md)"),
+        "crystal": ("K.W. Jacobsen, P. Stoltze, J.K. Nørskov, *Surf. Sci.* 366, 394 (1996): EMT, parameters as in ASE (ase.calculators.emt)",
+                    "J.F. Ziegler, J.P. Biersack, U. Littmark, *The Stopping and Range of Ions in Solids* (1985): ZBL repulsion",
+                    "M.J. Norgett, M.T. Robinson, I.M. Torrens, *Nucl. Eng. Des.* 33, 50 (1975): NRT displacements"),
+    }
 
     def text(self, key, **kw):
         return text(self.lang, key, **kw)

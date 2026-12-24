@@ -20,12 +20,15 @@ yürür. Sonuçlar yayımlanmış değerlerle otomatik olarak sınanır (`tests/
 | **Parçacık ve Hızlandırıcı Laboratuvarı** | Çekirdek (NUBASE2020 ile kararlılık vadisi, bozunma zincirleri, füzyon, fisyon, Rutherford, kabuk modeli), maddeden geçiş, çarpışma ve bozunum, FODO hızlandırıcısı, ışık kaynakları (ondülatör, MBA halkası, serbest elektron lazeri, plazma hızlandırıcı), kristale çarpma |
 | **Optik ve Lazer Laboratuvarı** | Gauss demetleri ve rezonatörler, polarizasyon ve elektro-optik, kırınım ve girişim, ince filmler, lazer dinamiği, ikinci harmonik, fotonik (fiber, halka rezonatör, fotodiyot, fotonik kristal) |
 
-**Rehberli deneyler:** Her sekmede bir hazır deney (amaç, ayarlar, ne görüleceği, soru, cevap, modelin sınırı); komut
-satırında Deney → Rehberli deney. Öğrenci föyü ve eğitmen notu: [`docs/GUIDED_EXPERIMENTS_TR.md`](docs/GUIDED_EXPERIMENTS_TR.md).
+**Rehberli deneyler:** Her sekmede bir hazır deney (amaç, ayarlar, ne görüleceği, soru, cevap, modelin sınırı);
+pencerenin üstündeki **Deney** menüsü → Rehberli deney; föyler de bu menüden açılır. Öğrenci föyü ve eğitmen notu: [`docs/GUIDED_EXPERIMENTS_TR.md`](docs/GUIDED_EXPERIMENTS_TR.md).
 
 **Tekrarlanabilirlik:** Rastgele sayı kullanan her deney tohumunu gösterir; aynı tohum ve aynı ayarlar aynı sonucu verir.
-Komut satırındaki **Deney** menüsü (Ctrl+S / Ctrl+O) deneyin bütün ayarlarını ve tohumunu bir dosyaya kaydeder ve geri açar;
-öğrenciye aynı deneyi vermek ya da bir sonucu yeniden üretmek için.
+Pencerenin üstündeki **Dosya** menüsü: Yeni deney (Ctrl+N), Aç (Ctrl+O), Son dosyalar, Kaydet (Ctrl+S), Farklı
+kaydet (Ctrl+Shift+S). Deney dosyası bütün ayarları ve tohumu tutar; öğrenciye aynı deneyi vermek ya da bir sonucu
+yeniden üretmek için. **Dosya → Dışa aktar**: resim (PNG), animasyon (GIF), veri (CSV) ve **rapor** (Markdown): program
+sürümü, bütün ayarlar, tohum, sonuçlar, o sekmenin veri kaynakları, sınırı ve atıf metni; makaleye, teze ya da ödeve eklenir.
+**Yardım** menüsünde komutlar (F1), föyler ve atıf metnini panoya kopyalama var.
 
 Yöntemler, sınamalar ve sınırlar: [`PARTICLE_LAB.md`](PARTICLE_LAB.md), [`OPTICS_LAB.md`](OPTICS_LAB.md).
 
@@ -38,11 +41,16 @@ FLUKA kullanın), lazer güvenlik sınıfı, izin verilen maruziyet ya da güven
 açın. Python gerekmez, yönetici hakkı istemez. Kristal sayfası (ase) kurulumda bir onay kutusudur. Bu sürümde sesli
 komut yoktur; sesli komut için aşağıdaki kaynak kurulumunu kullanın.
 
-**Kaynaktan:**
+İlk sürüm (v1.0.0) yayımlanana kadar Releases sayfası boştur; kurulum dosyası o zamana kadar yalnız GitHub'daki
+**Actions → release** çalıştırmasının sonunda (Artifacts) indirilebilir.
+
+**Kaynaktan** (repo klasöründen, örneğin `C:\Users\<ad>\physics-campus`):
 
 1. Python 3.10 ya da yenisi kurulu olmalı (python.org, "tcl/tk" seçili).
-2. `Install.bat` dosyasına çift tıklayın. Kristal sayfası için `ase` ve sesli komut paketleri isteğe bağlıdır; kurulum sorar.
-3. `Physics_Campus.bat` ile açın. Laboratuvarlar doğrudan `Particle_Lab.bat` ve `Optics_Lab.bat` ile de açılır.
+2. Önce **bir kez** `Install.bat` dosyasına çift tıklayın: programın kendi Python ortamını `%LOCALAPPDATA%\PhysicsCampus\env`
+   altına kurar. Kristal sayfası için `ase` ve sesli komut paketleri isteğe bağlıdır; kurulum sorar.
+   `Physics_Campus.bat` bu kurulum olmadan açılmaz; kurulum yoksa Install.bat'ı şimdi çalıştırmayı önerir.
+3. Sonra `Physics_Campus.bat` ile açın. Laboratuvarlar doğrudan `Particle_Lab.bat` ve `Optics_Lab.bat` ile de açılır.
 
 Linux ve macOS: `bash install.sh`, sonra `./Physics_Campus.sh` (macOS'ta `Physics_Campus.command`).
 
@@ -65,12 +73,15 @@ laboratory; a click opens that laboratory in its own window. Experiments run liv
 | **Optics & Laser Lab** | Gaussian beams and resonators, polarisation and electro-optics, diffraction and interference, thin films, laser dynamics, second harmonic, photonics (fibre, ring resonator, photodiode, photonic crystal) |
 
 **Guided experiments:** one prepared experiment per tab (goal, settings, what you will see, question, answer, limits of
-the model); Experiment → Guided experiment in the command bar. Student sheet and instructor note:
+the model); the **Experiment** menu at the top of the window → Guided experiment; the worksheets also open there. Student sheet and instructor note:
 [`docs/GUIDED_EXPERIMENTS_EN.md`](docs/GUIDED_EXPERIMENTS_EN.md).
 
 **Reproducibility:** every experiment that draws random numbers shows its seed; the same seed and settings give the same
-result. The **Experiment** menu in the command bar (Ctrl+S / Ctrl+O) saves every setting of the experiment and its seed to a
-file and opens it again, to hand students the same experiment or to reproduce a result.
+result. The **File** menu at the top of the window: New experiment (Ctrl+N), Open (Ctrl+O), Recent files, Save (Ctrl+S),
+Save as (Ctrl+Shift+S). An experiment file holds every setting and the seed, to hand students the same experiment or to
+reproduce a result. **File → Export**: picture (PNG), animation (GIF), data (CSV) and a **report** (Markdown) with the
+program version, every setting, the seed, the results, the data sources and the limit of the tab, and the text to cite;
+for a paper, a thesis or homework. The **Help** menu has the commands (F1), the worksheets and a copy of the citation.
 
 Methods, checks and limits: [`PARTICLE_LAB.md`](PARTICLE_LAB.md), [`OPTICS_LAB.md`](OPTICS_LAB.md).
 
@@ -83,11 +94,16 @@ class, permissible exposure or safe distance; do not choose goggles with it.
 run it. No Python and no administrator rights are needed. The crystal page (ase) is a box in the installer. This build has
 no voice commands; for those use the installation from the source below.
 
-**From the source:**
+Until the first release (v1.0.0) the Releases page is empty; until then the installer can only be downloaded at the end
+of the **Actions → release** run on GitHub (Artifacts).
+
+**From the source** (in the folder of the repository, for example `C:\Users\<name>\physics-campus`):
 
 1. Python 3.10 or newer (python.org, with "tcl/tk").
-2. Double-click `Install.bat`. `ase` (crystal page) and the voice packages are optional; it asks.
-3. Start with `Physics_Campus.bat`. The laboratories also start directly with `Particle_Lab.bat` and `Optics_Lab.bat`.
+2. Double-click `Install.bat` **once** first: it installs the program's own Python environment under
+   `%LOCALAPPDATA%\PhysicsCampus\env`. `ase` (crystal page) and the voice packages are optional; it asks.
+   `Physics_Campus.bat` does not start without it; if it is missing it offers to run Install.bat now.
+3. Then start with `Physics_Campus.bat`. The laboratories also start directly with `Particle_Lab.bat` and `Optics_Lab.bat`.
 
 Linux and macOS: `bash install.sh`, then `./Physics_Campus.sh` (`Physics_Campus.command` on macOS).
 

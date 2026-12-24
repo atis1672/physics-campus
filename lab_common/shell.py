@@ -16,8 +16,9 @@ from tkinter import filedialog, messagebox, ttk
 import numpy as np
 
 from lab_common import experiment as EX
+from lab_common import report as RP
 from lab_common import theme
-from lab_common.settings import save_language, shared_language
+from lab_common.settings import read_settings, save_language, shared_language, write_settings
 from lab_common.view3d import Plot, View3D
 
 
@@ -31,6 +32,8 @@ class LabApp:
     USES_SEED = False                         # pages that draw random numbers show the seed (Page.uses_seed)
     GUIDED: tuple = ()                        # lab_common.guided.Guided, one per tab
     PAGES: dict = {}                          # key -> class of the page, in the order of the tabs
+    SOURCES: dict = {}                        # key of a page -> data and method sources it uses (for the report)
+    RECENT = 8                                # files in File → Recent files
     HELP = ("", "")                           # Turkish, English
     commands = None                           # module with parse(sentence) and vocabulary(language)
 
@@ -59,6 +62,7 @@ class LabApp:
         self.seed_auto = tk.BooleanVar(master=root, value=True)
         self.last_seed = None                              # the seed of the last run, for the data file
         self.guide = None                                  # the open GuidedWindow
+        self.current_file = None                           # the experiment file last opened or saved (File → Save writes it again)
         try:
             from lab_common.icon import apply_app_icon
             apply_app_icon(root, self.ICON)
@@ -69,8 +73,13 @@ class LabApp:
         root.geometry(f"{w}x{h}+15+10")
         root.protocol("WM_DELETE_WINDOW", self.close)
         root.bind("<Control-space>", lambda _e: (self.listen(), "break")[1])
-        root.bind("<Control-s>", lambda _e: (self.save_experiment(), "break")[1])
+        root.bind("<F1>", lambda _e: (self.help(), "break")[1])
+        root.bind("<Control-s>", lambda _e: (self.save(), "break")[1])
+        root.bind("<Control-Shift-S>", lambda _e: (self.save_experiment(), "break")[1])
         root.bind("<Control-o>", lambda _e: (self.open_experiment(), "break")[1])
+        root.bind("<Control-n>", lambda _e: (self.new_experiment(), "break")[1])
+        for k, f in (("S", self.save), ("O", self.open_experiment), ("N", self.new_experiment)):     # the same with Caps Lock on
+            root.bind(f"<Control-{k}>", lambda _e, f=f: (f(), "break")[1])
         self.build(page if page in self.PAGES else next(iter(self.PAGES)))
         self._last = time.time()
         self.loop()
@@ -86,9 +95,50 @@ class LabApp:
         self.pal = p = theme.palette()
         theme.apply_ttk(root, p)
         root.configure(bg=p["bg"])
-        root.title(self.t("title") + " · Physics Campus")
+        self.show_title()
+        self.ui = max(1.0, float(root.tk.call("tk", "scaling")) / 1.3333)    # 1 at 100 %, 1.25 at 125 %: fixed widths follow the scaling
+        # the menu row, where every other program has it: File, Experiment, Help (tk.Menubutton: flat, no arrow, theme colours)
+        bar = tk.Frame(root, bg=p["bg"])
+        bar.pack(fill="x", padx=8, pady=(4, 0))
+        self.menu_bar = bar
+        self.file_button = self._menubutton(bar, "file")
+        self.file_menu = self._menu(self.file_button)
+        self.recent_menu = self._menu(self.file_menu)
+        self.export_menu = self._menu(self.file_menu)
+        fm = self.file_menu
+        fm.add_command(label=self.t("f_new"), accelerator="Ctrl+N", command=self.new_experiment)
+        fm.add_command(label=self.t("f_open"), accelerator="Ctrl+O", command=self.open_experiment)
+        fm.add_cascade(label=self.t("f_recent"), menu=self.recent_menu)
+        fm.add_separator()
+        fm.add_command(label=self.t("f_save"), accelerator="Ctrl+S", command=self.save)
+        fm.add_command(label=self.t("f_save_as"), accelerator="Ctrl+Shift+S", command=self.save_experiment)
+        fm.add_separator()
+        fm.add_cascade(label=self.t("f_export"), menu=self.export_menu)
+        for k, f in (("f_report", self.save_report), ("f_picture", self.save_picture), ("f_animation", self.save_animation), ("f_data", self.save_data)):
+            self.export_menu.add_command(label=self.t(k), command=f)
+        fm.add_separator()
+        fm.add_command(label=self.t("f_close"), command=self.close)
+        self.file_button["menu"] = fm
+        self.fill_recent()
+        self.exp_button = self._menubutton(bar, "exp")
+        menu = self._menu(self.exp_button)
+        if self.GUIDED:
+            menu.add_command(label=self.t("guided"), command=self.open_guided)
+            menu.add_command(label=self.t("f_worksheet"), command=self.open_worksheet)
+        self.exp_button["menu"] = menu
+        self.help_button = self._menubutton(bar, "help")
+        hm = self._menu(self.help_button)
+        hm.add_command(label=self.t("h_commands"), accelerator="F1", command=self.help)
+        if self.GUIDED:
+            hm.add_command(label=self.t("f_worksheet"), command=self.open_worksheet)
+        hm.add_separator()
+        hm.add_command(label=self.t("h_cite"), command=self.copy_citation)
+        self.help_button["menu"] = hm
+        self.help_menu = hm
+
         top = tk.Frame(root, bg=p["surface"], highlightbackground=p["line"], highlightthickness=1, padx=10, pady=6)
-        top.pack(fill="x", padx=8, pady=(8, 4))
+        top.pack(fill="x", padx=8, pady=(2, 4))
+        self.tab_bar = top
         self.tabs = {}
         for k in self.PAGES:
             b = tk.Button(top, text=self.t(k), relief="flat", bd=0, padx=14, pady=6, cursor="hand2", font=(theme.FONT, 10, "bold"), command=lambda k=k: self.show_page(k))
@@ -98,10 +148,10 @@ class LabApp:
         self.lang_box.set(self.lang.upper())
         self.lang_box.bind("<<ComboboxSelected>>", lambda _e: self.set_language(self.lang_box.get().lower()))
         self.lang_box.pack(side="right")
-        ttk.Button(top, text=self.t("help"), command=self.help).pack(side="right", padx=6)
 
         cmd = tk.Frame(root, bg=p["surface"], highlightbackground=p["line"], highlightthickness=1, padx=10, pady=6)
         cmd.pack(side="bottom", fill="x", padx=8, pady=(4, 8))
+        self.cmd_bar = cmd
         tk.Label(cmd, text=self.t("cmd"), bg=p["surface"], fg=p["ink"]).pack(side="left")
         self.cmd_var = tk.StringVar(master=root)
         self.cmd_entry = ttk.Entry(cmd, textvariable=self.cmd_var, width=44)
@@ -110,22 +160,12 @@ class LabApp:
         ttk.Button(cmd, text=self.t("cmd_go"), command=lambda: self.command(self.cmd_var.get())).pack(side="left")
         self.mic = ttk.Button(cmd, text=self.t("mic"), command=self.listen)
         self.mic.pack(side="left", padx=6)
-        # in the command bar, which has room in every language and at 125 %; the tab bar has none
-        self.exp_button = ttk.Menubutton(cmd, text=self.t("exp"), width=len(self.t("exp")) + 1)
-        menu = tk.Menu(self.exp_button, tearoff=False, bg=p["surface"], fg=p["ink"], activebackground=p["accent"], activeforeground="#ffffff")
-        menu.add_command(label=self.t("exp_save"), command=self.save_experiment)
-        menu.add_command(label=self.t("exp_open"), command=self.open_experiment)
-        if self.GUIDED:
-            menu.add_separator()
-            menu.add_command(label=self.t("guided"), command=self.open_guided)
-        self.exp_button["menu"] = menu
-        self.exp_button.pack(side="right")
         self.status = tk.Label(cmd, text=self.t("cmd_hint"), bg=p["surface"], fg=p["muted"], anchor="w")
         self.status.pack(side="left", fill="x", expand=True, padx=6)
 
         body = tk.Frame(root, bg=p["bg"])
         body.pack(fill="both", expand=True, padx=8)
-        self.side = tk.Frame(body, bg=p["bg"], width=290)
+        self.side = tk.Frame(body, bg=p["bg"], width=self.px(290))
         self.side.pack(side="left", fill="y", padx=(0, 8))
         self.side.pack_propagate(False)
         buttons = tk.Frame(self.side, bg=p["bg"])
@@ -175,8 +215,7 @@ class LabApp:
         snd = ttk.Checkbutton(bar, text=self.t("sound"), variable=self.sound_var)
         if sys.platform.startswith("win"):
             snd.pack(side="left", padx=3)
-        for k, f in (("fit", lambda: self.view.fit()), ("save_picture", self.save_picture), ("save_animation", self.save_animation), ("save_data", self.save_data)):
-            ttk.Button(bar, text=self.t(k), command=f).pack(side="left", padx=(4, 0))
+        ttk.Button(bar, text=self.t("fit"), command=lambda: self.view.fit()).pack(side="left", padx=(4, 0))   # saving is in the File menu
         self.view = View3D(right)
         self.view.on_pick = lambda x, y: self.page.pick(x, y)
         self.view.pack(fill="both", expand=True)
@@ -229,6 +268,129 @@ class LabApp:
         self.last_seed = s
         return s
 
+    def _menu(self, parent):
+        p = self.pal
+        return tk.Menu(parent, tearoff=False, bg=p["surface"], fg=p["ink"], activebackground=p["accent"], activeforeground="#ffffff", disabledforeground=p["muted"],
+                       font=(theme.FONT, 9))
+
+    def px(self, n) -> int:
+        """A width in pixels at 100 %, for the scaling of this screen (125 %: 1.25 times)."""
+        return int(round(n * getattr(self, "ui", 1.0)))
+
+    def _menubutton(self, parent, key):
+        p = self.pal
+        b = tk.Menubutton(parent, text=self.t(key), relief="flat", bd=0, padx=10, pady=3, indicatoron=False, cursor="hand2", bg=p["bg"], fg=p["ink"],
+                          activebackground=p["surface"], activeforeground=p["ink"], highlightthickness=0, font=(theme.FONT, 9), takefocus=True)
+        b.pack(side="left")
+        return b
+
+    def copy_citation(self) -> str:
+        """Help → Copy the citation: the line of the report's How to cite, on the clipboard."""
+        from lab_common.version import __version__
+        text = RP.citation(__version__)
+        self.root.clipboard_clear()
+        self.root.clipboard_append(text)
+        self.say(self.t("h_cited"))
+        return text
+
+    def show_title(self):
+        name = f" — {Path(self.current_file).name}" if self.current_file else ""
+        self.root.title(self.t("title") + name + " · Physics Campus")
+
+    # -------------------------------------------------------------- File menu
+    def recent(self) -> list:
+        """The experiment files of this laboratory opened or saved last, newest first."""
+        got = read_settings().get(f"recent_{self.KEY}", [])
+        return [str(x) for x in got if isinstance(x, str)][: self.RECENT] if isinstance(got, list) else []
+
+    def remember(self, path):
+        p = str(Path(path).resolve())
+        rest = [x for x in self.recent() if os.path.normcase(x) != os.path.normcase(p)]
+        write_settings(**{f"recent_{self.KEY}": [p] + rest[: self.RECENT - 1]})
+        self.fill_recent()
+
+    def forget(self, path):
+        write_settings(**{f"recent_{self.KEY}": [x for x in self.recent() if x != path]})
+        self.fill_recent()
+
+    def fill_recent(self):
+        m = self.recent_menu
+        m.delete(0, "end")
+        files = self.recent()
+        for i, f in enumerate(files):
+            m.add_command(label=f"{i + 1}  {Path(f).name}", command=lambda f=f: self.open_recent(f))
+        if not files:
+            m.add_command(label=self.t("f_recent_none"), state="disabled")
+
+    def open_recent(self, path):
+        if not Path(path).is_file():
+            self.forget(path)
+            msg = self.t("f_recent_gone", f=Path(path).name)
+            self.say(msg, error=True)
+            return msg
+        return self.open_experiment(path)
+
+    def new_experiment(self) -> str:
+        """The tab as it opens, with no file: File → New experiment."""
+        self.stop(quiet=True)
+        self.page.fresh()
+        self.seed_auto.set(True)
+        self.current_file = None
+        self.show_title()
+        self.page.reset()
+        self.page.restored()
+        self.seed_shown()
+        self.view.draw()
+        msg = self.t("f_new_done", p=self.t(self.page.key))
+        self.say(msg)
+        return msg
+
+    def save(self):
+        """File → Save: into the file last opened or saved, or as a new file. A file of another tab is not written over."""
+        if self.current_file and Path(self.current_file).parent.is_dir() and self._file_page(self.current_file) == self.page.key:
+            return self.save_experiment(self.current_file)
+        return self.save_experiment()
+
+    @staticmethod
+    def _file_page(path):
+        try:
+            import json
+            return json.loads(Path(path).read_text(encoding="utf-8")).get("page")
+        except Exception:
+            return None
+
+    def has_result(self) -> bool:
+        return self.page.table() is not None or self.page.progress() is not None
+
+    def info_text(self) -> str:
+        return self.info_box.get("1.0", "end")
+
+    def save_report(self, path=None):
+        path = path or self._ask(".md", f"{self.FILES}{self.page.key}_report")
+        if not path:
+            return None
+        try:
+            RP.write(self, path)
+        except OSError as exc:
+            self.say(self.t("error", e=exc), error=True)
+            return None
+        self.say(self.t("saved", f=path))
+        return path
+
+    def worksheet(self) -> Path:
+        return RP.ROOT / "docs" / f"GUIDED_EXPERIMENTS_{'TR' if self.lang == 'tr' else 'EN'}.md"
+
+    def open_worksheet(self):
+        """The student and instructor sheets of the guided experiments, in the program that opens .md files."""
+        f = self.worksheet()
+        try:
+            _open_file(f)
+        except Exception as exc:
+            self.say(self.t("f_no_open", f=str(f), e=exc), error=True)
+            return None
+        self.say(self.t("f_opened", f=f.name))
+        return f
+
     # --------------------------------------------------------- experiment file
     def experiment(self) -> dict:
         """What the current page is set to, as an experiment file would hold it."""
@@ -249,6 +411,9 @@ class LabApp:
         except OSError as exc:
             self.say(self.t("error", e=exc), error=True)
             return None
+        self.current_file = str(path)
+        self.show_title()
+        self.remember(path)
         self.say(self.t("exp_saved", f=path))
         return path
 
@@ -268,6 +433,9 @@ class LabApp:
             if ask:
                 messagebox.showerror(self.t("exp_title"), msg, parent=self.root)
             return msg
+        self.current_file = str(path)
+        self.show_title()
+        self.remember(path)
         self.say(msg)
         return msg
 
@@ -300,6 +468,8 @@ class LabApp:
             msg = self.t(exc.key, **exc.kw)
             self.say(msg, error=True)
             return msg
+        self.current_file = None                           # File → Save must not write the guided set-up over the file opened before
+        self.show_title()
         msg = self.t("gd_done", t=name)
         self.say(msg)
         return msg
@@ -489,7 +659,7 @@ class LabApp:
             self.page.changed()
             self.view.draw()
         do = {"run": self.start, "stop": self.stop, "replay": self.replay, "fit": self.view.fit, "help": self.help, "save_picture": self.save_picture, "save_data": self.save_data,
-              "save_animation": self.save_animation, "spin": lambda: self.spin_var.set(not self.spin_var.get())}
+              "save_animation": self.save_animation, "save_report": self.save_report, "new": self.new_experiment, "spin": lambda: self.spin_var.set(not self.spin_var.get())}
         for act, val in acts:
             if act in do:
                 do[act]()
@@ -637,6 +807,18 @@ class LabApp:
 
 
 _CLICK = None
+
+
+def _open_file(path) -> None:
+    """Open a file in the program the system gives for its type."""
+    p = str(path)
+    if not Path(p).is_file():
+        raise FileNotFoundError(p)
+    if sys.platform.startswith("win"):
+        os.startfile(p)                                     # noqa: S606  (Windows only)
+    else:
+        import subprocess
+        subprocess.Popen(["open" if sys.platform == "darwin" else "xdg-open", p], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
 def _click_file() -> str:

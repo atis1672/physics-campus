@@ -2,6 +2,20 @@
 
 ## 1.0.0 (hazırlanıyor / in preparation)
 
+- **Dosya menüsü ve deney raporu (pls-5):** Pencerenin üstünde bir menü satırı: **Dosya**, **Deney**, **Yardım**. Dosya: Yeni deney (Ctrl+N), Aç (Ctrl+O), Son
+  dosyalar (8), Kaydet (Ctrl+S, açılan ya da kaydedilen dosyaya yazar), Farklı kaydet (Ctrl+Shift+S), Dışa aktar (rapor,
+  resim, animasyon, veri), Kapat. Yardım: komutlar (F1), föyler, atıf metnini kopyala. Pencere başlığında açık dosyanın adı. **Rapor** (Markdown): program sürümü, bütün
+  ayarlar, tohum, sonuçlar, sekmenin veri kaynakları ve sınırı, atıf metni. Resim, animasyon ve veri düğmeleri Dosya →
+  Dışa aktar'a taşındı; Deney menüsünde rehberli deney ve föyler. Komutlar: "rapor kaydet", "yeni deney". Sol bölmenin genişliği ekran
+  ölçeğine uyar (%125'te listeler kesilmez). Physics_Campus.bat,
+  Particle_Lab.bat ve Optics_Lab.bat kurulum yoksa Install.bat'ı çalıştırmayı önerir. /
+  *File menu and experiment report (pls-5): a menu row at the top of the window, File, Experiment, Help. File: New experiment, Open, Recent files,
+  Save (into the file opened or saved), Save as, Export (report, picture, animation, data), Close; Help: commands (F1), worksheets, copy the citation; the title shows the
+  open file. The report (Markdown) holds the program version, every setting, the seed, the results, the data sources and
+  limit of the tab and the text to cite. The picture, animation and data buttons moved to File → Export; the Experiment
+  menu keeps the guided experiments and opens the worksheets. Commands "save report", "new experiment". The .bat
+  launchers offer to run Install.bat when the program is not installed yet.*
+
 - **Windows kurulum dosyası (pls-4):** `Physics_Campus_Setup_<sürüm>.exe`: Python gerektirmez, yalnız o kullanıcı için
   kurulur, Başlat menüsünde Physics Campus, Particle Lab, Optics Lab ve rehberli deney föyü. Kristal sayfası (ase) bir
   onay kutusudur ve ayrı bir klasöre kurulur; sesli komut bu kurulumda yoktur (Install.bat ile vardır). GitHub'da her
@@ -16,13 +30,13 @@
 - **Rehberli deneyler ve güvenlik satırları (pls-3):** Her sekmede bir rehberli deney, toplam 13 (Parçacık 6, Optik 7):
   Rutherford en yakın yaklaşma, Bragg tepesi, Z kütle tepesi, FODO kararlılık sınırı, ondülatör harmoniği, elektronun
   bakıra verdiği enerji; rezonatör kararlılığı, KD*P yarım dalga gerilimi, Airy diski, MgF2 yansıma önleyici, lazer eşiği,
-  BBO faz uyumu, fiberin sıfır dağılımı. Komut satırında Deney → Rehberli deney: amaç, ayarlar, ne görüleceği, soru;
+  BBO faz uyumu, fiberin sıfır dağılımı. Deney menüsü → Rehberli deney: amaç, ayarlar, ne görüleceği, soru;
   cevap ve modelin sınırı istenince açılır, "Deneyi kur" sekmeyi ayarlar. Metindeki her sayı programın hesabıyla ve
   yayımlanmış değerle sınanır (`tests/test_guided.py`). Öğrenci föyü ve eğitmen notu aynı listeden üretilir:
   `docs/GUIDED_EXPERIMENTS_TR.md`, `docs/GUIDED_EXPERIMENTS_EN.md` (`python tools/make_worksheets.py`). Maddeden geçiş
   sayfasında doz/zırh, Lazer sayfasının her deneyinde lazer güvenliği satırı görünür. /
-  *Guided experiments and safety lines (pls-3): one guided experiment per tab, 13 in all (Particle 6, Optics 7). In the
-  command bar, Experiment → Guided experiment: goal, settings, what you will see, question; the answer and the limits of
+  *Guided experiments and safety lines (pls-3): one guided experiment per tab, 13 in all (Particle 6, Optics 7). Experiment
+  menu → Guided experiment: goal, settings, what you will see, question; the answer and the limits of
   the model on request; "Set up the experiment" sets the tab. Every number in the texts is checked against the program
   and a published value (`tests/test_guided.py`). The student sheet and the instructor note are written from the same list
   (`docs/GUIDED_EXPERIMENTS_*.md`, `python tools/make_worksheets.py`). Through matter shows a dose/shielding line, every
@@ -30,14 +44,14 @@
 
 - **Tohum ve deney dosyası (pls-2):** Parçacık Lab'de rastgele sayı kullanan her sayfa (Maddeden geçiş, Çarpışma,
   Hızlandırıcı, Kristal, Çekirdek'te zincir/tepkime/fisyon/Rutherford) tohumu gösterir; "her başlatışta yeni tohum"
-  kapatılıp bir tohum yazılınca aynı ayarlar aynı sonucu verir, veri dosyasına tohum yazılır. Komut satırındaki **Deney**
-  menüsü (Ctrl+S, Ctrl+O) sekmeyi, deney türünü, bütün alanları ve tohumu JSON dosyasına kaydeder ve aynı duruma geri
+  kapatılıp bir tohum yazılınca aynı ayarlar aynı sonucu verir, veri dosyasına tohum yazılır. Deney dosyası (bugün **Dosya**
+  menüsünde, Ctrl+S, Ctrl+O) sekmeyi, deney türünü, bütün alanları ve tohumu JSON dosyasına kaydeder ve aynı duruma geri
   açar; bozuk, eski, daha yeni sürümün ya da öbür laboratuvarın dosyası pencereyi değiştirmeden açık bir mesaj verir.
   Maddeden geçişte parçacık grupları artık saate göre değil sabit büyür (aynı tohum, aynı parçacıklar). CITATION.cff
   yayından önce sürüm ve tarih taşımıyor. Windows'ta bağımsızlık testi sağ tık menüsünün kapanmasını beklemiyor. /
   *Seed and experiment file (pls-2): every page of the Particle Lab that draws random numbers shows its seed; with "new
   seed at every start" off and a seed typed, the same settings give the same result, and the data file names the seed.
-  The **Experiment** menu in the command bar (Ctrl+S, Ctrl+O) saves the tab, the experiment, every field and the seed as
+  The experiment file (now in the **File** menu, Ctrl+S, Ctrl+O) saves the tab, the experiment, every field and the seed as
   JSON and opens it back to the same state; a damaged, old, newer or other laboratory's file gives a clear message and
   leaves the window as it was. Through matter now grows its batches by a fixed rule, not by the clock (same seed, same
   particles). CITATION.cff carries no version or date before the release. On Windows the independence test no longer

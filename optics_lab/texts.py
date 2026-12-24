@@ -132,7 +132,7 @@ HELP = ("""KOMUTLAR (yazın ya da 🎤 / Ctrl+Boşluk ile söyleyin)
   Q anahtar başlat             mod kilitleme     KTP başlat
   fiber                        halka rezonatör   fotonik kristal
   durdur, tekrar, yavaş, hızlı, yakınlaş, uzaklaş, sola dön, sağa dön, sığdır
-  resim kaydet, animasyon kaydet, veri kaydet
+  resim kaydet, animasyon kaydet, veri kaydet, rapor kaydet, yeni deney
 
 FARE: sol tuş döndürür, sağ tuş kaydırır, tekerlek yakınlaştırır, çift tık sığdırır.
 
@@ -160,7 +160,7 @@ NE GERÇEK, NE YALINLAŞTIRILMIŞ?
   Q switch start               mode locking      KTP start
   fiber                        ring resonator    photonic crystal
   stop, replay, slower, faster, zoom in, zoom out, turn left, turn right, fit
-  save picture, save animation, save data
+  save picture, save animation, save data, save report, new experiment
 
 MOUSE: left button turns, right button moves, wheel zooms, double click fits.
 

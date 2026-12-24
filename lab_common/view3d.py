@@ -310,15 +310,30 @@ class Plot(tk.Canvas):
                     for u, v in zip(px.tolist(), py.tolist()):
                         if x0 - 2 <= u <= x1 + 2:
                             self.create_oval(u - r, v - r, u + r, v + r, fill=col, outline="")
-        for v, col, text in s["marks"]:
+        rows: list[list] = []                       # (left, right) of the labels already written on each row
+        for v, col, text in sorted(s["marks"], key=lambda m: m[0]):
             if xa <= v <= xb:
                 x = float(X(v))
                 self.create_line(x, y0, x, y1, fill=col, dash=(3, 2))
-                self.create_text(x + (3 if x < x1 - 60 else -3), y0 + 7, anchor="w" if x < x1 - 60 else "e", text=text, fill=col, font=small)
+                right_side = x < x1 - 60
+                wide = self._text_width(text, small) + 4
+                span = (x + 1, x + 3 + wide) if right_side else (x - 3 - wide, x - 1)
+                row = next((i for i, used in enumerate(rows) if all(span[1] < a or span[0] > b for a, b in used)), len(rows))
+                if row == len(rows):
+                    rows.append([])
+                rows[row].append(span)                # two labels close together (20 and 28) go one under the other
+                self.create_text(x + (3 if right_side else -3), y0 + 7 + 12 * row, anchor="w" if right_side else "e", text=text, fill=col, font=small)
         names = [(q[3], q[4]) for q in s["series"] if q[4]]
         for i, (col, name) in enumerate(names):
             y = y0 + 8 + 13 * i
             self.create_text(x1 - 4, y, anchor="e", text=name, fill=col, font=small)
+
+    def _text_width(self, text, font) -> int:
+        try:
+            import tkinter.font as tkfont
+            return tkfont.Font(root=self, font=font).measure(text)
+        except Exception:
+            return 7 * len(text)
 
     @staticmethod
     def _ticks(a, b, log, n):

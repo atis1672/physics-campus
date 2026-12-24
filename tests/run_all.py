@@ -9,14 +9,20 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TESTS = ["test_campus.py", "test_lab_independence.py", "test_particle_lab.py", "test_optics_lab.py", "test_no_ase.py", "test_experiment_file.py", "test_guided.py", "test_packaging.py"]
+TESTS = ["test_campus.py", "test_lab_independence.py", "test_particle_lab.py", "test_optics_lab.py", "test_no_ase.py", "test_experiment_file.py", "test_guided.py", "test_packaging.py", "test_file_menu.py"]
 
+LIMIT = 1200                                   # seconds for one test file (the slowest takes about 4 minutes on a laptop)
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(errors="replace")
 rows, bad = [], 0
 for name in TESTS:
     t0 = time.time()
-    r = subprocess.run([sys.executable, str(ROOT / "tests" / name)], cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace")
+    try:                                      # a test that hangs fails (so that a patch is taken back) instead of waiting forever
+        r = subprocess.run([sys.executable, str(ROOT / "tests" / name)], cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace",
+                           timeout=LIMIT)
+    except subprocess.TimeoutExpired as exc:
+        out = exc.stdout.decode("utf-8", "replace") if isinstance(exc.stdout, bytes) else (exc.stdout or "")
+        r = subprocess.CompletedProcess(exc.cmd, 1, out + f"\nFAIL {name} did not finish in {LIMIT} s", "")
     tail = (r.stdout.strip().splitlines() or r.stderr.strip().splitlines() or [""])[-1]
     fails = [ln for ln in r.stdout.splitlines() if ln.startswith("FAIL")]
     ok = r.returncode == 0
