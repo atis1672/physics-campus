@@ -1,6 +1,6 @@
 # Değişiklikler / Changelog
 
-## 1.0.0 (hazırlanıyor / in preparation)
+## 1.0.0 (2026-12-24)
 
 İlk sürüm. Parçacık ve hızlandırıcı laboratuvarı ile optik ve lazer laboratuvarı: canlı 3B deneyler, rehberli deneyler,
 çarpışma olayı okuma, kaynaklı veri kataloğu, deney dosyaları ve raporlar; Türkçe ve İngilizce. Aşağıda yapım adımları var. /
