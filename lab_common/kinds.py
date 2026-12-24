@@ -34,6 +34,17 @@ class KindPage(Page):
 
     def form(self, kind): ...
 
+    def form_choice(self):
+        return ("kind", self.kind)
+
+    def can_choose(self, value) -> bool:
+        return value in self.kinds
+
+    def choose(self, value):
+        self.app.stop(quiet=True)
+        self.kind = value
+        self.make()
+
     def halt(self):
         self.running = self.playing = False
 
@@ -46,6 +57,9 @@ class KindPage(Page):
         self.app.view.draw()
 
     def changed(self):
+        self.opened()
+
+    def restored(self):
         self.opened()
 
     def compute(self): ...

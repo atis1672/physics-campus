@@ -1,6 +1,7 @@
 """What every page of a laboratory window has: a small form, a run/tick/seek cycle and a table to save."""
 from __future__ import annotations
 
+import gc
 import tkinter as tk
 from tkinter import ttk
 
@@ -32,6 +33,9 @@ class Page:
         for w in self.frame.winfo_children():
             w.destroy()
         self.vars, self.maps, self._row = {}, {}, 0
+        # collect the old fields here, in the Tk thread: left to the garbage collector, a Tk variable can be freed
+        # in a calculation thread, which Tk does not allow ("main thread is not in main loop")
+        gc.collect()
 
     # ------------------------------------------------------------- small form
     def field(self, name, label, value, choices=None):
@@ -131,6 +135,25 @@ class Page:
 
     def apply(self, act, val) -> bool:
         return False
+
+    # ------------------------------------------------- random seed, experiment file
+    def uses_seed(self) -> bool:              # the page (in its current experiment) draws random numbers
+        return False
+
+    def form_choice(self):                    # (name, value) of the list that builds the rest of the form, or None
+        return None
+
+    def can_choose(self, value) -> bool:
+        return False
+
+    def choose(self, value): ...              # build the form of that choice (with its default values), without starting anything
+
+    def defaults(self):                       # a page without such a list: the form with its default values
+        self.clear_form()
+        self.build()
+
+    def restored(self):                       # an experiment file set the fields: draw the set-up again
+        self.scene()
 
     def info(self, lines):
         self.info_lines = lines

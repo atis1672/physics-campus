@@ -104,7 +104,16 @@ check("voice: no Workbench model for another size", not VM.model_ready("whisper"
 # ---- release files ------------------------------------------------------------------------------------------------
 pyproject, cff, lic, third, readme, changelog = (read(n) for n in ("pyproject.toml", "CITATION.cff", "LICENSE", "THIRD_PARTY_LICENSES.md", "README.md", "CHANGELOG.md"))
 check("version is x.y.z", re.fullmatch(r"\d+\.\d+\.\d+", __version__) is not None, __version__)
-check("pyproject, CITATION.cff and CHANGELOG have the same version", f'version = "{__version__}"' in pyproject and f'version: "{__version__}"' in cff and f"## {__version__}" in changelog)
+check("pyproject and CHANGELOG have the same version", f'version = "{__version__}"' in pyproject and f"## {__version__}" in changelog)
+head = next((ln for ln in changelog.splitlines() if ln.startswith(f"## {__version__}")), "")
+if "in preparation" in head:
+    check("CITATION.cff claims no release before it exists (no version, no date-released)", "date-released:" not in cff and "\nversion:" not in cff, cff[:400])
+else:
+    import re
+    m = re.search(r'^date-released: "(\d{4}-\d{2}-\d{2})"$', cff, re.M)
+    check("released: CITATION.cff has this version and the date of the release", f'\nversion: "{__version__}"' in cff and m and m.group(1) in head, head)
+from lab_common.experiment import LAB_NAMES  # noqa: E402
+check("experiment files name the laboratories as the start screen does", LAB_NAMES == {lab.key: lab.exe for lab in labs.LABS}, LAB_NAMES)
 check("launch_campus.py --version", subprocess.run([sys.executable, str(ROOT / "launch_campus.py"), "--version"], capture_output=True, text=True, encoding="utf-8",
                                                      timeout=120).stdout.strip() == __version__)
 check("LICENSE: MIT, Copyright (c) 2026 Serdar Önen and no one else", lic.startswith("MIT License") and "Copyright (c) 2026 Serdar Önen\n" in lic and lic.count("Copyright") == 1)

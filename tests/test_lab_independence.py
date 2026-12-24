@@ -96,7 +96,9 @@ def child(key: str) -> int:
     check(f"{key}: F11 fills the screen and gives the size back", full and back, (full, back, root.geometry()))
 
     check(f"{key}: right click is bound for text boxes and entries", bool(root.bind_class("Text", "<Button-3>")) and bool(root.bind_class("TEntry", "<Button-3>")))
-    words = {}
+    words, shown = {}, []
+    real_popup = tk.Menu.tk_popup             # on Windows tk_popup waits until the menu is closed by hand: record it instead
+    tk.Menu.tk_popup = lambda self, *a, **k: shown.append(self)
     for lang in ("en", "tr"):
         if app.lang != lang:
             app.set_language(lang)
@@ -116,6 +118,8 @@ def child(key: str) -> int:
                     labels.append(menu.entrycget(i, "label"))
             menu.unpost()
         words[lang] = labels
+    tk.Menu.tk_popup = real_popup
+    check(f"{key}: the menu is shown once per right click", len(shown) == 2, len(shown))
     check(f"{key}: right click opens the copy menu in English", "Copy" in words["en"] and "Select all" in words["en"], words["en"])
     check(f"{key}: and in Turkish after the language switch", "Kopyala" in words["tr"] and "Tümünü seç" in words["tr"], words["tr"])
     check(f"{key}: the choice is kept in the settings file", read_settings().get("language") == "tr")

@@ -17,6 +17,7 @@ from optics_lab.texts import HELP, text
 class App(shell.LabApp):
     ICON = "optics-laser-lab"
     NAME, FILES, HELP, commands = "Optics & Laser Lab", "optics_lab_", HELP, commands
+    KEY = "optics"
     PAGES = {"beam": BeamPage, "polar": PolarPage, "waves": WavesPage, "film": FilmPage, "laser": LaserPage, "shg": ShgPage, "photon": PhotonPage}
 
     def text(self, key, **kw):

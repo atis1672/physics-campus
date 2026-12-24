@@ -20,6 +20,10 @@ yürür. Sonuçlar yayımlanmış değerlerle otomatik olarak sınanır (`tests/
 | **Parçacık ve Hızlandırıcı Laboratuvarı** | Çekirdek (NUBASE2020 ile kararlılık vadisi, bozunma zincirleri, füzyon, fisyon, Rutherford, kabuk modeli), maddeden geçiş, çarpışma ve bozunum, FODO hızlandırıcısı, ışık kaynakları (ondülatör, MBA halkası, serbest elektron lazeri, plazma hızlandırıcı), kristale çarpma |
 | **Optik ve Lazer Laboratuvarı** | Gauss demetleri ve rezonatörler, polarizasyon ve elektro-optik, kırınım ve girişim, ince filmler, lazer dinamiği, ikinci harmonik, fotonik (fiber, halka rezonatör, fotodiyot, fotonik kristal) |
 
+**Tekrarlanabilirlik:** Rastgele sayı kullanan her deney tohumunu gösterir; aynı tohum ve aynı ayarlar aynı sonucu verir.
+Komut satırındaki **Deney** menüsü (Ctrl+S / Ctrl+O) deneyin bütün ayarlarını ve tohumunu bir dosyaya kaydeder ve geri açar;
+öğrenciye aynı deneyi vermek ya da bir sonucu yeniden üretmek için.
+
 Yöntemler, sınamalar ve sınırlar: [`PARTICLE_LAB.md`](PARTICLE_LAB.md), [`OPTICS_LAB.md`](OPTICS_LAB.md).
 
 **Kullanım sınırı:** Program öğretim ve gösterim içindir. Işınlama dozu ya da zırh hesabı yapmaz (bunun için Geant4 ya da
@@ -50,6 +54,10 @@ laboratory; a click opens that laboratory in its own window. Experiments run liv
 |---|---|
 | **Particle & Accelerator Lab** | Nucleus (valley of stability from NUBASE2020, decay chains, fusion, fission, Rutherford, shell model), particles through matter, collisions and decays, FODO accelerator, light sources (undulator, MBA ring, free-electron laser, plasma accelerator), a hit on a crystal |
 | **Optics & Laser Lab** | Gaussian beams and resonators, polarisation and electro-optics, diffraction and interference, thin films, laser dynamics, second harmonic, photonics (fibre, ring resonator, photodiode, photonic crystal) |
+
+**Reproducibility:** every experiment that draws random numbers shows its seed; the same seed and settings give the same
+result. The **Experiment** menu in the command bar (Ctrl+S / Ctrl+O) saves every setting of the experiment and its seed to a
+file and opens it again, to hand students the same experiment or to reproduce a result.
 
 Methods, checks and limits: [`PARTICLE_LAB.md`](PARTICLE_LAB.md), [`OPTICS_LAB.md`](OPTICS_LAB.md).
 

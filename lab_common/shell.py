@@ -15,6 +15,7 @@ from tkinter import filedialog, messagebox, ttk
 
 import numpy as np
 
+from lab_common import experiment as EX
 from lab_common import theme
 from lab_common.settings import save_language, shared_language
 from lab_common.view3d import Plot, View3D
@@ -26,6 +27,8 @@ class LabApp:
     NAME = "Laboratory"                       # in the title of saved files and of error messages
     ICON = "physics-campus"                   # assets/icons/<ICON>-icon-*.png and <ICON>.ico
     FILES = "lab_"                            # start of the names of saved files
+    KEY = ""                                  # key of the laboratory in campus.labs.LABS, written into experiment files
+    USES_SEED = False                         # pages that draw random numbers show the seed (Page.uses_seed)
     PAGES: dict = {}                          # key -> class of the page, in the order of the tabs
     HELP = ("", "")                           # Turkish, English
     commands = None                           # module with parse(sentence) and vocabulary(language)
@@ -51,6 +54,9 @@ class LabApp:
         self.lang = shared_language()
         self.page = None
         self._after = None
+        self.seed_var = tk.StringVar(master=root)          # kept through a change of language, which builds the window again
+        self.seed_auto = tk.BooleanVar(master=root, value=True)
+        self.last_seed = None                              # the seed of the last run, for the data file
         try:
             from lab_common.icon import apply_app_icon
             apply_app_icon(root, self.ICON)
@@ -61,6 +67,8 @@ class LabApp:
         root.geometry(f"{w}x{h}+15+10")
         root.protocol("WM_DELETE_WINDOW", self.close)
         root.bind("<Control-space>", lambda _e: (self.listen(), "break")[1])
+        root.bind("<Control-s>", lambda _e: (self.save_experiment(), "break")[1])
+        root.bind("<Control-o>", lambda _e: (self.open_experiment(), "break")[1])
         self.build(page if page in self.PAGES else next(iter(self.PAGES)))
         self._last = time.time()
         self.loop()
@@ -100,6 +108,13 @@ class LabApp:
         ttk.Button(cmd, text=self.t("cmd_go"), command=lambda: self.command(self.cmd_var.get())).pack(side="left")
         self.mic = ttk.Button(cmd, text=self.t("mic"), command=self.listen)
         self.mic.pack(side="left", padx=6)
+        # in the command bar, which has room in every language and at 125 %; the tab bar has none
+        self.exp_button = ttk.Menubutton(cmd, text=self.t("exp"), width=len(self.t("exp")) + 1)
+        menu = tk.Menu(self.exp_button, tearoff=False, bg=p["surface"], fg=p["ink"], activebackground=p["accent"], activeforeground="#ffffff")
+        menu.add_command(label=self.t("exp_save"), command=self.save_experiment)
+        menu.add_command(label=self.t("exp_open"), command=self.open_experiment)
+        self.exp_button["menu"] = menu
+        self.exp_button.pack(side="right")
         self.status = tk.Label(cmd, text=self.t("cmd_hint"), bg=p["surface"], fg=p["muted"], anchor="w")
         self.status.pack(side="left", fill="x", expand=True, padx=6)
 
@@ -115,6 +130,13 @@ class LabApp:
         self.btn_run.pack(side="left", fill="x", expand=True, padx=(0, 6))
         self.btn_stop = ttk.Button(buttons, text=self.t("stop"), command=self.stop)
         self.btn_stop.pack(side="left", fill="y")
+        self.seed_row = tk.Frame(self.side, bg=p["bg"])
+        tk.Label(self.seed_row, text=self.t("seed"), bg=p["bg"], fg=p["ink"], anchor="w").grid(row=0, column=0, sticky="w")
+        self.seed_entry = ttk.Entry(self.seed_row, textvariable=self.seed_var, width=12)
+        self.seed_entry.grid(row=0, column=1, sticky="ew", padx=(6, 0))
+        self.seed_entry.bind("<Key>", lambda _e: self.seed_auto.set(False) if _e.char.isdigit() else None)
+        ttk.Checkbutton(self.seed_row, text=self.t("seed_new"), variable=self.seed_auto).grid(row=1, column=0, columnspan=2, sticky="w")
+        self.seed_row.columnconfigure(1, weight=1)
         self.left = tk.Frame(self.side, bg=p["bg"])
         self.left.pack(fill="x")
         # a text box, so that long results can be scrolled with the wheel and copied
@@ -175,7 +197,116 @@ class LabApp:
         self.page.reset()
         self.page.scene()
         self.page.opened()
+        self.seed_shown()
         self.view.draw()
+
+    # ------------------------------------------------------------ random seed
+    def seed_shown(self):
+        """Show the seed row only on pages (and experiments of a page) that draw random numbers."""
+        want = bool(self.USES_SEED and self.page is not None and self.page.uses_seed())
+        if want and not self.seed_row.winfo_manager():
+            self.seed_row.pack(fill="x", pady=(0, 6), before=self.left)
+        elif not want and self.seed_row.winfo_manager():
+            self.seed_row.pack_forget()
+
+    def take_seed(self) -> int:
+        """The seed of the run that is starting: a new one when "new seed at every start" is ticked (and shown, so that the run
+        can be repeated), otherwise the typed one. Same seed and same fields give the same result."""
+        if self.seed_auto.get():
+            s = int(np.random.default_rng().integers(1, 10 ** 6))
+            self.seed_var.set(str(s))
+        else:
+            s = EX.parse_seed(self.seed_var.get())
+            if s is None:
+                raise ValueError(self.t("bad_seed"))
+        self.last_seed = s
+        return s
+
+    # --------------------------------------------------------- experiment file
+    def experiment(self) -> dict:
+        """What the current page is set to, as an experiment file would hold it."""
+        from lab_common.version import __version__
+        pg = self.page
+        form = pg.form_choice()
+        fields = {k: pg.get(k) for k in pg.vars if form is None or k != form[0]}
+        seed = EX.parse_seed(self.seed_var.get()) if self.USES_SEED and pg.uses_seed() else None
+        return EX.make(self.KEY, pg.key, fields, form=form, seed=seed, auto_seed=self.seed_auto.get() if seed is not None else True, version=__version__)
+
+    def save_experiment(self, path=None):
+        path = path or filedialog.asksaveasfilename(parent=self.root, defaultextension=EX.EXT, initialfile=f"{self.FILES}{self.page.key}_experiment{EX.EXT}",
+                                                    filetypes=[(self.t("exp_files"), "*" + EX.EXT)])
+        if not path:
+            return None
+        try:
+            EX.write(self.experiment(), path)
+        except OSError as exc:
+            self.say(self.t("error", e=exc), error=True)
+            return None
+        self.say(self.t("exp_saved", f=path))
+        return path
+
+    def open_experiment(self, path=None):
+        """Read an experiment file and set the page as it was, without starting it. Returns the message shown, or None."""
+        ask = path is None
+        path = path or filedialog.askopenfilename(parent=self.root, filetypes=[(self.t("exp_files"), "*" + EX.EXT), ("*", "*")])
+        if not path:
+            return None
+        name = Path(path).name
+        try:
+            d = EX.read(path, self.KEY, self._lab_names())
+            msg = self._restore(d, name)
+        except EX.ExperimentError as exc:
+            msg = self.t(exc.key, **exc.kw)
+            self.say(msg, error=True)
+            if ask:
+                messagebox.showerror(self.t("exp_title"), msg, parent=self.root)
+            return msg
+        self.say(msg)
+        return msg
+
+    def _lab_names(self) -> dict:
+        return EX.LAB_NAMES
+
+    def _restore(self, d, name) -> str:
+        if d["page"] not in self.PAGES:
+            raise EX.ExperimentError("x_page", f=name, k=d["page"])
+        pg = self.pages[d["page"]]
+        form, have = d["form"], pg.form_choice()                 # everything is checked before the window changes
+        if (form is None) != (have is None) or (form is not None and form[0] != have[0]):
+            raise EX.ExperimentError("x_broken", f=name)
+        if form is not None and not pg.can_choose(form[1]):
+            raise EX.ExperimentError("x_kind", f=name, k=form[1])
+        self.stop(quiet=True)
+        if d["page"] != self.page.key:
+            self.show_page(d["page"])
+        if form is not None:
+            pg.choose(form[1])
+        else:
+            pg.defaults()                         # a field that the file does not have keeps its default, not the last value typed
+        skip = form[0] if form else None
+        fields = {k: v for k, v in d["fields"].items() if k != skip}
+        bad = [k for k, v in fields.items() if k not in pg.vars or (k in pg.maps and v not in pg.maps[k])]
+        good = {k: v for k, v in fields.items() if k not in bad}
+        for k, v in good.items():                 # in the order of the form: a list that sets fields below it comes first
+            pg.put(k, v)
+        for k, v in good.items():                 # and once more for the typed fields, in case such a list changed them
+            if k not in pg.maps and pg.vars[k].get() != v:
+                pg.put(k, v)
+        missing = [k for k in pg.vars if k not in fields and k != skip]
+        if self.USES_SEED and pg.uses_seed() and d["seed"] is not None:
+            self.seed_var.set(str(d["seed"]))
+            self.seed_auto.set(False)                # the file is opened to repeat that run
+        pg.reset()
+        pg.restored()
+        self.seed_shown()
+        self.view.draw()
+        seeded = self.USES_SEED and pg.uses_seed() and d["seed"] is not None
+        msg = self.t("exp_opened_seed", f=name, s=d["seed"]) if seeded else self.t("exp_opened", f=name)
+        if bad:
+            msg += " " + self.t("exp_skipped", k=", ".join(bad))
+        if missing:
+            msg += " " + self.t("exp_missing", k=", ".join(missing))
+        return msg
 
     def set_language(self, lang):
         save_language(lang)
@@ -440,6 +571,8 @@ class LabApp:
         if path:
             with open(path, "w", newline="", encoding="utf-8") as fh:
                 fh.write(f"# {self.NAME}: {tab[2]}\n")
+                if self.USES_SEED and self.page.uses_seed() and self.last_seed is not None:
+                    fh.write(f"# seed: {self.last_seed}\n")
                 w = csv.writer(fh)
                 w.writerow(tab[0])
                 w.writerows([[f"{v:.8g}" if isinstance(v, float) else v for v in r] for r in tab[1]])

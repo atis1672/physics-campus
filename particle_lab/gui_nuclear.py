@@ -51,8 +51,33 @@ def heat(u):
 class NuclearPage(Page):
     key = "nuclear"
 
+    RANDOM = ("chain", "reaction", "fission", "rutherford")
+
     def opened(self):
         self.set_topic(self.topic)
+
+    def uses_seed(self):
+        return self.topic in self.RANDOM
+
+    def form_choice(self):
+        return ("topic", self.topic)
+
+    def can_choose(self, value):
+        return value in TOPICS
+
+    def choose(self, value):
+        self.app.stop(quiet=True)
+        self.topic = value
+        self.form()
+        for g in self.app.plots:
+            g.show("")
+
+    def restored(self):
+        self.scene()
+        if self.topic in ("chart", "shell"):
+            self.start()
+        else:
+            self.info([self.t("t_" + self.topic), "", self.t("ready")])
 
     def build(self):
         self.topic, self.nuc = "chart", N.find("U-238")
@@ -97,6 +122,7 @@ class NuclearPage(Page):
         self.app.stop(quiet=True)
         self.topic = k
         self.form()
+        self.app.seed_shown()
         for g in self.app.plots:
             g.show("")
         self.scene()
@@ -239,7 +265,7 @@ class NuclearPage(Page):
         self.t0 = max(self.t0, self.t1 - 26)
         self.a0 = float(np.clip(np.log10(0.2 * x.half / n), self.t0, self.t1 - 1))       # the picture starts shortly before the first decay
         self.count = n
-        rng = np.random.default_rng()
+        rng = np.random.default_rng(self.app.take_seed())
         self.scene()
         self.hist = ch.sample(n, rng)
         ends = [(t, s, k) for k, h in enumerate(self.hist) for t, s in h]
@@ -321,7 +347,7 @@ class NuclearPage(Page):
             r = self.react = N.reaction(s)
         except ValueError:
             raise ValueError(self.t("bad_react", t=s)) from None
-        rng = np.random.default_rng()
+        rng = np.random.default_rng(self.app.take_seed())
         self.scene()
         self.parts = [self.balls(x, rng) for x in (*r.left, *r.right)]
         d = rng.standard_normal(3)
@@ -405,7 +431,7 @@ class NuclearPage(Page):
             raise ValueError(self.t("prompt")) from None
         self.period = t("f_per", p=f"{pcm:+g}", t=fmt_time(abs(1 / rate)) if abs(rate) > 1e-9 else "∞")
         self.scene()
-        self.rng = np.random.default_rng()
+        self.rng = np.random.default_rng(self.app.take_seed())
         self.fis, self.fis_i = [], 0
         ac = N.FISSION[self.which][0]
         self.yield_, self.nspec, self.sums = np.zeros(ac), [], np.zeros(4)
@@ -487,7 +513,7 @@ class NuclearPage(Page):
         n = self.num("count", "n_show", 1, 400, True)
         r = self.ruth = N.Rutherford(p.z, p.a, tg.z, tg.a, e)
         self.scene()
-        rng = np.random.default_rng()
+        rng = np.random.default_rng(self.app.take_seed())
         self.bmax = 4 * r.d
         box = 6 * r.d
         v = self.app.view

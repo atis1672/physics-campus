@@ -29,6 +29,9 @@ MAX_PIECES = 60000
 class MatterPage(Page):
     key = "matter"
 
+    def uses_seed(self):
+        return True
+
     def halt(self):
         self.running = self.playing = False
 
@@ -123,24 +126,23 @@ class MatterPage(Page):
         self.scene()
         self.app.view.draw()
         self.app.say(self.t("computing"))
-        s = self.setup
+        s, seed = self.setup, self.app.take_seed()
 
         def work(put, stop):
-            rng = np.random.default_rng()
+            rng = np.random.default_rng(seed)
             tl, tr = TR.simulate(s, min(n_show, 2000), rng, cancelled=stop)
             put("tracks", tr)
             put("tally", tl)
+            # batches of a fixed growing size, not sized by the clock, so that the same seed gives the same particles
             done, batch = tl.n, max(1, min(n_show, 50))
             while done < n_tot and not stop():
-                t0 = time.time()
                 k = min(batch, n_tot - done)
                 tl, _ = TR.simulate(s, k, rng, keep_tracks=False, cancelled=stop)
                 if stop():
                     break
                 done += k
                 put("tally", tl)
-                dt = time.time() - t0
-                batch = max(1, min(5000, int(batch * (2 if dt < 0.25 else 0.5 if dt > 1.0 else 1))))
+                batch = min(2 * batch, 2000)
         self.app.work(self, work)
 
     def message(self, kind, data):
@@ -302,6 +304,9 @@ class MatterPage(Page):
 class EventsPage(Page):
     key = "events"
 
+    def uses_seed(self):
+        return True
+
     def reset(self):
         self.run = self.lines = None
 
@@ -328,7 +333,7 @@ class EventsPage(Page):
     def start(self):
         d = V.Detector(b=self.num("field", "field", -10, 10))
         self.total = self.num("n_events", "n_events", 100, 5 * 10 ** 6, True)
-        self.run = V.Run(V.PROCESSES[self.get("process")], d)
+        self.run = V.Run(V.PROCESSES[self.get("process")], d, seed=self.app.take_seed())
         self.history, self.pts, self.age, self.running = [], [], 99.0, True
         self.scene()
         self.app.say(self.t("running"))
@@ -431,6 +436,9 @@ class EventsPage(Page):
 
 class RingPage(Page):
     key = "ring"
+
+    def uses_seed(self):
+        return True
     BEAMS = ("p", "e-", "e+", "alpha", "C12")
 
     def reset(self):
@@ -501,7 +509,7 @@ class RingPage(Page):
             raise ValueError(self.t("r_unstable"))
         if g.sin_phase() > A.SIN_MAX:
             raise ValueError(self.t("r_weak", a=g.needed_mev(), v=g.volt_mv))
-        self.beam = A.Beam(g, self.num("n_total", "n_show", 2, 5000, True), None, self.num("offset", "offset", -100, 100))
+        self.beam = A.Beam(g, self.num("n_total", "n_show", 2, 5000, True), self.app.take_seed(), self.num("offset", "offset", -100, 100))
         self.scene()
         amp = 5 * np.sqrt(max(g.emit_um, 1e-9) * g.twiss()[0]) + abs(self.num("offset", "offset", -100, 100)) + 3e3 * abs(g.optics()["d_f"]) * g.dp
         self.scale = 0.1 / max(amp, 1e-9)                                   # picture units per mm
@@ -596,6 +604,9 @@ class RingPage(Page):
 class CrystalPage(Page):
     key = "crystal"
 
+    def uses_seed(self):
+        return True
+
     def halt(self):
         self.running = self.playing = False
 
@@ -635,7 +646,7 @@ class CrystalPage(Page):
             raise ValueError(self.t("no_ase", p=X.ASE_PIN))
         n = self.num
         return X.Hit(self.get("metal"), n("size", "size", X.MIN_CELLS, 14, True), n("energy_ev", "energy_ev", 0.1, 5000), self.get("direction"), n("temperature", "temperature", 0, 1000),
-                     1000 * n("time_ps", "time_ps", 0.05, 20), int(np.random.default_rng().integers(1, 10 ** 6)))
+                     1000 * n("time_ps", "time_ps", 0.05, 20), self.app.take_seed())
 
     def lattice(self):
         from ase.data import atomic_numbers, reference_states
@@ -819,6 +830,7 @@ class CrystalPage(Page):
 class App(shell.LabApp):
     ICON = "particle-lab"
     NAME, FILES, HELP, commands = "Particle Lab", "particle_lab_", HELP, commands
+    KEY, USES_SEED = "particle", True
     PAGES = {"nuclear": NuclearPage, "matter": MatterPage, "events": EventsPage, "ring": RingPage, "light": LightPage, "crystal": CrystalPage}
 
     def text(self, key, **kw):
