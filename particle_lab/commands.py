@@ -38,7 +38,7 @@ WORDS = [
     ("bakir", "metal", "Cu"), ("copper", "metal", "Cu"), ("nikel", "metal", "Ni"), ("nickel", "metal", "Ni"), ("altin", "metal", "Au"), ("gold", "metal", "Au"), ("gumus", "metal", "Ag"), ("silver", "metal", "Ag"),
     ("platin", "metal", "Pt"), ("platinum", "metal", "Pt"), ("paladyum", "metal", "Pd"), ("palladium", "metal", "Pd"),
     ("higgs dort", "process", "h_4mu"), ("higgs four", "process", "h_4mu"), ("higgs", "process", "h_gg"), ("z bozon", "process", "z_mumu"), ("z boson", "process", "z_mumu"), ("jpsi", "process", "jpsi"), ("j psi", "process", "jpsi"),
-    ("upsilon", "process", "upsilon"), ("ipsilon", "process", "upsilon"), ("lambda", "process", "lambda"), ("lamda", "process", "lambda"), ("kaon", "process", "kshort"),
+    ("upsilon", "process", "upsilon"), ("ipsilon", "process", "upsilon"), ("lambda", "process", "lambda"), ("lamda", "process", "lambda"), ("kaon", "process", "kshort"), ("w bozon", "process", "w_munu"), ("w boson", "process", "w_munu"),
     ("bragg", "preset", "bragg"), ("dus", "preset", "shower"), ("shower", "preset", "shower"), ("kalorimetre", "preset", "calorimeter"), ("calorimeter", "preset", "calorimeter"), ("sis odasi", "preset", "cloud"),
     ("cloud chamber", "preset", "cloud"),
     ("esik", "threshold", None), ("threshold", "threshold", None),

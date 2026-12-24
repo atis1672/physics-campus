@@ -2,6 +2,28 @@
 
 ## 1.0.0 (hazırlanıyor / in preparation)
 
+- **Olay okuma (pls-7):** Çarpışma ve bozunum sekmesinde **Olayı tut ve oku** (ya da bir ize tıklamak) olayı durdurur ve
+  bir pencere açar: her parçacığın ölçülen yükü, pT ve p'si, uçuş süresinden β'sı (1,1 m'de 80 ps), ayrı ölçülen p ve β'dan
+  kütlesi (ya da sıfırdan ayrılamıyorsa m²), EM ve hadronik kalorimetre enerjisi (hadronik çözünürlük daha kötü), nerede
+  durduğu (EM kalorimetre, hadronik kalorimetre, müon odaları, kıvrıldı, kabul dışı); uçuş süresinin uyduğu türler ya da
+  "π, K ve p'yi ayırt edemiyor". Önce tahmin, sonra cevap. Seçilen parçacıkların değişmez kütlesi, eksik enine enerji.
+  Yeni olay türü W → μν: histogram enine kütledir, tepe uydurulmaz. Olayın ve kabul edilen bütün olayların (en çok 20000)
+  CSV'si birimler ve tohumla. Raporda dedektör çözünürlükleri, formüller ve kaynakları. Yeni rehberli deney: uçuş süresiyle
+  π/K sınırı (1,31 GeV/c); bir sekmede birden çok rehberli deney olunca föy penceresinde seçilir. Olay okuma kendi rastgele
+  sayı akışını kullanır: histogramlar ve önceki sonuçlar değişmez. Katalog: çekirdeklerde "kararlı" ve "sistematik" yalnız
+  arayüz dilinde; NUBASE'in oran vermediği bozunma dalı "0 %" değil "?" yazılır. /
+  *Event reading (pls-7): on the Collisions and decays tab, **Hold and read the event** (or a click on a track) stops at the
+  event and opens a window: for every particle the measured charge, pT and p, β from the time of flight (80 ps at 1.1 m),
+  the mass from p and β measured separately (or m² when it cannot be told from zero), the energy in the EM and hadronic
+  calorimeters (the hadronic resolution is worse), where it stopped (EM calorimeter, hadronic calorimeter, muon chambers,
+  curled up, outside the acceptance); the types the time of flight fits, or "cannot tell π, K and p apart". Guess first,
+  then see the answer. Invariant mass of the particles picked, missing transverse energy. New process W → μν: the histogram
+  is the transverse mass, no peak is fitted. CSV of the event and of all accepted events (at most 20000) with units and
+  seed. The report gives the detector resolutions, formulas and sources. New guided experiment: the π/K limit of the time
+  of flight (1.31 GeV/c); a tab with more than one guided experiment chooses in the sheet. Event reading draws its own
+  random numbers: histograms and earlier results do not change. Catalogue: "stable" and "systematics" of the nuclides only
+  in the language of the window; a decay branch for which NUBASE gives no share reads "?", not "0 %".*
+
 - **Katalog (pls-6):** Menü satırında **Katalog** (Ctrl+K): programın içindeki veriler aranabilir bir pencerede.
   Parçacık Lab: 7 madde, 14 parçacık, NUBASE2020'nin 4428 çekirdeği, 7 metal; Optik Lab: 10 optik malzeme ve kristal, Ag,
   Au, 4 lazer ortamı, SMF-28, TGG. Her kayıtta değerler (hesaplananlar "hesap" diye işaretli), kaynak ve geçerli aralık;

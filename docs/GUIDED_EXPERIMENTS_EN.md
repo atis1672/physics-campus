@@ -38,7 +38,17 @@ This file is written from the program's list of experiments (`python tools/make_
 
 **Question:** Lower the magnetic field to 0.5 T and start again. Where does the peak stay, and what happens to its width? Why?
 
-#### 4. FODO ring: the stability limit
+#### 4. Event reading: where can pions and kaons no longer be told apart?
+
+**Goal:** Hold a collision, click its tracks, guess what each particle is from what was measured, and find at which momentum the time of flight is no longer enough.
+
+**Settings:** Process φ → K⁺K⁻, magnetic field 2 T, 20000 collisions. Once an event shows, press “Hold and read the event” or click a track.
+
+**What you will see:** The window shows, for every particle, the measured charge, momentum, speed (β), the mass from p and β measured separately, the calorimeter energy and where it stopped; the true identity shows only when asked. Kaons below 1 GeV/c come out near 0.49 GeV/c², and the time of flight fits only K. Pick the two kaons and guess K for both: the invariant mass gives the mass of the φ (1.019 GeV/c²).
+
+**Question:** As the momentum grows, β comes close to 1. Above which momentum is the difference in time of flight of a pion and a kaon over 1.1 m smaller than three times the 80 ps resolution? Work it out with Δt = L (m_K² − m_π²) / (2 p² c) and compare it with the tracks for which the window says “cannot tell π, K and p apart”.
+
+#### 5. FODO ring: the stability limit
 
 **Goal:** Find how the balance of focusing and defocusing lenses holds the beam, and where it no longer can.
 
@@ -48,7 +58,7 @@ This file is written from the program's list of experiments (`python tools/make_
 
 **Question:** Lower the focal length step by step. Below which value does the program find the ring unstable? Relate it to the cell length.
 
-#### 5. Undulator: at what energy does it shine?
+#### 6. Undulator: at what energy does it shine?
 
 **Goal:** Calculate the energy of the first harmonic of an undulator and see how the parameter K changes its colour.
 
@@ -58,7 +68,7 @@ This file is written from the program's list of experiments (`python tools/make_
 
 **Question:** Lower K to 1.0 (like opening the magnet gap). What is the energy of the first harmonic now?
 
-#### 6. Crystal hit: can an electron move an atom?
+#### 7. Crystal hit: can an electron move an atom?
 
 **Goal:** Find the largest energy that a fast electron can give a copper atom, and compare it with the displacement threshold.
 
@@ -162,19 +172,25 @@ This file is written from the program's list of experiments (`python tools/make_
 
 **Where the model departs from reality:** Events are drawn from a Breit-Wigner distribution; there are no parton distributions, radiative corrections or real triggers. The detector is simplified to one cylinder.
 
-#### 4. FODO ring: the stability limit
+#### 4. Event reading: where can pions and kaons no longer be told apart?
+
+**Answer:** About 1.3 GeV/c: p = √(L (m_K² − m_π²) / (2c · 3σt)) = 1.31 GeV/c. Kaons and protons can be told apart up to 2.2 GeV/c. At higher momentum, experiments use energy loss (dE/dx), Cherenkov or transition-radiation detectors; the time of flight alone is not enough.
+
+**Where the model departs from reality:** The flight path is taken from the beam line, the time resolution is fixed and has no tails, and there is no dE/dx measurement. The hadronic calorimeter has a resolution of 100 %/√E; there are no reconstruction errors and no pile-up.
+
+#### 5. FODO ring: the stability limit
 
 **Answer:** Once f < L/4 = 2.5 m: μ reaches 180°, |trace(M)| > 2 and the beam grows until it is lost. 2.51 m is stable, 2.49 m is not.
 
 **Where the model departs from reality:** Thin lenses and linear optics; apart from the sextupoles and radiation there are no non-linear effects, errors or coupling.
 
-#### 5. Undulator: at what energy does it shine?
+#### 6. Undulator: at what energy does it shine?
 
 **Answer:** 3.17 keV: the energy goes with 1 / (1 + K²/2), 1.81 × 2.62 / 1.5. This is how beamlines tune their energy.
 
 **Where the model departs from reality:** The field is a perfect sine; phase errors, the ends of the field and the full effect of the energy spread are approximate.
 
-#### 6. Crystal hit: can an electron move an atom?
+#### 7. Crystal hit: can an electron move an atom?
 
 **Answer:** About 0.40 MeV. This is why damage in electron microscopes starts above a certain accelerating voltage.
 

@@ -76,6 +76,8 @@ near("100 MeV proton in 1 T: radius of the circle, cm", float(np.std(np.hypot(tr
 
 # ---- collisions and decays --------------------------------------------------------------------------------------
 for k, p in V.PROCESSES.items():
+    if p.mt:                                         # W -> mu nu: a transverse mass edge, no peak (tests/test_readout.py)
+        continue
     r = V.Run(p, seed=5)
     p4, vert, m, sig = r.more(20000)
     f = r.fit()

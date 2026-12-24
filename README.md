@@ -20,7 +20,7 @@ yürür. Sonuçlar yayımlanmış değerlerle otomatik olarak sınanır (`tests/
 | **Parçacık ve Hızlandırıcı Laboratuvarı** | Çekirdek (NUBASE2020 ile kararlılık vadisi, bozunma zincirleri, füzyon, fisyon, Rutherford, kabuk modeli), maddeden geçiş, çarpışma ve bozunum, FODO hızlandırıcısı, ışık kaynakları (ondülatör, MBA halkası, serbest elektron lazeri, plazma hızlandırıcı), kristale çarpma |
 | **Optik ve Lazer Laboratuvarı** | Gauss demetleri ve rezonatörler, polarizasyon ve elektro-optik, kırınım ve girişim, ince filmler, lazer dinamiği, ikinci harmonik, fotonik (fiber, halka rezonatör, fotodiyot, fotonik kristal) |
 
-**Rehberli deneyler:** Her sekmede bir hazır deney (amaç, ayarlar, ne görüleceği, soru, cevap, modelin sınırı);
+**Rehberli deneyler:** Her sekmede en az bir hazır deney (amaç, ayarlar, ne görüleceği, soru, cevap, modelin sınırı);
 pencerenin üstündeki **Deney** menüsü → Rehberli deney; föyler de bu menüden açılır. Öğrenci föyü ve eğitmen notu: [`docs/GUIDED_EXPERIMENTS_TR.md`](docs/GUIDED_EXPERIMENTS_TR.md).
 
 **Tekrarlanabilirlik:** Rastgele sayı kullanan her deney tohumunu gösterir; aynı tohum ve aynı ayarlar aynı sonucu verir.
@@ -35,6 +35,11 @@ parçacıklar, NUBASE2020'nin bütün çekirdekleri ve metaller; Optik Lab'de op
 ortamları, SMF-28 fiber ve TGG. Her kaydın değeri, kaynağı ve geçerli aralığı gösterilir; programda ya da kaynağında
 olmayan bir kaynak ya da aralık "belirtilmemiş" diye yazılır. **Deneyde kullan** ilgili sekmeyi o kayıtla kurar. Optik
 Lab'de kendi n, k dosyanı ekleyebilirsin; kopyası ayar klasöründe tutulur ve İnce film sekmesinde adıyla kullanılır.
+
+**Olay okuma** (Çarpışma ve bozunum sekmesi): **Olayı tut ve oku** ya da bir ize tıklayın. Pencerede her parçacığın dedektörün
+ölçtüğü değerleri belirsizlikleriyle görünür: yük, pT ve p, uçuş süresinden β, ayrı ölçülen p ve β'dan kütle, EM ve hadronik
+kalorimetre enerjisi, nerede durduğu; uçuş süresi türleri ayıramıyorsa bunu söyler. Önce tahmin, sonra cevap. Seçilen
+parçacıkların değişmez kütlesi, eksik enine enerji (W → μν'de enine kütle), olayın ve bütün olayların CSV'si.
 
 Yöntemler, sınamalar ve sınırlar: [`PARTICLE_LAB.md`](PARTICLE_LAB.md), [`OPTICS_LAB.md`](OPTICS_LAB.md).
 
@@ -78,7 +83,7 @@ laboratory; a click opens that laboratory in its own window. Experiments run liv
 | **Particle & Accelerator Lab** | Nucleus (valley of stability from NUBASE2020, decay chains, fusion, fission, Rutherford, shell model), particles through matter, collisions and decays, FODO accelerator, light sources (undulator, MBA ring, free-electron laser, plasma accelerator), a hit on a crystal |
 | **Optics & Laser Lab** | Gaussian beams and resonators, polarisation and electro-optics, diffraction and interference, thin films, laser dynamics, second harmonic, photonics (fibre, ring resonator, photodiode, photonic crystal) |
 
-**Guided experiments:** one prepared experiment per tab (goal, settings, what you will see, question, answer, limits of
+**Guided experiments:** at least one prepared experiment per tab (goal, settings, what you will see, question, answer, limits of
 the model); the **Experiment** menu at the top of the window → Guided experiment; the worksheets also open there. Student sheet and instructor note:
 [`docs/GUIDED_EXPERIMENTS_EN.md`](docs/GUIDED_EXPERIMENTS_EN.md).
 
@@ -94,6 +99,12 @@ nuclide of NUBASE2020 and the metals in the Particle Lab; optical materials, cry
 fibre and TGG in the Optics Lab. Each entry shows its value, its source and its valid range; a source or range that neither
 the program nor its reference gives is written as "not given". **Use in experiment** sets the tab up with the entry. In
 the Optics Lab you can add your own n, k file; a copy is kept in the settings folder and used by name on the Thin film tab.
+
+**Event reading** (Collisions and decays tab): press **Hold and read the event** or click a track. A window shows what the
+detector measured for every particle, with its uncertainty: charge, pT and p, β from the time of flight, the mass from p and β
+measured separately, the energy in the EM and hadronic calorimeters, and where it stopped; where the time of flight cannot
+tell the types apart it says so. Guess first, then see the answer. Invariant mass of the particles picked, missing
+transverse energy (transverse mass for W → μν), the event and all events as CSV.
 
 Methods, checks and limits: [`PARTICLE_LAB.md`](PARTICLE_LAB.md), [`OPTICS_LAB.md`](OPTICS_LAB.md).
 

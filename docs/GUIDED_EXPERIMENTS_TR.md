@@ -38,7 +38,17 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Soru:** Manyetik alanı 0,5 T'ya indirip yeniden başlatın. Tepe nerede kalır, genişliği ne olur? Neden?
 
-#### 4. FODO halkası: kararlılık sınırı
+#### 4. Olay okuma: pion ile kaon nerede ayırt edilemez?
+
+**Amaç:** Bir çarpışmayı tutup izlere tıklayarak parçacıkların kimliğini ölçülen değerlerden tahmin etmek ve uçuş süresinin hangi momentumda yetmediğini bulmak.
+
+**Ayarlar:** Olay türü φ → K⁺K⁻, manyetik alan 2 T, 20000 çarpışma. Bir olay görününce “Olayı tut ve oku” düğmesine basın ya da bir ize tıklayın.
+
+**Ne göreceksiniz:** Pencerede her parçacığın ölçülen yükü, momentumu, hızı (β), ayrı ölçülen p ve β'dan kütlesi, kalorimetre enerjisi ve nerede durduğu görünür; gerçek kimlik ancak istenince açılır. 1 GeV/c'nin altındaki kaonlarda kütle 0,49 GeV/c² çevresinde çıkar ve uçuş süresi yalnız K'ya uyar. İki kaonu seçip türünü K yapınca değişmez kütle φ'nin kütlesini (1,019 GeV/c²) verir.
+
+**Soru:** Momentum büyüdükçe β 1'e yaklaşır. Pion ile kaonun 1,1 m'deki uçuş süresi farkı kaç GeV/c'nin üstünde 80 ps'lik çözünürlüğün üç katından küçük kalır? Δt = L (m_K² − m_π²) / (2 p² c) ile hesaplayın ve pencerede “π, K ve p'yi ayırt edemiyor” yazan izlerle karşılaştırın.
+
+#### 5. FODO halkası: kararlılık sınırı
 
 **Amaç:** Odaklayan ve dağıtan mercekler arasındaki dengenin demeti nasıl tuttuğunu ve nerede tutamadığını bulmak.
 
@@ -48,7 +58,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Soru:** Odak uzaklığını adım adım azaltın. Hangi değerin altında program halkayı kararsız bulur? Bunu hücre boyuyla ilişkilendirin.
 
-#### 5. Ondülatör: hangi enerjide ışık verir?
+#### 6. Ondülatör: hangi enerjide ışık verir?
 
 **Amaç:** Ondülatörün ilk harmonik enerjisini hesaplamak ve K parametresinin rengi nasıl değiştirdiğini görmek.
 
@@ -58,7 +68,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Soru:** K'yı 1.0'a indirin (mıknatıs aralığını açmak gibi). İlk harmonik enerjisi kaç keV olur?
 
-#### 6. Kristale çarpma: elektron bir atomu yerinden oynatabilir mi?
+#### 7. Kristale çarpma: elektron bir atomu yerinden oynatabilir mi?
 
 **Amaç:** Hızlı bir elektronun bakır atomuna verebileceği en büyük enerjiyi bulmak ve yer değiştirme eşiğiyle karşılaştırmak.
 
@@ -162,19 +172,25 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Modelin sınırı:** Olaylar Breit-Wigner dağılımından üretilir; parton dağılımları, ışıma düzeltmeleri ve gerçek tetikleme yoktur. Dedektör tek bir silindir olarak basitleştirilmiştir.
 
-#### 4. FODO halkası: kararlılık sınırı
+#### 4. Olay okuma: pion ile kaon nerede ayırt edilemez?
+
+**Cevap:** Yaklaşık 1,3 GeV/c: p = √(L (m_K² − m_π²) / (2c · 3σt)) = 1,31 GeV/c. Kaon ile proton 2,2 GeV/c'ye kadar ayrılır. Daha yüksek momentumda deneyler iyonlaşma kaybı (dE/dx), Çerenkov ya da geçiş ışıması dedektörleri kullanır; uçuş süresi tek başına yetmez.
+
+**Modelin sınırı:** Uçuş yolu demet hattından hesaplanır, zaman çözünürlüğü sabit ve kuyruksuzdur; dE/dx ölçümü yoktur. Hadronik kalorimetre %100/√E çözünürlükle alınır; yeniden yapılandırma hatası ve üst üste binen çarpışma yoktur.
+
+#### 5. FODO halkası: kararlılık sınırı
 
 **Cevap:** f < L/4 = 2,5 m olunca: μ 180°'ye ulaşır, |iz(M)| > 2 olur ve demet büyüyerek kaybolur. 2,51 m kararlı, 2,49 m kararsız.
 
 **Modelin sınırı:** İnce mercek yaklaşımı ve doğrusal optik; sekstupol ve ışımanın dışında doğrusal olmayan etkiler, hatalar ve bağlaşım yoktur.
 
-#### 5. Ondülatör: hangi enerjide ışık verir?
+#### 6. Ondülatör: hangi enerjide ışık verir?
 
 **Cevap:** 3,17 keV: enerji 1 / (1 + K²/2) ile orantılı, 1,81 × 2,62 / 1,5. Işın hatlarında enerji böyle ayarlanır.
 
 **Modelin sınırı:** Alan sinüs biçiminde ve kusursuz alınır; faz hataları, alanın uçları ve enerji yayılmasının tüm etkisi yaklaşık hesaplanır.
 
-#### 6. Kristale çarpma: elektron bir atomu yerinden oynatabilir mi?
+#### 7. Kristale çarpma: elektron bir atomu yerinden oynatabilir mi?
 
 **Cevap:** Yaklaşık 0,40 MeV. Elektron mikroskoplarında hasarın belli bir hızlandırma geriliminin üstünde başlaması bundandır.
 

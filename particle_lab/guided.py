@@ -1,4 +1,4 @@
-"""Guided experiments of the Particle Lab, one per tab (see lab_common.guided). The numbers in the texts are checked
+"""Guided experiments of the Particle Lab, at least one per tab (see lab_common.guided). The numbers in the texts are checked
 against the program by check() in tests/test_guided.py."""
 from __future__ import annotations
 
@@ -37,6 +37,24 @@ def _z_peak():
         out.append((f"median of the measured mass at {b:g} T (GeV); Z mass 91.19", float(np.median(m)), 91.19, 0.005))
     out.append(("width of the peak at 0.5 T over that at 2 T (more than 1.5: the peak widens)", widths[0.5] / widths[2.0], 2.1, 0.3))
     return out
+
+
+def _tof():
+    from particle_lab import events as V
+    from particle_lab import readout as R
+    from particle_lab.particles import P
+    m_pi, m_k, m_p = (P[k].mass * 1e-3 for k in ("pi+", "K+", "p"))
+    det, rng = V.Detector(), np.random.default_rng(2026)
+
+    def share(p, cond, n=400):                                     # kaons of momentum p across the barrel (eta = 0)
+        e = float(np.hypot(p, m_k))
+        rows = [R.read("K+", (e, p * np.cos(f), p * np.sin(f), 0.0), rng, det) for f in rng.uniform(0, 2 * np.pi, n)]
+        return float(np.mean([cond(r) for r in rows]))
+    return [("π/K: momentum where the time difference over 1.1 m is 3σ of 80 ps (GeV/c)", R.tof_limit(m_pi, m_k), 1.31, 0.005),
+            ("K/p: the same (GeV/c)", R.tof_limit(m_k, m_p), 2.21, 0.005),
+            ("share of 0.8 GeV/c kaons whose time of flight rules out the pion", share(0.8, lambda r: "pi-" not in r.tof_allows), 1.0, 0.01),
+            ("share of 3 GeV/c kaons whose time of flight also fits the pion", share(3.0, lambda r: "pi-" in r.tof_allows), 1.0, 0.02),
+            ("mean measured mass of 0.8 GeV/c kaons (GeV/c²); PDG 0.4937", share(0.8, lambda r: r.mass[0] if r.mass else np.nan), 0.4937, 0.03)]
 
 
 def _fodo():
@@ -133,6 +151,33 @@ GUIDED = (
             "Events are drawn from a Breit-Wigner distribution; there are no parton distributions, radiative corrections or real triggers. The "
             "detector is simplified to one cylinder."),
            seed=2026, check=_z_peak),
+    Guided("tof", "events", None, {"process": "phi", "field": "2", "n_events": "20000"},
+           ("Olay okuma: pion ile kaon nerede ayırt edilemez?", "Event reading: where can pions and kaons no longer be told apart?"),
+           ("Bir çarpışmayı tutup izlere tıklayarak parçacıkların kimliğini ölçülen değerlerden tahmin etmek ve uçuş süresinin hangi momentumda yetmediğini bulmak.",
+            "Hold a collision, click its tracks, guess what each particle is from what was measured, and find at which momentum the time of flight is no "
+            "longer enough."),
+           ("Olay türü φ → K⁺K⁻, manyetik alan 2 T, 20000 çarpışma. Bir olay görününce “Olayı tut ve oku” düğmesine basın ya da bir ize tıklayın.",
+            "Process φ → K⁺K⁻, magnetic field 2 T, 20000 collisions. Once an event shows, press “Hold and read the event” or click a track."),
+           ("Pencerede her parçacığın ölçülen yükü, momentumu, hızı (β), ayrı ölçülen p ve β'dan kütlesi, kalorimetre enerjisi ve nerede durduğu görünür; "
+            "gerçek kimlik ancak istenince açılır. 1 GeV/c'nin altındaki kaonlarda kütle 0,49 GeV/c² çevresinde çıkar ve uçuş süresi yalnız K'ya uyar. "
+            "İki kaonu seçip türünü K yapınca değişmez kütle φ'nin kütlesini (1,019 GeV/c²) verir.",
+            "The window shows, for every particle, the measured charge, momentum, speed (β), the mass from p and β measured separately, the calorimeter "
+            "energy and where it stopped; the true identity shows only when asked. Kaons below 1 GeV/c come out near 0.49 GeV/c², and the time of flight "
+            "fits only K. Pick the two kaons and guess K for both: the invariant mass gives the mass of the φ (1.019 GeV/c²)."),
+           ("Momentum büyüdükçe β 1'e yaklaşır. Pion ile kaonun 1,1 m'deki uçuş süresi farkı kaç GeV/c'nin üstünde 80 ps'lik çözünürlüğün üç katından "
+            "küçük kalır? Δt = L (m_K² − m_π²) / (2 p² c) ile hesaplayın ve pencerede “π, K ve p'yi ayırt edemiyor” yazan izlerle karşılaştırın.",
+            "As the momentum grows, β comes close to 1. Above which momentum is the difference in time of flight of a pion and a kaon over 1.1 m smaller "
+            "than three times the 80 ps resolution? Work it out with Δt = L (m_K² − m_π²) / (2 p² c) and compare it with the tracks for which the "
+            "window says “cannot tell π, K and p apart”."),
+           ("Yaklaşık 1,3 GeV/c: p = √(L (m_K² − m_π²) / (2c · 3σt)) = 1,31 GeV/c. Kaon ile proton 2,2 GeV/c'ye kadar ayrılır. Daha yüksek momentumda "
+            "deneyler iyonlaşma kaybı (dE/dx), Çerenkov ya da geçiş ışıması dedektörleri kullanır; uçuş süresi tek başına yetmez.",
+            "About 1.3 GeV/c: p = √(L (m_K² − m_π²) / (2c · 3σt)) = 1.31 GeV/c. Kaons and protons can be told apart up to 2.2 GeV/c. At higher momentum, "
+            "experiments use energy loss (dE/dx), Cherenkov or transition-radiation detectors; the time of flight alone is not enough."),
+           ("Uçuş yolu demet hattından hesaplanır, zaman çözünürlüğü sabit ve kuyruksuzdur; dE/dx ölçümü yoktur. Hadronik kalorimetre %100/√E "
+            "çözünürlükle alınır; yeniden yapılandırma hatası ve üst üste binen çarpışma yoktur.",
+            "The flight path is taken from the beam line, the time resolution is fixed and has no tails, and there is no dE/dx measurement. The hadronic "
+            "calorimeter has a resolution of 100 %/√E; there are no reconstruction errors and no pile-up."),
+           seed=2026, check=_tof),
     Guided("fodo", "ring", None, {"beam": "p", "p_gev": "7", "cells": "24", "cell_m": "10", "focal": "4"},
            ("FODO halkası: kararlılık sınırı", "FODO ring: the stability limit"),
            ("Odaklayan ve dağıtan mercekler arasındaki dengenin demeti nasıl tuttuğunu ve nerede tutamadığını bulmak.",

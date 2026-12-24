@@ -1,4 +1,4 @@
-"""Guided experiments: one prepared experiment per tab, in the pattern goal, settings, what you will see, question, answer,
+"""Guided experiments: prepared experiments, at least one per tab, in the pattern goal, settings, what you will see, question, answer,
 and where the model departs from reality. Turkish and English.
 
 A laboratory lists them in its own guided.py; LabApp opens them from the Experiment menu (GuidedWindow) and sets the tab up
@@ -86,6 +86,14 @@ class GuidedWindow:
         self.btn_answer = ttk.Button(bar, text=t("gd_show"), command=self.toggle)
         self.btn_answer.pack(side="left", padx=6)
         ttk.Button(bar, text=t("gd_close"), command=self.close).pack(side="right")
+        self.choices = [x for x in app.GUIDED if x.page == g.page]      # a tab with more than one: choose here
+        self.chooser = None
+        if len(self.choices) > 1:
+            top = tk.Frame(w, bg=p["bg"])
+            top.pack(side="top", fill="x", padx=10, pady=(10, 0))
+            self.chooser = ttk.Combobox(top, state="readonly", values=[x.text("title", app.lang) for x in self.choices])
+            self.chooser.pack(fill="x")
+            self.chooser.bind("<<ComboboxSelected>>", lambda _e: self.show(self.choices[self.chooser.current()]))
         self.box = tk.Text(w, bg=p["surface"], fg=p["ink"], wrap="word", padx=12, pady=10, bd=0, relief="flat", font="TkDefaultFont", cursor="arrow",
                            highlightbackground=p["line"], highlightthickness=1, width=1, height=1)
         self.box.pack(fill="both", expand=True, padx=10, pady=(10, 4))
@@ -97,6 +105,8 @@ class GuidedWindow:
 
     def fill(self):
         g, lang, box = self.g, self.app.lang, self.box
+        if self.chooser is not None and g in self.choices:
+            self.chooser.current(self.choices.index(g))
         names = NAMES[lang]
         box.configure(state="normal")
         box.delete("1.0", "end")

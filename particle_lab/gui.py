@@ -17,6 +17,7 @@ from particle_lab import commands
 from particle_lab import crystal as X
 from particle_lab import events as V
 from particle_lab import matter as M
+from particle_lab import readout as RO
 from particle_lab import transport as TR
 from particle_lab.gui_light import LightPage
 from particle_lab.gui_nuclear import NuclearPage
@@ -309,6 +310,7 @@ class EventsPage(Page):
         return True
 
     def reset(self):
+        self.release()
         self.run = self.lines = None
 
     def build(self):
@@ -316,7 +318,118 @@ class EventsPage(Page):
         self.field("field", "field", 2)
         self.field("n_events", "n_events", 20000)
         tk.Label(self.frame, text=self.t("e_note"), bg=self.app.pal["bg"], fg=self.app.pal["muted"], wraplength=self.app.px(250), justify="left").grid(row=self._row, column=0, columnspan=2, sticky="w", pady=6)
+        self._row += 1
+        self.hold_button = self.button("ro_hold", self.toggle_hold)
         self.run, self.lines, self.age = None, None, 0.0
+        self.held, self.event, self.readings, self.reader = False, None, [], None
+
+    # ------------------------------------------------------------------------------------------ event reading (pls-7)
+    def toggle_hold(self):
+        if self.held:
+            self.release()
+            if self.run is not None and self.run.n < self.total:
+                self.running = True
+                self.age = 99.0
+            return None
+        if self.run is None or self.lines is None or self.event is None:
+            self.app.say(self.t("ro_none"), error=True)
+            return None
+        self.held, self.running = True, False
+        ev = self.event
+        rng = np.random.default_rng([0 if ev["seed"] is None else int(ev["seed"]), ev["n"], 7])     # own stream: the run goes on unchanged
+        self.readings, self.read_line = [], []
+        seen = [k for k, d in enumerate(ev["proc"].daughters) if d != "nu"]    # the decay products, as the run measured them
+        j = 0
+        for li, ln in enumerate(self.lines):
+            if ln.get("flight"):
+                continue
+            got = None
+            if ln["main"]:
+                got, j = ev["got"][seen[j]], j + 1
+            self.readings.append(RO.read(KEYS[ln["pid"]], ln["p4"], rng, ev["det"], len(self.readings), ln["main"], measured=got))
+            self.read_line.append(li)
+        self.hold_button.configure(text=self.t("ro_go"))
+        self.age = 1.7
+        if self.reader is not None and self.reader.alive():
+            self.reader.fill()
+            self.reader.win.lift()
+        else:
+            from particle_lab.gui_readout import ReadoutWindow
+            self.reader = ReadoutWindow(self)
+        self.app.say(self.t("ro_held", n=ev["n"]))
+        return self.reader
+
+    def release(self):
+        """Leave the held event (the reading window closes)."""
+        if getattr(self, "reader", None) is not None and self.reader.alive():
+            r, self.reader = self.reader, None
+            r.close()
+        self.reader = None
+        if getattr(self, "held", False):
+            self.held = False
+            self.highlight([])
+        if hasattr(self, "hold_button"):
+            try:
+                self.hold_button.configure(text=self.t("ro_hold"))
+            except tk.TclError:
+                pass
+
+    def highlight(self, picked):
+        """Draw the held event with the particles picked (indices of self.readings) in white, and the missing energy."""
+        base = getattr(self, "base", None)
+        if base is None or self.lines is None:
+            return
+        a, b, col, wid, owner = base
+        col, wid = col.copy(), wid.copy()
+        if self.held and picked:
+            on = np.isin(owner, [self.read_line[i] for i in picked if i < len(self.read_line)])
+            col[on] = (255, 255, 255)
+            wid[on] = wid[on] + 2
+        if self.held and self.event and "met" in self.event:
+            e, phi = self.event["met"]
+            ln = 0.35 + 0.45 * np.log1p(e / 5)
+            tip = np.array([0.0, ln * np.cos(phi), ln * np.sin(phi)])
+            side = np.array([0.0, -np.sin(phi), np.cos(phi)]) * 0.07
+            back = tip - np.array([0.0, np.cos(phi), np.sin(phi)]) * 0.14
+            a = np.vstack([a, [[0, 0, 0], tip, tip]])
+            b = np.vstack([b, [tip, back + side, back - side]])
+            col = np.vstack([col, [[235, 90, 235]] * 3])
+            wid = np.concatenate([wid, [4, 3, 3]])
+        v = self.app.view
+        v.set_lines(a, b, col, wid)
+        v.shown = len(a)
+        if self.held:
+            v.legend = [(P[d].color, P[d].symbol) for d in dict.fromkeys(self.run.proc.daughters) if d != "nu"] + [((235, 90, 235), "E_T^miss")]
+        v.draw()
+
+    def pick(self, x, y):
+        if self.lines is None or self.event is None:
+            return
+        if not self.held and self.toggle_hold() is None:
+            return
+        v = self.app.view
+        w, h = v.winfo_width(), v.winfo_height()
+        best, at = 15.0, None
+        for i, li in enumerate(self.read_line):
+            pts = self.lines[li]["pts"][:, [2, 0, 1]]
+            px, py, _d = v.project(pts, w, h)
+            d = float(np.min(np.hypot(px - x, py - y)))
+            if d < best:
+                best, at = d, i
+        if at is not None and self.reader is not None:
+            self.reader.select(at)
+
+    def report_extra(self):
+        """Lines for the report: the detector model of event reading, and the held event."""
+        lang, t = self.app.lang, self.t
+        i = 0 if lang == "tr" else 1
+        out = [f"## {t('ro_r_head')}", "", f"**{t('ro_r_res')}**", ""] + [f"- {r[i]}" for r in RO.RESOLUTIONS]
+        out += ["", f"**{t('ro_r_formulas')}**", ""] + [f"- {f}" for f in RO.FORMULAS] + ["", f"- {RO.SOURCES}", "", t("ro_limit")]
+        if self.held and self.event:
+            ev = self.event
+            out += ["", f"**{t('ro_r_held')}**", "", t("ro_head", n=ev["n"], proc=ev["proc"].label, b=ev["det"].b, seed=ev["seed"]), "",
+                    t("ro_met", e=ev["met"][0], s=V.RECOIL, phi=ev["met"][1])]
+        return out
 
     def scene(self):
         v, d = self.app.view, V.Detector()
@@ -334,8 +447,10 @@ class EventsPage(Page):
     def start(self):
         d = V.Detector(b=self.num("field", "field", -10, 10))
         self.total = self.num("n_events", "n_events", 100, 5 * 10 ** 6, True)
+        self.release()
         self.run = V.Run(V.PROCESSES[self.get("process")], d, seed=self.app.take_seed())
         self.history, self.pts, self.age, self.running = [], [], 99.0, True
+        self.event = None
         self.scene()
         self.app.say(self.t("running"))
 
@@ -343,7 +458,7 @@ class EventsPage(Page):
         if self.run is None:
             return
         self.age += dt * self.app.speed
-        if self.running and self.age > 1.6:
+        if self.running and not self.held and self.age > 1.6:
             self.next()
         if self.lines is not None and self.age <= 1.7:
             self.draw()
@@ -356,6 +471,7 @@ class EventsPage(Page):
             self.app.say(self.t("done"))
             return
         p4, vert, m, sig = r.more(n)
+        last = r.last                                                    # the same events as measured: the held event shows these values
         self.results()
         if not len(m):
             self.age = 1.0
@@ -363,8 +479,8 @@ class EventsPage(Page):
         i = int(np.argmax(sig)) if sig.any() else 0
         self.pts += np.hypot(p4[..., 1], p4[..., 2]).max(1).tolist()[:4000]
         lines = V.display(r.proc, p4[i], vert[i], r.det, r.rng)
-        a, b, t, col, wid, ends = [], [], [], [], [], []
-        for ln in lines:
+        a, b, t, col, wid, owner = [], [], [], [], [], []
+        for li, ln in enumerate(lines):
             q = ln["pts"][:, [2, 0, 1]]                                  # the beam runs along the x axis of the picture
             c = np.array(P[KEYS[ln["pid"]]].color if ln["main"] else (95, 105, 130), float)
             a.append(q[:-1])
@@ -372,6 +488,7 @@ class EventsPage(Page):
             t.append(ln["t"][1:])
             col.append(np.repeat(c[None], len(q) - 1, 0))
             wid.append(np.full(len(q) - 1, 3 if ln["main"] else 1))
+            owner.append(np.full(len(q) - 1, li))
             if ln["hit"] and KEYS[ln["pid"]] not in ("mu+", "mu-"):       # a tower as long as the logarithm of the energy
                 e, k = q[-1], np.array([0.0, 1.0, 1.0])
                 out = e * k / max(np.linalg.norm(e * k), 1e-9) * 0.16 * np.log1p(3 * ln["e"])
@@ -380,14 +497,20 @@ class EventsPage(Page):
                 t.append(ln["t"][-1:] + 0.1)
                 col.append(np.array([[90, 230, 140]] if ln["main"] else [[60, 110, 90]], float))
                 wid.append(np.array([6 if ln["main"] else 3]))
+                owner.append(np.array([li]))
         t = np.concatenate(t)
         o = np.argsort(t, kind="stable")
         self.times = t[o]
-        self.app.view.set_lines(np.concatenate(a)[o], np.concatenate(b)[o], np.concatenate(col)[o], np.concatenate(wid)[o])
+        self.base = (np.concatenate(a)[o], np.concatenate(b)[o], np.concatenate(col)[o].astype(np.uint8), np.concatenate(wid)[o], np.concatenate(owner)[o])
+        self.app.view.set_lines(*self.base[:4])
         self.lines, self.age = lines, 0.0
+        nu = [k for k, d in enumerate(r.proc.daughters) if d == "nu"]
+        e, ph = float(np.hypot(*last["met"][i])), float(np.arctan2(last["met"][i][1], last["met"][i][0]))
+        self.event = {"n": int(last["id"][i]), "proc": r.proc, "det": r.det, "seed": r.seed, "parent": p4[i].sum(0), "sig": bool(sig[i]), "m": float(m[i]),
+                      "got": last["got"][i], "met": (e, ph), "nu": p4[i][nu[0]] if nu else None}
         what = r.proc.label if sig[i] else self.t("bkg")
-        self.app.view.caption = [self.t("e_cap", n=r.n, k=what, m=float(m[i]))]
-        self.app.view.legend = [(P[d].color, P[d].symbol) for d in dict.fromkeys(r.proc.daughters)]
+        self.app.view.caption = [self.t("e_cap_mt" if r.proc.mt else "e_cap", n=int(last["id"][i]), k=what, m=float(m[i]))]
+        self.app.view.legend = [(P[d].color, P[d].symbol) for d in dict.fromkeys(r.proc.daughters) if d != "nu"]
         self.app.click()
 
     def draw(self):
@@ -408,7 +531,7 @@ class EventsPage(Page):
             self.history.append((r.n, f["mass"], f["mass_err"]))
             lines += [t("e_fit", m=f["mass"], e=f["mass_err"], p=r.proc.mass), t("e_sig", s=f["signal"], e=f["signal_err"])]
         else:
-            lines.append(t("e_wait"))
+            lines.append(t("e_mt_note") if r.proc.mt else t("e_wait"))
         pl[0].show(t("p_mass") + f": {r.proc.label}", ser, "GeV", t("events_ax"))
         h = np.array(self.history[-60:]).reshape(-1, 3)
         if len(h):
@@ -847,7 +970,9 @@ class App(shell.LabApp):
                    "J.H. Hubbell, S.M. Seltzer, NIST X-Ray Mass Attenuation Coefficients (SRD 126): photon attenuation",
                    "NIST PSTAR: proton stopping powers and ranges (comparison)",
                    "J.F. Ziegler, J.P. Biersack, U. Littmark, *The Stopping and Range of Ions in Solids* (1985): slow helium ions"),
-        "events": ("Particle Data Group, *Review of Particle Physics*: masses, lifetimes and widths of the particles",),
+        "events": ("Particle Data Group, *Review of Particle Physics*: masses, lifetimes and widths of the particles",
+                   "Particle Data Group, *Review of Particle Physics*: Kinematics; Passage of particles through matter; Particle detectors at accelerators "
+                   "(event reading: momentum from curvature, time of flight, mass from p and β, calorimeter resolutions, transverse mass)"),
         "ring": ("Particle Data Group, *Review of Particle Physics*: masses, lifetimes and widths of the particles",),
         "light": ("K.-J. Kim in *X-Ray Data Booklet*: undulator radiation; T. Tanaka, H. Kitamura, *J. Synchrotron Rad.* 16, 380 (2009): energy spread",
                   "P. Elleaume et al., *Nucl. Instrum. Methods A* 455, 503 (2000): undulator gap",

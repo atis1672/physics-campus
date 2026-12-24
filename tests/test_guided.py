@@ -1,6 +1,6 @@
 """Guided experiments and safety lines.
 
-One guided experiment per tab of both laboratories; every number its text gives is checked against the program and the
+At least one guided experiment per tab of both laboratories (a tab with more chooses in the sheet); every number its text gives is checked against the program and the
 published value; it names only fields that its tab has; in the window it opens beside the laboratory without blocking it,
 hides the answer until asked, and sets the tab up (fields, experiment, seed) so that Start runs without an error; the
 worksheets in docs/ are up to date. The Through matter page and every Laser experiment show their safety line."""
@@ -101,7 +101,7 @@ for lab, mod, guided, cls_pages in (("particle", "particle_lab.gui", PARTICLE, N
     App = __import__(mod, fromlist=["App"]).App
     app = App(root)
     root.update()
-    check(f"{lab}: one guided experiment for every tab", sorted(g.page for g in guided) == sorted(App.PAGES), ([g.page for g in guided], list(App.PAGES)))
+    check(f"{lab}: a guided experiment for every tab", set(g.page for g in guided) == set(App.PAGES), ([g.page for g in guided], list(App.PAGES)))
     menu = app.exp_button.nametowidget(app.exp_button.cget("menu"))
     labels = [menu.entrycget(i, "label") for i in range((menu.index("end") or 0) + 1) if menu.type(i) == "command"]
     check(f"{lab}: the Experiment menu offers the guided experiment", COMMON["guided"][0 if app.lang == "tr" else 1] in labels, labels)

@@ -58,11 +58,11 @@ def entries(text, lang) -> list:
     for (a, z, iso), nuc in sorted(N.table().items(), key=lambda kv: (kv[0][1], kv[0][0], kv[0][2])):
         if nuc.excess is None and not nuc.half_text:
             continue
-        modes = ", ".join(f"{m} {p:g} %" if p == p and p is not None else m for m, p in nuc.modes) if nuc.modes else ""
-        half = "kararlı / stable" if math.isinf(nuc.half) else nuc.half_text or "?"
+        modes = ", ".join(f"{m} {p:g} %" if p else f"{m} ?" for m, p in nuc.modes) if nuc.modes else ""   # 0: NUBASE gives no share (?, <)
+        half = ("kararlı", "stable") if math.isinf(nuc.half) else nuc.half_text or "?"
         rows = [(("Z, N", "Z, N"), f"{nuc.z}, {nuc.n}", False), (("Yarı ömür", "Half-life"), half, False)]
         if nuc.excess is not None:
-            rows.append((("Kütle fazlalığı", "Mass excess"), f"{nuc.excess:.6g} MeV" + ("" if nuc.measured else " (#: sistematik / systematics)"), False))
+            rows.append((("Kütle fazlalığı", "Mass excess"), f"{nuc.excess:.6g} MeV" if nuc.measured else (f"{nuc.excess:.6g} MeV (#: sistematik)", f"{nuc.excess:.6g} MeV (#: systematics)"), False))
         if nuc.exc:
             rows.append((("Uyarılma enerjisi", "Excitation energy"), f"{nuc.exc * 1000:.6g} keV", False))
         if modes:
@@ -74,7 +74,7 @@ def entries(text, lang) -> list:
         if nuc.year:
             rows.append((("Bulunduğu yıl", "Discovered"), nuc.year, False))
         src = N.NEWER[(a, z)][1] if (a, z) in N.NEWER and not iso else NUBASE
-        out.append(Entry(f"nuc:{nuc.name}", G_NUC, nuc.name, half, rows, src, None, ("nuclear", "chart", {"nuclide": nuc.name})))
+        out.append(Entry(f"nuc:{nuc.name}", G_NUC, nuc.name, half[0 if lang == "tr" else 1] if isinstance(half, tuple) else half, rows, src, None, ("nuclear", "chart", {"nuclide": nuc.name})))
     for k in X.METALS:
         rows = [(("Atom kütlesi", "Atomic mass"), f"{X.MASS[k]:g} u", False),
                 (("Yer değiştirme eşik enerjisi (dpa için)", "Displacement threshold (for dpa)"), f"{X.ED_DPA[k]} eV", False),

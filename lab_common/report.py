@@ -103,6 +103,9 @@ def report(app) -> str:
         out += [tr("r_results_note", lang), "", "```text", shown, "```"]
     else:
         out.append(tr("r_no_results", lang))
+    extra = pg.report_extra() if hasattr(pg, "report_extra") else []        # a tab's own notes, such as the detector model of event reading
+    if extra:
+        out += [""] + list(extra)
     out += ["", f"## {tr('r_sources', lang)}", ""]
     sources = app.SOURCES.get(pg.key, ())
     out += [f"- {s}" for s in sources] if sources else [tr("r_no_sources", lang)]

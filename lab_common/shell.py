@@ -30,7 +30,7 @@ class LabApp:
     FILES = "lab_"                            # start of the names of saved files
     KEY = ""                                  # key of the laboratory in campus.labs.LABS, written into experiment files
     USES_SEED = False                         # pages that draw random numbers show the seed (Page.uses_seed)
-    GUIDED: tuple = ()                        # lab_common.guided.Guided, one per tab
+    GUIDED: tuple = ()                        # lab_common.guided.Guided, at least one per tab
     PAGES: dict = {}                          # key -> class of the page, in the order of the tabs
     SOURCES: dict = {}                        # key of a page -> data and method sources it uses (for the report)
     CATALOG = None                            # module with entries(text, lang) -> [lab_common.catalog.Entry] (Catalogue window)
@@ -508,9 +508,11 @@ class LabApp:
         if g is None:
             return None
         from lab_common.guided import GuidedWindow
-        if self.guide is not None and self.guide.alive():
+        if self.guide is not None and self.guide.alive() and self.guide.g.page == g.page:   # same tab: the same list of experiments
             self.guide.show(g)
         else:
+            if self.guide is not None and self.guide.alive():
+                self.guide.close()
             self.guide = GuidedWindow(self, g)
         return self.guide
 

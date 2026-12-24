@@ -52,3 +52,4 @@ jobs:
       - run: xvfb-run -a python tests/test_guided.py
       - run: xvfb-run -a python tests/test_file_menu.py
       - run: xvfb-run -a python tests/test_catalog.py
+      - run: xvfb-run -a python tests/test_readout.py

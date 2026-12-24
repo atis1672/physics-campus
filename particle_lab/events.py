@@ -27,6 +27,7 @@ class Process:
     background: float          # background events per signal event inside the window
     ctau: float = 0.0          # m (flight before the decay)
     chain: float = 0.0         # mass of the pair of intermediate particles (H -> Z Z*)
+    mt: bool = False           # a neutrino escapes: the histogram is the transverse mass of the muon and the missing energy
 
 
 PROCESSES = {p.key: p for p in (
@@ -39,7 +40,16 @@ PROCESSES = {p.key: p for p in (
     Process("phi", "φ → K⁺K⁻", 1.01946, 4.249e-3, ("K+", "K-"), (0.99, 1.06), 4, 1.5),
     Process("kshort", "K⁰ₛ → π⁺π⁻", 0.497611, 0.0, ("pi+", "pi-"), (0.42, 0.58), 3, 0.8, 0.026844),
     Process("lambda", "Λ → p π⁻", 1.115683, 0.0, ("p", "pi-"), (1.08, 1.18), 4, 0.8, 0.0789),
+    Process("w_munu", "W → μν (m_T)", 80.3692, 2.085, ("mu+", "nu"), (40, 100), 6, 0.1, mt=True),
 )}
+KEEP = 20000               # accepted events kept with their measured values (CSV)
+RECOIL = 4.0               # GeV: resolution of the measured recoil (the rest of the collision) per transverse component
+
+
+def transverse_mass(mu, met):
+    """m_T = sqrt(2 pT(mu) ET(miss) (1 - cos dphi)) from transverse vectors (..., 2), GeV."""
+    a, b = np.hypot(mu[..., 0], mu[..., 1]), np.hypot(met[..., 0], met[..., 1])
+    return np.sqrt(np.maximum(2 * (a * b - (mu * met).sum(-1)), 0))
 
 
 @dataclass
@@ -111,6 +121,7 @@ def measure(p4, proc: Process, det: Detector, rng):
     ptot = np.linalg.norm(p4[..., 1:], axis=-1)
     eta = np.arcsinh(p4[..., 3] / np.maximum(pt, 1e-9))
     ok = (np.abs(eta) < det.eta_max) & (pt > np.where(np.array([P[d].charge == 0 for d in proc.daughters]), 1.0, 0.3 * abs(det.b) * det.r_track / 2))
+    ok |= np.array([d == "nu" for d in proc.daughters])                 # the neutrino leaves unseen: it limits nothing
     for i, d in enumerate(proc.daughters):
         m = MASS[ID[d]] * GEV
         if P[d].charge == 0:
@@ -138,12 +149,27 @@ class Run:
         self.counts = np.zeros(self.bins)
         self.n = self.accepted = self.signal = 0
         self.edges = np.linspace(*self.proc.window, self.bins + 1)
+        self.kept, self.kept_n = [], 0                                   # measured accepted events for the CSV, at most KEEP
+        self.last = None
+        self.met_rng = np.random.default_rng(None if self.seed is None else [self.seed, 1])   # own stream: the histogram does not change
 
     def more(self, n: int):
         """n more collisions; returns the four-vectors, decay points and masses of the accepted ones."""
         p4, vert, sig = generate(self.proc, n, self.rng)
         got, ok = measure(p4, self.proc, self.det, self.rng)
-        m = _mass(got.sum(1))
+        seen = got[:, [i for i, d in enumerate(self.proc.daughters) if d != "nu"], 1:3].sum(1)
+        if self.proc.mt:                                                 # missing energy: what balances the muon and the measured recoil
+            met = -(seen - p4.sum(1)[:, 1:3] + RECOIL * self.rng.standard_normal((n, 2)))
+            m = transverse_mass(got[:, 0, 1:3], met)
+        else:
+            m = _mass(got.sum(1))
+            met = -(seen - p4.sum(1)[:, 1:3] + RECOIL * self.met_rng.standard_normal((n, 2)))
+        idx = np.nonzero(ok)[0]
+        self.last = {"id": idx + self.n + 1, "got": got[idx], "m": m[idx], "met": met[idx]}   # the accepted events of this call, as measured
+        take = idx[:max(KEEP - self.kept_n, 0)]
+        if len(take):
+            self.kept.append((take + self.n + 1, got[take], m[take], met[take], sig[take]))
+            self.kept_n += len(take)
         self.n += n
         self.accepted += int(ok.sum())
         self.signal += int((ok & sig).sum())
@@ -153,6 +179,8 @@ class Run:
     def fit(self):
         """Peak position, its error, width (sigma or, for a broad state, half width) and signal count from a chi-square fit of
         a peak on an exponential background; None with too few events."""
+        if self.proc.mt:                                                 # an edge, not a peak: nothing to fit
+            return None
         from scipy.optimize import curve_fit
         x, y = 0.5 * (self.edges[1:] + self.edges[:-1]), self.counts
         if y.sum() < 100:
@@ -217,14 +245,16 @@ def display(proc: Process, p4, vert, det: Detector, rng, n_soft: int = 22):
         key = KEYS[code]
         r = det.r_cal * 1.75 if key in ("mu+", "mu-") else (det.r_track if key in ("e-", "e+", "gamma") else det.r_cal * 0.93)
         pts, t, hit = helix(q4, P[key].charge, start, det, r)
-        lines.append({"pts": pts, "t": t + t0, "pid": code, "main": main, "e": float(q4[0]), "hit": hit})
+        lines.append({"pts": pts, "t": t + t0, "pid": code, "main": main, "e": float(q4[0]), "hit": hit, "p4": np.asarray(q4, float)})
     parent = p4.sum(0)
     fly = float(np.linalg.norm(vert))
     t0 = fly / (float(np.linalg.norm(parent[1:])) / float(parent[0]) * 0.299792458) if fly > 0 else 0.0
     if fly > 0:
-        lines.append({"pts": np.array([[0, 0, 0], vert]), "t": np.array([0, t0]), "pid": ID["n"], "main": True, "e": float(parent[0]), "hit": False})
+        lines.append({"pts": np.array([[0, 0, 0], vert]), "t": np.array([0, t0]), "pid": ID["n"], "main": True, "e": float(parent[0]), "hit": False,
+                      "flight": True})
     for i, d in enumerate(proc.daughters):
-        add(p4[i], ID[d], vert, True, t0)
+        if d != "nu":                                                   # nothing in the detector shows a neutrino
+            add(p4[i], ID[d], vert, True, t0)
     q4, code = soft_tracks(n_soft, rng)
     for a, c in zip(q4, code):
         add(a, int(c), np.zeros(3), False)
