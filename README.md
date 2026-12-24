@@ -52,9 +52,6 @@ FLUKA kullanın), lazer güvenlik sınıfı, izin verilen maruziyet ya da güven
 açın. Python gerekmez, yönetici hakkı istemez. Kristal sayfası (ase) kurulumda bir onay kutusudur. Bu sürümde sesli
 komut yoktur; sesli komut için aşağıdaki kaynak kurulumunu kullanın.
 
-İlk sürüm (v1.0.0) yayımlanana kadar Releases sayfası boştur; kurulum dosyası o zamana kadar yalnız GitHub'daki
-**Actions → release** çalıştırmasının sonunda (Artifacts) indirilebilir.
-
 **Kaynaktan** (repo klasöründen, örneğin `C:\Users\<ad>\physics-campus`):
 
 1. Python 3.10 ya da yenisi kurulu olmalı (python.org, "tcl/tk" seçili).
@@ -116,9 +113,6 @@ class, permissible exposure or safe distance; do not choose goggles with it.
 **With the installer (recommended):** download `Physics_Campus_Setup_<version>.exe` from the Releases page on GitHub and
 run it. No Python and no administrator rights are needed. The crystal page (ase) is a box in the installer. This build has
 no voice commands; for those use the installation from the source below.
-
-Until the first release (v1.0.0) the Releases page is empty; until then the installer can only be downloaded at the end
-of the **Actions → release** run on GitHub (Artifacts).
 
 **From the source** (in the folder of the repository, for example `C:\Users\<name>\physics-campus`):
 

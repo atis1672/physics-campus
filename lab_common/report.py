@@ -56,7 +56,7 @@ def citation_meta(root: Path = ROOT) -> dict:
         text = ""
     authors = re.findall(r'family-names:\s*"([^"]+)"\s*\n\s*given-names:\s*"([^"]+)"', text)
     one = lambda k: (re.search(rf'^{k}:\s*"?([^"\n]+)"?\s*$', text, re.M) or [None, None])[1]  # noqa: E731
-    return {"authors": authors or [("Önen", "Serdar"), ("Genc", "Emre")], "title": one("title") or "Physics Campus", "version": one("version"),
+    return {"authors": authors or [("Onen", "Serdar"), ("Genc", "Emre")], "title": one("title") or "Physics Campus", "version": one("version"),
             "date": one("date-released"), "doi": one("doi"), "url": one("repository-code") or REPO}
 
 

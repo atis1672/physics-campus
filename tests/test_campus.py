@@ -117,7 +117,7 @@ check("experiment files name the laboratories as the start screen does", LAB_NAM
 check("launch_campus.py --version", subprocess.run([sys.executable, str(ROOT / "launch_campus.py"), "--version"], capture_output=True, text=True, encoding="utf-8",
                                                      timeout=120).stdout.strip() == __version__)
 check("LICENSE: MIT, Copyright (c) 2026 Serdar Önen and no one else", lic.startswith("MIT License") and "Copyright (c) 2026 Serdar Önen\n" in lic and lic.count("Copyright") == 1)
-check("CITATION.cff: Physics Campus by Serdar Önen and Emre Genc", "title: \"Physics Campus\"" in cff and "Önen" in cff and "Genc" in cff and "license: MIT" in cff)
+check("CITATION.cff: Physics Campus by Serdar Önen and Emre Genc", "title: \"Physics Campus\"" in cff and "Onen" in cff and "Genc" in cff and "license: MIT" in cff)
 check("no .zenodo.json (Zenodo would ignore CITATION.cff)", not (ROOT / ".zenodo.json").exists())
 need = ["NUBASE2020", "CC BY 3.0", "NIST", "Particle Data Group", "ASE", "LGPL", "Schott", "Malitson", "Kato", "Zelmon", "Kirby", "Corning SMF-28", "MPB", "Outfit"]
 check("THIRD_PARTY_LICENSES: data sources of both laboratories and the libraries", all(n in third for n in need), [n for n in need if n not in third])

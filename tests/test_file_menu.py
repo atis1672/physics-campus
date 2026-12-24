@@ -82,10 +82,11 @@ def wait(app, root, seconds=60):
 
 cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
 meta = RP.citation_meta()
-check("report: the citation names the authors of CITATION.cff", [f for f, _ in meta["authors"]] == ["Önen", "Genc"] and all(f'"{f}"' in cff for f, _ in meta["authors"]))
+check("report: the citation names the authors of CITATION.cff", [f for f, _ in meta["authors"]] == ["Onen", "Genc"] and all(f'"{f}"' in cff for f, _ in meta["authors"]))
 cite = RP.citation(__version__)
-check("report: the citation line has the version and the repository", f"(version {__version__})" in cite and "Önen, S. & Genc, E." in cite and "github.com/atis1672/physics-campus" in cite, cite)
-released = cff.replace("# version and date-released", 'version: "1.0.0"\ndate-released: "2027-01-05"\ndoi: "10.5281/zenodo.1"\n# x')
+check("report: the citation line has the version and the repository", f"(version {__version__})" in cite and "Onen, S. & Genc, E." in cite and "github.com/atis1672/physics-campus" in cite, cite)
+unreleased = "\n".join(ln for ln in cff.splitlines() if not ln.startswith(("version:", "date-released:", "doi:")))      # also after the release
+released = unreleased + '\nversion: "1.0.0"\ndate-released: "2027-01-05"\ndoi: "10.5281/zenodo.1"\n'
 (tmp / "cff").mkdir()
 (tmp / "cff" / "CITATION.cff").write_text(released, encoding="utf-8")
 c2 = RP.citation("1.0.0", tmp / "cff")

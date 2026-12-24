@@ -113,11 +113,19 @@ check("check_bundle: finds a missing program, a package that should not be there
 sys.path.insert(0, str(ROOT / "tools"))
 import release as R  # noqa: E402
 
-check("release: the repository is not marked as released yet", R.ready(__version__) != [] and "date-released:" not in read("CITATION.cff"))
+# Before the release both files say "in preparation", after it both carry the date; a repository between the two is wrong.
+before = (read("CHANGELOG.md"), read("CITATION.cff"))
+released = R.PREPARING not in before[0]
+check("release: CHANGELOG.md and CITATION.cff agree on whether this version is released",
+      (R.ready(__version__) == []) == released and ("\ndate-released:" in before[1]) == released, R.ready(__version__))
 copy = Path(tempfile.mkdtemp())
 for rel in ("CHANGELOG.md", "CITATION.cff", "lab_common/version.py"):
     (copy / rel).parent.mkdir(parents=True, exist_ok=True)
     shutil.copy(ROOT / rel, copy / rel)
+if released:                                   # the steps below start from the state before the release
+    (copy / "CHANGELOG.md").write_text(re.sub(rf"^## {re.escape(__version__)} \(.*\)$", f"## {__version__} {R.PREPARING}", before[0], count=1, flags=re.M), encoding="utf-8")
+    (copy / "CITATION.cff").write_text(re.sub(r'^version: .*\ndate-released: .*\n', R.PLACE, before[1], count=1, flags=re.M), encoding="utf-8")
+check("release: --check refuses files that are still in preparation", R.ready(__version__, copy) != [])
 try:
     R.prepare("9.9.9", "2027-01-05", copy)
     check("release: refuses a version that lab_common/version.py does not have", False)
@@ -133,10 +141,10 @@ try:
     check("release: cannot be written twice", False)
 except SystemExit:
     check("release: cannot be written twice", True)
-check("release: the repository itself was not changed", "date-released:" not in read("CITATION.cff") and "(hazırlanıyor / in preparation)" in read("CHANGELOG.md"))
+check("release: the repository itself was not changed", before == (read("CHANGELOG.md"), read("CITATION.cff")))
 out = subprocess.run([sys.executable, str(ROOT / "tools" / "release.py"), "--check", __version__], cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8",
                      errors="replace")
-check("release: --check refuses the repository as it is now", out.returncode == 1 and "not ready" in out.stdout, out.stdout)
+check("release: --check on the command line says the same about the repository", out.returncode == (0 if released else 1) and ("not ready" in out.stdout) != released, out.stdout)
 
 # ------------------------------------------------------------------------------------------------------------ frozen
 try:

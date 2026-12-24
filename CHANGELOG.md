@@ -2,6 +2,15 @@
 
 ## 1.0.0 (hazırlanıyor / in preparation)
 
+İlk sürüm. Parçacık ve hızlandırıcı laboratuvarı ile optik ve lazer laboratuvarı: canlı 3B deneyler, rehberli deneyler,
+çarpışma olayı okuma, kaynaklı veri kataloğu, deney dosyaları ve raporlar; Türkçe ve İngilizce. Aşağıda yapım adımları var. /
+*First release. A particle and accelerator laboratory and an optics and laser laboratory: live 3D experiments, guided
+experiments, reading of collision events, a data catalogue with sources, experiment files and reports; Turkish and English.
+The steps of the work are listed below.*
+
+- **Yayın hazırlığı (pls-8):** Yayın testleri sürüm yayımlandıktan sonra da geçer. Atıf bilgisinde soyadı "Onen" yazılır. /
+  *Release preparation (pls-8): the release tests also pass once the version is out. The citation spells the surname "Onen".*
+
 - **Olay okuma düzeltmesi (pls-7b):** İzleyicinin ucundan, uçuş süresi katmanına ulaşmadan çıkan izler "kabul dışı"
   görünüyor, yük boş ama pT dolu yazılıyordu. Artık "uçtan çıktı" yazıyor; yükü ve pT'si var, β'sı yok. Yük, listede ve
   CSV'de yalnız pT ile birlikte yazılır. Ayrıntı kutusu satırları sığacak kadar uzar; cevap satırı kesilmez. /
