@@ -55,6 +55,7 @@ COMMON = {
     "f_new_done": ("Yeni deney: {p} sekmesi varsayılan ayarlarında.", "New experiment: the {p} tab is at its default settings."),
     "f_worksheet": ("Föyleri aç (öğrenci ve eğitmen)", "Open the worksheets (student and instructor)"),
     "f_opened": ("Açıldı: {f}", "Opened: {f}"),
+    "catalog": ("Katalog", "Catalogue"),
     "h_commands": ("Komutlar ve kullanım", "Commands and use"),
     "h_cite": ("Atıf metnini kopyala", "Copy the citation"),
     "h_cited": ("Atıf metni panoya kopyalandı.", "The citation was copied to the clipboard."),

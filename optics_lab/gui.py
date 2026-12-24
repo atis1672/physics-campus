@@ -1,6 +1,8 @@
 """Optics & Laser Lab window: seven tabs on the window that the laboratories share (lab_common.shell)."""
 from __future__ import annotations
 
+from pathlib import Path
+
 from lab_common import shell
 from optics_lab import commands
 from optics_lab.materials import OutOfRange
@@ -19,6 +21,69 @@ class App(shell.LabApp):
     NAME, FILES, HELP, commands = "Optics & Laser Lab", "optics_lab_", HELP, commands
     KEY = "optics"
     from optics_lab.guided import GUIDED
+    from optics_lab import catalog as CATALOG
+    OWN_MATERIALS = True                      # n, k files, kept in the settings folder and usable by name on the Thin film tab
+
+    @staticmethod
+    def own_folder():
+        from lab_common.settings import settings_path
+        return settings_path().parent / "materials"
+
+    def load_own_materials(self):
+        from optics_lab import materials as M
+        self.own = {}
+        folder = self.own_folder()
+        for f in sorted(folder.glob("*")) if folder.is_dir() else []:
+            try:
+                t = M.load_table(f, f.stem)
+                self.own[t.name] = (t, f)
+            except (ValueError, OSError):
+                pass
+
+    def own_entries(self):
+        return [self.CATALOG.own_entry(n, t, f) for n, (t, f) in self.own.items()]
+
+    def add_own_material(self, path=None):
+        """Catalogue → Add your own material: read an n, k file (as the Thin film tab does), keep a copy, list it."""
+        import shutil
+        from tkinter import filedialog
+        from lab_common.catalog import tr as ctr
+        from optics_lab import materials as M
+        path = path or filedialog.askopenfilename(parent=self.root, filetypes=[("n, k", "*.csv *.txt *.dat *.nk"), ("*", "*.*")])
+        if not path:
+            return None
+        src = Path(path)
+        name = "".join(c if c.isalnum() or c in "-_" else "_" for c in src.stem)[:40] or "material"
+        try:
+            table = M.load_table(src, name)                  # refuses a bad file before anything is copied
+            name = table.name                                 # a name that a built-in material has gets "_file"
+            folder = self.own_folder()
+            folder.mkdir(parents=True, exist_ok=True)
+            dest = folder / (name + (src.suffix or ".txt"))
+            shutil.copyfile(src, dest)
+            self.own[name] = (table, dest)
+        except (ValueError, OSError) as exc:
+            msg = self.t("error", e=exc)
+            self.say(msg, error=True)
+            return msg
+        msg = ctr("c_added", self.lang, n=name)
+        self.say(msg)
+        return msg
+
+    def remove_own_material(self, entry):
+        from lab_common.catalog import tr as ctr
+        from optics_lab import materials as M
+        name = entry.key.split(":", 1)[1]
+        table, f = self.own.pop(name, (None, None))
+        M.TABLES.pop(name, None)
+        try:
+            if f is not None and Path(f).parent == self.own_folder():
+                Path(f).unlink()
+        except OSError:
+            pass
+        msg = ctr("c_removed", self.lang, n=name)
+        self.say(msg)
+        return msg
     PAGES = {"beam": BeamPage, "polar": PolarPage, "waves": WavesPage, "film": FilmPage, "laser": LaserPage, "shg": ShgPage, "photon": PhotonPage}
     # what each tab reads its numbers from (OPTICS_LAB.md, Data); shown in File → Export → Report. Beam and Diffraction use closed formulas only
     SOURCES = {

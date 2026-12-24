@@ -833,6 +833,7 @@ class App(shell.LabApp):
     ICON = "particle-lab"
     NAME, FILES, HELP, commands = "Particle Lab", "particle_lab_", HELP, commands
     from particle_lab.guided import GUIDED
+    from particle_lab import catalog as CATALOG
     KEY, USES_SEED = "particle", True
     PAGES = {"nuclear": NuclearPage, "matter": MatterPage, "events": EventsPage, "ring": RingPage, "light": LightPage, "crystal": CrystalPage}
     # what each tab reads its numbers from (PARTICLE_LAB.md, Data and methods); shown in File → Export → Report

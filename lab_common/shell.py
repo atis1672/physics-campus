@@ -33,6 +33,8 @@ class LabApp:
     GUIDED: tuple = ()                        # lab_common.guided.Guided, one per tab
     PAGES: dict = {}                          # key -> class of the page, in the order of the tabs
     SOURCES: dict = {}                        # key of a page -> data and method sources it uses (for the report)
+    CATALOG = None                            # module with entries(text, lang) -> [lab_common.catalog.Entry] (Catalogue window)
+    OWN_MATERIALS = False                     # the catalogue can take the user's own materials
     RECENT = 8                                # files in File → Recent files
     CLOSE_WAIT = 10.0                         # seconds the window waits, saying so, for a calculation to stop when it is closed
     HELP = ("", "")                           # Turkish, English
@@ -64,6 +66,8 @@ class LabApp:
         self.last_seed = None                              # the seed of the last run, for the data file
         self.guide = None                                  # the open GuidedWindow
         self.current_file = None                           # the experiment file last opened or saved (File → Save writes it again)
+        self.catalog = None                                # the open CatalogWindow
+        self.load_own_materials()
         try:
             from lab_common.icon import apply_app_icon
             apply_app_icon(root, self.ICON)
@@ -75,6 +79,8 @@ class LabApp:
         root.protocol("WM_DELETE_WINDOW", self.close)
         root.bind("<Control-space>", lambda _e: (self.listen(), "break")[1])
         root.bind("<F1>", lambda _e: (self.help(), "break")[1])
+        for k in ("k", "K"):
+            root.bind(f"<Control-{k}>", lambda _e: (self.open_catalog(), "break")[1])
         root.bind("<Control-s>", lambda _e: (self.save(), "break")[1])
         root.bind("<Control-Shift-S>", lambda _e: (self.save_experiment(), "break")[1])
         root.bind("<Control-o>", lambda _e: (self.open_experiment(), "break")[1])
@@ -127,6 +133,10 @@ class LabApp:
             menu.add_command(label=self.t("guided"), command=self.open_guided)
             menu.add_command(label=self.t("f_worksheet"), command=self.open_worksheet)
         self.exp_button["menu"] = menu
+        if self.CATALOG is not None:
+            self.catalog_button = tk.Button(bar, text=self.t("catalog"), relief="flat", bd=0, padx=10, pady=3, cursor="hand2", bg=p["bg"], fg=p["ink"],
+                                            activebackground=p["surface"], activeforeground=p["ink"], highlightthickness=0, font=(theme.FONT, 9), command=self.open_catalog)
+            self.catalog_button.pack(side="left")
         self.help_button = self._menubutton(bar, "help")
         hm = self._menu(self.help_button)
         hm.add_command(label=self.t("h_commands"), accelerator="F1", command=self.help)
@@ -284,6 +294,52 @@ class LabApp:
                           activebackground=p["surface"], activeforeground=p["ink"], highlightthickness=0, font=(theme.FONT, 9), takefocus=True)
         b.pack(side="left")
         return b
+
+    # ------------------------------------------------------------- catalogue
+    def catalog_entries(self) -> list:
+        return (self.CATALOG.entries(self.t, self.lang) if self.CATALOG is not None else []) + self.own_entries()
+
+    def own_entries(self) -> list:                  # a laboratory that takes own materials lists them here
+        return []
+
+    def load_own_materials(self) -> None: ...
+
+    def add_own_material(self, path=None): ...
+
+    def remove_own_material(self, entry): ...
+
+    def open_catalog(self):
+        """The Catalogue window (Ctrl+K): not modal, one at a time."""
+        if self.CATALOG is None:
+            return None
+        from lab_common.catalog import CatalogWindow
+        if self.catalog is not None and self.catalog.alive():
+            self.catalog.win.lift()
+            return self.catalog
+        self.catalog = CatalogWindow(self)
+        return self.catalog
+
+    def use_entry(self, e) -> str:
+        """Set the tab that the catalogue entry belongs to up with it, without starting."""
+        from lab_common.catalog import tr as ctr
+        page, kind, fields = e.use
+        self.stop(quiet=True)
+        if page != self.page.key:
+            self.show_page(page)
+        pg = self.page
+        form = pg.form_choice()
+        if kind is not None and form is not None and form[1] != kind and pg.can_choose(kind):
+            pg.choose(kind)
+        for k, v in fields.items():
+            if k in pg.vars and (k not in pg.maps or v in pg.maps[k]):
+                pg.put(k, v)
+        pg.reset()
+        pg.restored()
+        self.seed_shown()
+        self.view.draw()
+        msg = ctr("c_used", self.lang, n=e.name, p=self.t(page))
+        self.say(msg)
+        return msg
 
     def copy_citation(self) -> str:
         """Help → Copy the citation: the line of the report's How to cite, on the clipboard."""

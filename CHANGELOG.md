@@ -2,6 +2,17 @@
 
 ## 1.0.0 (hazırlanıyor / in preparation)
 
+- **Katalog (pls-6):** Menü satırında **Katalog** (Ctrl+K): programın içindeki veriler aranabilir bir pencerede.
+  Parçacık Lab: 7 madde, 14 parçacık, NUBASE2020'nin 4428 çekirdeği, 7 metal; Optik Lab: 10 optik malzeme ve kristal, Ag,
+  Au, 4 lazer ortamı, SMF-28, TGG. Her kayıtta değerler (hesaplananlar "hesap" diye işaretli), kaynak ve geçerli aralık;
+  programda ya da kaynağında olmayanlar "belirtilmemiş". "Deneyde kullan" sekmeyi kurar. Optik Lab'de kendi n, k
+  dosyan eklenir, ayar klasöründe saklanır, İnce film sekmesinde adıyla kullanılır. Dışarıdan yeni veri eklenmedi. /
+  *Catalogue (pls-6): Catalogue in the menu row (Ctrl+K), the data inside the program in a searchable window: 7 materials,
+  14 particles, the 4428 nuclides of NUBASE2020 and 7 metals in the Particle Lab; 10 optical materials and crystals, Ag, Au,
+  4 laser media, SMF-28 and TGG in the Optics Lab. Each entry has its values (calculated ones marked), its source and valid
+  range, "not given" where neither the program nor its reference has one; "Use in experiment" sets the tab up. Your own
+  n, k files in the Optics Lab are kept in the settings folder and used by name on the Thin film tab. No outside data added.*
+
 - **Kapanışta takılma (pls-5b):** Pencere bir hesap sürerken kapatılınca hesaba durması söylenir; pencere bunu yazar ve en
   çok 10 saniye bekler. Program biterken süren hesaplar beklenir. Önceden süreç OpenBLAS kapanırken kilitlenebiliyordu
   (testlerde görüldü). / *Hang at exit (pls-5b): closing a window during a calculation tells it to stop; the window says

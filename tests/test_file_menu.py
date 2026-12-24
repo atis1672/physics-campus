@@ -106,10 +106,10 @@ for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"))
     want = [COMMON[k][i] for k in ("f_new", "f_open", "f_recent", "f_save", "f_save_as", "f_export", "f_close")]
     row = app.menu_bar
     check(f"{lab}: File, Experiment and Help in the menu row at the top left, above the tabs",
-          [w.cget("text") for w in row.pack_slaves()] == [COMMON[k][i] for k in ("file", "exp", "help")] and all(w.winfo_ismapped() for w in row.pack_slaves())
+          [w.cget("text") for w in row.pack_slaves()] == [COMMON[k][i] for k in ("file", "exp", "catalog", "help")] and all(w.winfo_ismapped() for w in row.pack_slaves())
           and row.winfo_y() < app.tab_bar.winfo_y() and app.file_button.winfo_x() < app.exp_button.winfo_x() < app.help_button.winfo_x())
     check(f"{lab}: the menu buttons are flat, without an arrow, in the colours of the theme", all(
-        w.cget("indicatoron") in (0, "0", False) and w.cget("relief") == "flat" and same(root, w.cget("bg"), app.pal["bg"]) and same(root, w.cget("fg"), app.pal["ink"])
+        (w.winfo_class() == "Button" or w.cget("indicatoron") in (0, "0", False)) and w.cget("relief") == "flat" and same(root, w.cget("bg"), app.pal["bg"]) and same(root, w.cget("fg"), app.pal["ink"])
         for w in row.pack_slaves()))
     check(f"{lab}: Help menu: commands (F1), worksheets, citation", labels(app.help_menu) == [COMMON[k][i] for k in ("h_commands", "f_worksheet", "h_cite")]
           and bool(root.bind("<F1>")))

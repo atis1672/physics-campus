@@ -30,6 +30,12 @@ yeniden üretmek için. **Dosya → Dışa aktar**: resim (PNG), animasyon (GIF)
 sürümü, bütün ayarlar, tohum, sonuçlar, o sekmenin veri kaynakları, sınırı ve atıf metni; makaleye, teze ya da ödeve eklenir.
 **Yardım** menüsünde komutlar (F1), föyler ve atıf metnini panoya kopyalama var.
 
+**Katalog** (menü satırında, Ctrl+K): programın kullandığı veriler tek pencerede aranır: Parçacık Lab'de maddeler,
+parçacıklar, NUBASE2020'nin bütün çekirdekleri ve metaller; Optik Lab'de optik malzemeler, kristaller, metaller, lazer
+ortamları, SMF-28 fiber ve TGG. Her kaydın değeri, kaynağı ve geçerli aralığı gösterilir; programda ya da kaynağında
+olmayan bir kaynak ya da aralık "belirtilmemiş" diye yazılır. **Deneyde kullan** ilgili sekmeyi o kayıtla kurar. Optik
+Lab'de kendi n, k dosyanı ekleyebilirsin; kopyası ayar klasöründe tutulur ve İnce film sekmesinde adıyla kullanılır.
+
 Yöntemler, sınamalar ve sınırlar: [`PARTICLE_LAB.md`](PARTICLE_LAB.md), [`OPTICS_LAB.md`](OPTICS_LAB.md).
 
 **Kullanım sınırı:** Program öğretim ve gösterim içindir. Işınlama dozu ya da zırh hesabı yapmaz (bunun için Geant4 ya da
@@ -82,6 +88,12 @@ Save as (Ctrl+Shift+S). An experiment file holds every setting and the seed, to 
 reproduce a result. **File → Export**: picture (PNG), animation (GIF), data (CSV) and a **report** (Markdown) with the
 program version, every setting, the seed, the results, the data sources and the limit of the tab, and the text to cite;
 for a paper, a thesis or homework. The **Help** menu has the commands (F1), the worksheets and a copy of the citation.
+
+**Catalogue** (in the menu row, Ctrl+K): the data the program uses, searchable in one window: materials, particles, every
+nuclide of NUBASE2020 and the metals in the Particle Lab; optical materials, crystals, metals, laser media, the SMF-28
+fibre and TGG in the Optics Lab. Each entry shows its value, its source and its valid range; a source or range that neither
+the program nor its reference gives is written as "not given". **Use in experiment** sets the tab up with the entry. In
+the Optics Lab you can add your own n, k file; a copy is kept in the settings folder and used by name on the Thin film tab.
 
 Methods, checks and limits: [`PARTICLE_LAB.md`](PARTICLE_LAB.md), [`OPTICS_LAB.md`](OPTICS_LAB.md).
 
