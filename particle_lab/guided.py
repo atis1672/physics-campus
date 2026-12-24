@@ -115,6 +115,19 @@ def _weisskopf():
             ("Weisskopf E2 rate at A = 152, 121.78 keV against Krane's formula", D.weisskopf("E", 2, 152, 0.12178), D.weisskopf_krane("E", 2, 152, 0.12178), 0.01)]
 
 
+def _gspec():
+    from particle_lab import gammaspec as G
+    rng = np.random.default_rng(2026)
+    n = 100000
+    dep = np.zeros(n)
+    G._transport(G.HPGE, np.zeros((n, 3)), np.tile([0.0, 0.0, 1.0], (n, 1)), np.full(n, 661.657), np.arange(n), dep, rng)
+    return [("Compton edge of 661.657 keV (keV); E 2E/mc2 / (1 + 2E/mc2) = 477.33", float(G.compton_edge(661.657)), 477.33, 1e-4),
+            ("backscatter energy of 661.657 keV (keV); 184.32", float(G.backscatter(661.657)), 184.32, 1e-4),
+            ("Monte Carlo: share of a narrow 662 keV beam that interacts in 6 cm of Ge; 1 - exp(-mu rho h) from the partial tables (coherent scattering not counted)", float((dep > 0).mean()),
+             float(G.narrow_beam_fraction(G.HPGE, 661.657)[0]), 0.005),
+            ("HPGe resolution at 1332 keV with the chosen typical values (keV); data sheets about 1.8-2.0", float(G.fwhm(G.HPGE, 1332.492)), 1.85, 0.03)]
+
+
 _GUIDED = (
     Guided("rutherford", "nuclear", "rutherford", {"proj": "He-4", "target": "Au-197", "e_lab": "5", "count": "60"},
            ("Rutherford saçılması: alfa ne kadar yaklaşır?", "Rutherford scattering: how close does the alpha come?"),
@@ -308,6 +321,32 @@ _GUIDED = (
             "The Weisskopf estimate is for one nucleon (R = 1.2 A^(1/3) fm, constant radial integral) and gives only an order of magnitude. Mixed "
             "multipolarity (M1 + E2) is left out; the internal conversion coefficient is not calculated but taken from ENSDF."),
            check=_weisskopf),
+    Guided("gspec", "decay", "gspec", {"gsource": "Cs-137", "detector": "nai", "distance": "10", "activity": "37", "live": "600", "yscale": "log"},
+           ("Gama spektrumu: NaI mı, HPGe mi?", "Gamma spectrum: NaI or HPGe?"),
+           ("Cs-137'nin 662 keV çizgisini bir NaI(Tl) ve bir HPGe dedektörle ölçmek; tepe, Compton kenarı, çözünürlük ve tam enerji verimini karşılaştırmak.",
+            "Measure the 662 keV line of Cs-137 with a NaI(Tl) and an HPGe detector; compare the peak, the Compton edge, the resolution and the full-energy "
+            "efficiency."),
+           ("Tür: gama spektrumu; kaynak Cs-137, dedektör NaI(Tl) 3″×3″, uzaklık 10 cm, etkinlik 37 kBq, süre 600 s, logaritmik eksen; tohum 2026.",
+            "Kind: gamma spectrum; source Cs-137, detector NaI(Tl) 3″×3″, distance 10 cm, activity 37 kBq, live time 600 s, logarithmic axis; seed 2026."),
+           ("662 keV'te bir tepe (FWHM yaklaşık 46 keV, %7), altında düz bir Compton sürekliliği ve 477 keV'te Compton kenarı; 32 keV'te baryum X-ışınları. "
+            "Tam enerji verimi yaklaşık 1,1·10⁻²: kristale giren 662 keV fotonlarının üçte birinden fazlası bütün enerjisini bırakır.",
+            "A peak at 662 keV (FWHM about 46 keV, 7 %), a flat Compton continuum below it and the Compton edge at 477 keV; barium X-rays at 32 keV. The "
+            "full-energy efficiency is about 1.1·10⁻²: more than a third of the 662 keV photons that enter the crystal leave all their energy."),
+           ("Dedektörü HPGe yapıp yeniden başlatın. Tepenin genişliği ve tam enerji verimi nasıl değişir? Hangi işte hangisini seçersiniz?",
+            "Switch the detector to HPGe and start again. How do the width of the peak and the full-energy efficiency change? Which one would you choose "
+            "for which job?"),
+           ("Tepe yaklaşık 33 kat daralır (FWHM 46 keV'ten 1,4 keV'e), verim yarıya iner (yaklaşık 5·10⁻³): germanyum kristali daha küçük ve atom numarası "
+            "daha düşük. Birbirine yakın çizgileri ayırmak, bilinmeyen bir kaynağı tanımak için HPGe; yüksek verim, oda sıcaklığı ve düşük fiyat için NaI.",
+            "The peak gets about 33 times narrower (FWHM from 46 keV to 1.4 keV), the efficiency halves (about 5·10⁻³): the germanium crystal is smaller "
+            "and of lower atomic number. HPGe to separate close lines and to identify an unknown source; NaI for high efficiency, room temperature and a "
+            "low price."),
+           ("Kristal çıplaktır: kutu, yansıtıcı, ölü katman ve koaksiyel HPGe'nin iç boşluğu yoktur; zırh ve geri saçılma tepesi yoktur. Elektronlar enerjisini "
+            "doğduğu yerde bırakır (kaçış ve frenleme ışıması yok). Çözünürlük için tipik veri sayfası değerleri seçilmiştir. Bu yüzden verimler gerçek "
+            "dedektörden yüksek çıkar (3″×3″ NaI, 25 cm, 1332 keV: model 1,38·10⁻³, IEEE 325 değeri 1,2·10⁻³, oran 1,15).",
+            "The crystal is bare: no can, reflector, dead layer or core hole of a coaxial HPGe; no shield and no backscatter peak. Electrons leave their "
+            "energy where they are made (no escape, no bremsstrahlung). Typical data-sheet values are chosen for the resolution. The efficiencies are "
+            "therefore higher than those of a real detector (3″×3″ NaI, 25 cm, 1332 keV: model 1.38·10⁻³, IEEE 325 value 1.2·10⁻³, ratio 1.15)."),
+           seed=2026, check=_gspec),
 )
 
 
@@ -329,6 +368,8 @@ PREDICT = {
               "How many eV at most can an electron give a copper atom tens of thousands of times heavier: 1 eV, 10 eV or 100 eV?"),
     "kurie": ("Beta elektronlarının hepsi aynı enerjiyle mi çıkar, yoksa enerjileri yayılır mı? Ortalama enerji uç nokta enerjisinin yarısından büyük mü, küçük mü?",
               "Do all beta electrons leave with the same energy, or is their energy spread? Is the mean energy above or below half the end-point energy?"),
+    "gspec": ("662 keV'lik tepe NaI'de mi HPGe'de mi daha dar olur, kaç kat? Hangisi fotonların daha çoğunu tam enerjiyle sayar?",
+              "Is the 662 keV peak narrower in NaI or in HPGe, and by how many times? Which one counts more of the photons at their full energy?"),
     "weisskopf": ("Deforme bir çekirdeğin 2⁺ düzeyinden gelen E2 geçişi, tek bir nükleonun geçişi için hesaplanan süreden daha mı hızlı, daha mı yavaş olur?",
                   "Is the E2 transition from the 2⁺ level of a deformed nucleus faster or slower than the time worked out for the transition of one nucleon?"),
 }
@@ -427,6 +468,20 @@ def _a_knock(f):
             (("19 eV için en düşük elektron enerjisi", "least electron energy for 19 eV"), brentq(lambda x: X.knock_on("e-", x, "Cu") - 19.0, 0.05, 5.0), "MeV")]
 
 
+def _v_gspec(rng):
+    return {"gsource": _pick(rng, ("Cs-137", "Co-60", "Na-22", "K-40")), "distance": _pick(rng, ("5", "10", "15", "20", "25"))}
+
+
+def _a_gspec(f):
+    from particle_lab import gammaspec as G
+    lines = G.LINES[f["gsource"]]
+    main = max(lines, key=lambda e: lines[e] if e != 511.0 else 0)
+    return [(("ana çizginin Compton kenarı", "Compton edge of the main line"), float(G.compton_edge(main)), "keV"),
+            (("ön yüzün katı açısı Ω/4π, NaI", "solid angle Ω/4π of the front face, NaI"), float(G.solid_angle_fraction(G.NAI, float(f["distance"]))), ""),
+            (("ana çizgide FWHM, NaI (model)", "FWHM at the main line, NaI (model)"), float(G.fwhm(G.NAI, main)), "keV"),
+            (("ana çizgide FWHM, HPGe (model)", "FWHM at the main line, HPGe (model)"), float(G.fwhm(G.HPGE, main)), "keV")]
+
+
 def _v_kurie(rng):
     return {"parent": _pick(rng, ("P-32", "S-35", "Ca-45", "C-14")), "events": _pick(rng, ("100000", "200000", "400000"))}
 
@@ -458,9 +513,9 @@ def _a_weisskopf(f):
             (("B = T½(W) / T½(ölçülen)", "B = T½(W) / T½(measured)"), tw / part, "W.u.")]
 
 
-VARIANT = {"rutherford": _v_rutherford, "bragg": _v_bragg, "zpeak": _v_zpeak, "fodo": _v_fodo, "undulator": _v_undulator, "knock": _v_knock, "kurie": _v_kurie,
+VARIANT = {"rutherford": _v_rutherford, "bragg": _v_bragg, "zpeak": _v_zpeak, "fodo": _v_fodo, "undulator": _v_undulator, "knock": _v_knock, "kurie": _v_kurie, "gspec": _v_gspec,
            "weisskopf": _v_weisskopf}
-ANSWERS = {"rutherford": _a_rutherford, "bragg": _a_bragg, "zpeak": _a_zpeak, "tof": _a_tof, "fodo": _a_fodo, "undulator": _a_undulator, "knock": _a_knock, "kurie": _a_kurie,
+ANSWERS = {"rutherford": _a_rutherford, "bragg": _a_bragg, "zpeak": _a_zpeak, "tof": _a_tof, "fodo": _a_fodo, "undulator": _a_undulator, "knock": _a_knock, "kurie": _a_kurie, "gspec": _a_gspec,
            "weisskopf": _a_weisskopf}
 
 GUIDED = tuple(replace(g, predict=PREDICT[g.key], variant=VARIANT.get(g.key), answers=ANSWERS.get(g.key), deeper=DEEPER[g.key], research=RESEARCH[g.key])

@@ -1,6 +1,7 @@
 """The laboratories of Physics Campus. A laboratory is a package of its own (particle_lab, optics_lab, ...) with a launcher
 script next to it; adding one means adding its folder, its launcher, its icons and one entry in LABS, nothing in the
-others. After v1.0.0 a statistical physics laboratory comes third and a radar laboratory fourth.
+others. After v1.1.0 the next laboratories come in this order: statistical physics and
+thermodynamics, quantum physics, solid state physics, plasma physics.
 
 Each laboratory starts as a separate program: from source as ``python launch_<key>_lab.py``, in the installed build as
 ``<exe>.exe`` next to the start screen's own program."""

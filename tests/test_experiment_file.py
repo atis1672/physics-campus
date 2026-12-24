@@ -77,7 +77,7 @@ CASES = [("empty.json", b"", "x_broken"), ("cut.json", f.read_bytes()[:60], "x_b
          ("list.json", "[1, 2]", "x_not_ours"), ("other_program.json", '{"name": "something else"}', "x_not_ours"),
          ("no_version.json", variant(format_version=None), "x_old"), ("version0.json", variant(format_version=0), "x_old"), ("version_text.json", variant(format_version="1"), "x_old"),
          ("newer.json", variant(format_version=99, program_version="3.0.0"), "x_newer"), ("optics.json", variant(lab="optics"), "x_other_lab"),
-         ("unknown_lab.json", variant(lab="radar2"), "x_broken"), ("no_page.json", variant(page=None), "x_broken"), ("fields_list.json", variant(fields=[1]), "x_broken"),
+         ("unknown_lab.json", variant(lab="plasma2"), "x_broken"), ("no_page.json", variant(page=None), "x_broken"), ("fields_list.json", variant(fields=[1]), "x_broken"),
          ("field_number.json", variant(fields={"energy": 5}), "x_broken"), ("seed_negative.json", variant(seed=-4), "x_broken"), ("seed_text.json", variant(seed="12"), "x_broken"),
          ("seed_huge.json", variant(seed=2 ** 40), "x_broken"), ("form_bad.json", variant(form={"name": "kind"}), "x_broken"), ("auto_text.json", variant(auto_seed="yes"), "x_broken"),
          ("huge.json", b" " * (EX.MAX_BYTES + 1), "x_not_ours")]

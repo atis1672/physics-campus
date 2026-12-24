@@ -74,6 +74,15 @@ DEEPER = {
         "function from relativistic to non-relativistic (Fermi 1934) and compare how much log ft changes for P-32 and for a heavy nucleus. "
         "Systematic error: set the Kurie range to 0–1800 keV, the resolution to 50 keV and the threshold to 100 keV; how do χ²/dof and Q change? How "
         "do you choose the range so that the end point is not biased?"),
+    "gspec": (
+        "Compton kenarını ve geri saçılma enerjisini Compton bağıntısından türetin; 1332 keV için tek ve çift kaçış tepelerinin yerini gösterin. HPGe "
+        "çözünürlüğünü FWHM² = W_e² + 2,355²·F·ε·E + (cE)² olarak yazın; F = 0,1 ve ε = 2,96 eV ile istatistik payının 122 ve 1332 keV'te ne kadar "
+        "olduğunu hesaplayın. Sistematik hata: Co-60'ı 1, 5 ve 25 cm'ye koyup 1332 keV verimini ve 2505 keV toplam tepesini karşılaştırın; toplam "
+        "tepesinin alanının yaklaşık A·t·ε₁·ε₂ olduğunu ve yakın ölçümde tepelerden sayım kaybettirdiğini (toplama düzeltmesi) gösterin.",
+        "Derive the Compton edge and the backscatter energy from the Compton formula; show where the single and double escape peaks of 1332 keV lie. "
+        "Write the HPGe resolution as FWHM² = W_e² + 2.355²·F·ε·E + (cE)²; with F = 0.1 and ε = 2.96 eV work out how large the statistical part is at "
+        "122 and 1332 keV. Systematic error: put Co-60 at 1, 5 and 25 cm and compare the 1332 keV efficiency and the 2505 keV sum peak; show that the "
+        "area of the sum peak is about A·t·ε₁·ε₂ and that at close distance it takes counts out of the peaks (summing correction)."),
     "weisskopf": (
         "Weisskopf tahmininin E2 ve M1 için A ve E'ye bağımlılığını yazın (λ(E2) ∝ A^(4/3)·E⁵, λ(M1) ∝ E³) ve Krane'in 10. bölümündeki formüllerle sınayın. "
         "Kısmi γ yarı ömrünün düzey yarı ömründen T½(γ) = T½·(1 + α)/dal ile neden geldiğini açıklayın. Sistematik hata: R = 1,2 A^(1/3) fm "
@@ -153,6 +162,17 @@ RESEARCH = {
         "with its error from the Kurie line and compare it with the value from the AME2020/NUBASE2020 masses. Discuss the effect of the detector "
         "response (resolution, backscattering, threshold). Compare the log ft values of a group of decays with ENSDF (nndc.bnl.gov) and estimate the "
         "size of the finite-size and screening corrections in heavy nuclei (Huber 2011; Hayen et al., Rev. Mod. Phys. 90, 015008, 2018)."),
+    "gspec": (
+        "Kendi ölçtüğünüz (ya da yayımlanmış) bir NaI veya HPGe spektrumunu Kendi gama spektrumun türüne yükleyin; Cs-137 ve Co-60 çizgileriyle enerji "
+        "kalibrasyonu yapın, tepeleri uydurup FWHM'yi enerjiye karşı çizin ve tam enerji verim eğrisini çıkarın. HPGe'nin bağıl verimini 25 cm'de 1332 keV "
+        "için IEEE Std 325-1996'nın tanımıyla hesaplayıp üreticinin değeriyle karşılaştırın; programın çıplak kristal modeliyle farkı (ölü katman, kutu, "
+        "iç boşluk) tartışın. Kaynaklar: G.F. Knoll, Radiation Detection and Measurement, 4. baskı (2010); G. Gilmore, Practical Gamma-ray Spectrometry, "
+        "2. baskı (2008).",
+        "Load a NaI or HPGe spectrum you measured (or a published one) into the Own gamma spectrum kind; calibrate the energy with the lines of Cs-137 "
+        "and Co-60, fit the peaks, plot FWHM against energy and work out the full-energy efficiency curve. Work out the relative efficiency of the HPGe "
+        "for 1332 keV at 25 cm with the definition of IEEE Std 325-1996 and compare it with the manufacturer's value; discuss the difference from the "
+        "program's bare-crystal model (dead layer, can, core hole). Sources: G.F. Knoll, Radiation Detection and Measurement, 4th edition (2010); "
+        "G. Gilmore, Practical Gamma-ray Spectrometry, 2nd edition (2008)."),
     "weisskopf": (
         "Bir bölgedeki çift-çift çekirdeklerin ilk 2⁺ düzeylerinin enerjisini, yarı ömrünü ve iç dönüşüm katsayısını ENSDF'den (nndc.bnl.gov) alın; "
         "programla B(E2)'yi Weisskopf biriminde hesaplayın ve Pritychenko ve ark.'nın derlemesiyle (At. Data Nucl. Data Tables 107, 1, 2016) "

@@ -2,6 +2,22 @@
 
 ## 1.1.0 (hazırlanıyor / in preparation)
 
+- **NaI ve HPGe gama spektrumları (pls-11):** Bozunma sekmesinde iki yeni tür. Gama spektrumu: Cs-137, Co-60, Na-22,
+  Am-241, K-40 ya da Ba-133 kaynağı, NaI(Tl) 3″×3″ ya da HPGe 60×60 mm kristali, uzaklık, etkinlik ve süre; kristalde foton
+  Monte Carlo (Kissel fotoelektrik, Hubbell koherent olmayan saçılma ve Maximon çift oluşumu tabloları; toplamları 1,25 MeV'e kadar NIST'le %0,3 içinde; fotoelektrik, Klein-Nishina, çift oluşumu, Ge ve I K X-ışınlarının kaçışı), aynı bozunmanın
+  fotonları birlikte (Co-60 2505 keV toplam tepesi), dedektör çözünürlüğü; her çizgide tepe, FWHM, net alan ve tam enerji
+  verimi ±; Compton kenarı, geri saçılma, kaçış tepeleri. 25 cm'de Co-60 için IEEE 325 değeriyle karşılaştırma (model çıplak
+  kristal: 1,38·10⁻³, IEEE 1,2·10⁻³). Kendi gama spektrumunuz: enerji ve sayım ya da yalnız sayım (E = a + b·kanal), tepe arama,
+  Gauss + düz taban uydurması, çizgi adı. Rehberli deney "NaI mı, HPGe mi?" üç düzeyiyle. Testler: `tests/test_gammaspec.py`. /
+  *NaI and HPGe gamma spectra (pls-11): two new kinds on the Decays tab. Gamma spectrum: a Cs-137, Co-60, Na-22, Am-241, K-40
+  or Ba-133 source, a NaI(Tl) 3″×3″ or HPGe 60×60 mm crystal, distance, activity and live time; photon Monte Carlo in the
+  crystal (Kissel photoelectric, Hubbell incoherent and Maximon pair tables, adding up to NIST within 0.3 % up to 1.25 MeV; photoelectric, Klein-Nishina, pair production, escape of Ge and I K X-rays), the photons of one
+  decay together (Co-60 sum peak at 2505 keV), detector resolution; for every line the peak, FWHM, net area and full-energy
+  efficiency with errors; Compton edge, backscatter, escape peaks. For Co-60 at 25 cm a comparison with the IEEE 325 value
+  (model, bare crystal: 1.38·10⁻³, IEEE 1.2·10⁻³). Own gamma spectrum: energy and counts or counts alone (E = a + b·channel),
+  peak search, Gaussian on a straight background, line names. Guided experiment "NaI or HPGe?" with its three levels. Tests:
+  `tests/test_gammaspec.py`.*
+
 - **Beta ve gama bozunması, üç düzey (pls-10):** Parçacık Lab'de yeni Bozunma sekmesi. Beta spektrumu: izinli ve 1. yasak
   tek şekil, göreli Fermi fonksiyonu (Huber 2011), çözünürlük ve eşikle ölçülmüş gibi spektrum, Kurie doğrusundan uç nokta ±
   hatası, f, log ft (³H 3,05, ¹⁴C 9,04, ³²P 7,90; ENSDF ile aynı) ve ortalama enerji. Kendi spektrumunuz: enerji ve sayım

@@ -273,6 +273,10 @@ class Plot(tk.Canvas):
         b, d = b if b > a else a + 1, d if d > c else c + 1
         if not s["ylim"]:
             d += 0.06 * (d - c)
+        yticks = list(self._ticks(c, d, s["logy"], max(2, (y1 - y0) // 32)))
+        if yticks:                                       # room for the widest label on the y axis (e.g. 100000)
+            from tkinter import font as tkfont
+            x0 = max(x0, 8 + max(tkfont.Font(root=self, font=small).measure(lab) for _v, lab in yticks))
         X = lambda v: x0 + (fx(v) - a) / (b - a) * (x1 - x0)  # noqa: E731
         Y = lambda v: y1 - np.clip((fy(v) - c) / (d - c), -0.02, 1.02) * (y1 - y0)  # noqa: E731
         for v, lab in s["xticks"] or self._ticks(a, b, s["logx"], max(3, (x1 - x0) // 70)):
@@ -280,7 +284,7 @@ class Plot(tk.Canvas):
             if not s["xticks"]:
                 self.create_line(x, y0, x, y1, fill=p["line"])
             self.create_text(x, y1 + 8, text=lab, fill=p["muted"], font=small)
-        for v, lab in self._ticks(c, d, s["logy"], max(2, (y1 - y0) // 32)):
+        for v, lab in yticks:
             y = y1 - (v - c) / (d - c) * (y1 - y0)
             self.create_line(x0, y, x1, y, fill=p["line"])
             self.create_text(x0 - 4, y, anchor="e", text=lab, fill=p["muted"], font=small)

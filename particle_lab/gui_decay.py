@@ -1,5 +1,6 @@
 """The decays page: a simulated beta spectrum with its Kurie plot, end point, f and log ft; your own measured spectrum from a
-file; gamma transitions against the Weisskopf estimate. Numbers come from particle_lab.decay; the 3D picture is an
+file; gamma transitions against the Weisskopf estimate; gamma spectra in NaI and HPGe and your own gamma spectrum
+(particle_lab.gui_gamma). Numbers come from particle_lab.decay; the 3D picture is an
 illustration."""
 from __future__ import annotations
 
@@ -12,9 +13,11 @@ import numpy as np
 from lab_common.kinds import KindPage
 from lab_common.page import C1, C2, C3, C4
 from particle_lab import decay as D
+from particle_lab import gui_gamma as GG
 from particle_lab import nuclear as N
 
 ELECTRON, NEUTRINO, NUCLEUS, PHOTON, CONV = (110, 180, 255), (170, 170, 185), (240, 120, 90), (255, 225, 110), (130, 220, 255)
+CRYSTAL = (150, 200, 230)
 PUBLISHED_LOGFT = {"H-3": 3.05, "C-14": 9.04, "P-32": 7.90}           # ENSDF via NNDC, ground state to ground state
 CASES = {"Ba-137m": D.MEASURED[0], "Fe-57": D.MEASURED[1], "Sm-152": D.MEASURED[2]}
 MULTS = ("E1", "E2", "E3", "E4", "M1", "M2", "M3", "M4")
@@ -28,10 +31,10 @@ def fmt_t(s: float) -> str:
 
 
 class DecayPage(KindPage):
-    key, kinds, seconds, kind_label = "decay", ("beta", "own", "gamma"), 6.0, "dk_kind"
+    key, kinds, seconds, kind_label = "decay", ("beta", "own", "gamma", "gspec", "gown"), 6.0, "dk_kind"
 
     def uses_seed(self):
-        return self.kind == "beta"
+        return self.kind in ("beta", "gspec")
 
     def form(self, kind):
         f, p, t = self.field, self.pair, self.t
@@ -43,6 +46,10 @@ class DecayPage(KindPage):
             p("dk_res", ("fwhm", 0), ("threshold", 0))
             p("dk_fit", ("lo", ""), ("hi", ""))
             f("fermi", "dk_fermi", "rel", {"rel": t("dk_rel"), "nonrel": t("dk_nonrel")})
+        elif kind == "gspec":
+            GG.form_gspec(self)
+        elif kind == "gown":
+            GG.form_gown(self)
         elif kind == "own":
             self.wide("file", "dk_file", "")
             self.button("dk_pick", self.pick_file)
@@ -91,6 +98,12 @@ class DecayPage(KindPage):
 
     def table(self):
         return self.rows if self.ready else None
+
+    def do_gspec(self):
+        GG.do_gspec(self)
+
+    def do_gown(self):
+        GG.do_gown(self)
 
     def do_beta(self):
         t, n, pl = self.t, self.num, self.app.plots
@@ -271,13 +284,19 @@ class DecayPage(KindPage):
         rng = np.random.default_rng(1)
         k = rng.normal(size=(40, 3))
         self.core = 0.22 * k / np.maximum(np.linalg.norm(k, axis=1)[:, None], 1) ** 0.5
-        if self.mode == "beta":
+        if self.mode == "gspec":
+            v.look(-0.9, 0.3, (0, 0, 0.4), 3.6)
+            v.legend = [(NUCLEUS, self.t("dl_source")), (CRYSTAL, self.t("dl_crystal")), (PHOTON, self.t("dl_gamma"))]
+        elif self.mode == "beta":
             v.legend = [(NUCLEUS, self.t("dl_nucleus")), (ELECTRON, self.t("dl_e")), (NEUTRINO, self.t("dl_nu"))]
         else:
             v.legend = [(NUCLEUS, self.t("dl_nucleus")), (PHOTON, self.t("dl_gamma")), (CONV, self.t("dl_ce"))]
 
     def show(self):
         v = self.app.view
+        if self.mode == "gspec":
+            self.show_gspec()
+            return
         pts, col, size = [self.core], [np.tile(NUCLEUS, (len(self.core), 1))], [np.full(len(self.core), 5.0)]
         if getattr(self, "sample", None) is not None:
             born, d1, d2 = self.sample
@@ -300,7 +319,28 @@ class DecayPage(KindPage):
         v.dots = (np.concatenate(pts), np.concatenate(col).astype(float), np.concatenate(size), None)
         v.caption = [self.t("dc_beta" if self.mode == "beta" else "dc_gamma")]
 
+    def show_gspec(self):
+        """Illustration: a point source, the crystal as a cylinder of dots, photons flying from the source into it."""
+        v = self.app.view
+        rng = np.random.default_rng(3)
+        ph = rng.uniform(0, 2 * np.pi, 260)
+        zc = rng.uniform(0.3, 1.1, 260)
+        rr = 0.38 * np.sqrt(rng.random(260))
+        cyl = np.column_stack([rr * np.cos(ph), rr * np.sin(ph), zc])
+        k = rng.normal(size=(60, 3))
+        u = k / np.linalg.norm(k, axis=1)[:, None]
+        u[:, 2] = np.abs(u[:, 2]) + 1.5
+        u /= np.linalg.norm(u, axis=1)[:, None]
+        age = (self.u * 1.6 + rng.random(60)) % 1.0
+        src = np.array([[0.0, 0.0, -0.6]])
+        fly = src + u * (age * 1.9)[:, None]
+        pts = np.concatenate([src, cyl, fly])
+        col = np.concatenate([np.tile(NUCLEUS, (1, 1)), np.tile(CRYSTAL, (len(cyl), 1)), np.tile(PHOTON, (len(fly), 1))]).astype(float)
+        size = np.concatenate([[7.0], np.full(len(cyl), 2.0), np.full(len(fly), 2.4)])
+        v.dots = (pts, col, size, None)
+        v.caption = [self.t("dc_gspec")]
+
     def reset(self):
         super().reset()
-        self.mode = "gamma" if self.kind == "gamma" else "beta"
+        self.mode = "gamma" if self.kind == "gamma" else "gspec" if self.kind in ("gspec", "gown") else "beta"
         self.sample = None

@@ -174,6 +174,24 @@ This file is written from the program's list of experiments (`python tools/make_
 
 **Research (level 3, doctorate):** Take the energy, half-life and internal conversion coefficient of the first 2⁺ levels of the even-even nuclei of a region from ENSDF (nndc.bnl.gov); work out B(E2) in Weisskopf units with the program and compare with the compilation of Pritychenko et al. (At. Data Nucl. Data Tables 107, 1, 2016). Plot B(E2) against the neutron number and show that it is small at closed shells and large in the deformed region.
 
+#### 10. Gamma spectrum: NaI or HPGe?
+
+**Goal:** Measure the 662 keV line of Cs-137 with a NaI(Tl) and an HPGe detector; compare the peak, the Compton edge, the resolution and the full-energy efficiency.
+
+**Settings:** Kind: gamma spectrum; source Cs-137, detector NaI(Tl) 3″×3″, distance 10 cm, activity 37 kBq, live time 600 s, logarithmic axis; seed 2026.
+
+**Your prediction (before the experiment):** Is the 662 keV peak narrower in NaI or in HPGe, and by how many times? Which one counts more of the photons at their full energy?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Switch the detector to HPGe and start again. How do the width of the peak and the full-energy efficiency change? Which one would you choose for which job?
+
+**Going deeper (level 2, master's):** Derive the Compton edge and the backscatter energy from the Compton formula; show where the single and double escape peaks of 1332 keV lie. Write the HPGe resolution as FWHM² = W_e² + 2.355²·F·ε·E + (cE)²; with F = 0.1 and ε = 2.96 eV work out how large the statistical part is at 122 and 1332 keV. Systematic error: put Co-60 at 1, 5 and 25 cm and compare the 1332 keV efficiency and the 2505 keV sum peak; show that the area of the sum peak is about A·t·ε₁·ε₂ and that at close distance it takes counts out of the peaks (summing correction).
+
+**Research (level 3, doctorate):** Load a NaI or HPGe spectrum you measured (or a published one) into the Own gamma spectrum kind; calibrate the energy with the lines of Cs-137 and Co-60, fit the peaks, plot FWHM against energy and work out the full-energy efficiency curve. Work out the relative efficiency of the HPGe for 1332 keV at 25 cm with the definition of IEEE Std 325-1996 and compare it with the manufacturer's value; discuss the difference from the program's bare-crystal model (dead layer, can, core hole). Sources: G.F. Knoll, Radiation Detection and Measurement, 4th edition (2010); G. Gilmore, Practical Gamma-ray Spectrometry, 2nd edition (2008).
+
 ### Optics & Laser Lab
 
 #### 1. Resonator: at which lengths is it stable?
@@ -379,6 +397,14 @@ The settings and expected results of each student: Experiment → Instructor: an
 **Answer (level 1):** About 230 times slower (B ≈ 0.0044 W.u.): measured M1 transitions are often slower than the single-particle estimate, because the wave functions of the levels are not a simple transition of one nucleon. The level decays mostly by internal conversion (α = 8.56): only 1/(1 + α) ≈ 10 % of the decays give a photon. This is the photon used in Mössbauer spectroscopy.
 
 **Where the model departs from reality:** The Weisskopf estimate is for one nucleon (R = 1.2 A^(1/3) fm, constant radial integral) and gives only an order of magnitude. Mixed multipolarity (M1 + E2) is left out; the internal conversion coefficient is not calculated but taken from ENSDF.
+
+#### 10. Gamma spectrum: NaI or HPGe?
+
+**What you will see:** A peak at 662 keV (FWHM about 46 keV, 7 %), a flat Compton continuum below it and the Compton edge at 477 keV; barium X-rays at 32 keV. The full-energy efficiency is about 1.1·10⁻²: more than a third of the 662 keV photons that enter the crystal leave all their energy.
+
+**Answer (level 1):** The peak gets about 33 times narrower (FWHM from 46 keV to 1.4 keV), the efficiency halves (about 5·10⁻³): the germanium crystal is smaller and of lower atomic number. HPGe to separate close lines and to identify an unknown source; NaI for high efficiency, room temperature and a low price.
+
+**Where the model departs from reality:** The crystal is bare: no can, reflector, dead layer or core hole of a coaxial HPGe; no shield and no backscatter peak. Electrons leave their energy where they are made (no escape, no bremsstrahlung). Typical data-sheet values are chosen for the resolution. The efficiencies are therefore higher than those of a real detector (3″×3″ NaI, 25 cm, 1332 keV: model 1.38·10⁻³, IEEE 325 value 1.2·10⁻³, ratio 1.15).
 
 ### Optics & Laser Lab
 

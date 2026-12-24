@@ -56,10 +56,10 @@ try:
 except ValueError:
     check("an unknown page is refused", True)
 try:
-    labs.by_key("radar")
-    check("an unknown laboratory is refused (radar is planned, not there yet)", False)
+    labs.by_key("plasma")
+    check("an unknown laboratory is refused (plasma is planned, not there yet)", False)
 except KeyError:
-    check("an unknown laboratory is refused (radar is planned, not there yet)", True)
+    check("an unknown laboratory is refused (plasma is planned, not there yet)", True)
 miss = [p.name for p in [icon.icon_png("physics-campus", s) for s in (32, 48, 128, 256)] + [icon.icon_ico("physics-campus")] if not p.exists()]
 check("start screen icons", not miss, miss)
 

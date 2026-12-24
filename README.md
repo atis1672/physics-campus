@@ -19,7 +19,7 @@ yürür. Sonuçlar yayımlanmış değerlerle otomatik olarak sınanır (`tests/
 
 | Laboratuvar | Sayfalar |
 |---|---|
-| **Parçacık ve Hızlandırıcı Laboratuvarı** | Çekirdek (NUBASE2020 ile kararlılık vadisi, bozunma zincirleri, füzyon, fisyon, Rutherford, kabuk modeli), beta ve gama bozunması (Kurie çizimi, log ft, kendi spektrumunuz, Weisskopf hızları), maddeden geçiş, çarpışma ve bozunum, FODO hızlandırıcısı, ışık kaynakları (ondülatör, MBA halkası, serbest elektron lazeri, plazma hızlandırıcı), kristale çarpma |
+| **Parçacık ve Hızlandırıcı Laboratuvarı** | Çekirdek (NUBASE2020 ile kararlılık vadisi, bozunma zincirleri, füzyon, fisyon, Rutherford, kabuk modeli), beta ve gama bozunması (Kurie çizimi, log ft, kendi spektrumunuz, Weisskopf hızları, NaI ve HPGe gama spektrumları), maddeden geçiş, çarpışma ve bozunum, FODO hızlandırıcısı, ışık kaynakları (ondülatör, MBA halkası, serbest elektron lazeri, plazma hızlandırıcı), kristale çarpma |
 | **Optik ve Lazer Laboratuvarı** | Gauss demetleri ve rezonatörler, polarizasyon ve elektro-optik, kırınım ve girişim, ince filmler, lazer dinamiği, ikinci harmonik, fotonik (fiber, halka rezonatör, fotodiyot, fotonik kristal) |
 
 **Rehberli deneyler:** Her sekmede en az bir hazır deney (amaç, ayarlar, ne görüleceği, soru, cevap, modelin sınırı);
@@ -98,7 +98,7 @@ laboratory; a click opens that laboratory in its own window. Experiments run liv
 
 | Laboratory | Pages |
 |---|---|
-| **Particle & Accelerator Lab** | Nucleus (valley of stability from NUBASE2020, decay chains, fusion, fission, Rutherford, shell model), beta and gamma decay (Kurie plot, log ft, your own spectrum, Weisskopf rates), particles through matter, collisions and decays, FODO accelerator, light sources (undulator, MBA ring, free-electron laser, plasma accelerator), a hit on a crystal |
+| **Particle & Accelerator Lab** | Nucleus (valley of stability from NUBASE2020, decay chains, fusion, fission, Rutherford, shell model), beta and gamma decay (Kurie plot, log ft, your own spectrum, Weisskopf rates, NaI and HPGe gamma spectra), particles through matter, collisions and decays, FODO accelerator, light sources (undulator, MBA ring, free-electron laser, plasma accelerator), a hit on a crystal |
 | **Optics & Laser Lab** | Gaussian beams and resonators, polarisation and electro-optics, diffraction and interference, thin films, laser dynamics, second harmonic, photonics (fibre, ring resonator, photodiode, photonic crystal) |
 
 **Guided experiments:** at least one prepared experiment per tab (goal, settings, what you will see, question, answer, limits of

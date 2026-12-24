@@ -174,6 +174,24 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Araştırma (3. düzey, doktora):** Bir bölgedeki çift-çift çekirdeklerin ilk 2⁺ düzeylerinin enerjisini, yarı ömrünü ve iç dönüşüm katsayısını ENSDF'den (nndc.bnl.gov) alın; programla B(E2)'yi Weisskopf biriminde hesaplayın ve Pritychenko ve ark.'nın derlemesiyle (At. Data Nucl. Data Tables 107, 1, 2016) karşılaştırın. B(E2)'yi nötron sayısına karşı çizip kapalı kabuklarda küçük, deforme bölgede büyük olduğunu gösterin.
 
+#### 10. Gama spektrumu: NaI mı, HPGe mi?
+
+**Amaç:** Cs-137'nin 662 keV çizgisini bir NaI(Tl) ve bir HPGe dedektörle ölçmek; tepe, Compton kenarı, çözünürlük ve tam enerji verimini karşılaştırmak.
+
+**Ayarlar:** Tür: gama spektrumu; kaynak Cs-137, dedektör NaI(Tl) 3″×3″, uzaklık 10 cm, etkinlik 37 kBq, süre 600 s, logaritmik eksen; tohum 2026.
+
+**Tahmininiz (deneyden önce):** 662 keV'lik tepe NaI'de mi HPGe'de mi daha dar olur, kaç kat? Hangisi fotonların daha çoğunu tam enerjiyle sayar?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** Dedektörü HPGe yapıp yeniden başlatın. Tepenin genişliği ve tam enerji verimi nasıl değişir? Hangi işte hangisini seçersiniz?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Compton kenarını ve geri saçılma enerjisini Compton bağıntısından türetin; 1332 keV için tek ve çift kaçış tepelerinin yerini gösterin. HPGe çözünürlüğünü FWHM² = W_e² + 2,355²·F·ε·E + (cE)² olarak yazın; F = 0,1 ve ε = 2,96 eV ile istatistik payının 122 ve 1332 keV'te ne kadar olduğunu hesaplayın. Sistematik hata: Co-60'ı 1, 5 ve 25 cm'ye koyup 1332 keV verimini ve 2505 keV toplam tepesini karşılaştırın; toplam tepesinin alanının yaklaşık A·t·ε₁·ε₂ olduğunu ve yakın ölçümde tepelerden sayım kaybettirdiğini (toplama düzeltmesi) gösterin.
+
+**Araştırma (3. düzey, doktora):** Kendi ölçtüğünüz (ya da yayımlanmış) bir NaI veya HPGe spektrumunu Kendi gama spektrumun türüne yükleyin; Cs-137 ve Co-60 çizgileriyle enerji kalibrasyonu yapın, tepeleri uydurup FWHM'yi enerjiye karşı çizin ve tam enerji verim eğrisini çıkarın. HPGe'nin bağıl verimini 25 cm'de 1332 keV için IEEE Std 325-1996'nın tanımıyla hesaplayıp üreticinin değeriyle karşılaştırın; programın çıplak kristal modeliyle farkı (ölü katman, kutu, iç boşluk) tartışın. Kaynaklar: G.F. Knoll, Radiation Detection and Measurement, 4. baskı (2010); G. Gilmore, Practical Gamma-ray Spectrometry, 2. baskı (2008).
+
 ### Optik ve Lazer Laboratuvarı
 
 #### 1. Rezonatör: hangi uzunlukta kararlı?
@@ -379,6 +397,14 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğit
 **Cevap (1. düzey):** Yaklaşık 230 kat yavaş (B ≈ 0,0044 W.u.): ölçülen M1 geçişleri çoğu zaman tek parçacık tahmininden yavaştır, çünkü düzeylerin dalga fonksiyonları tek bir nükleonun basit geçişi değildir. Düzey çoğunlukla iç dönüşümle bozunur (α = 8,56): bozunmaların yalnız 1/(1 + α) ≈ %10'u foton verir. Mössbauer spektroskopisinde kullanılan foton budur.
 
 **Modelin sınırı:** Weisskopf tahmini tek bir nükleonun geçişi içindir (R = 1,2 A^(1/3) fm, radyal integral sabit) ve yalnız büyüklük mertebesi verir. Karışık çok kutupluluk (M1 + E2) hesaba girmez; iç dönüşüm katsayısı hesaplanmaz, ENSDF'den alınır.
+
+#### 10. Gama spektrumu: NaI mı, HPGe mi?
+
+**Ne göreceksiniz:** 662 keV'te bir tepe (FWHM yaklaşık 46 keV, %7), altında düz bir Compton sürekliliği ve 477 keV'te Compton kenarı; 32 keV'te baryum X-ışınları. Tam enerji verimi yaklaşık 1,1·10⁻²: kristale giren 662 keV fotonlarının üçte birinden fazlası bütün enerjisini bırakır.
+
+**Cevap (1. düzey):** Tepe yaklaşık 33 kat daralır (FWHM 46 keV'ten 1,4 keV'e), verim yarıya iner (yaklaşık 5·10⁻³): germanyum kristali daha küçük ve atom numarası daha düşük. Birbirine yakın çizgileri ayırmak, bilinmeyen bir kaynağı tanımak için HPGe; yüksek verim, oda sıcaklığı ve düşük fiyat için NaI.
+
+**Modelin sınırı:** Kristal çıplaktır: kutu, yansıtıcı, ölü katman ve koaksiyel HPGe'nin iç boşluğu yoktur; zırh ve geri saçılma tepesi yoktur. Elektronlar enerjisini doğduğu yerde bırakır (kaçış ve frenleme ışıması yok). Çözünürlük için tipik veri sayfası değerleri seçilmiştir. Bu yüzden verimler gerçek dedektörden yüksek çıkar (3″×3″ NaI, 25 cm, 1332 keV: model 1,38·10⁻³, IEEE 325 değeri 1,2·10⁻³, oran 1,15).
 
 ### Optik ve Lazer Laboratuvarı
 

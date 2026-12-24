@@ -179,7 +179,7 @@ if root is not None:
             app.stop(quiet=True)
             check(f"window/{lang}: {kind} runs without an error", app.failed is None and not errors and app.status.cget("fg") != app.pal["err"], (app.failed, errors, app.status.cget("text")))
             check(f"window/{lang}: {kind} says what is calculation and what is illustration", any(("Hesap" if lang == "tr" else "Calculation") in s for s in pg.info_lines)
-                  or kind == "own" and pg.get("file") == "", pg.info_lines)
+                  or kind == "own" and pg.get("file") == "" or kind == "gown" and pg.get("gfile") == "", pg.info_lines)
     app.set_language("en")
     pump(0.2)
     pg = app.page

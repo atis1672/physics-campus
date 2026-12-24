@@ -24,6 +24,8 @@ WORDS = [
     ("carpisma", "page", "events"), ("carpistir", "page", "events"), ("collision", "page", "events"), ("collide", "page", "events"), ("bozunum", "page", "events"), ("decay", "page", "events"),
     ("beta spektrum", "kind", "beta"), ("beta spectrum", "kind", "beta"), ("beta bozunma", "kind", "beta"), ("beta decay", "kind", "beta"), ("kurie", "kind", "beta"),
     ("kendi spektrum", "kind", "own"), ("own spectrum", "kind", "own"), ("weisskopf", "kind", "gamma"), ("gama gecis", "kind", "gamma"), ("gamma transition", "kind", "gamma"),
+    ("gama spektrum", "kind", "gspec"), ("gamma spectrum", "kind", "gspec"), ("hpge", "kind", "gspec"), ("germanyum", "kind", "gspec"),
+    ("germanium", "kind", "gspec"), ("sintilasyon", "kind", "gspec"), ("scintillat", "kind", "gspec"), ("kendi gama", "kind", "gown"), ("own gamma", "kind", "gown"),
     ("bozunma", "page", "decay"),
     ("cekirdek", "page", "nuclear"), ("nucle", "page", "nuclear"), ("nukle", "page", "nuclear"),
     ("nuklid", "topic", "chart"), ("izotop", "topic", "chart"), ("isotope", "topic", "chart"), ("nuclide", "topic", "chart"), ("kararlilik", "topic", "chart"), ("valley", "topic", "chart"),
