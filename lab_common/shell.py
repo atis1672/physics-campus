@@ -67,6 +67,11 @@ class LabApp:
         self.guide = None                                  # the open GuidedWindow
         self.current_file = None                           # the experiment file last opened or saved (File → Save writes it again)
         self.catalog = None                                # the open CatalogWindow
+        self.tables = {}                                   # page -> lab_common.measure.Table, the student's readings
+        self.predictions = {}                              # guided key -> {"text", "at"}: written before the result was shown
+        self.student = None                                # lab_common.student.Student, or None
+        self.measure = None                                # the open MeasureWindow
+        self.dialog = None                                 # the open student or answer key dialog
         self.load_own_materials()
         try:
             from lab_common.icon import apply_app_icon
@@ -85,6 +90,8 @@ class LabApp:
         root.bind("<Control-Shift-S>", lambda _e: (self.save_experiment(), "break")[1])
         root.bind("<Control-o>", lambda _e: (self.open_experiment(), "break")[1])
         root.bind("<Control-n>", lambda _e: (self.new_experiment(), "break")[1])
+        for k in ("m", "M"):
+            root.bind(f"<Control-{k}>", lambda _e: (self.open_measure(), "break")[1])
         for k, f in (("S", self.save), ("O", self.open_experiment), ("N", self.new_experiment)):     # the same with Caps Lock on
             root.bind(f"<Control-{k}>", lambda _e, f=f: (f(), "break")[1])
         self.build(page if page in self.PAGES else next(iter(self.PAGES)))
@@ -132,7 +139,14 @@ class LabApp:
         if self.GUIDED:
             menu.add_command(label=self.t("guided"), command=self.open_guided)
             menu.add_command(label=self.t("f_worksheet"), command=self.open_worksheet)
+            menu.add_separator()
+        menu.add_command(label=self.t("m_menu"), accelerator="Ctrl+M", command=self.open_measure)
+        if self.GUIDED:
+            menu.add_separator()
+            menu.add_command(label=self.t("st_menu"), command=self.open_student)
+            menu.add_command(label=self.t("key_menu"), command=self.open_answer_key)
         self.exp_button["menu"] = menu
+        self.exp_menu = menu
         if self.CATALOG is not None:
             self.catalog_button = tk.Button(bar, text=self.t("catalog"), relief="flat", bd=0, padx=10, pady=3, cursor="hand2", bg=p["bg"], fg=p["ink"],
                                             activebackground=p["surface"], activeforeground=p["ink"], highlightthickness=0, font=(theme.FONT, 9), command=self.open_catalog)
@@ -392,6 +406,11 @@ class LabApp:
         self.stop(quiet=True)
         self.page.fresh()
         self.seed_auto.set(True)
+        self.tables.pop(self.page.key, None)
+        for g in self.GUIDED:
+            if g.page == self.page.key:
+                self.predictions.pop(g.key, None)
+        self._measure_follow(self.page.key)
         self.current_file = None
         self.show_title()
         self.page.reset()
@@ -456,7 +475,11 @@ class LabApp:
         form = pg.form_choice()
         fields = {k: pg.get(k) for k in pg.vars if form is None or k != form[0]}
         seed = EX.parse_seed(self.seed_var.get()) if self.USES_SEED and pg.uses_seed() else None
-        return EX.make(self.KEY, pg.key, fields, form=form, seed=seed, auto_seed=self.seed_auto.get() if seed is not None else True, version=__version__)
+        table = self.tables.get(pg.key)
+        preds = {g.key: self.predictions[g.key] for g in self.GUIDED if g.page == pg.key and g.key in self.predictions}
+        st = {"class": self.student.code, "number": self.student.number} if self.student is not None else None
+        return EX.make(self.KEY, pg.key, fields, form=form, seed=seed, auto_seed=self.seed_auto.get() if seed is not None else True, version=__version__,
+                       measurements=table.to_dict() if table is not None and table.rows else None, predictions=preds, student=st)
 
     def save_experiment(self, path=None):
         path = path or filedialog.asksaveasfilename(parent=self.root, defaultextension=EX.EXT, initialfile=f"{self.FILES}{self.page.key}_experiment{EX.EXT}",
@@ -518,8 +541,10 @@ class LabApp:
 
     def apply_guided(self, g) -> str:
         """Set the tab up as the guided experiment says (the fields it names, the rest at their default), without starting."""
-        d = {"page": g.page, "form": None if g.form is None else (self.pages[g.page].form_choice()[0], g.form), "fields": dict(g.fields), "seed": g.seed,
-             "auto_seed": g.seed is None}
+        from lab_common.guided import personal
+        fields, seed = personal(g, self.student)
+        d = {"page": g.page, "form": None if g.form is None else (self.pages[g.page].form_choice()[0], g.form), "fields": fields, "seed": seed,
+             "auto_seed": seed is None}
         name = g.text("title", self.lang)
         try:
             self._restore(d, name, guided=True)
@@ -529,9 +554,166 @@ class LabApp:
             return msg
         self.current_file = None                           # File → Save must not write the guided set-up over the file opened before
         self.show_title()
-        msg = self.t("gd_done", t=name)
+        msg = self.t("gd_done_student", s=self.student.label(), t=name) if self.student is not None else self.t("gd_done", t=name)
         self.say(msg)
         return msg
+
+    # ------------------------------------------- measurements, predictions, student data
+    def table_for(self, page):
+        from lab_common.measure import Table
+        return self.tables.setdefault(page, Table())
+
+    def open_measure(self):
+        """The measurement table of the tab that is open (Ctrl+M); not modal, one at a time."""
+        from lab_common.measure_window import MeasureWindow
+        if self.measure is not None and self.measure.alive():
+            if self.measure.page == self.page.key:
+                self.measure.win.lift()
+                return self.measure
+            self.measure.close()
+        self.measure = MeasureWindow(self, self.page.key)
+        return self.measure
+
+    def _measure_follow(self, page):
+        """An opened file or a new experiment changed the table of page: the open window shows the new one."""
+        m = self.measure
+        if m is not None and m.alive() and m.page == page:
+            m.table = self.table_for(page)
+            m.x_var.set(m.table.x_name)
+            m.y_var.set(m.table.y_name)
+            m.model_box.current(m.models.index(m.table.model))
+            m.refresh()
+
+    def add_prediction(self, key, text):
+        from datetime import datetime
+        self.predictions[key] = {"text": text, "at": datetime.now().astimezone().replace(microsecond=0).isoformat()}
+
+    def set_student(self, code, number) -> str:
+        """Student data on (raises lab_common.student.StudentError); the class code is remembered, the number is not."""
+        from lab_common.student import Student
+        self.student = Student.make(code, number)
+        write_settings(class_code=self.student.code)
+        self._guide_refresh()
+        msg = self.t("st_on", s=self.student.label())
+        self.say(msg)
+        return msg
+
+    def clear_student(self) -> str:
+        self.student = None
+        self._guide_refresh()
+        msg = self.t("st_cleared")
+        self.say(msg)
+        return msg
+
+    def _guide_refresh(self):
+        if self.guide is not None and self.guide.alive():
+            self.guide.shown = False
+            self.guide.fill()
+
+    def remembered_code(self) -> str:
+        got = read_settings().get("class_code", "")
+        return got if isinstance(got, str) else ""
+
+    def open_student(self):
+        """Experiment → Student data: class code and number."""
+        return self._dialog("st_title", self._student_body)
+
+    def open_answer_key(self):
+        """Experiment → Instructor: answer key."""
+        return self._dialog("key_title", self._key_body)
+
+    def _dialog(self, title, body):
+        if self.dialog is not None:
+            try:
+                self.dialog.destroy()
+            except tk.TclError:
+                pass
+        p = self.pal
+        w = tk.Toplevel(self.root, bg=p["bg"])
+        w.title(self.t(title))
+        w.transient(self.root)
+        w.resizable(False, False)
+        w.bind("<Escape>", lambda _e: w.destroy())
+        self.dialog = w
+        frame = tk.Frame(w, bg=p["bg"], padx=14, pady=12)
+        frame.pack(fill="both", expand=True)
+        body(w, frame)
+        return w
+
+    def _student_body(self, w, f):
+        p = self.pal
+        tk.Label(f, text=self.t("st_note"), bg=p["bg"], fg=p["muted"], justify="left", wraplength=self.px(360)).grid(row=0, column=0, columnspan=2, sticky="w", pady=(0, 8))
+        code = tk.StringVar(master=w, value=self.student.code if self.student else self.remembered_code())
+        num = tk.StringVar(master=w, value=self.student.number if self.student else "")
+        for r, (lab, var) in enumerate(((self.t("st_code"), code), (self.t("st_number"), num)), 1):
+            tk.Label(f, text=lab, bg=p["bg"], fg=p["ink"]).grid(row=r, column=0, sticky="w", pady=2)
+            e = ttk.Entry(f, textvariable=var, width=24)
+            e.grid(row=r, column=1, sticky="ew", padx=(8, 0), pady=2)
+            if r == 1:
+                e.focus_set()
+        msg = tk.Label(f, text="", bg=p["bg"], fg=p["err"], justify="left", wraplength=self.px(360))
+        msg.grid(row=3, column=0, columnspan=2, sticky="w")
+        row = tk.Frame(f, bg=p["bg"])
+        row.grid(row=4, column=0, columnspan=2, sticky="ew", pady=(8, 0))
+
+        def use(_e=None):
+            from lab_common.student import StudentError
+            try:
+                self.set_student(code.get(), num.get())
+            except StudentError as exc:
+                msg.configure(text=self.t(exc.key, **exc.kw))
+                return
+            w.destroy()
+
+        def off():
+            self.clear_student()
+            w.destroy()
+        ttk.Button(row, text=self.t("st_use"), command=use).pack(side="left")
+        ttk.Button(row, text=self.t("st_off"), command=off).pack(side="left", padx=6)
+        ttk.Button(row, text=self.t("gd_close"), command=w.destroy).pack(side="right")
+        w.bind("<Return>", use)
+        w.use, w.code, w.num, w.msg = use, code, num, msg          # for the tests
+
+    def _key_body(self, w, f):
+        p = self.pal
+        tk.Label(f, text=self.t("key_note"), bg=p["bg"], fg=p["muted"], justify="left", wraplength=self.px(380)).grid(row=0, column=0, columnspan=2, sticky="w", pady=(0, 8))
+        code = tk.StringVar(master=w, value=self.student.code if self.student else self.remembered_code())
+        nums = tk.StringVar(master=w, value="1-30")
+        for r, (lab, var) in enumerate(((self.t("st_code"), code), (self.t("key_numbers"), nums)), 1):
+            tk.Label(f, text=lab, bg=p["bg"], fg=p["ink"]).grid(row=r, column=0, sticky="w", pady=2)
+            ttk.Entry(f, textvariable=var, width=24).grid(row=r, column=1, sticky="ew", padx=(8, 0), pady=2)
+        msg = tk.Label(f, text="", bg=p["bg"], fg=p["err"], justify="left", wraplength=self.px(380))
+        msg.grid(row=3, column=0, columnspan=2, sticky="w")
+        row = tk.Frame(f, bg=p["bg"])
+        row.grid(row=4, column=0, columnspan=2, sticky="ew", pady=(8, 0))
+
+        def write(path=None):
+            from lab_common.student import StudentError, clean_code, parse_numbers
+            try:
+                c, ns = clean_code(code.get()), parse_numbers(nums.get())
+            except StudentError as exc:
+                msg.configure(text=self.t(exc.key, **exc.kw))
+                return None
+            path = path or self._ask(".md", f"{self.FILES}answer_key_{c.replace(' ', '_')}")
+            if not path:
+                return None
+            out = self.write_answer_key(c, ns, path)
+            if out:
+                w.destroy()
+            return out
+        ttk.Button(row, text=self.t("key_write"), command=write).pack(side="left")
+        ttk.Button(row, text=self.t("gd_close"), command=w.destroy).pack(side="right")
+        w.write, w.code, w.nums, w.msg = write, code, nums, msg
+
+    def write_answer_key(self, code, numbers, path):
+        from lab_common import answer_key as AK
+        try:
+            AK.write(self, code, numbers, path)
+        except OSError as exc:
+            self.say(self.t("error", e=exc), error=True)
+            return None
+        self.say(self.t("key_saved", f=path))
+        return path
 
     def _lab_names(self) -> dict:
         return EX.LAB_NAMES
@@ -567,6 +749,17 @@ class LabApp:
             self.seed_auto.set(False)                # the file is opened to repeat that run
         if guided and bad:
             raise EX.ExperimentError("x_broken", f=name)
+        if not guided:                            # what the student wrote and measured comes back with the file
+            from lab_common.measure import Table
+            if d.get("measurements"):
+                self.tables[d["page"]] = Table.from_dict(d["measurements"])
+            else:
+                self.tables.pop(d["page"], None)
+            self.predictions.update(d.get("predictions") or {})
+            if d.get("student"):
+                from lab_common.student import Student
+                self.student = Student.make(d["student"]["class"], d["student"]["number"])
+            self._measure_follow(d["page"])
         pg.reset()
         pg.restored()
         self.seed_shown()

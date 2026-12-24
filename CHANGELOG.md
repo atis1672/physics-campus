@@ -1,5 +1,27 @@
 # Değişiklikler / Changelog
 
+## 1.1.0 (hazırlanıyor / in preparation)
+
+- **Ölçüm, tahmin ve öğrenciye özel veri (pls-9):** Deney → Ölçüm tablosu (Ctrl+M): okumalar belirsizlikleriyle yazılır ya
+  da yapıştırılır, aynı x'teki tekrarlar ortalanır (GUM: s/√n okuma belirsizliğiyle karesel toplanır), beş modelden biri
+  ağırlıklı en küçük karelerle uydurulur; sonuç ± hata, χ², p değeri ve artıklarla gösterilir, deney dosyasına ve rapora
+  girer. Rehberli deneyde ne görüleceği ve soru, öğrenci tahminini yazınca açılır; basılı föyde tahmin için yer var, ne
+  görüleceği eğitmen notuna geçti. Deney → Öğrenci bilgisi: sınıf kodu ve numara her öğrenciye ayrı ayar ve tohum verir
+  (13 deneyin 12'sinde ayar, rastgele sayı kullananlarda tohum); Deney → Eğitmen: cevap anahtarı sınıfın bütün
+  numaraları için ayarları ve programın beklediği sonuçları yazar. Ad saklanmaz. Ölçüm, tahmin ya da öğrenci bilgisi
+  taşıyan deney dosyası biçim 2'dir (1.0.0 bunu "daha yeni" diye açmaz, sessizce eksik okumaz); taşımayan dosya biçim 1
+  kalır. README'de Zenodo DOI rozeti, atıf bilgisinde bütün sürümlerin DOI'si. /
+  *Measurement, prediction and data for each student (pls-9): Experiment → Measurement table (Ctrl+M): readings are typed
+  with their uncertainties or pasted, repeats at the same x are averaged (GUM: s/√n added in quadrature to the reading
+  uncertainty), one of five models is fitted by weighted least squares; the result comes with its error, χ², p-value and
+  residuals and goes into the experiment file and the report. In a guided experiment, what the student will see and the
+  question open after the prediction is written; the printed sheet has room for the prediction, and what they will see
+  moved to the instructor note. Experiment → Student data: a class code and a number give each student their own settings
+  and seed (settings in 12 of the 13 experiments, a seed where random numbers are drawn); Experiment → Instructor: answer
+  key writes the settings and the results the program expects for every number of the class. No names are kept. An
+  experiment file with measurements, predictions or student data is format 2 (1.0.0 refuses it as newer instead of reading
+  it without them); a file without them stays format 1. A Zenodo DOI badge in README, the DOI of all versions in the citation.*
+
 ## 1.0.0 (2026-12-24)
 
 İlk sürüm. Parçacık ve hızlandırıcı laboratuvarı ile optik ve lazer laboratuvarı: canlı 3B deneyler, rehberli deneyler,

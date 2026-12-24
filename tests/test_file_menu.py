@@ -84,7 +84,11 @@ cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
 meta = RP.citation_meta()
 check("report: the citation names the authors of CITATION.cff", [f for f, _ in meta["authors"]] == ["Onen", "Genc"] and all(f'"{f}"' in cff for f, _ in meta["authors"]))
 cite = RP.citation(__version__)
-check("report: the citation line has the version and the repository", f"(version {__version__})" in cite and "Onen, S. & Genc, E." in cite and "github.com/atis1672/physics-campus" in cite, cite)
+check("report: the citation line has the version and the repository or, once there is one, the DOI", f"(version {__version__})" in cite and "Onen, S. & Genc, E." in cite
+      and ("github.com/atis1672/physics-campus" in cite or "https://doi.org/10.5281/zenodo." in cite), cite)
+check("report: the DOI of all versions is in CITATION.cff and README (Zenodo, v1.0.0 released)", 'doi: "10.5281/zenodo.25613115"' in cff
+      and "https://doi.org/10.5281/zenodo.25613115" in cite
+      and "zenodo.org/badge/github/1509467294.svg" in (ROOT / "README.md").read_text(encoding="utf-8"), cite)
 unreleased = "\n".join(ln for ln in cff.splitlines() if not ln.startswith(("version:", "date-released:", "doi:")))      # also after the release
 released = unreleased + '\nversion: "1.0.0"\ndate-released: "2027-01-05"\ndoi: "10.5281/zenodo.1"\n'
 (tmp / "cff").mkdir()
@@ -122,7 +126,8 @@ for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"))
     for seq in ("<Control-n>", "<Control-o>", "<Control-s>", "<Control-Shift-S>", "<Control-S>", "<Control-N>", "<Control-O>"):
         check(f"{lab}: shortcut {seq}", bool(root.bind(seq)))
     exp = app.exp_button.nametowidget(app.exp_button.cget("menu"))
-    check(f"{lab}: the Experiment menu keeps the guided experiment and opens the worksheets", labels(exp) == [COMMON["guided"][i], COMMON["f_worksheet"][i]], labels(exp))
+    check(f"{lab}: the Experiment menu keeps the guided experiment and the worksheets, then the measurement table, student data and the answer key",
+          labels(exp) == [COMMON[k][i] for k in ("guided", "f_worksheet", "m_menu", "st_menu", "key_menu")], labels(exp))
     check(f"{lab}: no save buttons left under the picture (they are in File → Export)", not any(
         w.winfo_class() == "TButton" and w.cget("text") in (COMMON["save_picture"][i], COMMON["save_data"][i]) for w in all_widgets(root)))
     p = app.pal

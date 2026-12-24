@@ -12,7 +12,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 FORMAT = "physics-campus-experiment"
-FORMAT_VERSION = 1                            # raise when a file of the new program could not be read by the old one
+FORMAT_VERSION = 2                            # raise when a file of the new program could not be read by the old one
+# Format 2 (1.1.0) adds the student's measurement table, predictions and class code and number. A file without them is still
+# written as format 1, so that 1.0.0 opens it; a file with them is format 2, so that 1.0.0 says it is newer instead of
+# dropping the measurements without a word.
+PLAIN = 1
 EXT = ".json"
 MAX_BYTES = 1_000_000                         # an experiment file is a few hundred bytes; anything this big is something else
 SEED_MAX = 2 ** 32 - 1
@@ -29,14 +33,23 @@ class ExperimentError(ValueError):
         self.key, self.kw = key, kw
 
 
-def make(lab: str, page: str, fields: dict, *, form: tuple | None = None, seed: int | None = None, auto_seed: bool = True, version: str = "") -> dict:
-    """form: (name, value) of the list that decides the rest of the form (the experiment of a tab), or None."""
-    d = {"format": FORMAT, "format_version": FORMAT_VERSION, "program_version": version, "lab": lab, "page": page}
+def make(lab: str, page: str, fields: dict, *, form: tuple | None = None, seed: int | None = None, auto_seed: bool = True, version: str = "",
+         measurements: dict | None = None, predictions: dict | None = None, student: dict | None = None) -> dict:
+    """form: (name, value) of the list that decides the rest of the form (the experiment of a tab), or None.
+    measurements: lab_common.measure.Table.to_dict(); predictions: guided key -> {"text", "at"}; student: {"class", "number"}."""
+    extra = bool(measurements and measurements.get("rows")) or bool(predictions) or bool(student)
+    d = {"format": FORMAT, "format_version": FORMAT_VERSION if extra else PLAIN, "program_version": version, "lab": lab, "page": page}
     if form is not None:
         d["form"] = {"name": form[0], "value": form[1]}
     d["fields"] = {str(k): str(v) for k, v in fields.items()}
     d["seed"] = seed
     d["auto_seed"] = bool(auto_seed)
+    if measurements and measurements.get("rows"):
+        d["measurements"] = measurements
+    if predictions:
+        d["predictions"] = {str(k): {"text": str(v.get("text", ""))[:2000], "at": str(v.get("at", ""))} for k, v in predictions.items()}
+    if student:
+        d["student"] = {"class": str(student["class"]), "number": str(student["number"])}
     d["saved_at"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     return d
 
@@ -99,8 +112,30 @@ def read(path, lab: str, labs: dict | None = None) -> dict:
         raise ExperimentError("x_broken", f=path.name)
     if not isinstance(d.get("auto_seed", True), bool):
         raise ExperimentError("x_broken", f=path.name)
+    meas = d.get("measurements")
+    if meas is not None:
+        from lab_common.measure import MeasureError, Table
+        try:
+            Table.from_dict(meas)
+        except MeasureError:
+            raise ExperimentError("x_broken", f=path.name) from None
+    preds = d.get("predictions", {})
+    if not isinstance(preds, dict) or not all(isinstance(k, str) and isinstance(v, dict) and isinstance(v.get("text"), str) and isinstance(v.get("at", ""), str)
+                                              for k, v in preds.items()):
+        raise ExperimentError("x_broken", f=path.name)
+    student = d.get("student")
+    if student is not None:
+        from lab_common.student import Student, StudentError
+        if not isinstance(student, dict):
+            raise ExperimentError("x_broken", f=path.name)
+        try:
+            Student.make(str(student.get("class", "")), str(student.get("number", "")))
+        except StudentError:
+            raise ExperimentError("x_broken", f=path.name) from None
     return {"page": d["page"], "form": None if form is None else (form["name"], form["value"]), "fields": fields, "seed": seed,
-            "auto_seed": d.get("auto_seed", True), "program_version": str(d.get("program_version") or "")}
+            "auto_seed": d.get("auto_seed", True), "program_version": str(d.get("program_version") or ""), "measurements": meas,
+            "predictions": {k: {"text": v["text"][:2000], "at": v.get("at", "")} for k, v in preds.items()},
+            "student": None if student is None else {"class": student["class"], "number": student["number"]}}
 
 
 def parse_seed(s: str) -> int | None:

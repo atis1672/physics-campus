@@ -7,6 +7,8 @@
 
 # Physics Campus
 
+[![DOI](https://zenodo.org/badge/github/1509467294.svg)](https://doi.org/10.5281/zenodo.25613115)
+
 *Türkçe aşağıda, English below.*
 
 ## Türkçe
@@ -22,6 +24,16 @@ yürür. Sonuçlar yayımlanmış değerlerle otomatik olarak sınanır (`tests/
 
 **Rehberli deneyler:** Her sekmede en az bir hazır deney (amaç, ayarlar, ne görüleceği, soru, cevap, modelin sınırı);
 pencerenin üstündeki **Deney** menüsü → Rehberli deney; föyler de bu menüden açılır. Öğrenci föyü ve eğitmen notu: [`docs/GUIDED_EXPERIMENTS_TR.md`](docs/GUIDED_EXPERIMENTS_TR.md).
+Öğrenci önce tahminini yazar; ne göreceği ve soru ondan sonra açılır (föyde tahmin için yer var, ne görüleceği eğitmen notunda).
+
+**Ölçüm ve belirsizlik:** **Deney → Ölçüm tablosu** (Ctrl+M): öğrenci okumalarını belirsizlikleriyle yazar ya da bir
+tablodan yapıştırır; aynı x'teki okumalar ortalanır (s/√n okuma belirsizliğiyle karesel toplanır), doğru, orijinden doğru,
+parabol, kuvvet yasası ya da üstel model ağırlıklı en küçük karelerle uydurulur; sonuç ± hatası, χ², p değeri ve artıklarla
+gösterilir. Tablo deney dosyasına ve rapora girer.
+
+**Öğrenciye özel veri:** Eğitmen bir sınıf kodu verir; öğrenci **Deney → Öğrenci bilgisi**'ne kodu ve numarasını girer.
+Rehberli deneylerin ayarları ve rastgele tohum her öğrenciye ayrı olur; cevap eğitmende kalır. **Deney → Eğitmen: cevap
+anahtarı** sınıfın bütün numaraları için ayarları, tohumları ve programın beklediği sonuçları tek dosyaya yazar. Ad sorulmaz, saklanmaz.
 
 **Tekrarlanabilirlik:** Rastgele sayı kullanan her deney tohumunu gösterir; aynı tohum ve aynı ayarlar aynı sonucu verir.
 Pencerenin üstündeki **Dosya** menüsü: Yeni deney (Ctrl+N), Aç (Ctrl+O), Son dosyalar, Kaydet (Ctrl+S), Farklı
@@ -68,6 +80,8 @@ Ctrl+Space basılı tutularak konuşulur.
 ### Atıf ve lisans
 
 Kod MIT lisanslıdır (`LICENSE`). Kullanılan veri ve kütüphaneler: `THIRD_PARTY_LICENSES.md`. Atıf bilgisi: `CITATION.cff`.
+DOI (bütün sürümler, hep en yenisine gider): [10.5281/zenodo.25613115](https://doi.org/10.5281/zenodo.25613115);
+yalnız v1.0.0: [10.5281/zenodo.25613116](https://doi.org/10.5281/zenodo.25613116). Bir çalışmada hangi sürümü kullandıysanız onun DOI'sini yazın.
 
 ## English
 
@@ -83,6 +97,18 @@ laboratory; a click opens that laboratory in its own window. Experiments run liv
 **Guided experiments:** at least one prepared experiment per tab (goal, settings, what you will see, question, answer, limits of
 the model); the **Experiment** menu at the top of the window → Guided experiment; the worksheets also open there. Student sheet and instructor note:
 [`docs/GUIDED_EXPERIMENTS_EN.md`](docs/GUIDED_EXPERIMENTS_EN.md).
+The student writes a prediction first; what they will see and the question open after it (the sheet has room for the
+prediction, and what they will see is in the instructor note).
+
+**Measurement and uncertainty:** **Experiment → Measurement table** (Ctrl+M): the student types the readings with their
+uncertainties or pastes them from a spreadsheet; readings at the same x are averaged (s/√n added in quadrature to the
+reading uncertainty), and a line, a line through zero, a parabola, a power law or an exponential is fitted by weighted
+least squares; the result comes with its error, χ², p-value and residuals. The table goes into the experiment file and the report.
+
+**Data for each student:** the instructor gives a class code; the student enters it and their number in **Experiment →
+Student data**. The settings of the guided experiments and the random seed become each student's own, and the answer
+stays with the instructor. **Experiment → Instructor: answer key** writes the settings, seeds and the results the program
+expects for every number of the class into one file. No name is asked for or kept.
 
 **Reproducibility:** every experiment that draws random numbers shows its seed; the same seed and settings give the same
 result. The **File** menu at the top of the window: New experiment (Ctrl+N), Open (Ctrl+O), Recent files, Save (Ctrl+S),
@@ -134,4 +160,6 @@ laboratory, hold Ctrl+Space and speak.
 ### Citation and licence
 
 Code under the MIT licence (`LICENSE`). Data and libraries used: `THIRD_PARTY_LICENSES.md`. How to cite: `CITATION.cff`.
+DOI (all versions, always resolves to the latest): [10.5281/zenodo.25613115](https://doi.org/10.5281/zenodo.25613115);
+v1.0.0 only: [10.5281/zenodo.25613116](https://doi.org/10.5281/zenodo.25613116). In a paper, give the DOI of the version you used.
 Authors: Serdar Önen, Emre Genc.

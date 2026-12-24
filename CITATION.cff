@@ -3,8 +3,8 @@ message: "If you use Physics Campus in teaching or research, please cite it usin
 type: software
 title: "Physics Campus"
 abstract: "Physics laboratories for teaching and demonstration: a particle and accelerator laboratory and an optics and laser laboratory, with live 3D experiments, typed and spoken commands, checked against published values."
-version: "1.0.0"
-date-released: "2026-12-24"
+# version and date-released are written here on the day of the release (see CHANGELOG.md), not before.
+doi: "10.5281/zenodo.25613115"
 license: MIT
 repository-code: "https://github.com/atis1672/physics-campus"
 url: "https://github.com/atis1672/physics-campus"

@@ -39,6 +39,16 @@ TEXTS = {
     "r_no_sources": ("Bu sekme kaynak gerektiren bir veri tablosu kullanmıyor; kapalı formüllerle hesaplıyor.",
                      "This tab uses no data table that needs a source; it calculates with closed formulas."),
     "r_limits": ("Sınırlar", "Limits"),
+    "r_student": ("Öğrenci", "Student"),
+    "r_student_text": ("sınıf {c}, numara {n} (ayarlar ve tohum bu ikisinden; ad saklanmaz)", "class {c}, number {n} (settings and seed come from these two; no name is kept)"),
+    "r_predict": ("Tahmin (sonuç görülmeden önce yazıldı)", "Prediction (written before the result was shown)"),
+    "r_predict_at": ("{t}, {a}", "{t}, {a}"),
+    "r_measure": ("Ölçümler", "Measurements"),
+    "r_measure_note": ("Öğrencinin ölçüm tablosu; aynı x'teki {r} okuma {n} noktada ortalandı. σ: girilen okuma belirsizliği ile s/√n'nin karesel toplamı.",
+                       "The student's measurement table; {r} readings averaged into {n} points at the same x. σ: the typed reading uncertainty and s/√n added in quadrature."),
+    "r_n": ("okuma", "readings"),
+    "r_fit": ("Uydurma", "Fit"),
+    "r_fit_none": ("Uydurma yapılamadı: {e}", "No fit could be made: {e}"),
     "r_cite": ("Atıf", "How to cite"),
     "r_cite_note": ("Ayrıntılı atıf bilgisi: CITATION.cff.", "Full citation metadata: CITATION.cff."),
 }
@@ -83,7 +93,10 @@ def report(app) -> str:
     now = datetime.now().astimezone()
     out += [f"- **{tr('r_program', lang)}:** Physics Campus {__version__}, {app.NAME} (Python {platform.python_version()}, {platform.system()} {platform.release()})",
             f"- **{tr('r_date', lang)}:** {now:%Y-%m-%d %H:%M} ({tr('r_local', lang)}, UTC{now:%z})",
-            f"- **{tr('r_file', lang)}:** {Path(app.current_file).name if app.current_file else tr('r_unsaved', lang)}", ""]
+            f"- **{tr('r_file', lang)}:** {Path(app.current_file).name if app.current_file else tr('r_unsaved', lang)}"]
+    if getattr(app, "student", None) is not None:
+        out.append(f"- **{tr('r_student', lang)}:** {tr('r_student_text', lang, c=app.student.code, n=app.student.number)}")
+    out.append("")
     out += [f"## {tr('r_settings', lang)}", "", f"| {tr('r_field', lang)} | {tr('r_value', lang)} |", "|---|---|"]
     for name in pg.vars:
         out.append(f"| {_cell(pg.label_of(name))} | {_cell(pg.vars[name].get())} |")
@@ -106,6 +119,7 @@ def report(app) -> str:
     extra = pg.report_extra() if hasattr(pg, "report_extra") else []        # a tab's own notes, such as the detector model of event reading
     if extra:
         out += [""] + list(extra)
+    out += measured(app, lang)
     out += ["", f"## {tr('r_sources', lang)}", ""]
     sources = app.SOURCES.get(pg.key, ())
     out += [f"- {s}" for s in sources] if sources else [tr("r_no_sources", lang)]
@@ -114,6 +128,33 @@ def report(app) -> str:
         out += ["", f"## {tr('r_limits', lang)}", "", limit]
     out += ["", f"## {tr('r_cite', lang)}", "", citation(__version__), "", tr("r_cite_note", lang), ""]
     return "\n".join(out)
+
+
+def measured(app, lang) -> list[str]:
+    """The predictions written in this tab's guided experiments and the student's measurement table with its fit."""
+    from lab_common import measure as M
+    out = []
+    preds = [(g, app.predictions[g.key]) for g in app.GUIDED if g.page == app.page.key and g.key in getattr(app, "predictions", {})]
+    if preds:
+        out += ["", f"## {tr('r_predict', lang)}", ""]
+        for g, p in preds:
+            out += [f"- **{_cell(g.text('title', lang))}** ({p.get('at', '')}): {_cell(p['text'])}"]
+    table = getattr(app, "tables", {}).get(app.page.key)
+    if table is None or not table.rows:
+        return out
+    pts = M.points(table.rows)
+    out += ["", f"## {tr('r_measure', lang)}", "", tr("r_measure_note", lang, r=len(table.rows), n=len(pts)), "",
+            f"| {_cell(table.x_name)} | {_cell(table.y_name)} | σ | {tr('r_n', lang)} |", "|---|---|---|---|"]
+    for q in pts:
+        out.append(f"| {q.x:.6g} | {q.y:.6g} | {'' if q.s is None else f'{q.s:.3g}'} | {q.n} |")
+    out += ["", f"### {tr('r_fit', lang)}", ""]
+    try:
+        f = M.fit(pts, table.model)
+    except M.MeasureError as exc:
+        out.append(tr("r_fit_none", lang, e=app.t(exc.key, **exc.kw)))
+        return out
+    out += ["```text"] + M.summary(f, lang) + ["```"]
+    return out
 
 
 def write(app, path) -> None:

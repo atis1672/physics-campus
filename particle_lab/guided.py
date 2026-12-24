@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from dataclasses import replace
+
 from lab_common.guided import Guided
 
 ME = 0.51099895                               # electron mass, MeV
@@ -88,7 +90,7 @@ def _knock():
             ("the same from 2E(E + 2mc²)/Mc² (eV)", tmax(1.0), 68.3, 0.005), ("least electron energy for 19 eV (MeV)", least, 0.40, 0.02)]
 
 
-GUIDED = (
+_GUIDED = (
     Guided("rutherford", "nuclear", "rutherford", {"proj": "He-4", "target": "Au-197", "e_lab": "5", "count": "60"},
            ("Rutherford saçılması: alfa ne kadar yaklaşır?", "Rutherford scattering: how close does the alpha come?"),
            ("Altın çekirdeğine gönderilen 5 MeV alfaların en yakın yaklaşma uzaklığını bulmak ve bunu iki çekirdeğin değme uzaklığıyla karşılaştırmak.",
@@ -228,3 +230,121 @@ GUIDED = (
             "directions). The crystal simulation uses the EMT potential, a small cell and a few ps; there is no electronic stopping."),
            seed=2026, check=_knock),
 )
+
+
+# ------------------------------------------------------------------------------------- prediction first, data for each student
+PREDICT = {
+    "rutherford": ("Kafa kafaya gelen bir alfa çekirdeğe ne kadar yaklaşır: birkaç fm mi, onlarca fm mi? Saçılan alfaların çoğu küçük açılara mı, büyük açılara mı gider?",
+                   "How close does an alpha coming head on get to the nucleus: a few fm or tens of fm? Do most scattered alphas go to small angles or to large ones?"),
+    "bragg": ("Protonlar enerjilerini suda nasıl bırakır: girişte mi, yol boyunca eşit mi, yolun sonunda mı? Kaç cm gider?",
+              "How do protons leave their energy in water: at the entrance, evenly along the way, or at the end? How many cm do they go?"),
+    "zpeak": ("İki müonun değişmez kütlesi histogramda hangi değerde tepe yapar? Tepe dar mı olur, geniş mi; genişliği ne belirler?",
+              "At which value does the invariant mass of the two muons peak in the histogram? Is the peak narrow or wide, and what sets its width?"),
+    "tof": ("Aynı momentumda pion, kaon ve proton 1,1 m'yi aynı sürede mi alır? Hangisi en geç gelir; momentum arttıkça fark büyür mü, küçülür mü?",
+            "At the same momentum, do a pion, a kaon and a proton cover 1.1 m in the same time? Which arrives last, and does the difference grow or shrink with momentum?"),
+    "fodo": ("Mercekler güçlendikçe (odak uzaklığı küçüldükçe) halka hep daha mı kararlı olur, yoksa bir sınır var mı?",
+             "As the lenses get stronger (shorter focal length), does the ring always get more stable, or is there a limit?"),
+    "undulator": ("K büyüyünce ışığın foton enerjisi artar mı, azalır mı? Elektron enerjisi artınca ne olur?",
+                  "When K grows, does the photon energy of the light go up or down? What happens when the electron energy grows?"),
+    "knock": ("Bir elektron kendisinden on binlerce kat ağır bir bakır atomuna en çok kaç eV aktarabilir: 1 eV mi, 10 eV mi, 100 eV mi?",
+              "How many eV at most can an electron give a copper atom tens of thousands of times heavier: 1 eV, 10 eV or 100 eV?"),
+}
+
+
+def _pick(rng, values):
+    return values[int(rng.integers(len(values)))]
+
+
+def _v_rutherford(rng):
+    return {"target": _pick(rng, ("Au-197", "Pb-208", "Ag-107", "Sn-120", "Cu-63")), "e_lab": _pick(rng, ("4", "4.5", "5", "5.5", "6", "6.5", "7"))}
+
+
+def _a_rutherford(f):
+    from particle_lab import nuclear as N
+    t = N.find(f["target"])
+    r = N.Rutherford(2, 4, t.z, t.a, float(f["e_lab"]))
+    return [(("en yakın yaklaşma, kafa kafaya", "closest approach, head on"), r.d, "fm"), (("temas uzaklığı", "contact distance"), r.contact, "fm"),
+            (("yaklaşmanın temasa indiği alfa enerjisi", "alpha energy at which the approach reaches contact"), float(f["e_lab"]) * r.d / r.contact, "MeV")]
+
+
+def _v_bragg(rng):
+    e = int(_pick(rng, (100, 110, 120, 130, 140, 150, 160, 170, 180)))
+    return {"energy": f"{e} MeV", "thickness": "20" if e <= 160 else "25"}
+
+
+def _a_bragg(f):
+    from particle_lab import matter as M
+    e = float(f["energy"].split()[0])
+    return [(("CSDA menzili, suda (tepe bunun hemen önünde)", "CSDA range in water (the peak lies just before it)"), M.csda_range(e, "p", "water"), "cm")]
+
+
+def _v_zpeak(rng):
+    return {"field": _pick(rng, ("1", "1.5", "2", "3"))}
+
+
+def _a_zpeak(f):
+    return [(("Z kütlesi (PDG)", "Z mass (PDG)"), 91.1876, "GeV"),
+            (("tepenin genişliği (çeyrekler arası), programın kendi koşusu, tohum 2026", "width of the peak (interquartile), the program's own run, seed 2026"),
+             _z_width(float(f["field"])), "GeV")]
+
+
+_ZW: dict = {}
+
+
+def _z_width(b):
+    if b not in _ZW:
+        from particle_lab import events as V
+        m = V.Run(V.PROCESSES["z_mumu"], V.Detector(b=b), seed=2026).more(20000)[2]
+        m = m[(m > 76) & (m < 106)]
+        q75, q25 = np.percentile(m, [75, 25])
+        _ZW[b] = float(q75 - q25)
+    return _ZW[b]
+
+
+def _a_tof(_f):
+    from particle_lab import readout as R
+    from particle_lab.particles import P
+    m_pi, m_k, m_p = (P[k].mass * 1e-3 for k in ("pi+", "K+", "p"))
+    return [(("π/K ayrımının bittiği momentum (3σ, 80 ps, 1,1 m)", "momentum where π/K separation ends (3σ, 80 ps, 1.1 m)"), R.tof_limit(m_pi, m_k), "GeV/c"),
+            (("K/p için aynısı", "the same for K/p"), R.tof_limit(m_k, m_p), "GeV/c")]
+
+
+def _v_fodo(rng):
+    cell = int(_pick(rng, (8, 9, 10, 11, 12)))
+    return {"cell_m": str(cell), "focal": f"{cell / 4 + float(_pick(rng, (1.0, 1.5, 2.0))):g}"}
+
+
+def _a_fodo(f):
+    cell, focal = float(f["cell_m"]), float(f["focal"])
+    return [(("hücre başına faz ilerlemesi", "phase advance per cell"), float(np.degrees(2 * np.arcsin(cell / (4 * focal)))), "°"),
+            (("kararlılığın bittiği odak uzaklığı, L/4", "focal length where stability ends, L/4"), cell / 4, "m")]
+
+
+def _v_undulator(rng):
+    return {"e_gev": _pick(rng, ("2", "2.5", "3", "3.5", "4")), "k": _pick(rng, ("1.2", "1.5", "1.8", "2", "2.4"))}
+
+
+def _a_undulator(f):
+    from particle_lab import light as L
+    e = float(f["e_gev"])
+    return [(("birinci harmonik", "first harmonic"), L.Undulator(e_gev=e, period=float(f["period"]) * 1e-3, k=float(f["k"])).energy(1), "keV"),
+            (("K = 1,0 iken birinci harmonik", "first harmonic at K = 1.0"), L.Undulator(e_gev=e, period=float(f["period"]) * 1e-3, k=1.0).energy(1), "keV")]
+
+
+def _v_knock(rng):
+    return {"beam_mev": _pick(rng, ("0.5 MeV", "0.75 MeV", "1 MeV", "1.5 MeV", "2 MeV"))}
+
+
+def _a_knock(f):
+    from scipy.optimize import brentq
+
+    from particle_lab import crystal as X
+    t = float(f["beam_mev"].split()[0])
+    return [(("elektronun bir Cu atomuna verebileceği en büyük enerji", "largest energy the electron can give a Cu atom"), X.knock_on("e-", t, "Cu"), "eV"),
+            (("19 eV için en düşük elektron enerjisi", "least electron energy for 19 eV"), brentq(lambda x: X.knock_on("e-", x, "Cu") - 19.0, 0.05, 5.0), "MeV")]
+
+
+VARIANT = {"rutherford": _v_rutherford, "bragg": _v_bragg, "zpeak": _v_zpeak, "fodo": _v_fodo, "undulator": _v_undulator, "knock": _v_knock}
+ANSWERS = {"rutherford": _a_rutherford, "bragg": _a_bragg, "zpeak": _a_zpeak, "tof": _a_tof, "fodo": _a_fodo, "undulator": _a_undulator, "knock": _a_knock}
+
+GUIDED = tuple(replace(g, predict=PREDICT[g.key], variant=VARIANT.get(g.key), answers=ANSWERS.get(g.key)) for g in _GUIDED)

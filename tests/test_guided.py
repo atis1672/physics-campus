@@ -71,6 +71,8 @@ for lang, f in (("tr", "GUIDED_EXPERIMENTS_TR.md"), ("en", "GUIDED_EXPERIMENTS_E
     i = 0 if lang == "tr" else 1
     check(f"docs/{f}: every experiment, answers only in the instructor part",
           all(g.title[i] in student and g.title[i] in teacher and g.answer[i] not in student and g.answer[i] in teacher for g in PARTICLE + OPTICS))
+    check(f"docs/{f}: the prediction with room to write in the student part, what you will see only in the instructor part",
+          all(g.predict[i] in student and g.observe[i] not in student and g.observe[i] in teacher for g in PARTICLE + OPTICS) and student.count("." * 90) == 2 * len(PARTICLE + OPTICS))
 
 # ------------------------------------------------------------------------------------------------------ the windows
 try:
@@ -114,11 +116,17 @@ for lab, mod, guided, cls_pages in (("particle", "particle_lab.gui", PARTICLE, N
             app.show_page(g.page)
             root.update()
             check(f"{lab}/{lang}/{g.key}: the status line points to it", app.status.cget("text") == COMMON["gd_hint"][i], app.status.cget("text"))
+            app.predictions.pop(g.key, None)
             w = app.open_guided(g.key)
             root.update()
             text = w.box.get("1.0", "end")
-            check(f"{lab}/{lang}/{g.key}: the sheet opens, beside the window and not modal", w.alive() and root.grab_current() is None and g.title[i] in text
-                  and g.question[i] in text, root.grab_current())
+            check(f"{lab}/{lang}/{g.key}: the sheet opens, beside the window and not modal, asking for the prediction first", w.alive() and root.grab_current() is None
+                  and g.title[i] in text and g.predict[i] in text and g.question[i] not in text and g.observe[i] not in text, root.grab_current())
+            w.pred_box.insert("1.0", "tahmin / prediction")
+            w.save_prediction()
+            root.update()
+            text = w.box.get("1.0", "end")
+            check(f"{lab}/{lang}/{g.key}: after the prediction it shows what you will see and the question", g.question[i] in text and g.observe[i] in text)
             check(f"{lab}/{lang}/{g.key}: the answer is hidden until asked", g.answer[i] not in text and w.btn_answer.cget("text") == COMMON["gd_show"][i])
             w.toggle()
             text = w.box.get("1.0", "end")

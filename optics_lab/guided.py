@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from dataclasses import replace
+
 from lab_common.guided import Guided
 
 
@@ -72,7 +74,7 @@ def _fiber():
     return [("zero dispersion of the model fibre (nm)", zero, 1297, 0.003), ("below the data sheet range 1304-1324 nm (1 = yes)", float(zero < 1304), 1, 0)]
 
 
-GUIDED = (
+_GUIDED = (
     Guided("cavity", "beam", "cavity", {"lam": "1064", "length": "300", "r1": "500", "r2": "400"},
            ("Rezonatör: hangi uzunlukta kararlı?", "Resonator: at which lengths is it stable?"),
            ("İki küresel aynalı bir rezonatörün kararlılık koşulunu (0 < g1·g2 < 1) uzunluğu değiştirerek bulmak.",
@@ -189,3 +191,117 @@ GUIDED = (
             "Weak guidance (LP modes), a round and straight fibre; no bending, birefringence or polarisation mode dispersion."),
            check=_fiber),
 )
+
+
+# ------------------------------------------------------------------------------------- prediction first, data for each student
+PREDICT = {
+    "cavity": ("Aynalar arası uzaklık arttıkça rezonatör hep kararlı kalır mı? Kararsız aralıklar varsa nerede olabilir?",
+               "As the distance between the mirrors grows, does the resonator stay stable? If there are unstable ranges, where could they be?"),
+    "pockels": ("Kristale gerilim uyguladıkça çapraz analizörden geçen ışık nasıl değişir? Yarım dalga gerilimi volt mertebesinde mi, kilovolt mertebesinde mi?",
+                "As voltage is put on the crystal, how does the light through the crossed analyser change? Is the half-wave voltage volts or kilovolts?"),
+    "airy": ("Dairesel bir açıklığın uzaktaki görüntüsü neye benzer? Açıklık küçülünce halkalar büyür mü, küçülür mü?",
+             "What does the far image of a round opening look like? When the opening gets smaller, do the rings grow or shrink?"),
+    "ar": ("Çeyrek dalga MgF2 kaplama camın yansımasını sıfıra indirir mi? Hangi dalga boylarında en etkili olur?",
+           "Does a quarter-wave MgF2 coating bring the reflection of the glass down to zero? At which wavelengths does it work best?"),
+    "threshold": ("Pompa gücü artırıldıkça çıkış gücü nasıl değişir: hemen mi başlar, bir eşikten sonra mı? Grafik nasıl bir çizgi olur?",
+                  "As the pump power grows, how does the output change: does it start at once or after a threshold? What kind of line is the graph?"),
+    "bbo": ("Kristal faz uyumu açısından biraz eğilince ikinci harmonik ne kadar azalır: biraz mı, neredeyse tamamen mi?",
+            "When the crystal is tilted a little from the phase-matching angle, how much does the second harmonic drop: a little, or nearly all of it?"),
+    "fiber": ("Tek modlu fiberin dispersiyonu hangi dalga boyu yakınında sıfırdan geçer: 850 nm, 1310 nm ya da 1550 nm?",
+              "Near which wavelength does the dispersion of a single-mode fibre cross zero: 850 nm, 1310 nm or 1550 nm?"),
+}
+
+
+def _pick(rng, values):
+    return values[int(rng.integers(len(values)))]
+
+
+def _v_cavity(rng):
+    return {"r1": _pick(rng, ("500", "600", "750", "1000")), "r2": _pick(rng, ("400", "500", "600"))}
+
+
+def _a_cavity(f):
+    from optics_lab import beams as B
+    r1, r2 = float(f["r1"]), float(f["r2"])
+    g = B.Resonator(float(f["length"]) * 1e-3, r1 * 1e-3, r2 * 1e-3, float(f["lam"]) * 1e-9).g
+    return [(("başlangıçta g1·g2", "g1·g2 at the start"), float(np.prod(g)), ""),
+            (("kararlılığın bittiği uzunluk, küçük yarıçap", "length where stability ends, the smaller radius"), min(r1, r2), "mm"),
+            (("yeniden kararlı olduğu uzunluk, büyük yarıçap", "length where it is stable again, the larger radius"), max(r1, r2), "mm"),
+            (("son kararlı uzunluk, R1 + R2", "last stable length, R1 + R2"), r1 + r2, "mm")]
+
+
+def _v_pockels(rng):
+    return {"lam": _pick(rng, ("532", "632.8", "780", "850"))}
+
+
+def _a_pockels(f):
+    from optics_lab import polarization as P
+    return [(("V_π, bu dalga boyunda", "V_π at this wavelength"), P.half_wave_voltage("KD*P", float(f["lam"]) * 1e-3) / 1000, "kV"),
+            (("V_π, 1064 nm", "V_π at 1064 nm"), P.half_wave_voltage("KD*P", 1.064) / 1000, "kV")]
+
+
+def _v_airy(rng):
+    return {"lam": _pick(rng, ("532", "632.8", "650")), "size": _pick(rng, ("0.6", "0.8", "1", "1.2", "1.5")), "z": _pick(rng, ("1", "1.5", "2"))}
+
+
+def _a_airy(f):
+    from optics_lab import diffraction as D
+    lam, d, z = float(f["lam"]) * 1e-9, float(f["size"]) * 1e-3, float(f["z"])
+    return [(("ilk karanlık halkanın yarıçapı, 1,22 λz/D", "radius of the first dark ring, 1.22 λz/D"), D.airy_radius(d, lam, z) * 1e3, "mm"),
+            (("çap yarıya inince", "with half the diameter"), D.airy_radius(d / 2, lam, z) * 1e3, "mm")]
+
+
+def _v_ar(rng):
+    return {"lam0": _pick(rng, ("500", "550", "600", "650"))}
+
+
+def _a_ar(f):
+    from optics_lab import materials as M
+    from optics_lab import thinfilm as T
+    lam = float(f["lam0"]) * 1e-3
+    ns = float(M.index("BK7", lam, 0))
+    return [(("çıplak BK7'nin yansıması", "reflection of bare BK7"), 100 * float(T.spectrum("air", [], "BK7", [lam])["R"][0]), "%"),
+            (("çeyrek dalga MgF2 ile", "with a quarter wave of MgF2"), 100 * float(T.spectrum("air", T.parse_stack("MgF2 q", lam), "BK7", [lam])["R"][0]), "%"),
+            (("sıfır yansıma verecek kırılma indisi, √ns", "index that would give zero reflection, √ns"), ns ** 0.5, "")]
+
+
+def _v_threshold(rng):
+    return {"out": _pick(rng, ("3", "4", "5", "6", "8"))}
+
+
+def _a_threshold(f):
+    from optics_lab import laser as L
+    a, b = L.Laser(out=float(f["out"]) / 100, pump=float(f["pump"])), L.Laser(out=0.10, pump=float(f["pump"]))
+    return [(("eşik", "threshold"), 1000 * a.threshold(), "mW"), (("eğim verimi", "slope efficiency"), 100 * a.slope(), "%"),
+            (("%10 çıkış aynasıyla eşik", "threshold with a 10 % output mirror"), 1000 * b.threshold(), "mW"),
+            (("%10 çıkış aynasıyla eğim", "slope with a 10 % output mirror"), 100 * b.slope(), "%")]
+
+
+def _v_bbo(rng):
+    return {"lam": _pick(rng, ("800", "1030", "1064"))}
+
+
+def _a_bbo(f):
+    from optics_lab import nonlinear as NL
+    lam = float(f["lam"]) * 1e-3
+    t = NL.match("BBO", lam, 1)
+    return [(("I. tip faz uyumu açısı", "type I phase-matching angle"), float(np.degrees(t)), "°"),
+            (("5 mm kristalin açı kabulü", "angular acceptance of the 5 mm crystal"), 1000 * NL.acceptance("BBO", lam, 1, t, 0.0, 5e-3), "mrad")]
+
+
+def _v_fiber(rng):
+    return {"core": _pick(rng, ("7.5", "8.2", "9")), "delta": _pick(rng, ("0.33", "0.36", "0.4"))}
+
+
+def _a_fiber(f):
+    from scipy.optimize import brentq
+
+    from optics_lab import photonics as PH
+    fb = PH.Fiber(core=float(f["core"]) * 1e-6, delta=float(f["delta"]) / 100)
+    return [(("modelin sıfır dispersiyon dalga boyu", "zero-dispersion wavelength of the model"), brentq(fb.dispersion, 1.1e-6, 1.6e-6) * 1e9, "nm")]
+
+
+VARIANT = {"cavity": _v_cavity, "pockels": _v_pockels, "airy": _v_airy, "ar": _v_ar, "threshold": _v_threshold, "bbo": _v_bbo, "fiber": _v_fiber}
+ANSWERS = {"cavity": _a_cavity, "pockels": _a_pockels, "airy": _a_airy, "ar": _a_ar, "threshold": _a_threshold, "bbo": _a_bbo, "fiber": _a_fiber}
+
+GUIDED = tuple(replace(g, predict=PREDICT[g.key], variant=VARIANT.get(g.key), answers=ANSWERS.get(g.key)) for g in _GUIDED)
