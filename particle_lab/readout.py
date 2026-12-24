@@ -149,8 +149,8 @@ def read(key: str, p4, rng, det: Detector, index: int = 0, main: bool = True, me
         r.pt_err = s * r.pt
         r.p, r.p_err = r.pt * np.cosh(eta), s * r.pt * np.cosh(eta)
         s_tof = reach(pt, eta, det, R_TOF)
-        if s_tof is None and measured is None:
-            r.layer = "curled" if pt < KAPPA * abs(det.b) * R_TOF / 2 else "forward"
+        if s_tof is None and measured is None:      # a track all the same: charge and pT are measured, nothing further out
+            r.layer = "curled" if pt < KAPPA * abs(det.b) * R_TOF / 2 else "endcap"
             return r
     if par.charge and s_tof is not None:
         length = s_tof * np.cosh(eta)
@@ -299,7 +299,7 @@ def event_csv(readings, proc, det, seed, n, met, guesses=None, revealed=()) -> s
         show = r.index in revealed
         tru = [r.truth, *(f"{x:.6g}" for x in r.true_p4)] if show else ["", "", "", "", ""]
         mom = momentum(r) or (None, None, None)
-        rows.append(",".join([str(r.index), "1" if r.main else "0", "" if r.charge is None else f"{r.charge:+d}", _f(r.pt), _f(r.pt_err), _f(r.p), _f(r.p_err),
+        rows.append(",".join([str(r.index), "1" if r.main else "0", "" if r.charge is None or r.pt is None else f"{r.charge:+d}", _f(r.pt), _f(r.pt_err), _f(r.p), _f(r.p_err),
                               *(_f(x) for x in mom), f"{r.eta:.6g}", f"{r.phi:.6g}", _f(r.beta), _f(r.beta_err), _f(r.m2), _f(r.m2_err), _f(r.e_ecal), _f(r.e_hcal), _f(r.e_err),
                               r.layer, " ".join(r.tof_allows), guesses.get(r.index, ""), *tru]))
     return "\n".join(rows) + "\n"

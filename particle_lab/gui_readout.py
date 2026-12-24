@@ -105,7 +105,7 @@ class ReadoutWindow:
 
     def row(self, r):
         t = self.app.t
-        q = "–" if r.layer == "forward" else t("ro_tower") if r.charge is None else f"{r.charge:+d}"
+        q = t("ro_tower") if r.charge is None else "–" if r.pt is None else f"{r.charge:+d}"   # a charge only with a track
         layer = t("ro_s_" + r.layer)
         return (r.index, q, _pm(r.pt, r.pt_err), layer, self.guess_text(r))
 
@@ -137,8 +137,22 @@ class ReadoutWindow:
         if nu is not None and self.revealed:
             box.insert("end", "\n" + t("ro_nu", pt=float(np.hypot(nu[1], nu[2]))), "answer")
         box.configure(state="disabled")
+        self.fit_info()
         self.page.highlight([r.index for r in sel])
         self.show_mass(sel)
+
+    def fit_info(self):
+        """Make the details box tall enough for all its lines (the list above gives up the room)."""
+        box = self.info
+        box.update_idletasks()
+        try:
+            got = box.count("1.0", "end", "displaylines")
+            n = int(got[0] if isinstance(got, (tuple, list)) else got)
+        except (tk.TclError, TypeError, ValueError, IndexError):
+            return
+        want = min(max(n, 10), 16)
+        if int(box.cget("height")) != want:
+            box.configure(height=want)
 
     def details(self, r):
         t = self.app.t

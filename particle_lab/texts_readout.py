@@ -15,6 +15,8 @@ T = {
     "ro_muon": ("müon odalarına ulaştı", "reached the muon chambers"), "ro_hcal_mu": ("hadronik kalorimetrede durdu, küçük iz bıraktı", "stopped in the hadronic calorimeter, small signal"),
     "ro_curled": ("izleyicide kıvrıldı (pT küçük)", "curled up in the tracker (low pT)"), "ro_forward": ("kabul açısının dışında, demet yönünde kaçtı", "escaped along the beam, outside the acceptance"),
     "ro_invisible": ("görünmez", "invisible"),
+    "ro_endcap": ("izleyicinin ucundan çıktı (uçuş süresi katmanına ulaşmadı)", "left through the end of the tracker (before the time-of-flight layer)"),
+    "ro_s_endcap": ("uçtan çıktı", "left at the end"),
     "ro_s_ecal": ("EM kalorimetre", "EM calorimeter"), "ro_s_hcal": ("HAD kalorimetre", "HAD calorimeter"), "ro_s_muon": ("müon odaları", "muon chambers"),
     "ro_s_hcal_mu": ("HAD kal., küçük iz", "HAD cal., small"), "ro_s_curled": ("kıvrıldı", "curled up"), "ro_s_forward": ("kabul dışı", "outside"),
     "ro_s_invisible": ("görünmez", "invisible"),

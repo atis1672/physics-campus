@@ -56,6 +56,12 @@ def p4(key, p, eta=0.0, phi=None):
     return (float(np.hypot(p, M[key])), pt * np.cos(phi), pt * np.sin(phi), pt * np.sinh(eta))
 
 
+def csv_rows(text):
+    lines = [ln for ln in text.splitlines() if not ln.startswith("#")]
+    head = lines[0].split(",")
+    return [dict(zip(head, ln.split(","))) for ln in lines[1:]]
+
+
 def many(key, p, n=600, eta=0.0):
     out = []
     for _ in range(n):
@@ -106,6 +112,15 @@ check("a neutrino leaves nothing", R.read("nu", p4("nu", 30.0), rng, det).layer 
 check("a 0.2 GeV/c pion curls up in the tracker", R.read("pi+", p4("pi+", 0.2), rng, det).layer == "curled")
 fwd = R.read("pi+", p4("pi+", 10.0, eta=2.2), rng, det)
 check("|eta| > 1.6 is outside the acceptance and not measured", fwd.layer == "forward" and fwd.pt is None)
+soft, _c = V.soft_tracks(4000, rng)
+sr = [R.read("pi+", q, rng, det, main=False) for q in soft]
+check("soft tracks: pT is measured exactly when there is a track (not outside the acceptance)", all((r.pt is None) == (r.layer == "forward") for r in sr),
+      sorted({(r.layer, r.pt is None) for r in sr}))
+ends = [r for r in sr if r.layer == "endcap"]
+check(f"soft tracks: some leave through the end of the tracker before the time-of-flight layer ({len(ends)}): charge and pT, no beta",
+      ends and all(r.charge is not None and r.pt is not None and r.beta is None for r in ends))
+ev_soft = csv_rows(R.event_csv(sr[:400], V.PROCESSES["z_mumu"], det, 1, 1, (0.0, 0.0)))
+check("event CSV: a charge is written exactly when a pT is", all((row["charge"] == "") == (row["pt"] == "") for row in ev_soft))
 r1 = R.read("K+", (1.0, 0.5, 0.5, 0.2), np.random.default_rng([3, 4, 7]), det)
 r2 = R.read("K+", (1.0, 0.5, 0.5, 0.2), np.random.default_rng([3, 4, 7]), det)
 check("the same event stream gives the same reading", r1 == r2)
@@ -222,12 +237,6 @@ def inside(widget, win):
 
 # ---------------------------------------------------------------- one measurement: the held event shows what the run measured
 from particle_lab.gui_readout import GUESS_KEY  # noqa: E402
-
-
-def csv_rows(text):
-    lines = [ln for ln in text.splitlines() if not ln.startswith("#")]
-    head = lines[0].split(",")
-    return [dict(zip(head, ln.split(","))) for ln in lines[1:]]
 
 
 def close(a, b, rel=2e-5):
@@ -375,6 +384,10 @@ for theme in ("light", "dark"):
         root.update()
         vals = [str(w.tree.item(str(x), "values")[4]) for x in main]
         check(f"{tag}: after Show the answer each guess is marked right", all(T["ro_right"][i].split(":")[0] in s for s in vals), vals)
+        rows_q = [(w.tree.item(str(r.index), "values")[1], w.tree.item(str(r.index), "values")[2]) for r in pg.readings if r.charge is not None]
+        check(f"{tag}: in the list a charge stands exactly where a pT does", all((str(q) == "–") == (str(pt) == "–") for q, pt in rows_q), rows_q)
+        check(f"{tag}: the last line of the details (the answer) is in sight", w.info.dlineinfo("end-1c linestart") is not None and w.info.yview()[1] >= 0.999,
+              (w.info.yview(), w.info.cget("height")))
         check(f"{tag}: and the details give the true particle", "K⁺" in w.info.get("1.0", "end") or "K⁻" in w.info.get("1.0", "end"))
         tmp = Path(tempfile.mkdtemp())
         f1, f2 = w.save_event(str(tmp / "ev.csv")), w.save_run(str(tmp / "all.csv"))
@@ -403,6 +416,11 @@ for theme in ("light", "dark"):
         w.reveal_all()
         root.update()
         check(f"{tag}: W: with all answers the neutrino's true pT is shown beside the missing energy", T["ro_nu"][i].split(";")[0] in w.info.get("1.0", "end"))
+        w.tree.selection_set(str(next(r.index for r in pg.readings if r.main)))
+        root.update()
+        check(f"{tag}: W: with the answer and the neutrino, the whole details box is in sight", w.info.yview()[1] >= 0.999, (w.info.yview(), w.info.cget("height")))
+        btns = [c for f in w.win.winfo_children() if isinstance(f, tk.Frame) for c in f.winfo_children() if c.winfo_class() == "TButton"]
+        check(f"{tag}: W: ... and every button is still inside the window", all(inside(b, w.win) for b in btns))
         check(f"{tag}: W: the caption says transverse mass", ("enine kütle" if lang == "tr" else "transverse mass") in v.caption[0], v.caption)
         w.close()
         root.update()

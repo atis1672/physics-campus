@@ -2,6 +2,13 @@
 
 ## 1.0.0 (hazırlanıyor / in preparation)
 
+- **Olay okuma düzeltmesi (pls-7b):** İzleyicinin ucundan, uçuş süresi katmanına ulaşmadan çıkan izler "kabul dışı"
+  görünüyor, yük boş ama pT dolu yazılıyordu. Artık "uçtan çıktı" yazıyor; yükü ve pT'si var, β'sı yok. Yük, listede ve
+  CSV'de yalnız pT ile birlikte yazılır. Ayrıntı kutusu satırları sığacak kadar uzar; cevap satırı kesilmez. /
+  *Event reading fix (pls-7b): tracks leaving through the end of the tracker before the time-of-flight layer showed as
+  "outside" with no charge but a pT. They now read "left at the end", with charge and pT and no beta. The charge stands in
+  the list and the CSV exactly where a pT does. The details box grows to fit its lines; the answer line is no longer cut.*
+
 - **Olay okuma (pls-7):** Çarpışma ve bozunum sekmesinde **Olayı tut ve oku** (ya da bir ize tıklamak) olayı durdurur ve
   bir pencere açar: her parçacığın ölçülen yükü, pT ve p'si, uçuş süresinden β'sı (1,1 m'de 80 ps), ayrı ölçülen p ve β'dan
   kütlesi (ya da sıfırdan ayrılamıyorsa m²), EM ve hadronik kalorimetre enerjisi (hadronik çözünürlük daha kötü), nerede
