@@ -53,6 +53,7 @@ class MatterPage(Page):
         self.field("field", "field", 0)
         self.field("n_show", "n_show", 25)
         self.field("n_total", "n_total", 2000)
+        self.safety("safety_dose")
         self.extra = {}
         self.tally, self.tracks, self.setup = None, None, None
         self.u, self.playing = 0.0, False
@@ -634,12 +635,13 @@ class CrystalPage(Page):
         self.knock()
 
     def knock(self):
-        if X.ase_missing():
-            self.note.configure(text=self.t("no_ase", p=X.ASE_PIN), fg=self.app.pal["err"])
-            return
+        """The largest energy the beam can give an atom (needs no ase), and without ase how to install it."""
         e = dict(commands.parse(self.get("beam_mev"))).get("energy")
-        if e:
-            self.note.configure(text=self.t("knock", e=e, p=self.t("b_" + self.get("beam")), v=fmt_energy(X.knock_on(self.get("beam"), e, self.get("metal")))))
+        line = self.t("knock", e=e, p=self.t("b_" + self.get("beam")), v=fmt_energy(X.knock_on(self.get("beam"), e, self.get("metal")))) if e else ""
+        if X.ase_missing():
+            self.note.configure(text=(line + "\n\n" if line else "") + self.t("no_ase", p=X.ASE_PIN), fg=self.app.pal["err"])
+        elif e:
+            self.note.configure(text=line, fg=self.app.pal["muted"])
 
     def read(self):
         if X.ase_missing():
@@ -830,6 +832,7 @@ class CrystalPage(Page):
 class App(shell.LabApp):
     ICON = "particle-lab"
     NAME, FILES, HELP, commands = "Particle Lab", "particle_lab_", HELP, commands
+    from particle_lab.guided import GUIDED
     KEY, USES_SEED = "particle", True
     PAGES = {"nuclear": NuclearPage, "matter": MatterPage, "events": EventsPage, "ring": RingPage, "light": LightPage, "crystal": CrystalPage}
 

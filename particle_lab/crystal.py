@@ -18,6 +18,8 @@ METALS = ("Cu", "Ni", "Al", "Ag", "Au", "Pd", "Pt")
 DIRECTIONS = ("110", "100", "111", "random")
 # Threshold energies usually put into dpa numbers (average over directions, ASTM E521), eV
 ED_DPA = {"Cu": 30, "Ni": 40, "Al": 25, "Ag": 25, "Au": 30, "Pd": 41, "Pt": 44}
+# standard atomic weights (the values of ase.data), so that the knock-on energy needs no ase
+MASS = {"Cu": 63.546, "Ni": 58.6934, "Al": 26.9815, "Ag": 107.8682, "Au": 196.9666, "Pd": 106.42, "Pt": 195.084}
 MIN_CELLS = 4
 KE = 14.399645             # e^2 / (4 pi eps0), eV Å
 
@@ -57,8 +59,7 @@ def ase_missing() -> bool:
 
 def knock_on(beam: str, t_mev: float, metal: str) -> float:
     """Largest energy (eV) the beam particle can give an atom of the metal."""
-    from ase.data import atomic_masses, atomic_numbers
-    return max_transfer(beam, t_mev, float(atomic_masses[atomic_numbers[metal]]) * AMU) * 1e6
+    return max_transfer(beam, t_mev, MASS[metal] * AMU) * 1e6
 
 
 class Repulsive:

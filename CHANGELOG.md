@@ -2,6 +2,21 @@
 
 ## 1.0.0 (hazırlanıyor / in preparation)
 
+- **Rehberli deneyler ve güvenlik satırları (pls-3):** Her sekmede bir rehberli deney, toplam 13 (Parçacık 6, Optik 7):
+  Rutherford en yakın yaklaşma, Bragg tepesi, Z kütle tepesi, FODO kararlılık sınırı, ondülatör harmoniği, elektronun
+  bakıra verdiği enerji; rezonatör kararlılığı, KD*P yarım dalga gerilimi, Airy diski, MgF2 yansıma önleyici, lazer eşiği,
+  BBO faz uyumu, fiberin sıfır dağılımı. Komut satırında Deney → Rehberli deney: amaç, ayarlar, ne görüleceği, soru;
+  cevap ve modelin sınırı istenince açılır, "Deneyi kur" sekmeyi ayarlar. Metindeki her sayı programın hesabıyla ve
+  yayımlanmış değerle sınanır (`tests/test_guided.py`). Öğrenci föyü ve eğitmen notu aynı listeden üretilir:
+  `docs/GUIDED_EXPERIMENTS_TR.md`, `docs/GUIDED_EXPERIMENTS_EN.md` (`python tools/make_worksheets.py`). Maddeden geçiş
+  sayfasında doz/zırh, Lazer sayfasının her deneyinde lazer güvenliği satırı görünür. /
+  *Guided experiments and safety lines (pls-3): one guided experiment per tab, 13 in all (Particle 6, Optics 7). In the
+  command bar, Experiment → Guided experiment: goal, settings, what you will see, question; the answer and the limits of
+  the model on request; "Set up the experiment" sets the tab. Every number in the texts is checked against the program
+  and a published value (`tests/test_guided.py`). The student sheet and the instructor note are written from the same list
+  (`docs/GUIDED_EXPERIMENTS_*.md`, `python tools/make_worksheets.py`). Through matter shows a dose/shielding line, every
+  Laser experiment a laser safety line.*
+
 - **Tohum ve deney dosyası (pls-2):** Parçacık Lab'de rastgele sayı kullanan her sayfa (Maddeden geçiş, Çarpışma,
   Hızlandırıcı, Kristal, Çekirdek'te zincir/tepkime/fisyon/Rutherford) tohumu gösterir; "her başlatışta yeni tohum"
   kapatılıp bir tohum yazılınca aynı ayarlar aynı sonucu verir, veri dosyasına tohum yazılır. Komut satırındaki **Deney**

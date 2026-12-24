@@ -155,6 +155,15 @@ class Page:
     def restored(self):                       # an experiment file set the fields: draw the set-up again
         self.scene()
 
+    def safety(self, key):
+        """A line under the form that the user cannot miss: what the page does not calculate."""
+        p = self.app.pal
+        w = tk.Label(self.frame, text=self.t(key), bg=p["bg"], fg=p["warn"], wraplength=270, justify="left", anchor="w")
+        w.grid(row=self._row, column=0, columnspan=2, sticky="ew", pady=(8, 2))
+        self._row += 1
+        self.safety_label = w
+        return w
+
     def info(self, lines):
         self.info_lines = lines
         self.app.set_info("\n".join(lines))

@@ -29,6 +29,7 @@ class LabApp:
     FILES = "lab_"                            # start of the names of saved files
     KEY = ""                                  # key of the laboratory in campus.labs.LABS, written into experiment files
     USES_SEED = False                         # pages that draw random numbers show the seed (Page.uses_seed)
+    GUIDED: tuple = ()                        # lab_common.guided.Guided, one per tab
     PAGES: dict = {}                          # key -> class of the page, in the order of the tabs
     HELP = ("", "")                           # Turkish, English
     commands = None                           # module with parse(sentence) and vocabulary(language)
@@ -57,6 +58,7 @@ class LabApp:
         self.seed_var = tk.StringVar(master=root)          # kept through a change of language, which builds the window again
         self.seed_auto = tk.BooleanVar(master=root, value=True)
         self.last_seed = None                              # the seed of the last run, for the data file
+        self.guide = None                                  # the open GuidedWindow
         try:
             from lab_common.icon import apply_app_icon
             apply_app_icon(root, self.ICON)
@@ -113,6 +115,9 @@ class LabApp:
         menu = tk.Menu(self.exp_button, tearoff=False, bg=p["surface"], fg=p["ink"], activebackground=p["accent"], activeforeground="#ffffff")
         menu.add_command(label=self.t("exp_save"), command=self.save_experiment)
         menu.add_command(label=self.t("exp_open"), command=self.open_experiment)
+        if self.GUIDED:
+            menu.add_separator()
+            menu.add_command(label=self.t("guided"), command=self.open_guided)
         self.exp_button["menu"] = menu
         self.exp_button.pack(side="right")
         self.status = tk.Label(cmd, text=self.t("cmd_hint"), bg=p["surface"], fg=p["muted"], anchor="w")
@@ -197,6 +202,8 @@ class LabApp:
         self.page.reset()
         self.page.scene()
         self.page.opened()
+        if self.guided_for(key):
+            self.say(self.t("gd_hint"))                  # the results of the page soon fill the info box; the status line keeps it
         self.seed_shown()
         self.view.draw()
 
@@ -264,10 +271,43 @@ class LabApp:
         self.say(msg)
         return msg
 
+    # ------------------------------------------------------- guided experiments
+    def guided_for(self, page):
+        from lab_common.guided import for_page
+        return for_page(self.GUIDED, page)
+
+    def open_guided(self, key: str | None = None):
+        """The sheet of this tab's guided experiment (or the one named), beside the window; not modal."""
+        g = next((x for x in self.GUIDED if x.key == key), None) if key else self.guided_for(self.page.key)
+        g = g or (self.GUIDED[0] if self.GUIDED else None)
+        if g is None:
+            return None
+        from lab_common.guided import GuidedWindow
+        if self.guide is not None and self.guide.alive():
+            self.guide.show(g)
+        else:
+            self.guide = GuidedWindow(self, g)
+        return self.guide
+
+    def apply_guided(self, g) -> str:
+        """Set the tab up as the guided experiment says (the fields it names, the rest at their default), without starting."""
+        d = {"page": g.page, "form": None if g.form is None else (self.pages[g.page].form_choice()[0], g.form), "fields": dict(g.fields), "seed": g.seed,
+             "auto_seed": g.seed is None}
+        name = g.text("title", self.lang)
+        try:
+            self._restore(d, name, guided=True)
+        except EX.ExperimentError as exc:                  # only if the list of experiments and the tab disagree (tests/test_guided.py)
+            msg = self.t(exc.key, **exc.kw)
+            self.say(msg, error=True)
+            return msg
+        msg = self.t("gd_done", t=name)
+        self.say(msg)
+        return msg
+
     def _lab_names(self) -> dict:
         return EX.LAB_NAMES
 
-    def _restore(self, d, name) -> str:
+    def _restore(self, d, name, guided=False) -> str:
         if d["page"] not in self.PAGES:
             raise EX.ExperimentError("x_page", f=name, k=d["page"])
         pg = self.pages[d["page"]]
@@ -296,6 +336,8 @@ class LabApp:
         if self.USES_SEED and pg.uses_seed() and d["seed"] is not None:
             self.seed_var.set(str(d["seed"]))
             self.seed_auto.set(False)                # the file is opened to repeat that run
+        if guided and bad:
+            raise EX.ExperimentError("x_broken", f=name)
         pg.reset()
         pg.restored()
         self.seed_shown()

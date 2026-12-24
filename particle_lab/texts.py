@@ -8,6 +8,7 @@ from particle_lab import texts_nuclear as _N
 T = {
     **COMMON, **_N.T, **_L.T,
     "title": ("Parçacık Laboratuvarı", "Particle Lab"),
+    "safety_dose": ("Doz ya da zırh hesabı değildir (bunun için Geant4, FLUKA).", "No dose or shielding calculation (for that: Geant4, FLUKA)."),
     "matter": ("Maddeden geçiş", "Through matter"), "events": ("Çarpışma ve bozunum", "Collisions and decays"),
     "ring": ("Hızlandırıcı", "Accelerator"), "crystal": ("Kristale çarpma", "Crystal hit"),
     "matter_d": ("Parçacıklar maddeden geçerken ne olur?", "What happens to particles inside matter?"),

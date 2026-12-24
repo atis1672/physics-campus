@@ -20,6 +20,9 @@ yürür. Sonuçlar yayımlanmış değerlerle otomatik olarak sınanır (`tests/
 | **Parçacık ve Hızlandırıcı Laboratuvarı** | Çekirdek (NUBASE2020 ile kararlılık vadisi, bozunma zincirleri, füzyon, fisyon, Rutherford, kabuk modeli), maddeden geçiş, çarpışma ve bozunum, FODO hızlandırıcısı, ışık kaynakları (ondülatör, MBA halkası, serbest elektron lazeri, plazma hızlandırıcı), kristale çarpma |
 | **Optik ve Lazer Laboratuvarı** | Gauss demetleri ve rezonatörler, polarizasyon ve elektro-optik, kırınım ve girişim, ince filmler, lazer dinamiği, ikinci harmonik, fotonik (fiber, halka rezonatör, fotodiyot, fotonik kristal) |
 
+**Rehberli deneyler:** Her sekmede bir hazır deney (amaç, ayarlar, ne görüleceği, soru, cevap, modelin sınırı); komut
+satırında Deney → Rehberli deney. Öğrenci föyü ve eğitmen notu: [`docs/GUIDED_EXPERIMENTS_TR.md`](docs/GUIDED_EXPERIMENTS_TR.md).
+
 **Tekrarlanabilirlik:** Rastgele sayı kullanan her deney tohumunu gösterir; aynı tohum ve aynı ayarlar aynı sonucu verir.
 Komut satırındaki **Deney** menüsü (Ctrl+S / Ctrl+O) deneyin bütün ayarlarını ve tohumunu bir dosyaya kaydeder ve geri açar;
 öğrenciye aynı deneyi vermek ya da bir sonucu yeniden üretmek için.
@@ -54,6 +57,10 @@ laboratory; a click opens that laboratory in its own window. Experiments run liv
 |---|---|
 | **Particle & Accelerator Lab** | Nucleus (valley of stability from NUBASE2020, decay chains, fusion, fission, Rutherford, shell model), particles through matter, collisions and decays, FODO accelerator, light sources (undulator, MBA ring, free-electron laser, plasma accelerator), a hit on a crystal |
 | **Optics & Laser Lab** | Gaussian beams and resonators, polarisation and electro-optics, diffraction and interference, thin films, laser dynamics, second harmonic, photonics (fibre, ring resonator, photodiode, photonic crystal) |
+
+**Guided experiments:** one prepared experiment per tab (goal, settings, what you will see, question, answer, limits of
+the model); Experiment → Guided experiment in the command bar. Student sheet and instructor note:
+[`docs/GUIDED_EXPERIMENTS_EN.md`](docs/GUIDED_EXPERIMENTS_EN.md).
 
 **Reproducibility:** every experiment that draws random numbers shows its seed; the same seed and settings give the same
 result. The **Experiment** menu in the command bar (Ctrl+S / Ctrl+O) saves every setting of the experiment and its seed to a

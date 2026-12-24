@@ -28,6 +28,7 @@ class LaserPage(OpticsPage):
             self.field("modes", "modes", 41)
             self.field("shape", "spectrum", "flat", {"flat": self.t("sh_flat"), "gauss": self.t("sh_gauss")})
             self.field("lock", "lock", 100)
+            self.safety("safety_laser")
             return
         self.pair("crystal2", ("crystal", 10), ("cav", 150))
         self.field("spot", "spot", 200)
@@ -38,6 +39,7 @@ class LaserPage(OpticsPage):
         elif kind == "passive":
             self.field("t0", "t0", 85)
             self.pair("absorber", ("cross", 15), ("esa", 20))
+        self.safety("safety_laser")
 
     def suit(self):
         """Ruby needs flash-lamp powers, Ti:sapphire a small spot."""
