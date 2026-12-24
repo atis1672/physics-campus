@@ -2,6 +2,26 @@
 
 ## 1.1.0 (hazırlanıyor / in preparation)
 
+- **Beta ve gama bozunması, üç düzey (pls-10):** Parçacık Lab'de yeni Bozunma sekmesi. Beta spektrumu: izinli ve 1. yasak
+  tek şekil, göreli Fermi fonksiyonu (Huber 2011), çözünürlük ve eşikle ölçülmüş gibi spektrum, Kurie doğrusundan uç nokta ±
+  hatası, f, log ft (³H 3,05, ¹⁴C 9,04, ³²P 7,90; ENSDF ile aynı) ve ortalama enerji. Kendi spektrumunuz: enerji ve sayım
+  dosyası (CSV, TXT) yüklenir, Kurie uydurması yapılır ve sonuç kütlelerden gelen Q ile karşılaştırılır. Gama geçişi:
+  E1–E4 ve M1–M4 Weisskopf hızları, iç dönüşüm ve daldan kısmi γ yarı ömrü, B (W.u.); ¹⁵²Sm B(E2) = 146 W.u. (ENSDF 144).
+  İki yeni rehberli deney (Kurie, Weisskopf). Her rehberli deneyin artık üç düzeyi var: soru (lisans), derinleştirme
+  (yüksek lisans: türetme, sistematik hata, kendi ayarlar), araştırma (doktora: kendi ya da yayımlanmış veriyle hesap,
+  kaynağıyla karşılaştırma); README ve iki föy bunu anlatır. Sesli ve yazılı komut: "bozunma", "beta spektrumu",
+  "Kurie", "Weisskopf". Testler: `tests/test_decay.py`. /
+  *Beta and gamma decay, three levels (pls-10): a new Decays tab in the Particle Lab. Beta spectrum: allowed and
+  first-forbidden unique shapes, relativistic Fermi function (Huber 2011), a spectrum as if measured with resolution and
+  threshold, the end point with its error from the Kurie line, f, log ft (³H 3.05, ¹⁴C 9.04, ³²P 7.90; the same as ENSDF)
+  and the mean energy. Own spectrum: a file of energy and counts (CSV, TXT) is loaded, fitted with a Kurie line and compared
+  with Q from the masses. Gamma transition: Weisskopf rates E1–E4 and M1–M4, partial γ half-life from conversion and
+  branch, B (W.u.); B(E2) of ¹⁵²Sm = 146 W.u. (ENSDF 144). Two new guided experiments (Kurie, Weisskopf). Every guided
+  experiment now has three levels: question (undergraduate), going deeper (master's: derivation, systematic errors, own
+  settings), research (doctorate: calculation with own or published data, compared with its source); README and both
+  sheets explain this. Spoken and typed commands: "decay" stays with the collisions tab, "beta spectrum", "Kurie",
+  "Weisskopf". Tests: `tests/test_decay.py`.*
+
 - **Ölçüm, tahmin ve öğrenciye özel veri (pls-9):** Deney → Ölçüm tablosu (Ctrl+M): okumalar belirsizlikleriyle yazılır ya
   da yapıştırılır, aynı x'teki tekrarlar ortalanır (GUM: s/√n okuma belirsizliğiyle karesel toplanır), beş modelden biri
   ağırlıklı en küçük karelerle uydurulur; sonuç ± hata, χ², p değeri ve artıklarla gösterilir, deney dosyasına ve rapora

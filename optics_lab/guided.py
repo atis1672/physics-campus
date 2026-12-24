@@ -7,6 +7,7 @@ import numpy as np
 from dataclasses import replace
 
 from lab_common.guided import Guided
+from optics_lab.guided_levels import DEEPER, RESEARCH
 
 
 def _cavity():
@@ -304,4 +305,5 @@ def _a_fiber(f):
 VARIANT = {"cavity": _v_cavity, "pockels": _v_pockels, "airy": _v_airy, "ar": _v_ar, "threshold": _v_threshold, "bbo": _v_bbo, "fiber": _v_fiber}
 ANSWERS = {"cavity": _a_cavity, "pockels": _a_pockels, "airy": _a_airy, "ar": _a_ar, "threshold": _a_threshold, "bbo": _a_bbo, "fiber": _a_fiber}
 
-GUIDED = tuple(replace(g, predict=PREDICT[g.key], variant=VARIANT.get(g.key), answers=ANSWERS.get(g.key)) for g in _GUIDED)
+GUIDED = tuple(replace(g, predict=PREDICT[g.key], variant=VARIANT.get(g.key), answers=ANSWERS.get(g.key), deeper=DEEPER[g.key], research=RESEARCH[g.key])
+               for g in _GUIDED)

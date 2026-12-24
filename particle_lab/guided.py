@@ -7,6 +7,7 @@ import numpy as np
 from dataclasses import replace
 
 from lab_common.guided import Guided
+from particle_lab.guided_levels import DEEPER, RESEARCH
 
 ME = 0.51099895                               # electron mass, MeV
 AMU = 931.49410242                            # MeV
@@ -88,6 +89,30 @@ def _knock():
     least = brentq(lambda t: X.knock_on("e-", t, "Cu") - 19.0, 0.05, 5.0)
     return [("most energy a 1 MeV electron gives a Cu atom (eV), program", X.knock_on("e-", 1.0, "Cu"), 68.3, 0.005),
             ("the same from 2E(E + 2mc²)/Mc² (eV)", tmax(1.0), 68.3, 0.005), ("least electron energy for 19 eV (MeV)", least, 0.40, 0.02)]
+
+
+def _kurie():
+    from particle_lab import decay as D
+    from particle_lab import nuclear as N
+    p32 = N.find("P-32")
+    q = N.q_decay(p32, "B-") * 1000
+    x, c = D.measured_spectrum(q, 16, 32, 200000, np.random.default_rng(2026))
+    fit = D.kurie_fit(x, c, 16, 32, True, 0.15 * q, 0.85 * q)
+    return [("Q of P-32 from the masses (keV); AME2020 1710.66", q, 1710.66, 1e-4),
+            ("Q from the Kurie line, seed 2026 (keV), within 3 sigma of 1710.66", fit["q"], 1710.66, 3 * fit["sigma_q"] / 1710.66),
+            ("mean electron energy of P-32 (keV); NNDC 695.03", D.mean_energy(q, 16, 32), 695.03, 0.002),
+            ("log ft of P-32; ENSDF 7.90", D.log_ft(q, 16, 32, p32.half), 7.90, 0.002)]
+
+
+def _weisskopf():
+    from particle_lab import decay as D
+    fe = D.gamma_partial_half(98.3e-9, 8.56, 1.0)
+    b_sm = 1 / D.hindrance(152, 0.12178, "E", 2, 1.403e-9, 1.145)
+    b_krane = np.log(2) / D.weisskopf_krane("E", 2, 152, 0.12178) / D.gamma_partial_half(1.403e-9, 1.145)
+    return [("B(E2) of the 2+ level of Sm-152 (W.u.); ENSDF 144", b_sm, 144.0, 0.03),
+            ("the same B with Krane's rounded rate 7.3e7 A^(4/3) E^5 (W.u.)", b_sm, b_krane, 0.01),
+            ("partial gamma half-life of Fe-57 (ns) = 98.3 (1 + 8.56)", fe * 1e9, 98.3 * 9.56, 1e-6),
+            ("Weisskopf E2 rate at A = 152, 121.78 keV against Krane's formula", D.weisskopf("E", 2, 152, 0.12178), D.weisskopf_krane("E", 2, 152, 0.12178), 0.01)]
 
 
 _GUIDED = (
@@ -229,6 +254,60 @@ _GUIDED = (
             "Tmax is a two-body collision only; the threshold depends on direction and temperature (dpa numbers use 30 eV, an average over "
             "directions). The crystal simulation uses the EMT potential, a small cell and a few ps; there is no electronic stopping."),
            seed=2026, check=_knock),
+    Guided("kurie", "decay", "beta", {"parent": "P-32", "level": "0", "branch": "100", "shape": "allowed", "events": "200000", "fwhm": "0", "threshold": "0",
+                                      "lo": "", "hi": "", "fermi": "rel"},
+           ("Beta spektrumu: P-32'nin uç noktası ve log ft", "Beta spectrum: the end point and log ft of P-32"),
+           ("P-32 spektrumundan Kurie çizimiyle uç nokta enerjisini ölçmek, kütlelerden gelen Q ile karşılaştırmak ve log ft'yi ENSDF değeriyle sınamak.",
+            "Measure the end-point energy from the P-32 spectrum with a Kurie plot, compare it with Q from the masses and test log ft against the ENSDF value."),
+           ("Tür: beta spektrumu; ana çekirdek P-32, düzey 0 keV, dal %100, izinli şekil, 200000 olay, çözünürlük (FWHM) 0 keV, eşik 0 keV, Kurie aralığı "
+            "kendiliğinden, göreli Fermi fonksiyonu; tohum 2026.",
+            "Kind: beta spectrum; parent P-32, level 0 keV, branch 100 %, allowed shape, 200000 events, resolution (FWHM) 0 keV, threshold 0 keV, Kurie range "
+            "automatic, relativistic Fermi function; seed 2026."),
+           ("Spektrum süreklidir: elektron enerjisi sıfırdan uç noktaya kadar yayılır, ortalaması 695 keV, yani Q'nun yalnız %41'i; gerisini nötrino "
+            "götürür. Kurie çizimi düz bir doğrudur; enerji eksenini Q ≈ 1708 ± 2 keV'te keser (kütlelerden 1710,66 keV). log ft = 7,90, ENSDF ile aynı.",
+            "The spectrum is continuous: the electron energy spreads from zero to the end point, with a mean of 695 keV, only 41 % of Q; the neutrino takes "
+            "the rest. The Kurie plot is a straight line; it crosses the energy axis at Q ≈ 1708 ± 2 keV (1710.66 keV from the masses). log ft = 7.90, the "
+            "same as ENSDF."),
+           ("Çözünürlüğü 50 keV'e, eşiği 100 keV'e çıkarıp yeniden başlatın. Kurie doğrusu nerede eğrilir? Uç nokta değişir mi?",
+            "Raise the resolution to 50 keV and the threshold to 100 keV and start again. Where does the Kurie line bend? Does the end point change?"),
+           ("Doğru uç noktanın yakınında kuyruk yapar (çözünürlük olayları Q'nun ötesine taşır) ve eşiğin altında kopar. Program doğruyu ortadaki aralıkta "
+            "(Q'nun %15'i ile %85'i arası) uydurduğu için Q yine birkaç keV içinde, istatistik hatası kadar doğru çıkar. Kurie uydurması bu yüzden uç "
+            "noktadan ve eşikten uzak bir aralıkta yapılır.",
+            "The line makes a tail near the end point (the resolution carries events beyond Q) and breaks off below the threshold. The program fits the line "
+            "in the middle range (15 % to 85 % of Q), so Q still comes out within a few keV, as accurate as the statistical error. This is why a Kurie fit "
+            "is made in a range away from the end point and the threshold."),
+           ("İzinli şekilde şekil faktörü 1'dir; sonlu çekirdek boyutu, atom elektronlarının perdelemesi ve radyatif düzeltmeler yoktur. Dedektör yalnız "
+            "Gauss çözünürlüğü ve keskin bir eşikle temsil edilir; geri saçılma ve kaynak kalınlığı yoktur.",
+            "The allowed shape factor is 1; there is no finite nuclear size, no screening by the atomic electrons and no radiative correction. The detector "
+            "is only a Gaussian resolution and a sharp threshold; there is no backscattering and no source thickness."),
+           seed=2026, check=_kurie),
+    Guided("weisskopf", "decay", "gamma", {"case": "Sm-152", "a": "152", "egamma": "121.78", "mult": "E2", "half": "1.403 ns", "alpha": "1.145", "gbranch": "100"},
+           ("Gama geçişi: Sm-152'nin 2⁺ düzeyi neden bu kadar hızlı?", "Gamma transition: why is the 2⁺ level of Sm-152 so fast?"),
+           ("121,78 keV'lik E2 geçişinin ölçülen kısmi γ yarı ömrünü tek parçacık (Weisskopf) tahminiyle karşılaştırmak ve B(E2)'yi Weisskopf biriminde bulmak.",
+            "Compare the measured partial γ half-life of the 121.78 keV E2 transition with the single-particle (Weisskopf) estimate and find B(E2) in "
+            "Weisskopf units."),
+           ("Tür: gama geçişi; örnek Sm-152, A = 152, E = 121.78 keV, çok kutupluluk E2, düzeyin yarı ömrü 1.403 ns, iç dönüşüm katsayısı 1.145, γ dalı %100.",
+            "Kind: gamma transition; case Sm-152, A = 152, E = 121.78 keV, multipolarity E2, half-life of the level 1.403 ns, internal conversion "
+            "coefficient 1.145, γ branch 100 %."),
+           ("Weisskopf tahmini T½(γ) ≈ 438 ns verir. Düzey 1,403 ns'de bozunur ve bozunmaların yarısından fazlası iç dönüşüm elektronudur; fotonun kısmi "
+            "yarı ömrü 3,01 ns. Oran 0,0069: geçiş tek parçacık tahmininden yaklaşık 146 kat hızlıdır (ENSDF B(E2) = 144 W.u.). Bu, birçok nükleonun "
+            "birlikte hareket ettiği deforme, dönen bir çekirdeğin işaretidir.",
+            "The Weisskopf estimate gives T½(γ) ≈ 438 ns. The level decays in 1.403 ns and more than half of the decays are internal conversion electrons; "
+            "the partial half-life of the photon is 3.01 ns. The ratio is 0.0069: the transition is about 146 times faster than the single-particle "
+            "estimate (ENSDF B(E2) = 144 W.u.). This is the mark of a deformed, rotating nucleus in which many nucleons move together."),
+           ("Örneği Fe-57'ye (14.4 keV, M1) çevirin. Bu geçiş tahminden hızlı mı, yavaş mı? Fotonların yüzde kaçı çıkar?",
+            "Switch the case to Fe-57 (14.4 keV, M1). Is this transition faster or slower than the estimate? What percentage of the decays give a photon?"),
+           ("Yaklaşık 230 kat yavaş (B ≈ 0,0044 W.u.): ölçülen M1 geçişleri çoğu zaman tek parçacık tahmininden yavaştır, çünkü düzeylerin dalga "
+            "fonksiyonları tek bir nükleonun basit geçişi değildir. Düzey çoğunlukla iç dönüşümle bozunur (α = 8,56): bozunmaların yalnız 1/(1 + α) ≈ %10'u "
+            "foton verir. Mössbauer spektroskopisinde kullanılan foton budur.",
+            "About 230 times slower (B ≈ 0.0044 W.u.): measured M1 transitions are often slower than the single-particle estimate, because the wave "
+            "functions of the levels are not a simple transition of one nucleon. The level decays mostly by internal conversion (α = 8.56): only "
+            "1/(1 + α) ≈ 10 % of the decays give a photon. This is the photon used in Mössbauer spectroscopy."),
+           ("Weisskopf tahmini tek bir nükleonun geçişi içindir (R = 1,2 A^(1/3) fm, radyal integral sabit) ve yalnız büyüklük mertebesi verir. Karışık "
+            "çok kutupluluk (M1 + E2) hesaba girmez; iç dönüşüm katsayısı hesaplanmaz, ENSDF'den alınır.",
+            "The Weisskopf estimate is for one nucleon (R = 1.2 A^(1/3) fm, constant radial integral) and gives only an order of magnitude. Mixed "
+            "multipolarity (M1 + E2) is left out; the internal conversion coefficient is not calculated but taken from ENSDF."),
+           check=_weisskopf),
 )
 
 
@@ -248,6 +327,10 @@ PREDICT = {
                   "When K grows, does the photon energy of the light go up or down? What happens when the electron energy grows?"),
     "knock": ("Bir elektron kendisinden on binlerce kat ağır bir bakır atomuna en çok kaç eV aktarabilir: 1 eV mi, 10 eV mi, 100 eV mi?",
               "How many eV at most can an electron give a copper atom tens of thousands of times heavier: 1 eV, 10 eV or 100 eV?"),
+    "kurie": ("Beta elektronlarının hepsi aynı enerjiyle mi çıkar, yoksa enerjileri yayılır mı? Ortalama enerji uç nokta enerjisinin yarısından büyük mü, küçük mü?",
+              "Do all beta electrons leave with the same energy, or is their energy spread? Is the mean energy above or below half the end-point energy?"),
+    "weisskopf": ("Deforme bir çekirdeğin 2⁺ düzeyinden gelen E2 geçişi, tek bir nükleonun geçişi için hesaplanan süreden daha mı hızlı, daha mı yavaş olur?",
+                  "Is the E2 transition from the 2⁺ level of a deformed nucleus faster or slower than the time worked out for the transition of one nucleon?"),
 }
 
 
@@ -344,7 +427,41 @@ def _a_knock(f):
             (("19 eV için en düşük elektron enerjisi", "least electron energy for 19 eV"), brentq(lambda x: X.knock_on("e-", x, "Cu") - 19.0, 0.05, 5.0), "MeV")]
 
 
-VARIANT = {"rutherford": _v_rutherford, "bragg": _v_bragg, "zpeak": _v_zpeak, "fodo": _v_fodo, "undulator": _v_undulator, "knock": _v_knock}
-ANSWERS = {"rutherford": _a_rutherford, "bragg": _a_bragg, "zpeak": _a_zpeak, "tof": _a_tof, "fodo": _a_fodo, "undulator": _a_undulator, "knock": _a_knock}
+def _v_kurie(rng):
+    return {"parent": _pick(rng, ("P-32", "S-35", "Ca-45", "C-14")), "events": _pick(rng, ("100000", "200000", "400000"))}
 
-GUIDED = tuple(replace(g, predict=PREDICT[g.key], variant=VARIANT.get(g.key), answers=ANSWERS.get(g.key)) for g in _GUIDED)
+
+def _a_kurie(f):
+    from particle_lab import decay as D
+    from particle_lab import nuclear as N
+    nuc = N.find(f["parent"])
+    q = N.q_decay(nuc, "B-") * 1000
+    z = nuc.z + 1
+    return [(("uç nokta Q, kütlelerden", "end point Q from the masses"), q, "keV"),
+            (("ortalama elektron enerjisi", "mean electron energy"), D.mean_energy(q, z, nuc.a), "keV"),
+            (("log ft", "log ft"), D.log_ft(q, z, nuc.a, nuc.half), "")]
+
+
+def _v_weisskopf(rng):
+    from particle_lab.gui_decay import CASES, fmt_t
+    c = _pick(rng, tuple(CASES))
+    _n, a, e, kind, L, half, alpha, br = CASES[c]
+    return {"case": c, "a": str(a), "egamma": f"{e * 1000:g}", "mult": f"{kind}{L}", "half": fmt_t(half), "alpha": f"{alpha:g}", "gbranch": f"{100 * br:g}"}
+
+
+def _a_weisskopf(f):
+    from particle_lab import decay as D
+    kind, L, a, e = f["mult"][0], int(f["mult"][1:]), int(f["a"]), float(f["egamma"]) / 1000
+    part = D.gamma_partial_half(D.parse_half(f["half"]), float(f["alpha"]), float(f["gbranch"]) / 100)
+    tw = np.log(2) / D.weisskopf(kind, L, a, e)
+    return [(("Weisskopf T½(γ)", "Weisskopf T½(γ)"), tw, "s"), (("ölçülen kısmi γ yarı ömrü", "measured partial γ half-life"), part, "s"),
+            (("B = T½(W) / T½(ölçülen)", "B = T½(W) / T½(measured)"), tw / part, "W.u.")]
+
+
+VARIANT = {"rutherford": _v_rutherford, "bragg": _v_bragg, "zpeak": _v_zpeak, "fodo": _v_fodo, "undulator": _v_undulator, "knock": _v_knock, "kurie": _v_kurie,
+           "weisskopf": _v_weisskopf}
+ANSWERS = {"rutherford": _a_rutherford, "bragg": _a_bragg, "zpeak": _a_zpeak, "tof": _a_tof, "fodo": _a_fodo, "undulator": _a_undulator, "knock": _a_knock, "kurie": _a_kurie,
+           "weisskopf": _a_weisskopf}
+
+GUIDED = tuple(replace(g, predict=PREDICT[g.key], variant=VARIANT.get(g.key), answers=ANSWERS.get(g.key), deeper=DEEPER[g.key], research=RESEARCH[g.key])
+               for g in _GUIDED)

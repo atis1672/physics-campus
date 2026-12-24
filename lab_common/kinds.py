@@ -31,6 +31,8 @@ class KindPage(Page):
         self.make()
         self.reset()
         self.opened()
+        if hasattr(self.app, "seed_shown"):                  # an experiment of the page may draw random numbers while another does not
+            self.app.seed_shown()
 
     def form(self, kind): ...
 

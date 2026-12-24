@@ -166,7 +166,7 @@ class LabApp:
         self.tab_bar = top
         self.tabs = {}
         for k in self.PAGES:
-            b = tk.Button(top, text=self.t(k), relief="flat", bd=0, padx=14, pady=6, cursor="hand2", font=(theme.FONT, 10, "bold"), command=lambda k=k: self.show_page(k))
+            b = tk.Button(top, text=self.t(k), relief="flat", bd=0, padx=12, pady=6, cursor="hand2", font=(theme.FONT, 10, "bold"), command=lambda k=k: self.show_page(k))
             b.pack(side="left", padx=(0, 4))
             self.tabs[k] = b
         self.lang_box = ttk.Combobox(top, values=["TR", "EN"], width=4, state="readonly")

@@ -19,6 +19,7 @@ from particle_lab import events as V
 from particle_lab import matter as M
 from particle_lab import readout as RO
 from particle_lab import transport as TR
+from particle_lab.gui_decay import DecayPage
 from particle_lab.gui_light import LightPage
 from particle_lab.gui_nuclear import NuclearPage
 from particle_lab.particles import BEAMS, COLOR, ID, KEYS, MASS, P, beta_gamma
@@ -958,13 +959,19 @@ class App(shell.LabApp):
     from particle_lab.guided import GUIDED
     from particle_lab import catalog as CATALOG
     KEY, USES_SEED = "particle", True
-    PAGES = {"nuclear": NuclearPage, "matter": MatterPage, "events": EventsPage, "ring": RingPage, "light": LightPage, "crystal": CrystalPage}
+    PAGES = {"nuclear": NuclearPage, "decay": DecayPage, "matter": MatterPage, "events": EventsPage, "ring": RingPage, "light": LightPage, "crystal": CrystalPage}
     # what each tab reads its numbers from (PARTICLE_LAB.md, Data and methods); shown in File → Export → Report
     SOURCES = {
         "nuclear": ("F.G. Kondev et al., NUBASE2020, *Chin. Phys. C* 45, 030001 (2021), CC BY 3.0: masses, half-lives, decay modes",
                     "H.-S. Bosch, G.M. Hale, *Nucl. Fusion* 32, 611 (1992): fusion reactivities",
                     "G. Royer, *J. Phys. G* 26, 1149 (2000): alpha decay; V.E. Viola et al., *Phys. Rev. C* 31, 1550 (1985): fission energies; "
                     "G.R. Keepin et al., *Phys. Rev.* 107, 1044 (1957): delayed neutrons"),
+        "decay": ("F.G. Kondev et al., NUBASE2020, *Chin. Phys. C* 45, 030001 (2021), CC BY 3.0: masses (end points) and half-lives",
+                  "P. Huber, *Phys. Rev. C* 84, 024617 (2011), eq. 4: relativistic Fermi function; K.S. Krane, *Introductory Nuclear Physics* (1988), ch. 9: "
+                  "allowed and first-forbidden unique shapes, Kurie plot, ft",
+                  "D.H. Wilkinson, *Nucl. Phys. A* 377, 474 (1982): f of the neutron (comparison); ENSDF via NNDC: log ft of 3H, 14C, 32P",
+                  "V.F. Weisskopf, *Phys. Rev.* 83, 1073 (1951); Krane eq. 10.13: single-particle gamma rates; ENSDF via NNDC: half-lives, conversion "
+                  "coefficients and B(E2) of Ba-137m, Fe-57, Sm-152"),
         "matter": ("Particle Data Group, *Atomic and Nuclear Properties of Materials*: material constants",
                    "R.M. Sternheimer, M.J. Berger, S.M. Seltzer, *At. Data Nucl. Data Tables* 30, 261 (1984): density effect",
                    "J.H. Hubbell, S.M. Seltzer, NIST X-Ray Mass Attenuation Coefficients (SRD 126): photon attenuation",
@@ -989,10 +996,12 @@ class App(shell.LabApp):
         return text(self.lang, key, **kw)
 
     def route(self, d):
+        if "parent" in d:
+            return "decay"
         if "topic" in d or "nuclide" in d:
             return "nuclear"
         if "kind" in d:
-            return "light"
+            return "decay" if d["kind"] in DecayPage.kinds else "light"
         if "process" in d:
             return "events"
         if "metal" in d or "direction" in d or "threshold" in d:

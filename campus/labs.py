@@ -30,9 +30,9 @@ class Lab:
 LABS: tuple = (
     Lab("particle", "particle_lab", "launch_particle_lab.py", "Particle Lab", "particle-lab",
         ("Parçacık ve Hızlandırıcı Laboratuvarı", "Particle & Accelerator Lab"),
-        ("Çekirdek ve bozunma, maddeden geçiş, çarpışmalar, FODO hızlandırıcısı, ışık kaynakları ve kristale çarpma.",
-         "Nuclei and decays, particles through matter, collisions, a FODO accelerator, light sources and a hit on a crystal."),
-        ("nuclear", "matter", "events", "ring", "light", "crystal"), "#F28468"),
+        ("Çekirdek, beta ve gama bozunması, maddeden geçiş, çarpışmalar, FODO hızlandırıcısı, ışık kaynakları ve kristale çarpma.",
+         "Nuclei, beta and gamma decay, particles through matter, collisions, a FODO accelerator, light sources and a hit on a crystal."),
+        ("nuclear", "decay", "matter", "events", "ring", "light", "crystal"), "#F28468"),
     Lab("optics", "optics_lab", "launch_optics_lab.py", "Optics Lab", "optics-laser-lab",
         ("Optik ve Lazer Laboratuvarı", "Optics & Laser Lab"),
         ("Gauss demetleri, polarizasyon, kırınım ve girişim, ince filmler, lazer, ikinci harmonik ve fotonik.",

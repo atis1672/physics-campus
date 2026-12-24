@@ -11,7 +11,11 @@ Prediction first: the window asks for the student's prediction (predict) before 
 question; the printed student sheet has a space for it, and what they will see is in the instructor note.
 Data for each student (lab_common.student): variant(rng) draws the settings of one student from the ranges the
 experiment allows, answers(fields) computes what that student should find with the program's own functions; the
-instructor's answer key lists both for the whole class (lab_common.answer_key)."""
+instructor's answer key lists both for the whole class (lab_common.answer_key).
+
+Three levels (university teaching, master's and doctoral work): the question is the guided part (undergraduate); deeper asks for a
+derivation, the systematic errors and settings of the student's own (master's); research asks for a real calculation with the
+student's own or published data, compared with a published value and its source (doctorate)."""
 from __future__ import annotations
 
 import tkinter as tk
@@ -19,7 +23,8 @@ from dataclasses import dataclass, field
 from tkinter import ttk
 from typing import Callable
 
-PARTS = ("goal", "settings", "observe", "question", "answer", "limits")
+PARTS = ("goal", "settings", "observe", "question", "deeper", "research", "answer", "limits")
+LEVELS = ("question", "deeper", "research")     # undergraduate, master's, doctorate
 
 
 @dataclass(frozen=True)
@@ -40,6 +45,8 @@ class Guided:
     predict: tuple = ("", "")                 # what the student writes down before seeing (Turkish, English)
     variant: Callable | None = field(default=None, compare=False)          # rng -> {field: value} of one student
     answers: Callable | None = field(default=None, compare=False)          # fields -> [((Turkish, English), value, unit)]
+    deeper: tuple = ("", "")                  # master's level: derivation, systematic errors, own settings
+    research: tuple = ("", "")                # doctoral level: own or published data, compared with a published value and its source
 
     def text(self, part: str, lang: str) -> str:
         return getattr(self, part)[0 if lang == "tr" else 1]
@@ -85,10 +92,20 @@ HEAD = {"tr": ("Rehberli deneyler", "Öğrenci föyü", "Eğitmen notu", "Deneyi
                "Write your prediction first, then run the experiment. If your instructor gave you a class code, enter it and your number in Experiment → Student data: "
                "your settings and random seed become your own, and the numbers on this sheet are example settings. Write your measurements into Experiment → Measurement table.",
                "The settings and expected results of each student: Experiment → Instructor: answer key (with the class code and a range of numbers).")}
-NAMES = {"tr": {"goal": "Amaç", "settings": "Ayarlar", "predict": "Tahmininiz (deneyden önce)", "observe": "Ne göreceksiniz", "question": "Soru", "answer": "Cevap",
+NAMES = {"tr": {"goal": "Amaç", "settings": "Ayarlar", "predict": "Tahmininiz (deneyden önce)", "observe": "Ne göreceksiniz", "question": "Soru (1. düzey, lisans)",
+                "deeper": "Derinleştirme (2. düzey, yüksek lisans)", "research": "Araştırma (3. düzey, doktora)", "answer": "Cevap (1. düzey)",
                 "limits": "Modelin sınırı"},
-         "en": {"goal": "Goal", "settings": "Settings", "predict": "Your prediction (before the experiment)", "observe": "What you will see", "question": "Question",
-                "answer": "Answer", "limits": "Where the model departs from reality"}}
+         "en": {"goal": "Goal", "settings": "Settings", "predict": "Your prediction (before the experiment)", "observe": "What you will see", "question": "Question (level 1, undergraduate)",
+                "deeper": "Going deeper (level 2, master's)", "research": "Research (level 3, doctorate)", "answer": "Answer (level 1)",
+                "limits": "Where the model departs from reality"}}
+LEVEL_NOTE = {"tr": "Üç düzey: soru rehberli kısımdır (lisans); derinleştirme türetme, sistematik hatalar ve kendi ayarlarınızı ister (yüksek lisans); "
+                    "araştırma kendi verinizle ya da yayımlanmış veriyle gerçek bir hesap ister ve sonucu kaynağıyla birlikte yayımlanmış değerle "
+                    "karşılaştırır (doktora). Eğitmen hangi düzeylerin yapılacağını söyler. Cevap anahtarı yalnız 1. düzey içindir; 2. ve 3. düzeyin "
+                    "cevabı türetmenin ve karşılaştırmanın kendisidir.",
+              "en": "Three levels: the question is the guided part (undergraduate); going deeper asks for a derivation, the systematic errors and settings of "
+                    "your own (master's); research asks for a real calculation with your own or published data and compares the result, with its source, "
+                    "with a published value (doctorate). Your instructor says which levels to do. The answers are for level 1 only; at levels 2 and 3 the "
+                    "derivation and the comparison are the answer."}
 BLANK = "\n\n" + "." * 90 + "\n\n" + "." * 90          # room to write the prediction on the printed sheet
 
 
@@ -96,11 +113,11 @@ def worksheet(labs, lang: str, version: str) -> str:
     """Markdown with both parts: the student sheet (no answers) and the instructor note (answers, limits) for every
     experiment of labs: [(name, guided list)]."""
     h, n = HEAD[lang], NAMES[lang]
-    out = [f"# {h[0]} · Physics Campus {version}", "", h[3], "", h[4], "",
+    out = [f"# {h[0]} · Physics Campus {version}", "", h[3], "", h[4], "", LEVEL_NOTE[lang], "",
            ("Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.py`); elle değiştirmeyin. Lisans: CC BY 4.0."
             if lang == "tr" else "This file is written from the program's list of experiments (`python tools/make_worksheets.py`); do not edit it by hand. "
                                  "Licence: CC BY 4.0."), ""]
-    for part_title, parts in ((h[1], ("goal", "settings", "predict", "question")), (h[2], ("observe", "answer", "limits"))):
+    for part_title, parts in ((h[1], ("goal", "settings", "predict") + LEVELS), (h[2], ("observe", "answer", "limits"))):
         out += [f"## {part_title}", ""]
         if part_title == h[2]:
             out += [h[5], ""]
@@ -197,7 +214,7 @@ class GuidedWindow:
             else:
                 box.insert("end", g.text("predict", lang) + "\n")
         if done:
-            parts = ("observe", "question") + (("answer", "limits") if self.shown else ())
+            parts = ("observe",) + LEVELS + (("answer", "limits") if self.shown else ())
             for part in parts:
                 box.insert("end", names[part] + "\n", "head")
                 box.insert("end", g.text(part, lang) + "\n", "answer" if part in ("answer", "limits") else ())

@@ -450,7 +450,7 @@ if root is not None:
         check(f"window: {s} -> {page}", app.page.key == page and not errors and app.failed is None, (errors, app.failed, app.status.cget("text")))
         if s in ("U-235", "Bragg"):
             continue
-        pump(20, lambda: app.page.table() is not None)
+        pump(60, lambda: app.page.table() is not None)        # a loaded machine can be slow; the wait ends as soon as the table is there
         f = tmp / f"{len(list(tmp.iterdir()))}.csv"
         app.save_data(str(f))
         check("  data can be saved", f.exists() and len(f.read_text(encoding="utf-8").splitlines()) > 5)

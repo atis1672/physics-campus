@@ -4,6 +4,8 @@ To open an experiment in the program: on its tab, Experiment menu → Guided exp
 
 Write your prediction first, then run the experiment. If your instructor gave you a class code, enter it and your number in Experiment → Student data: your settings and random seed become your own, and the numbers on this sheet are example settings. Write your measurements into Experiment → Measurement table.
 
+Three levels: the question is the guided part (undergraduate); going deeper asks for a derivation, the systematic errors and settings of your own (master's); research asks for a real calculation with your own or published data and compares the result, with its source, with a published value (doctorate). Your instructor says which levels to do. The answers are for level 1 only; at levels 2 and 3 the derivation and the comparison are the answer.
+
 This file is written from the program's list of experiments (`python tools/make_worksheets.py`); do not edit it by hand. Licence: CC BY 4.0.
 
 ## Student sheet
@@ -22,7 +24,11 @@ This file is written from the program's list of experiments (`python tools/make_
 
 ..........................................................................................
 
-**Question:** d is inversely proportional to the energy. At what alpha energy does the closest approach come down to the contact distance? Set the energy there and read the info box.
+**Question (level 1, undergraduate):** d is inversely proportional to the energy. At what alpha energy does the closest approach come down to the contact distance? Set the energy there and read the info box.
+
+**Going deeper (level 2, master's):** Derive the closest approach from energy conservation: d = zZe²/(4πε₀·E_cm), E_cm = E_lab·M/(m + M). Work out by how many per cent using E_lab instead of E_cm changes d for gold and for copper. Derive the relation b = (d/2)·cot(θ/2) between impact parameter and scattering angle and test it on a few of the drawn orbits. Systematic error: the alpha loses energy in the target foil; on the Through matter tab find the energy a 5 MeV alpha leaves in 1 µm of lead (the material closest to gold) and work out its effect on d.
+
+**Research (level 3, doctorate):** Enter Geiger and Marsden's measurements on gold (Phil. Mag. 25, 604, 1913; table of angle and counts) into the Measurement table: x = 1/sin⁴(θ/2), y = counts. Fit a line through the origin and say from χ²/dof and the p value whether the Rutherford law fits the data. Then take the alpha energy at which Farwell and Wegner's measurement on lead (Phys. Rev. 95, 1212, 1954) departs from Rutherford, work out the contact distance and compare it with the program's 1.2·(A₁^⅓ + A₂^⅓) + 2 fm.
 
 #### 2. Bragg peak: where do protons stop in water?
 
@@ -36,7 +42,11 @@ This file is written from the program's list of experiments (`python tools/make_
 
 ..........................................................................................
 
-**Question:** Set the energy to 200 MeV and the thickness to 30 cm. Where does the peak move? Why must the thickness change too?
+**Question (level 1, undergraduate):** Set the energy to 200 MeV and the thickness to 30 cm. Where does the peak move? Why must the thickness change too?
+
+**Going deeper (level 2, master's):** Show from the Bethe formula that the range goes roughly as R ∝ E^p (Bragg–Kleeman rule, p ≈ 1.75–1.8). Read the CSDA range at 70, 100, 150, 200 and 230 MeV, fit a power law in the Measurement table and give p with its error. Systematic error: from the term ln(2mc²β²γ²/I) of the Bethe formula, estimate by about how many per cent the range at 150 MeV changes when the mean excitation energy I of water goes from 75 eV (ICRU 49) to 78 eV (ICRU 90).
+
+**Research (level 3, doctorate):** Take the CSDA ranges of 50–250 MeV protons in water from NIST PSTAR (physics.nist.gov), compare them with the program's values at the same energies and plot the relative difference against energy. Enter a published depth-dose curve in a water phantom into the Measurement table and find R80 (the depth behind the peak where the dose falls to 80 %); R80 is known to lie close to the CSDA range (Paganetti, Phys. Med. Biol. 57, R99, 2012). Discuss the causes of the difference (range straggling, nuclear interactions, the value of I).
 
 #### 3. The Z boson: a mass peak event by event
 
@@ -50,7 +60,11 @@ This file is written from the program's list of experiments (`python tools/make_
 
 ..........................................................................................
 
-**Question:** Lower the magnetic field to 0.5 T and start again. Where does the peak stay, and what happens to its width? Why?
+**Question (level 1, undergraduate):** Lower the magnetic field to 0.5 T and start again. Where does the peak stay, and what happens to its width? Why?
+
+**Going deeper (level 2, master's):** Derive the mass resolution: for two light particles m² ≈ 2p₁p₂(1 − cos θ₁₂); neglecting the angle error, σ_m/m = ½·√((σ₁/p₁)² + (σ₂/p₂)²). With the track resolution of the program (σ_pT/pT = 3·10⁻⁴·pT ⊕ 0.008 at 2 T, inversely proportional to the field; PARTICLE_LAB.md) work out the width expected for 45 GeV muons, combine it with the natural width of the Z (Γ = 2.4952 GeV, PDG) and compare with the full width at half maximum of the peak. Systematic error: if the scale of the magnetic field is wrong by 0.1 %, by how many MeV does the peak move?
+
+**Research (level 3, doctorate):** Take the invariant-mass distribution of Z → μμ events from open data (for example CMS or ATLAS, opendata.cern.ch) and put it beside the CSV of your own run. Fit a convolution of a Breit–Wigner and a Gaussian (Voigt) to both with your own code (for example scipy); find the mass and the experimental resolution and compare the mass with the LEP result (m_Z = 91.1876 ± 0.0021 GeV, PDG). Write what explains the difference (field scale, material, final-state radiation).
 
 #### 4. Event reading: where can pions and kaons no longer be told apart?
 
@@ -64,7 +78,11 @@ This file is written from the program's list of experiments (`python tools/make_
 
 ..........................................................................................
 
-**Question:** As the momentum grows, β comes close to 1. Above which momentum is the difference in time of flight of a pion and a kaon over 1.1 m smaller than three times the 80 ps resolution? Work it out with Δt = L (m_K² − m_π²) / (2 p² c) and compare it with the tracks for which the window says “cannot tell π, K and p apart”.
+**Question (level 1, undergraduate):** As the momentum grows, β comes close to 1. Above which momentum is the difference in time of flight of a pion and a kaon over 1.1 m smaller than three times the 80 ps resolution? Work it out with Δt = L (m_K² − m_π²) / (2 p² c) and compare it with the tracks for which the window says “cannot tell π, K and p apart”.
+
+**Going deeper (level 2, master's):** Derive the approximation Δt ≈ L(m_K² − m_π²)/(2p²c) from β = p/√(p² + m²) and work out its difference from the exact formula at 1 GeV/c. Write the separation as n_σ = Δt/σ_t and show that the momentum where separation ends scales as 1/√σ_t and as √L; work it out for 50 ps and 120 ps. Systematic error: how do an uncertainty of 1 cm in the flight path and of 30 ps in the collision time add to σ_t?
+
+**Research (level 3, doctorate):** Read the performance of a published time-of-flight system (for example ALICE TOF, resolution about 80 ps; Eur. Phys. J. Plus 128, 44, 2013). Take the momentum where π/K separation ends from the paper's β–p distribution, scale it to ALICE's flight path of about 3.7 m and compare it with the program's value for 80 ps and 1.1 m.
 
 #### 5. FODO ring: the stability limit
 
@@ -78,7 +96,11 @@ This file is written from the program's list of experiments (`python tools/make_
 
 ..........................................................................................
 
-**Question:** Lower the focal length step by step. Below which value does the program find the ring unstable? Relate it to the cell length.
+**Question (level 1, undergraduate):** Lower the focal length step by step. Below which value does the program find the ring unstable? Relate it to the cell length.
+
+**Going deeper (level 2, master's):** Write the transfer matrix of one FODO cell with thin-lens matrices and derive cos μ = 1 − L²/(8f²) (L the cell length, f the focal length of each lens); show from |cos μ| ≤ 1 that stability needs f ≥ L/4. Derive β_max = L(1 + sin(μ/2))/sin μ and compare with the program's β graph. Work out the tune of the ring from Q = N·μ/2π and explain why a tune near an integer or a half integer is dangerous (resonance). Systematic error: how far does a 1 % error in the focal length move the tune?
+
+**Research (level 3, doctorate):** Set up the arc cell of a real ring: the LHC Design Report Vol. 1 (CERN-2004-003) gives a cell length of about 106.9 m and a phase advance of about 90° per cell. Choose the focal length that gives this phase advance; read β_max from the program's β graph and compare it with the thin-lens formula and with the report's roughly 180 m. Write the cause of the difference (thick lenses, dipoles, layout).
 
 #### 6. Undulator: at what energy does it shine?
 
@@ -92,7 +114,11 @@ This file is written from the program's list of experiments (`python tools/make_
 
 ..........................................................................................
 
-**Question:** Lower K to 1.0 (like opening the magnet gap). What is the energy of the first harmonic now?
+**Question (level 1, undergraduate):** Lower K to 1.0 (like opening the magnet gap). What is the energy of the first harmonic now?
+
+**Going deeper (level 2, master's):** Derive the undulator equation λ₁ = λ_u/(2γ²)·(1 + K²/2 + γ²θ²). Use K = 0.934·B[T]·λ_u[cm] to find how many tesla K = 1.8 means. Change the electron energy and K, write the energy of the first harmonic into the Measurement table and test that E₁·(1 + K²/2) against γ² is a line through the origin. Systematic error: by about how much does a 0.1 % spread of the electron energy widen the harmonic; compare it with the natural width (about 1/N, N the number of periods).
+
+**Research (level 3, doctorate):** Enter the published values of a real undulator beamline (electron energy, period, range of K; the facility's data sheet), work out the tuning range of the first harmonic and compare it with the beamline's published photon energy range. Run SPECTRA (Tanaka and Kitamura, J. Synchrotron Rad. 8, 1221, 2001) with the same values and compare the peak energy and width; discuss the difference (emittance, energy spread, finite number of periods).
 
 #### 7. Crystal hit: can an electron move an atom?
 
@@ -106,7 +132,47 @@ This file is written from the program's list of experiments (`python tools/make_
 
 ..........................................................................................
 
-**Question:** If the threshold is 19 eV, how many MeV does the electron need at least? Find it by changing the energy field.
+**Question (level 1, undergraduate):** If the threshold is 19 eV, how many MeV does the electron need at least? Find it by changing the energy field.
+
+**Going deeper (level 2, master's):** Derive the largest energy transfer in a relativistic two-body collision: T_max = 2E(E + 2mc²)/(Mc²), M ≫ m. Work out how the least electron energy needed changes when the threshold of copper goes from 19 eV (<100>) to 30 eV (average over directions). Do the same for nickel and gold and show how it scales with the atomic mass. Systematic error: the threshold depends on direction and temperature; give the least energy as a range.
+
+**Research (level 3, doctorate):** Read the threshold surface of copper measured in an electron microscope (King, Merkle and Meshii, Phys. Rev. B 23, 6319, 1981). Work out the least electron energies from the published thresholds and compare them with the accelerating voltages of the paper. If ase is installed, run the program's crystal simulation in different directions and at different energies, find the least transfer that moves the atom, compare it with the published value and discuss the limits of the EMT potential.
+
+#### 8. Beta spectrum: the end point and log ft of P-32
+
+**Goal:** Measure the end-point energy from the P-32 spectrum with a Kurie plot, compare it with Q from the masses and test log ft against the ENSDF value.
+
+**Settings:** Kind: beta spectrum; parent P-32, level 0 keV, branch 100 %, allowed shape, 200000 events, resolution (FWHM) 0 keV, threshold 0 keV, Kurie range automatic, relativistic Fermi function; seed 2026.
+
+**Your prediction (before the experiment):** Do all beta electrons leave with the same energy, or is their energy spread? Is the mean energy above or below half the end-point energy?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Raise the resolution to 50 keV and the threshold to 100 keV and start again. Where does the Kurie line bend? Does the end point change?
+
+**Going deeper (level 2, master's):** Derive the allowed shape N(p) ∝ F(Z, E)·p²·(Q − T)² from Fermi's golden rule and show why the Kurie plot is a straight line. Switch the Fermi function from relativistic to non-relativistic (Fermi 1934) and compare how much log ft changes for P-32 and for a heavy nucleus. Systematic error: set the Kurie range to 0–1800 keV, the resolution to 50 keV and the threshold to 100 keV; how do χ²/dof and Q change? How do you choose the range so that the end point is not biased?
+
+**Research (level 3, doctorate):** Load a beta spectrum you measured or a published one (energy and counts, CSV) into the Own spectrum kind; choose Z, A and the shape, find Q with its error from the Kurie line and compare it with the value from the AME2020/NUBASE2020 masses. Discuss the effect of the detector response (resolution, backscattering, threshold). Compare the log ft values of a group of decays with ENSDF (nndc.bnl.gov) and estimate the size of the finite-size and screening corrections in heavy nuclei (Huber 2011; Hayen et al., Rev. Mod. Phys. 90, 015008, 2018).
+
+#### 9. Gamma transition: why is the 2⁺ level of Sm-152 so fast?
+
+**Goal:** Compare the measured partial γ half-life of the 121.78 keV E2 transition with the single-particle (Weisskopf) estimate and find B(E2) in Weisskopf units.
+
+**Settings:** Kind: gamma transition; case Sm-152, A = 152, E = 121.78 keV, multipolarity E2, half-life of the level 1.403 ns, internal conversion coefficient 1.145, γ branch 100 %.
+
+**Your prediction (before the experiment):** Is the E2 transition from the 2⁺ level of a deformed nucleus faster or slower than the time worked out for the transition of one nucleon?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Switch the case to Fe-57 (14.4 keV, M1). Is this transition faster or slower than the estimate? What percentage of the decays give a photon?
+
+**Going deeper (level 2, master's):** Write the dependence of the Weisskopf estimate on A and E for E2 and M1 (λ(E2) ∝ A^(4/3)·E⁵, λ(M1) ∝ E³) and test it against the formulas of Krane's chapter 10. Explain why the partial γ half-life follows from the level half-life as T½(γ) = T½·(1 + α)/branch. Systematic error: by what factor does R = 1.4 A^(1/3) fm instead of 1.2 A^(1/3) fm change the E2 estimate? How does an unknown mixing ratio δ of a mixed M1 + E2 transition affect B?
+
+**Research (level 3, doctorate):** Take the energy, half-life and internal conversion coefficient of the first 2⁺ levels of the even-even nuclei of a region from ENSDF (nndc.bnl.gov); work out B(E2) in Weisskopf units with the program and compare with the compilation of Pritychenko et al. (At. Data Nucl. Data Tables 107, 1, 2016). Plot B(E2) against the neutron number and show that it is small at closed shells and large in the deformed region.
 
 ### Optics & Laser Lab
 
@@ -122,7 +188,11 @@ This file is written from the program's list of experiments (`python tools/make_
 
 ..........................................................................................
 
-**Question:** Increase the length from 300 mm to 1000 mm. In which ranges is the resonator stable?
+**Question (level 1, undergraduate):** Increase the length from 300 mm to 1000 mm. In which ranges is the resonator stable?
+
+**Going deeper (level 2, master's):** Write the ABCD matrix of one round trip and derive the stability condition 0 ≤ g₁g₂ ≤ 1. Work out the waist from w₀² = (λL/π)·√(g₁g₂(1 − g₁g₂))/|g₁ + g₂ − 2g₁g₂| and compare with the program's value. Systematic error: by how many mm does a manufacturing tolerance of 1 % in the radii of curvature of the mirrors move the stability limits?
+
+**Research (level 3, doctorate):** Take the mirror radii, resonator length, output beam diameter and divergence from a laser's data sheet; set the resonator up in the program, work out the waist and the divergence (θ = λ/(πw₀)), compare with the data sheet and discuss the departure from M² ≈ 1. Source: Kogelnik and Li, Appl. Opt. 5, 1550 (1966).
 
 #### 2. Pockels cell: the half-wave voltage of KD*P
 
@@ -136,7 +206,11 @@ This file is written from the program's list of experiments (`python tools/make_
 
 ..........................................................................................
 
-**Question:** Set the voltage to V_pi: what happens to the transmitted light? Then set the wavelength to 1064 nm: what is V_pi in kV?
+**Question (level 1, undergraduate):** Set the voltage to V_pi: what happens to the transmitted light? Then set the wavelength to 1064 nm: what is V_pi in kV?
+
+**Going deeper (level 2, master's):** Derive the retardance of a longitudinal Pockels cell from the index ellipsoid: Γ = 2π·n_o³·r₆₃·V/λ, hence V_π = λ/(2n_o³r₆₃). Show that the transmission through a crossed analyser is sin²(Γ/2); write the transmitted light at five voltages between 0 and V_π into the Measurement table and fit a line through the origin against x = sin²(πV/2V_π). Systematic error: how do the temperature dependence of r₆₃ and the wavelength dependence of the index affect V_π?
+
+**Research (level 3, doctorate):** With published constants of KD*P (n_o and r₆₃; for example the Handbook of Optics or a manufacturer's data sheet) work out V_π by hand at 532 nm and 1064 nm and compare with the program and with the V_π of the data sheet. Discuss the source of the difference, keeping in mind that the degree of deuteration changes r₆₃.
 
 #### 3. Airy disc: the first dark ring
 
@@ -150,7 +224,11 @@ This file is written from the program's list of experiments (`python tools/make_
 
 ..........................................................................................
 
-**Question:** Set the diameter to 0.5 mm. What happens to the ring? What does this say about the resolving power of a telescope?
+**Question (level 1, undergraduate):** Set the diameter to 0.5 mm. What happens to the ring? What does this say about the resolving power of a telescope?
+
+**Going deeper (level 2, master's):** Derive the Fraunhofer diffraction of a circular opening, show that the intensity is [2J₁(x)/x]² and that the first zero lies at x = 3.8317, that is at sin θ = 1.22·λ/D. Read the radius of the dark ring for five diameters and fit a line through the origin against 1/D in the Measurement table; compare the slope with 1.22·λ·z. Systematic error: set the screen “at a distance” and change z between 0.2 and 5 m; show that the pattern comes close to the Airy pattern of the lens focus as the Fresnel number N_F = a²/(λz) (a the radius) falls below 1. For 1 mm diameter at 1 m, N_F ≈ 0.4: how far must you go for the far field without a lens?
+
+**Research (level 3, doctorate):** Enter the intensity profile of an Airy pattern you recorded with a pinhole of known diameter and a laser (or a published one) into the Measurement table as position and intensity; work the diameter back from the first minimum and compare it with the known value. Work out the Rayleigh limit of the Hubble Space Telescope (D = 2.4 m) at 500 nm and compare it with the published value of about 0.05″.
 
 #### 4. Anti-reflection coating: why does it not reach zero?
 
@@ -164,7 +242,11 @@ This file is written from the program's list of experiments (`python tools/make_
 
 ..........................................................................................
 
-**Question:** Why is the reflection not zero? A layer of which index would give zero?
+**Question (level 1, undergraduate):** Why is the reflection not zero? A layer of which index would give zero?
+
+**Going deeper (level 2, master's):** Derive the reflectance of a single-layer coating with the characteristic matrix method: at quarter-wave thickness R = ((n₀n_s − n₁²)/(n₀n_s + n₁²))². Work out R by hand with the indices of MgF2 and BK7 at 550 nm and compare with the program's value. Systematic error: to which wavelength do a 2 % error in the layer thickness and an angle of incidence of 30° move the lowest reflectance?
+
+**Research (level 3, doctorate):** Enter a manufacturer's published curve of a single-layer MgF2 coating (wavelength and R) into the Measurement table, or add your own n, k file to the Catalogue; compare with the program's curve and find the real thickness and index of the coating (pores may lower it). Source: H.A. Macleod, Thin-Film Optical Filters, 5th edition (2018).
 
 #### 5. Laser threshold: when does it start to shine?
 
@@ -178,7 +260,11 @@ This file is written from the program's list of experiments (`python tools/make_
 
 ..........................................................................................
 
-**Question:** Set the output mirror to 10 %. How do threshold and slope change? Why?
+**Question (level 1, undergraduate):** Set the output mirror to 10 %. How do threshold and slope change? Why?
+
+**Going deeper (level 2, master's):** Derive from the rate equations of a four-level laser that the threshold pump power goes as P_th ∝ (−ln(1 − T) + L) and the slope efficiency as −ln(1 − T)/(−ln(1 − T) + L) (T the transmission of the output mirror, L the round-trip internal loss). Change the output mirror to five values between 1 % and 20 %, write the threshold into the Measurement table, fit a line against x = −ln(1 − T), find L from the ratio of intercept to slope and compare it with the 2 % you entered (Findlay–Clay method). Systematic error: how does pump light that the crystal does not absorb change the threshold?
+
+**Research (level 3, doctorate):** Enter the thresholds of a published diode-pumped Nd:YAG laser measured with different output mirrors into the Measurement table; fit a line against −ln(1 − T), find the internal loss L with its error and compare it with the paper's value (Findlay and Clay, Phys. Lett. 20, 277, 1966). Discuss why the program's slope efficiency differs from the measured one (mode overlap, quantum efficiency, thermal lensing).
 
 #### 6. Second harmonic: the phase-matching angle of BBO
 
@@ -192,7 +278,11 @@ This file is written from the program's list of experiments (`python tools/make_
 
 ..........................................................................................
 
-**Question:** Set the tilt to 0.5 mrad, then to 1 mrad. What happens to the conversion?
+**Question (level 1, undergraduate):** Set the tilt to 0.5 mrad, then to 1 mrad. What happens to the conversion?
+
+**Going deeper (level 2, master's):** Derive the type I phase-matching condition from n_e(2ω, θ) = n_o(ω) and work out θ with the Sellmeier equations. Write how Δk changes with the angle and show that the conversion falls as sinc²(ΔkL/2); read the tilt at five values between 0 and 1.5 mrad, compare with this curve and test with 2.5 mm and 10 mm crystals that the acceptance scales as 1/L. Systematic error: by how many degrees do different Sellmeier coefficients (Kato, IEEE J. Quantum Electron. 22, 1013, 1986; Eimerl et al., J. Appl. Phys. 62, 1968, 1987) change the angle?
+
+**Research (level 3, doctorate):** Enter the conversion efficiency against intensity of a published BBO second-harmonic measurement (or your own) into the Measurement table; test that at low intensity the exponent of the power law is close to 1, extract d_eff and compare it with the published value (about 2 pm/V for type I at 1064 nm; Nikogosyan, Nonlinear Optical Crystals, 2005).
 
 #### 7. Fibre: why is the zero dispersion not the data sheet's?
 
@@ -206,7 +296,11 @@ This file is written from the program's list of experiments (`python tools/make_
 
 ..........................................................................................
 
-**Question:** Why does the model fall 7-27 nm short? Which assumptions move the zero?
+**Question (level 1, undergraduate):** Why does the model fall 7-27 nm short? Which assumptions move the zero?
+
+**Going deeper (level 2, master's):** Derive the single-mode condition V < 2.405 for a step-index fibre with V = (2πa/λ)·NA and work out the cut-off wavelength. Write the total dispersion as the sum of the material dispersion (silica, Malitson, J. Opt. Soc. Am. 55, 1205, 1965) and the waveguide dispersion; change the core diameter between 7 and 10 µm and study in the Measurement table how the zero-dispersion wavelength moves. Systematic error: by about how many nm can taking Δ independent of wavelength move the zero?
+
+**Research (level 3, doctorate):** Generate points from the dispersion formula of the Corning SMF-28 data sheet (D(λ) = (S₀/4)·(λ − λ₀⁴/λ³)), enter them into the Measurement table and compare with the program's dispersion at the same wavelengths; try to explain the difference with the material dispersion of the Ge-doped core (Fleming, Appl. Opt. 23, 4486, 1984).
 
 ## Instructor note
 
@@ -218,7 +312,7 @@ The settings and expected results of each student: Experiment → Instructor: an
 
 **What you will see:** The orbits are hyperbolas; an alpha coming head on gets to d ≈ 46.4 fm and turns back. The nuclei touch at about 10.9 fm, so the nuclear force plays no part, and the measured angular distribution lies on the Rutherford formula.
 
-**Answer:** About 21.3 MeV (5 MeV × 46.4 / 10.9). Above it the backscattered alphas touch the nucleus; real measurements depart from the Rutherford formula there (anomalous scattering).
+**Answer (level 1):** About 21.3 MeV (5 MeV × 46.4 / 10.9). Above it the backscattered alphas touch the nucleus; real measurements depart from the Rutherford formula there (anomalous scattering).
 
 **Where the model departs from reality:** The nuclei are point charges; screening by the electrons and the nuclear force are left out. Below the contact distance the results do not hold.
 
@@ -226,7 +320,7 @@ The settings and expected results of each student: Experiment → Instructor: an
 
 **What you will see:** The graph “Energy left at each depth” rises slowly, makes a sharp peak near 15.8 cm and falls at once. The program's CSDA range is 15.77 cm; NIST PSTAR gives 15.77 g/cm². The peak comes from protons that, slowing down in the last millimetres, leave much more energy.
 
-**Answer:** To about 26.0 cm (PSTAR 25.96 g/cm²). 20 cm of water cannot stop 200 MeV protons: they leave at the back before making the peak. This is why proton therapy moves the peak to the depth of the tumour with the energy.
+**Answer (level 1):** To about 26.0 cm (PSTAR 25.96 g/cm²). 20 cm of water cannot stop 200 MeV protons: they leave at the back before making the peak. This is why proton therapy moves the peak to the depth of the tumour with the energy.
 
 **Where the model departs from reality:** This is no dose or shielding calculation. Nuclear interactions are simplified and neutrons are not followed; range straggling and very low energies are approximate.
 
@@ -234,7 +328,7 @@ The settings and expected results of each student: Experiment → Instructor: an
 
 **What you will see:** The histogram fills as events arrive; the peak sits at 91.2 GeV (Z mass 91.19 GeV, natural width 2.5 GeV). The measured peak is a little wider, because the momentum of the muons is measured from the bending of their tracks.
 
-**Answer:** The peak stays at 91 GeV but becomes about twice as wide. The momentum resolution σp/p ∝ p / (B L²): in a weak field the track bends less, and the same position error gives a larger momentum error.
+**Answer (level 1):** The peak stays at 91 GeV but becomes about twice as wide. The momentum resolution σp/p ∝ p / (B L²): in a weak field the track bends less, and the same position error gives a larger momentum error.
 
 **Where the model departs from reality:** Events are drawn from a Breit-Wigner distribution; there are no parton distributions, radiative corrections or real triggers. The detector is simplified to one cylinder.
 
@@ -242,7 +336,7 @@ The settings and expected results of each student: Experiment → Instructor: an
 
 **What you will see:** The window shows, for every particle, the measured charge, momentum, speed (β), the mass from p and β measured separately, the calorimeter energy and where it stopped; the true identity shows only when asked. Kaons below 1 GeV/c come out near 0.49 GeV/c², and the time of flight fits only K. Pick the two kaons and guess K for both: the invariant mass gives the mass of the φ (1.019 GeV/c²).
 
-**Answer:** About 1.3 GeV/c: p = √(L (m_K² − m_π²) / (2c · 3σt)) = 1.31 GeV/c. Kaons and protons can be told apart up to 2.2 GeV/c. At higher momentum, experiments use energy loss (dE/dx), Cherenkov or transition-radiation detectors; the time of flight alone is not enough.
+**Answer (level 1):** About 1.3 GeV/c: p = √(L (m_K² − m_π²) / (2c · 3σt)) = 1.31 GeV/c. Kaons and protons can be told apart up to 2.2 GeV/c. At higher momentum, experiments use energy loss (dE/dx), Cherenkov or transition-radiation detectors; the time of flight alone is not enough.
 
 **Where the model departs from reality:** The flight path is taken from the beam line, the time resolution is fixed and has no tails, and there is no dE/dx measurement. The hadronic calorimeter has a resolution of 100 %/√E; there are no reconstruction errors and no pile-up.
 
@@ -250,7 +344,7 @@ The settings and expected results of each student: Experiment → Instructor: an
 
 **What you will see:** The beam goes round and its size stays bounded. The phase advance per cell μ = 2 arcsin(L / 4f) = 77.4°.
 
-**Answer:** Once f < L/4 = 2.5 m: μ reaches 180°, |trace(M)| > 2 and the beam grows until it is lost. 2.51 m is stable, 2.49 m is not.
+**Answer (level 1):** Once f < L/4 = 2.5 m: μ reaches 180°, |trace(M)| > 2 and the beam grows until it is lost. 2.51 m is stable, 2.49 m is not.
 
 **Where the model departs from reality:** Thin lenses and linear optics; apart from the sextupoles and radiation there are no non-linear effects, errors or coupling.
 
@@ -258,7 +352,7 @@ The settings and expected results of each student: Experiment → Instructor: an
 
 **What you will see:** The spectrum shows the odd harmonics. The first harmonic λ1 = λu (1 + K²/2) / 2γ² = 0.684 nm, that is 1.81 keV.
 
-**Answer:** 3.17 keV: the energy goes with 1 / (1 + K²/2), 1.81 × 2.62 / 1.5. This is how beamlines tune their energy.
+**Answer (level 1):** 3.17 keV: the energy goes with 1 / (1 + K²/2), 1.81 × 2.62 / 1.5. This is how beamlines tune their energy.
 
 **Where the model departs from reality:** The field is a perfect sine; phase errors, the ends of the field and the full effect of the energy spread are approximate.
 
@@ -266,9 +360,25 @@ The settings and expected results of each student: Experiment → Instructor: an
 
 **What you will see:** The line under the form: a 1 MeV electron can give this atom at most 68 eV (Tmax = 2E(E + 2mc²) / Mc²). That is above copper's lowest displacement threshold (about 19 eV, along <100>).
 
-**Answer:** About 0.40 MeV. This is why damage in electron microscopes starts above a certain accelerating voltage.
+**Answer (level 1):** About 0.40 MeV. This is why damage in electron microscopes starts above a certain accelerating voltage.
 
 **Where the model departs from reality:** Tmax is a two-body collision only; the threshold depends on direction and temperature (dpa numbers use 30 eV, an average over directions). The crystal simulation uses the EMT potential, a small cell and a few ps; there is no electronic stopping.
+
+#### 8. Beta spectrum: the end point and log ft of P-32
+
+**What you will see:** The spectrum is continuous: the electron energy spreads from zero to the end point, with a mean of 695 keV, only 41 % of Q; the neutrino takes the rest. The Kurie plot is a straight line; it crosses the energy axis at Q ≈ 1708 ± 2 keV (1710.66 keV from the masses). log ft = 7.90, the same as ENSDF.
+
+**Answer (level 1):** The line makes a tail near the end point (the resolution carries events beyond Q) and breaks off below the threshold. The program fits the line in the middle range (15 % to 85 % of Q), so Q still comes out within a few keV, as accurate as the statistical error. This is why a Kurie fit is made in a range away from the end point and the threshold.
+
+**Where the model departs from reality:** The allowed shape factor is 1; there is no finite nuclear size, no screening by the atomic electrons and no radiative correction. The detector is only a Gaussian resolution and a sharp threshold; there is no backscattering and no source thickness.
+
+#### 9. Gamma transition: why is the 2⁺ level of Sm-152 so fast?
+
+**What you will see:** The Weisskopf estimate gives T½(γ) ≈ 438 ns. The level decays in 1.403 ns and more than half of the decays are internal conversion electrons; the partial half-life of the photon is 3.01 ns. The ratio is 0.0069: the transition is about 146 times faster than the single-particle estimate (ENSDF B(E2) = 144 W.u.). This is the mark of a deformed, rotating nucleus in which many nucleons move together.
+
+**Answer (level 1):** About 230 times slower (B ≈ 0.0044 W.u.): measured M1 transitions are often slower than the single-particle estimate, because the wave functions of the levels are not a simple transition of one nucleon. The level decays mostly by internal conversion (α = 8.56): only 1/(1 + α) ≈ 10 % of the decays give a photon. This is the photon used in Mössbauer spectroscopy.
+
+**Where the model departs from reality:** The Weisskopf estimate is for one nucleon (R = 1.2 A^(1/3) fm, constant radial integral) and gives only an order of magnitude. Mixed multipolarity (M1 + E2) is left out; the internal conversion coefficient is not calculated but taken from ENSDF.
 
 ### Optics & Laser Lab
 
@@ -276,7 +386,7 @@ The settings and expected results of each student: Experiment → Instructor: an
 
 **What you will see:** g1 = 1 − L/R1 = 0.4, g2 = 0.25, product 0.1: the resonator is stable, and the mode has a bounded waist between the mirrors.
 
-**Answer:** 0-400 mm and 500-900 mm. Between 400 and 500 mm g1·g2 < 0, above 900 mm g1·g2 > 1. At the edges the mode size grows without bound.
+**Answer (level 1):** 0-400 mm and 500-900 mm. Between 400 and 500 mm g1·g2 < 0, above 900 mm g1·g2 > 1. At the edges the mode size grows without bound.
 
 **Where the model departs from reality:** Paraxial Gaussian optics; no mirror apertures, diffraction losses or thermal lensing of the gain medium.
 
@@ -284,7 +394,7 @@ The settings and expected results of each student: Experiment → Instructor: an
 
 **What you will see:** The info box gives V_pi ≈ 3.73 kV: λ / (2 no³ r63). At 1000 V the retardance is 48°, and little light passes the crossed analyser.
 
-**Answer:** At V_pi the polarisation turns by 90° and all the light passes. At 1064 nm V_pi ≈ 6.4 kV, the value of data sheets; it goes with λ, a little more because the index is lower.
+**Answer (level 1):** At V_pi the polarisation turns by 90° and all the light passes. At 1064 nm V_pi ≈ 6.4 kV, the value of data sheets; it goes with λ, a little more because the index is lower.
 
 **Where the model departs from reality:** The electro-optic coefficient is constant; temperature, piezoelectric resonances and electrode edges are left out.
 
@@ -292,7 +402,7 @@ The settings and expected results of each student: Experiment → Instructor: an
 
 **What you will see:** A bright disc in the centre and fading rings. The first dark ring has a radius of 0.772 mm: 1.22 × 632.8 nm × 1 m / 1 mm.
 
-**Answer:** The radius doubles to 1.544 mm. The larger the opening, the smaller the disc: telescopes with large mirrors separate closer stars (Rayleigh criterion).
+**Answer (level 1):** The radius doubles to 1.544 mm. The larger the opening, the smaller the disc: telescopes with large mirrors separate closer stars (Rayleigh criterion).
 
 **Where the model departs from reality:** Scalar diffraction, one wavelength and a plane wave; no edge thickness of the opening and no polarisation.
 
@@ -300,7 +410,7 @@ The settings and expected results of each student: Experiment → Instructor: an
 
 **What you will see:** Bare BK7 reflects 4.24 % at 550 nm; the coating brings this down to 1.25 %. The curve is lowest at 550 nm and rises at both ends.
 
-**Answer:** Zero needs n1 = √(n0·ns) = 1.232; MgF2 has 1.38. No durable material has a lower index, so two- or three-layer coatings are used (see the three-layer AR experiment).
+**Answer (level 1):** Zero needs n1 = √(n0·ns) = 1.232; MgF2 has 1.38. No durable material has a lower index, so two- or three-layer coatings are used (see the three-layer AR experiment).
 
 **Where the model departs from reality:** The layers are flat, uniform and lossless; no surface roughness or pores.
 
@@ -308,7 +418,7 @@ The settings and expected results of each student: Experiment → Instructor: an
 
 **What you will see:** Threshold ≈ 102 mW, slope efficiency ≈ 43.7 %. At switch-on the output makes a few dying oscillations (relaxation oscillations) and settles.
 
-**Answer:** The threshold rises to ≈ 180 mW and the slope to ≈ 51.1 %: more loss needs more gain, but the useful output takes a larger share of the losses. The best output mirror balances the two.
+**Answer (level 1):** The threshold rises to ≈ 180 mW and the slope to ≈ 51.1 %: more loss needs more gain, but the useful output takes a larger share of the losses. The best output mirror balances the two.
 
 **Where the model departs from reality:** Rate equations, one mode and uniform pumping; no thermal lensing or spatial hole burning. No laser safety class is calculated.
 
@@ -316,7 +426,7 @@ The settings and expected results of each student: Experiment → Instructor: an
 
 **What you will see:** Phase-matching angle θ ≈ 22.8° (the same as Kato's measurement). The green power grows along the crystal.
 
-**Answer:** At 0.5 mrad the conversion falls to about half, at 1 mrad almost nothing is left (about 2 %). The acceptance (full width) of the 5 mm crystal is about 1 mrad; a longer crystal converts more but needs a narrower angle.
+**Answer (level 1):** At 0.5 mrad the conversion falls to about half, at 1 mrad almost nothing is left (about 2 %). The acceptance (full width) of the 5 mm crystal is about 1 mrad; a longer crystal converts more but needs a narrower angle.
 
 **Where the model departs from reality:** Plane wave, continuous light; beam walk-off, heating and absorption of the second harmonic are simplified.
 
@@ -324,6 +434,6 @@ The settings and expected results of each student: Experiment → Instructor: an
 
 **What you will see:** A single-mode fibre; the dispersion graph crosses zero near 1297 nm. The Corning SMF-28 data sheet gives 1304-1324 nm.
 
-**Answer:** The model has a step profile, a Δ independent of wavelength, and takes the core material from pure silica. In the real fibre the material dispersion of the Ge-doped core and the graded profile change the waveguide dispersion; manufacturing tolerance widens the range.
+**Answer (level 1):** The model has a step profile, a Δ independent of wavelength, and takes the core material from pure silica. In the real fibre the material dispersion of the Ge-doped core and the graded profile change the waveguide dispersion; manufacturing tolerance widens the range.
 
 **Where the model departs from reality:** Weak guidance (LP modes), a round and straight fibre; no bending, birefringence or polarisation mode dispersion.

@@ -4,6 +4,8 @@ Deneyi programda açmak için: ilgili sekmede Deney menüsü → Rehberli deney 
 
 Önce tahmininizi yazın, sonra deneyi çalıştırın. Eğitmeniniz sınıf kodu verdiyse Deney → Öğrenci bilgisi'ne sınıf kodunu ve numaranızı girin: ayarlarınız ve rastgele tohumunuz size özel olur, föydeki sayılar örnek ayarlardır. Ölçümlerinizi Deney → Ölçüm tablosu'na yazın.
 
+Üç düzey: soru rehberli kısımdır (lisans); derinleştirme türetme, sistematik hatalar ve kendi ayarlarınızı ister (yüksek lisans); araştırma kendi verinizle ya da yayımlanmış veriyle gerçek bir hesap ister ve sonucu kaynağıyla birlikte yayımlanmış değerle karşılaştırır (doktora). Eğitmen hangi düzeylerin yapılacağını söyler. Cevap anahtarı yalnız 1. düzey içindir; 2. ve 3. düzeyin cevabı türetmenin ve karşılaştırmanın kendisidir.
+
 Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.py`); elle değiştirmeyin. Lisans: CC BY 4.0.
 
 ## Öğrenci föyü
@@ -22,7 +24,11 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 ..........................................................................................
 
-**Soru:** d enerjiyle ters orantılıdır. Alfa enerjisi kaç MeV olunca en yakın yaklaşma değme uzaklığına iner? Enerjiyi o değere getirip bilgi kutusuna bakın.
+**Soru (1. düzey, lisans):** d enerjiyle ters orantılıdır. Alfa enerjisi kaç MeV olunca en yakın yaklaşma değme uzaklığına iner? Enerjiyi o değere getirip bilgi kutusuna bakın.
+
+**Derinleştirme (2. düzey, yüksek lisans):** En yakın yaklaşmayı enerji korunumundan türetin: d = zZe²/(4πε₀·E_km), E_km = E_lab·M/(m + M). Altında ve bakırda E_lab yerine E_km kullanmanın d'yi yüzde kaç değiştirdiğini hesaplayın. Çarpma parametresi ile saçılma açısı arasındaki b = (d/2)·cot(θ/2) bağıntısını türetip çizilen yörüngelerden birkaçıyla sınayın. Sistematik hata: alfa hedef folyoda enerji kaybeder; Maddeden geçiş sekmesinde 5 MeV alfanın 1 µm kurşunda (altına en yakın malzeme) bıraktığı enerjiyi bulun ve d'ye etkisini hesaplayın.
+
+**Araştırma (3. düzey, doktora):** Geiger ve Marsden'in altın ölçümlerini (Phil. Mag. 25, 604, 1913; açı ve sayım tablosu) Ölçüm tablosuna girin: x = 1/sin⁴(θ/2), y = sayım. Orijinden doğru modeliyle uydurun; χ²/sd ve p değerinden Rutherford yasasının verilere uyup uymadığını söyleyin. Sonra Farwell ve Wegner'in kurşun ölçümünde (Phys. Rev. 95, 1212, 1954) Rutherford'dan sapmanın başladığı alfa enerjisinden temas uzaklığını bulun ve programın 1,2·(A₁^⅓ + A₂^⅓) + 2 fm değeriyle karşılaştırın.
 
 #### 2. Bragg tepesi: protonlar suda nerede durur?
 
@@ -36,7 +42,11 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 ..........................................................................................
 
-**Soru:** Enerjiyi 200 MeV ve kalınlığı 30 cm yapın. Tepe nereye kayar? Kalınlığı neden de değiştirmek gerekiyor?
+**Soru (1. düzey, lisans):** Enerjiyi 200 MeV ve kalınlığı 30 cm yapın. Tepe nereye kayar? Kalınlığı neden de değiştirmek gerekiyor?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Bethe formülünden menzilin enerjiyle yaklaşık R ∝ E^p gittiğini gösterin (Bragg–Kleeman kuralı, p ≈ 1,75–1,8). 70, 100, 150, 200 ve 230 MeV için CSDA menzilini okuyun, Ölçüm tablosunda kuvvet yasasıyla uydurup p'yi ± hatasıyla bulun. Sistematik hata: Bethe formülündeki ln(2mc²β²γ²/I) teriminden, suyun ortalama uyarılma enerjisi I'nın 75 eV'tan (ICRU 49) 78 eV'a (ICRU 90) çıkmasının 150 MeV'te menzili yaklaşık yüzde kaç değiştirdiğini kestirin.
+
+**Araştırma (3. düzey, doktora):** NIST PSTAR'dan (physics.nist.gov) suda 50–250 MeV proton CSDA menzillerini alın, aynı enerjilerde programın değerleriyle karşılaştırıp bağıl farkı enerjiye göre çizin. Yayımlanmış bir su fantomu derinlik-doz eğrisini Ölçüm tablosuna girip R80'i (tepenin arkasında dozun %80'e düştüğü derinlik) bulun; R80'in CSDA menziline yakın olduğu bilinir (Paganetti, Phys. Med. Biol. 57, R99, 2012). Farkın nedenlerini (menzil yayılması, nükleer etkileşimler, I değeri) tartışın.
 
 #### 3. Z bozonu: kütle tepesi olay olay
 
@@ -50,7 +60,11 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 ..........................................................................................
 
-**Soru:** Manyetik alanı 0,5 T'ya indirip yeniden başlatın. Tepe nerede kalır, genişliği ne olur? Neden?
+**Soru (1. düzey, lisans):** Manyetik alanı 0,5 T'ya indirip yeniden başlatın. Tepe nerede kalır, genişliği ne olur? Neden?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Kütle çözünürlüğünü türetin: kütlesi küçük iki parçacık için m² ≈ 2p₁p₂(1 − cos θ₁₂); açı hatası ihmal edilirse σ_m/m = ½·√((σ₁/p₁)² + (σ₂/p₂)²). Programın iz çözünürlüğüyle (2 T'da σ_pT/pT = 3·10⁻⁴·pT ⊕ 0,008, alanla ters orantılı; PARTICLE_LAB.md) 45 GeV'lik müonlar için beklenen genişliği hesaplayın, Z'nin doğal genişliğiyle (Γ = 2,4952 GeV, PDG) birleştirip tepenin yarı yükseklikteki tam genişliğiyle karşılaştırın. Sistematik hata: manyetik alanın ölçeği %0,1 hatalıysa tepe kaç MeV kayar?
+
+**Araştırma (3. düzey, doktora):** Açık veriden (ör. CMS ya da ATLAS, opendata.cern.ch) Z → μμ olaylarının değişmez kütle dağılımını alın ve kendi koşunuzun CSV'siyle yan yana koyun. Breit–Wigner ile Gauss'un katlamasını (Voigt) kendi kodunuzla (ör. scipy) iki veriye de uydurun; kütleyi ve deneysel çözünürlüğü bulun, kütleyi LEP sonucuyla (m_Z = 91,1876 ± 0,0021 GeV, PDG) karşılaştırın. Farkı neyin açıkladığını (alan ölçeği, malzeme, son durum ışıması) yazın.
 
 #### 4. Olay okuma: pion ile kaon nerede ayırt edilemez?
 
@@ -64,7 +78,11 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 ..........................................................................................
 
-**Soru:** Momentum büyüdükçe β 1'e yaklaşır. Pion ile kaonun 1,1 m'deki uçuş süresi farkı kaç GeV/c'nin üstünde 80 ps'lik çözünürlüğün üç katından küçük kalır? Δt = L (m_K² − m_π²) / (2 p² c) ile hesaplayın ve pencerede “π, K ve p'yi ayırt edemiyor” yazan izlerle karşılaştırın.
+**Soru (1. düzey, lisans):** Momentum büyüdükçe β 1'e yaklaşır. Pion ile kaonun 1,1 m'deki uçuş süresi farkı kaç GeV/c'nin üstünde 80 ps'lik çözünürlüğün üç katından küçük kalır? Δt = L (m_K² − m_π²) / (2 p² c) ile hesaplayın ve pencerede “π, K ve p'yi ayırt edemiyor” yazan izlerle karşılaştırın.
+
+**Derinleştirme (2. düzey, yüksek lisans):** Δt ≈ L(m_K² − m_π²)/(2p²c) yaklaşımını β = p/√(p² + m²)'den türetin ve 1 GeV/c'de kesin formülle farkını hesaplayın. Ayırma gücünü n_σ = Δt/σ_t olarak yazıp ayrımın bittiği momentumun 1/√σ_t ve √L ile ölçeklendiğini gösterin; 50 ps ve 120 ps için hesaplayın. Sistematik hata: uçuş yolunun 1 cm belirsizliği ve çarpışma anının 30 ps belirsizliği σ_t'ye nasıl eklenir?
+
+**Araştırma (3. düzey, doktora):** Yayımlanmış bir uçuş süresi sisteminin başarımını okuyun (ör. ALICE TOF, çözünürlük yaklaşık 80 ps; Eur. Phys. J. Plus 128, 44, 2013). Makaledeki β–p dağılımından π/K ayrımının bittiği momentumu çıkarın, ALICE'in yaklaşık 3,7 m'lik uçuş yoluna göre ölçekleyip programın 80 ps ve 1,1 m için verdiği değerle karşılaştırın.
 
 #### 5. FODO halkası: kararlılık sınırı
 
@@ -78,7 +96,11 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 ..........................................................................................
 
-**Soru:** Odak uzaklığını adım adım azaltın. Hangi değerin altında program halkayı kararsız bulur? Bunu hücre boyuyla ilişkilendirin.
+**Soru (1. düzey, lisans):** Odak uzaklığını adım adım azaltın. Hangi değerin altında program halkayı kararsız bulur? Bunu hücre boyuyla ilişkilendirin.
+
+**Derinleştirme (2. düzey, yüksek lisans):** İnce mercek matrisleriyle bir FODO hücresinin transfer matrisini yazın ve cos μ = 1 − L²/(8f²) bağıntısını türetin (L hücre boyu, f her merceğin odak uzaklığı); |cos μ| ≤ 1'den kararlılık sınırı f ≥ L/4'ü gösterin. β_max = L(1 + sin(μ/2))/sin μ'yu türetip programın β grafiğiyle karşılaştırın. Halkanın ayarını Q = N·μ/2π'den hesaplayın; tam ve yarım sayılara yakın ayarın neden tehlikeli olduğunu (rezonans) açıklayın. Sistematik hata: odak uzaklığındaki %1 hata ayarı ne kadar kaydırır?
+
+**Araştırma (3. düzey, doktora):** Gerçek bir halkanın ark hücresini kurun: LHC Design Report Cilt 1 (CERN-2004-003) hücre boyunu yaklaşık 106,9 m, hücre başına faz ilerlemesini yaklaşık 90° verir. Odak uzaklığını bu faz ilerlemesini verecek şekilde seçin; programın β grafiğinden β_max'ı okuyup ince mercek formülüyle ve rapordaki yaklaşık 180 m ile karşılaştırın. Farkın nedenini (kalın mercekler, dipoller, yerleşim) yazın.
 
 #### 6. Ondülatör: hangi enerjide ışık verir?
 
@@ -92,7 +114,11 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 ..........................................................................................
 
-**Soru:** K'yı 1.0'a indirin (mıknatıs aralığını açmak gibi). İlk harmonik enerjisi kaç keV olur?
+**Soru (1. düzey, lisans):** K'yı 1.0'a indirin (mıknatıs aralığını açmak gibi). İlk harmonik enerjisi kaç keV olur?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Ondülatör denklemini türetin: λ₁ = λ_u/(2γ²)·(1 + K²/2 + γ²θ²). K = 0,934·B[T]·λ_u[cm] ile K = 1,8'in kaç tesla demek olduğunu bulun. Elektron enerjisini ve K'yı değiştirip birinci harmoniğin enerjisini Ölçüm tablosuna yazın; E₁·(1 + K²/2)'nin γ²'ye karşı orijinden doğru olduğunu sınayın. Sistematik hata: elektron enerjisinin %0,1 yayılması harmoniği yaklaşık ne kadar genişletir; bunu doğal genişlikle (yaklaşık 1/N, N periyot sayısı) karşılaştırın.
+
+**Araştırma (3. düzey, doktora):** Gerçek bir ondülatör hattının yayımlanmış değerlerini (elektron enerjisi, periyot, K aralığı; tesisin veri sayfası) programa girin, birinci harmoniğin ayar aralığını hesaplayın ve hattın yayımlanmış foton enerjisi aralığıyla karşılaştırın. Aynı değerlerle SPECTRA'da (Tanaka ve Kitamura, J. Synchrotron Rad. 8, 1221, 2001) hesap yapıp tepe enerjisini ve genişliği karşılaştırın; farkı (emitans, enerji yayılması, sonlu periyot sayısı) tartışın.
 
 #### 7. Kristale çarpma: elektron bir atomu yerinden oynatabilir mi?
 
@@ -106,7 +132,47 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 ..........................................................................................
 
-**Soru:** Eşik 19 eV ise elektronun en az kaç MeV olması gerekir? Enerji alanını değiştirerek bulun.
+**Soru (1. düzey, lisans):** Eşik 19 eV ise elektronun en az kaç MeV olması gerekir? Enerji alanını değiştirerek bulun.
+
+**Derinleştirme (2. düzey, yüksek lisans):** Göreli iki cisim çarpışmasından en büyük enerji aktarımını türetin: T_max = 2E(E + 2mc²)/(Mc²), M ≫ m. Bakırın eşiği 19 eV (<100>) ile 30 eV (yön ortalaması) arasında değişince gereken en düşük elektron enerjisinin nasıl değiştiğini hesaplayın. Aynı hesabı nikel ve altın için yapıp atom kütlesiyle nasıl ölçeklendiğini gösterin. Sistematik hata: eşik yöne ve sıcaklığa bağlıdır; en düşük enerjiyi bir aralık olarak verin.
+
+**Araştırma (3. düzey, doktora):** Bakırda elektron mikroskobunda ölçülmüş eşik yüzeyini okuyun (King, Merkle ve Meshii, Phys. Rev. B 23, 6319, 1981). Yayımlanmış eşiklerden en düşük elektron enerjilerini hesaplayın ve makalenin hızlandırma gerilimleriyle karşılaştırın. ase kuruluysa programın kristal benzetimini farklı yönlerde ve enerjilerde çalıştırıp atomun yerinden çıktığı en düşük aktarımı bulun, yayımlanmış değerle karşılaştırın ve EMT potansiyelinin sınırını tartışın.
+
+#### 8. Beta spektrumu: P-32'nin uç noktası ve log ft
+
+**Amaç:** P-32 spektrumundan Kurie çizimiyle uç nokta enerjisini ölçmek, kütlelerden gelen Q ile karşılaştırmak ve log ft'yi ENSDF değeriyle sınamak.
+
+**Ayarlar:** Tür: beta spektrumu; ana çekirdek P-32, düzey 0 keV, dal %100, izinli şekil, 200000 olay, çözünürlük (FWHM) 0 keV, eşik 0 keV, Kurie aralığı kendiliğinden, göreli Fermi fonksiyonu; tohum 2026.
+
+**Tahmininiz (deneyden önce):** Beta elektronlarının hepsi aynı enerjiyle mi çıkar, yoksa enerjileri yayılır mı? Ortalama enerji uç nokta enerjisinin yarısından büyük mü, küçük mü?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** Çözünürlüğü 50 keV'e, eşiği 100 keV'e çıkarıp yeniden başlatın. Kurie doğrusu nerede eğrilir? Uç nokta değişir mi?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Fermi'nin altın kuralından izinli spektrumun N(p) ∝ F(Z, E)·p²·(Q − T)² şeklini türetin ve Kurie çiziminin neden doğru olduğunu gösterin. Fermi fonksiyonunu göreli yerine göreli olmayan (Fermi 1934) seçip log ft'nin ne kadar değiştiğini P-32 ve ağır bir çekirdek için karşılaştırın. Sistematik hata: Kurie aralığını 0–1800 keV yapın, çözünürlüğü 50 keV ve eşiği 100 keV seçin; χ²/sd ve Q nasıl değişir? Uç noktayı yanlı bulmamak için aralığı nasıl seçersiniz?
+
+**Araştırma (3. düzey, doktora):** Kendi ölçtüğünüz ya da yayımlanmış bir beta spektrumunu (enerji ve sayım, CSV) Kendi spektrumun türüne yükleyin; Z, A ve şekli seçip Kurie doğrusundan Q'yu ± hatasıyla bulun ve AME2020/NUBASE2020 kütlelerinden gelen değerle karşılaştırın. Dedektör yanıtının (çözünürlük, geri saçılma, eşik) etkisini tartışın. Bir ölçüm grubunun log ft değerlerini ENSDF (nndc.bnl.gov) ile karşılaştırıp ağır çekirdeklerde sonlu boyut ve perdeleme düzeltmelerinin büyüklüğünü (Huber 2011; Hayen ve ark., Rev. Mod. Phys. 90, 015008, 2018) kestirin.
+
+#### 9. Gama geçişi: Sm-152'nin 2⁺ düzeyi neden bu kadar hızlı?
+
+**Amaç:** 121,78 keV'lik E2 geçişinin ölçülen kısmi γ yarı ömrünü tek parçacık (Weisskopf) tahminiyle karşılaştırmak ve B(E2)'yi Weisskopf biriminde bulmak.
+
+**Ayarlar:** Tür: gama geçişi; örnek Sm-152, A = 152, E = 121.78 keV, çok kutupluluk E2, düzeyin yarı ömrü 1.403 ns, iç dönüşüm katsayısı 1.145, γ dalı %100.
+
+**Tahmininiz (deneyden önce):** Deforme bir çekirdeğin 2⁺ düzeyinden gelen E2 geçişi, tek bir nükleonun geçişi için hesaplanan süreden daha mı hızlı, daha mı yavaş olur?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** Örneği Fe-57'ye (14.4 keV, M1) çevirin. Bu geçiş tahminden hızlı mı, yavaş mı? Fotonların yüzde kaçı çıkar?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Weisskopf tahmininin E2 ve M1 için A ve E'ye bağımlılığını yazın (λ(E2) ∝ A^(4/3)·E⁵, λ(M1) ∝ E³) ve Krane'in 10. bölümündeki formüllerle sınayın. Kısmi γ yarı ömrünün düzey yarı ömründen T½(γ) = T½·(1 + α)/dal ile neden geldiğini açıklayın. Sistematik hata: R = 1,2 A^(1/3) fm yerine 1,4 A^(1/3) fm almak E2 tahminini kaç kat değiştirir? Karışık M1 + E2 geçişinde karışım oranı δ'nın bilinmemesi B'yi nasıl etkiler?
+
+**Araştırma (3. düzey, doktora):** Bir bölgedeki çift-çift çekirdeklerin ilk 2⁺ düzeylerinin enerjisini, yarı ömrünü ve iç dönüşüm katsayısını ENSDF'den (nndc.bnl.gov) alın; programla B(E2)'yi Weisskopf biriminde hesaplayın ve Pritychenko ve ark.'nın derlemesiyle (At. Data Nucl. Data Tables 107, 1, 2016) karşılaştırın. B(E2)'yi nötron sayısına karşı çizip kapalı kabuklarda küçük, deforme bölgede büyük olduğunu gösterin.
 
 ### Optik ve Lazer Laboratuvarı
 
@@ -122,7 +188,11 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 ..........................................................................................
 
-**Soru:** Uzunluğu 300 mm'den 1000 mm'ye kadar artırın. Hangi aralıklarda rezonatör kararlı?
+**Soru (1. düzey, lisans):** Uzunluğu 300 mm'den 1000 mm'ye kadar artırın. Hangi aralıklarda rezonatör kararlı?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Bir gidiş-dönüşün ABCD matrisini yazıp kararlılık koşulu 0 ≤ g₁g₂ ≤ 1'i türetin. Bel boyutunu w₀² = (λL/π)·√(g₁g₂(1 − g₁g₂))/|g₁ + g₂ − 2g₁g₂| ile hesaplayıp programın değeriyle karşılaştırın. Sistematik hata: ayna eğrilik yarıçaplarının %1'lik üretim toleransı kararlılık sınırlarını kaç mm kaydırır?
+
+**Araştırma (3. düzey, doktora):** Bir lazerin veri sayfasındaki ayna yarıçaplarını, rezonatör boyunu, çıkış demeti çapını ve ıraksamasını alın; rezonatörü programda kurup beli ve ıraksamayı (θ = λ/(πw₀)) hesaplayın, veri sayfasıyla karşılaştırıp M² ≈ 1'den sapmayı tartışın. Kaynak: Kogelnik ve Li, Appl. Opt. 5, 1550 (1966).
 
 #### 2. Pockels hücresi: KD*P'nin yarım dalga gerilimi
 
@@ -136,7 +206,11 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 ..........................................................................................
 
-**Soru:** Gerilimi Vπ'ye getirin: geçen ışık ne olur? Sonra dalga boyunu 1064 nm yapın: Vπ kaç kV olur?
+**Soru (1. düzey, lisans):** Gerilimi Vπ'ye getirin: geçen ışık ne olur? Sonra dalga boyunu 1064 nm yapın: Vπ kaç kV olur?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Boyuna Pockels hücresinde gecikmeyi indis elipsoidinden türetin: Γ = 2π·n_o³·r₆₃·V/λ, dolayısıyla V_π = λ/(2n_o³r₆₃). Çapraz analizörde geçirgenliğin sin²(Γ/2) olduğunu gösterin; 0 ile V_π arasında beş gerilimde geçen ışığı Ölçüm tablosuna yazıp x = sin²(πV/2V_π)'ye karşı orijinden doğru uydurun. Sistematik hata: r₆₃'ün sıcaklıkla değişimi ve indisin dalga boyuna bağlılığı V_π'yi nasıl etkiler?
+
+**Araştırma (3. düzey, doktora):** Yayımlanmış KD*P sabitlerini (n_o ve r₆₃; ör. Handbook of Optics ya da bir üreticinin veri sayfası) kullanarak 532 nm ve 1064 nm için V_π'yi elle hesaplayın, programla ve veri sayfasının V_π değeriyle karşılaştırın. Döteryumlama oranının r₆₃'ü değiştirdiğini göz önüne alarak farkın kaynağını tartışın.
 
 #### 3. Airy diski: ilk karanlık halka
 
@@ -150,7 +224,11 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 ..........................................................................................
 
-**Soru:** Çapı 0,5 mm yapın. Halka ne olur? Bu, bir teleskobun ayırma gücü için ne söyler?
+**Soru (1. düzey, lisans):** Çapı 0,5 mm yapın. Halka ne olur? Bu, bir teleskobun ayırma gücü için ne söyler?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Dairesel açıklığın Fraunhofer kırınımını türetip yoğunluğun [2J₁(x)/x]² olduğunu ve ilk sıfırın x = 3,8317'de, yani sin θ = 1,22·λ/D'de olduğunu gösterin. Beş çapta karanlık halkanın yarıçapını okuyup Ölçüm tablosunda 1/D'ye karşı orijinden doğru uydurun; eğimi 1,22·λ·z ile karşılaştırın. Sistematik hata: ekranı “belli uzaklıkta” seçip z'yi 0,2 ile 5 m arasında değiştirin; Fresnel sayısı N_F = a²/(λz) (a yarıçap) 1'in altına indikçe desenin mercek odağındaki Airy desenine yaklaştığını gösterin. 1 mm çapta 1 m'de N_F ≈ 0,4: merceksiz uzak alan için ne kadar uzağa gitmek gerekir?
+
+**Araştırma (3. düzey, doktora):** Çapı bilinen bir iğne deliği ve bir lazerle kendi çektiğiniz (ya da yayımlanmış) bir Airy deseninin yoğunluk profilini konum–yoğunluk olarak Ölçüm tablosuna girin; ilk minimumdan çapı geri hesaplayıp bilinen değerle karşılaştırın. Hubble Uzay Teleskobu'nun (D = 2,4 m) 500 nm'deki Rayleigh sınırını hesaplayıp yayımlanmış yaklaşık 0,05″ ile karşılaştırın.
 
 #### 4. Yansıma önleyici kaplama: neden sıfıra inmiyor?
 
@@ -164,7 +242,11 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 ..........................................................................................
 
-**Soru:** Yansıma neden sıfır olmuyor? Hangi kırılma indisli bir katman sıfır verirdi?
+**Soru (1. düzey, lisans):** Yansıma neden sıfır olmuyor? Hangi kırılma indisli bir katman sıfır verirdi?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Tek katmanlı kaplamanın yansımasını karakteristik matris yönteminden türetin: çeyrek dalga kalınlığında R = ((n₀n_s − n₁²)/(n₀n_s + n₁²))². MgF2 ve BK7'nin 550 nm'deki indisleriyle R'yi elle hesaplayıp programın değeriyle karşılaştırın. Sistematik hata: katman kalınlığının %2 hatası ve 30°'lik gelme açısı en düşük yansımayı hangi dalga boyuna kaydırır?
+
+**Araştırma (3. düzey, doktora):** Bir üreticinin yayımlanmış tek katmanlı MgF2 kaplama eğrisini (dalga boyu ve R) Ölçüm tablosuna girin ya da kendi n, k dosyanızı Katalog'a ekleyin; programın eğrisiyle karşılaştırıp kaplamanın gerçek kalınlığını ve indisini (gözenekler yüzünden daha düşük olabilir) bulun. Kaynak: H.A. Macleod, Thin-Film Optical Filters, 5. baskı (2018).
 
 #### 5. Lazer eşiği: ne zaman ışık verir?
 
@@ -178,7 +260,11 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 ..........................................................................................
 
-**Soru:** Çıkış aynasının geçirgenliğini %10 yapın. Eşik ve eğim nasıl değişir? Neden?
+**Soru (1. düzey, lisans):** Çıkış aynasının geçirgenliğini %10 yapın. Eşik ve eğim nasıl değişir? Neden?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Dört düzeyli lazerin hız denklemlerinden eşik pompa gücünün P_th ∝ (−ln(1 − T) + L) ve eğim veriminin ∝ −ln(1 − T)/(−ln(1 − T) + L) olduğunu türetin (T çıkış aynasının geçirgenliği, L gidiş-dönüş iç kaybı). Çıkış aynasını %1 ile %20 arasında beş değerde değiştirip eşiği Ölçüm tablosuna yazın; x = −ln(1 − T)'ye karşı doğru uydurun ve L'yi kesişim/eğim oranından bulup programa girdiğiniz %2 ile karşılaştırın (Findlay–Clay yöntemi). Sistematik hata: pompa ışığının kristalde soğurulmayan kısmı eşiği nasıl değiştirir?
+
+**Araştırma (3. düzey, doktora):** Yayımlanmış bir diyot pompalı Nd:YAG lazerin farklı çıkış aynalarıyla ölçülmüş eşiklerini Ölçüm tablosuna girin; eşiği −ln(1 − T)'ye karşı doğru ile uydurup iç kaybı L'yi ± hatasıyla bulun ve makalenin değeriyle karşılaştırın (Findlay ve Clay, Phys. Lett. 20, 277, 1966). Programın eğim veriminin ölçülenden farkını (mod örtüşmesi, kuantum verimi, ısıl mercek) tartışın.
 
 #### 6. İkinci harmonik: BBO'nun faz uyum açısı
 
@@ -192,7 +278,11 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 ..........................................................................................
 
-**Soru:** Eğimi 0.5 mrad, sonra 1 mrad yapın. Dönüşüm ne olur?
+**Soru (1. düzey, lisans):** Eğimi 0.5 mrad, sonra 1 mrad yapın. Dönüşüm ne olur?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Tip I faz eşleme koşulunu n_e(2ω, θ) = n_o(ω)'dan türetip θ'yı Sellmeier denklemleriyle hesaplayın. Δk'nın açıyla değişimini yazarak dönüşümün sinc²(ΔkL/2) gibi düştüğünü gösterin; eğimi 0–1,5 mrad arasında beş değerde okuyup bu eğriyle karşılaştırın ve kabul açısının 1/L ile ölçeklendiğini 2,5 mm ve 10 mm'lik kristallerle sınayın. Sistematik hata: farklı Sellmeier katsayıları (Kato, IEEE J. Quantum Electron. 22, 1013, 1986; Eimerl ve ark., J. Appl. Phys. 62, 1968, 1987) açıyı kaç derece değiştirir?
+
+**Araştırma (3. düzey, doktora):** Yayımlanmış bir BBO ikinci harmonik ölçümünün dönüşüm verimi–şiddet verisini (ya da kendi ölçümünüzü) Ölçüm tablosuna girin; düşük şiddette kuvvet yasasının üssünün 1'e yakın olduğunu sınayın, d_eff'i çıkarıp yayımlanmış değerle (1064 nm, tip I için yaklaşık 2 pm/V; Nikogosyan, Nonlinear Optical Crystals, 2005) karşılaştırın.
 
 #### 7. Fiber: sıfır dağılım neden veri sayfasından farklı?
 
@@ -206,7 +296,11 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 ..........................................................................................
 
-**Soru:** Model neden 7-27 nm aşağıda kalıyor? Hangi varsayımlar sıfırı kaydırır?
+**Soru (1. düzey, lisans):** Model neden 7-27 nm aşağıda kalıyor? Hangi varsayımlar sıfırı kaydırır?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Basamak profilli fiberde V = (2πa/λ)·NA ile tek mod koşulu V < 2,405'i türetin ve kesme dalga boyunu hesaplayın. Toplam dağılımı malzeme dağılımı (silika, Malitson, J. Opt. Soc. Am. 55, 1205, 1965) ile dalga kılavuzu dağılımının toplamı olarak yazın; çekirdek çapını 7 ile 10 µm arasında değiştirip sıfır dağılım dalga boyunun nasıl kaydığını Ölçüm tablosunda inceleyin. Sistematik hata: Δ'yı dalga boyundan bağımsız almak sıfırı yaklaşık kaç nm kaydırabilir?
+
+**Araştırma (3. düzey, doktora):** Corning SMF-28 veri sayfasının dağılım formülünden (D(λ) = (S₀/4)·(λ − λ₀⁴/λ³)) noktalar üretip Ölçüm tablosuna girin, aynı dalga boylarında programın dağılımıyla karşılaştırın; farkı Ge katkılı çekirdeğin malzeme dağılımıyla (Fleming, Appl. Opt. 23, 4486, 1984) açıklamaya çalışın.
 
 ## Eğitmen notu
 
@@ -218,7 +312,7 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğit
 
 **Ne göreceksiniz:** Yörüngeler hiperbol çizer; kafa kafaya gelen alfa çekirdeğe en çok d ≈ 46,4 fm yaklaşıp geri döner. Değme uzaklığı yaklaşık 10,9 fm olduğu için nükleer kuvvet devreye girmez; ölçülen açı dağılımı Rutherford formülünün üstüne oturur.
 
-**Cevap:** Yaklaşık 21,3 MeV (5 MeV × 46,4 / 10,9). Bunun üstünde geri saçılan alfalar çekirdeğe değer; gerçek ölçümlerde orada Rutherford formülünden sapma başlar (anomal saçılma).
+**Cevap (1. düzey):** Yaklaşık 21,3 MeV (5 MeV × 46,4 / 10,9). Bunun üstünde geri saçılan alfalar çekirdeğe değer; gerçek ölçümlerde orada Rutherford formülünden sapma başlar (anomal saçılma).
 
 **Modelin sınırı:** Çekirdekler nokta yük gibi alınır; elektronların perdelemesi ve nükleer kuvvet hesaba girmez. Değme uzaklığının altında sonuçlar geçerli değildir.
 
@@ -226,7 +320,7 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğit
 
 **Ne göreceksiniz:** “Derinliğe göre bırakılan enerji” grafiği önce yavaş yükselir, 15,8 cm civarında keskin bir tepe yapar ve hemen düşer. Programın CSDA menzili 15,77 cm; NIST PSTAR 15,77 g/cm² veriyor. Tepe, son milimetrelerde yavaşlayan protonların çok daha fazla enerji bırakmasından doğar.
 
-**Cevap:** Yaklaşık 26,0 cm'ye (PSTAR 25,96 g/cm²). 20 cm'lik su 200 MeV protonları durduramaz: protonlar tepeyi yapmadan arkadan çıkar. Proton tedavisinde tepe bu yüzden enerjiyle tümörün derinliğine taşınır.
+**Cevap (1. düzey):** Yaklaşık 26,0 cm'ye (PSTAR 25,96 g/cm²). 20 cm'lik su 200 MeV protonları durduramaz: protonlar tepeyi yapmadan arkadan çıkar. Proton tedavisinde tepe bu yüzden enerjiyle tümörün derinliğine taşınır.
 
 **Modelin sınırı:** Doz ya da zırh hesabı değildir. Nükleer etkileşimler basitleştirilmiş, nötronlar izlenmez; menzil yayılması ve çok küçük enerjiler yaklaşık hesaplanır.
 
@@ -234,7 +328,7 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğit
 
 **Ne göreceksiniz:** Histogram olay geldikçe dolar; tepe 91,2 GeV'de (Z kütlesi 91,19 GeV, doğal genişlik 2,5 GeV). Ölçülen tepe bundan biraz daha geniştir, çünkü müonların momentumu izlerin bükülmesinden ölçülür.
 
-**Cevap:** Tepe 91 GeV'de kalır ama yaklaşık iki kat genişler. Momentum çözünürlüğü σp/p ∝ p / (B L²): zayıf alanda iz daha az bükülür ve aynı konum hatası daha büyük momentum hatası verir.
+**Cevap (1. düzey):** Tepe 91 GeV'de kalır ama yaklaşık iki kat genişler. Momentum çözünürlüğü σp/p ∝ p / (B L²): zayıf alanda iz daha az bükülür ve aynı konum hatası daha büyük momentum hatası verir.
 
 **Modelin sınırı:** Olaylar Breit-Wigner dağılımından üretilir; parton dağılımları, ışıma düzeltmeleri ve gerçek tetikleme yoktur. Dedektör tek bir silindir olarak basitleştirilmiştir.
 
@@ -242,7 +336,7 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğit
 
 **Ne göreceksiniz:** Pencerede her parçacığın ölçülen yükü, momentumu, hızı (β), ayrı ölçülen p ve β'dan kütlesi, kalorimetre enerjisi ve nerede durduğu görünür; gerçek kimlik ancak istenince açılır. 1 GeV/c'nin altındaki kaonlarda kütle 0,49 GeV/c² çevresinde çıkar ve uçuş süresi yalnız K'ya uyar. İki kaonu seçip türünü K yapınca değişmez kütle φ'nin kütlesini (1,019 GeV/c²) verir.
 
-**Cevap:** Yaklaşık 1,3 GeV/c: p = √(L (m_K² − m_π²) / (2c · 3σt)) = 1,31 GeV/c. Kaon ile proton 2,2 GeV/c'ye kadar ayrılır. Daha yüksek momentumda deneyler iyonlaşma kaybı (dE/dx), Çerenkov ya da geçiş ışıması dedektörleri kullanır; uçuş süresi tek başına yetmez.
+**Cevap (1. düzey):** Yaklaşık 1,3 GeV/c: p = √(L (m_K² − m_π²) / (2c · 3σt)) = 1,31 GeV/c. Kaon ile proton 2,2 GeV/c'ye kadar ayrılır. Daha yüksek momentumda deneyler iyonlaşma kaybı (dE/dx), Çerenkov ya da geçiş ışıması dedektörleri kullanır; uçuş süresi tek başına yetmez.
 
 **Modelin sınırı:** Uçuş yolu demet hattından hesaplanır, zaman çözünürlüğü sabit ve kuyruksuzdur; dE/dx ölçümü yoktur. Hadronik kalorimetre %100/√E çözünürlükle alınır; yeniden yapılandırma hatası ve üst üste binen çarpışma yoktur.
 
@@ -250,7 +344,7 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğit
 
 **Ne göreceksiniz:** Demet halkada döner ve boyu sınırlı kalır. Hücre başına faz ilerlemesi μ = 2 arcsin(L / 4f) = 77,4°.
 
-**Cevap:** f < L/4 = 2,5 m olunca: μ 180°'ye ulaşır, |iz(M)| > 2 olur ve demet büyüyerek kaybolur. 2,51 m kararlı, 2,49 m kararsız.
+**Cevap (1. düzey):** f < L/4 = 2,5 m olunca: μ 180°'ye ulaşır, |iz(M)| > 2 olur ve demet büyüyerek kaybolur. 2,51 m kararlı, 2,49 m kararsız.
 
 **Modelin sınırı:** İnce mercek yaklaşımı ve doğrusal optik; sekstupol ve ışımanın dışında doğrusal olmayan etkiler, hatalar ve bağlaşım yoktur.
 
@@ -258,7 +352,7 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğit
 
 **Ne göreceksiniz:** Spektrumda tek sayılı harmonikler görünür. İlk harmonik λ1 = λu (1 + K²/2) / 2γ² = 0,684 nm, yani 1,81 keV.
 
-**Cevap:** 3,17 keV: enerji 1 / (1 + K²/2) ile orantılı, 1,81 × 2,62 / 1,5. Işın hatlarında enerji böyle ayarlanır.
+**Cevap (1. düzey):** 3,17 keV: enerji 1 / (1 + K²/2) ile orantılı, 1,81 × 2,62 / 1,5. Işın hatlarında enerji böyle ayarlanır.
 
 **Modelin sınırı:** Alan sinüs biçiminde ve kusursuz alınır; faz hataları, alanın uçları ve enerji yayılmasının tüm etkisi yaklaşık hesaplanır.
 
@@ -266,9 +360,25 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğit
 
 **Ne göreceksiniz:** Form altındaki satır: 1 MeV elektron bu atoma en çok 68 eV verebilir (Tmax = 2E(E + 2mc²) / Mc²). Bu, bakırın en düşük yer değiştirme eşiğinin (yaklaşık 19 eV, <100> yönünde) üstünde.
 
-**Cevap:** Yaklaşık 0,40 MeV. Elektron mikroskoplarında hasarın belli bir hızlandırma geriliminin üstünde başlaması bundandır.
+**Cevap (1. düzey):** Yaklaşık 0,40 MeV. Elektron mikroskoplarında hasarın belli bir hızlandırma geriliminin üstünde başlaması bundandır.
 
 **Modelin sınırı:** Tmax yalnız iki cisim çarpışması; eşik yöne ve sıcaklığa bağlıdır (dpa hesaplarında yön ortalaması olarak 30 eV kullanılır). Kristal benzetimi EMT potansiyeli, küçük hücre ve birkaç ps ile çalışır; elektronik durdurma yoktur.
+
+#### 8. Beta spektrumu: P-32'nin uç noktası ve log ft
+
+**Ne göreceksiniz:** Spektrum süreklidir: elektron enerjisi sıfırdan uç noktaya kadar yayılır, ortalaması 695 keV, yani Q'nun yalnız %41'i; gerisini nötrino götürür. Kurie çizimi düz bir doğrudur; enerji eksenini Q ≈ 1708 ± 2 keV'te keser (kütlelerden 1710,66 keV). log ft = 7,90, ENSDF ile aynı.
+
+**Cevap (1. düzey):** Doğru uç noktanın yakınında kuyruk yapar (çözünürlük olayları Q'nun ötesine taşır) ve eşiğin altında kopar. Program doğruyu ortadaki aralıkta (Q'nun %15'i ile %85'i arası) uydurduğu için Q yine birkaç keV içinde, istatistik hatası kadar doğru çıkar. Kurie uydurması bu yüzden uç noktadan ve eşikten uzak bir aralıkta yapılır.
+
+**Modelin sınırı:** İzinli şekilde şekil faktörü 1'dir; sonlu çekirdek boyutu, atom elektronlarının perdelemesi ve radyatif düzeltmeler yoktur. Dedektör yalnız Gauss çözünürlüğü ve keskin bir eşikle temsil edilir; geri saçılma ve kaynak kalınlığı yoktur.
+
+#### 9. Gama geçişi: Sm-152'nin 2⁺ düzeyi neden bu kadar hızlı?
+
+**Ne göreceksiniz:** Weisskopf tahmini T½(γ) ≈ 438 ns verir. Düzey 1,403 ns'de bozunur ve bozunmaların yarısından fazlası iç dönüşüm elektronudur; fotonun kısmi yarı ömrü 3,01 ns. Oran 0,0069: geçiş tek parçacık tahmininden yaklaşık 146 kat hızlıdır (ENSDF B(E2) = 144 W.u.). Bu, birçok nükleonun birlikte hareket ettiği deforme, dönen bir çekirdeğin işaretidir.
+
+**Cevap (1. düzey):** Yaklaşık 230 kat yavaş (B ≈ 0,0044 W.u.): ölçülen M1 geçişleri çoğu zaman tek parçacık tahmininden yavaştır, çünkü düzeylerin dalga fonksiyonları tek bir nükleonun basit geçişi değildir. Düzey çoğunlukla iç dönüşümle bozunur (α = 8,56): bozunmaların yalnız 1/(1 + α) ≈ %10'u foton verir. Mössbauer spektroskopisinde kullanılan foton budur.
+
+**Modelin sınırı:** Weisskopf tahmini tek bir nükleonun geçişi içindir (R = 1,2 A^(1/3) fm, radyal integral sabit) ve yalnız büyüklük mertebesi verir. Karışık çok kutupluluk (M1 + E2) hesaba girmez; iç dönüşüm katsayısı hesaplanmaz, ENSDF'den alınır.
 
 ### Optik ve Lazer Laboratuvarı
 
@@ -276,7 +386,7 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğit
 
 **Ne göreceksiniz:** g1 = 1 − L/R1 = 0,4, g2 = 0,25, çarpım 0,1: rezonatör kararlı, mod kaplar arasında sınırlı bir bel yapar.
 
-**Cevap:** 0-400 mm ve 500-900 mm. 400 ile 500 mm arasında g1·g2 < 0, 900 mm'nin üstünde g1·g2 > 1 olur. Sınırlarda mod büyüklüğü sonsuza gider.
+**Cevap (1. düzey):** 0-400 mm ve 500-900 mm. 400 ile 500 mm arasında g1·g2 < 0, 900 mm'nin üstünde g1·g2 > 1 olur. Sınırlarda mod büyüklüğü sonsuza gider.
 
 **Modelin sınırı:** Paraksiyel Gauss optiği; aynaların açıklığı, kırınım kayıpları ve kazanç ortamının merceklenmesi yoktur.
 
@@ -284,7 +394,7 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğit
 
 **Ne göreceksiniz:** Bilgi kutusu Vπ ≈ 3,73 kV verir: λ / (2 no³ r63). 1000 V'ta gecikme 48°, çapraz analizörden az ışık geçer.
 
-**Cevap:** Vπ'de polarizasyon 90° döner ve ışığın tamamı geçer. 1064 nm'de Vπ ≈ 6,4 kV, veri sayfalarındaki değerle aynı; λ ile orantılı, kırılma indisi azaldığı için biraz daha fazla.
+**Cevap (1. düzey):** Vπ'de polarizasyon 90° döner ve ışığın tamamı geçer. 1064 nm'de Vπ ≈ 6,4 kV, veri sayfalarındaki değerle aynı; λ ile orantılı, kırılma indisi azaldığı için biraz daha fazla.
 
 **Modelin sınırı:** Elektro-optik katsayı sabit alınır; sıcaklık, piezo-elektrik rezonanslar ve elektrot kenarları yoktur.
 
@@ -292,7 +402,7 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğit
 
 **Ne göreceksiniz:** Merkezde parlak bir disk ve sönükleşen halkalar. İlk karanlık halka 0,772 mm yarıçapında: 1,22 × 632,8 nm × 1 m / 1 mm.
 
-**Cevap:** Yarıçap iki katına, 1,544 mm'ye çıkar. Açıklık büyüdükçe disk küçülür: büyük aynalı teleskoplar daha yakın iki yıldızı ayırır (Rayleigh ölçütü).
+**Cevap (1. düzey):** Yarıçap iki katına, 1,544 mm'ye çıkar. Açıklık büyüdükçe disk küçülür: büyük aynalı teleskoplar daha yakın iki yıldızı ayırır (Rayleigh ölçütü).
 
 **Modelin sınırı:** Skaler kırınım, tek dalga boyu ve düz dalga; açıklığın kenar kalınlığı ve polarizasyon yoktur.
 
@@ -300,7 +410,7 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğit
 
 **Ne göreceksiniz:** Çıplak BK7 550 nm'de %4,24 yansıtır; kaplama bunu %1,25'e indirir. Eğri 550 nm'de en düşük, iki uçta yükselir.
 
-**Cevap:** Sıfır için n1 = √(n0·ns) = 1,232 gerekir; MgF2 1,38. Daha düşük indisli dayanıklı malzeme olmadığı için iki-üç katlı kaplama kullanılır (Üç katlı AR deneyine bakın).
+**Cevap (1. düzey):** Sıfır için n1 = √(n0·ns) = 1,232 gerekir; MgF2 1,38. Daha düşük indisli dayanıklı malzeme olmadığı için iki-üç katlı kaplama kullanılır (Üç katlı AR deneyine bakın).
 
 **Modelin sınırı:** Katmanlar düzgün, homojen ve kayıpsız; yüzey pürüzlülüğü ve gözenekler yoktur.
 
@@ -308,7 +418,7 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğit
 
 **Ne göreceksiniz:** Eşik ≈ 102 mW, eğim verimi ≈ %43,7. Açılışta çıkış birkaç sönen salınım (relaksasyon salınımları) yapıp sabitlenir.
 
-**Cevap:** Eşik ≈ 180 mW'a çıkar, eğim ≈ %51,1'e yükselir: daha fazla kayıp için daha fazla kazanç gerekir, ama çıkan ışığın kayıplar içindeki payı artar. En iyi çıkış aynası ikisinin dengesidir.
+**Cevap (1. düzey):** Eşik ≈ 180 mW'a çıkar, eğim ≈ %51,1'e yükselir: daha fazla kayıp için daha fazla kazanç gerekir, ama çıkan ışığın kayıplar içindeki payı artar. En iyi çıkış aynası ikisinin dengesidir.
 
 **Modelin sınırı:** Hız denklemleri, tek mod ve düzgün pompa; ısıl mercek ve uzaysal yanma yoktur. Lazer güvenlik sınıfı hesaplanmaz.
 
@@ -316,7 +426,7 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğit
 
 **Ne göreceksiniz:** Faz uyum açısı θ ≈ 22,8° (Kato'nun ölçümüyle aynı). Kristal boyunca yeşil güç büyür.
 
-**Cevap:** 0,5 mrad'da dönüşüm yaklaşık yarıya iner, 1 mrad'da neredeyse kalmaz (yaklaşık %2). Kabul açısı (tam genişlik) 5 mm'lik kristalde yaklaşık 1 mrad; uzun kristal daha çok dönüştürür ama daha dar açı ister.
+**Cevap (1. düzey):** 0,5 mrad'da dönüşüm yaklaşık yarıya iner, 1 mrad'da neredeyse kalmaz (yaklaşık %2). Kabul açısı (tam genişlik) 5 mm'lik kristalde yaklaşık 1 mrad; uzun kristal daha çok dönüştürür ama daha dar açı ister.
 
 **Modelin sınırı:** Düz dalga, sürekli ışın; demet yürümesi, ısınma ve ikinci harmoniğin soğurulması basitleştirilmiştir.
 
@@ -324,6 +434,6 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğit
 
 **Ne göreceksiniz:** Tek modlu fiber; dağılım grafiği 1297 nm civarında sıfırdan geçer. Corning SMF-28 veri sayfası 1304-1324 nm verir.
 
-**Cevap:** Model basamak profilli, Δ dalga boyundan bağımsız ve çekirdek katkısını yalnız saf silikadan alıyor. Gerçek fiberde Ge katkılı çekirdeğin malzeme dağılımı ve dereceli profil dalga kılavuzu dağılımını değiştirir; üretim toleransı da aralığı açar.
+**Cevap (1. düzey):** Model basamak profilli, Δ dalga boyundan bağımsız ve çekirdek katkısını yalnız saf silikadan alıyor. Gerçek fiberde Ge katkılı çekirdeğin malzeme dağılımı ve dereceli profil dalga kılavuzu dağılımını değiştirir; üretim toleransı da aralığı açar.
 
 **Modelin sınırı:** Zayıf yönlendirme (LP modları), dairesel ve düz fiber; bükülme, çift kırılma ve polarizasyon mod dağılımı yoktur.

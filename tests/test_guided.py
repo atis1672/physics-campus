@@ -3,7 +3,8 @@
 At least one guided experiment per tab of both laboratories (a tab with more chooses in the sheet); every number its text gives is checked against the program and the
 published value; it names only fields that its tab has; in the window it opens beside the laboratory without blocking it,
 hides the answer until asked, and sets the tab up (fields, experiment, seed) so that Start runs without an error; the
-worksheets in docs/ are up to date. The Through matter page and every Laser experiment show their safety line."""
+worksheets in docs/ are up to date; every experiment has three levels (question, going deeper, research) in the window, the
+worksheets and README. The Through matter page and every Laser experiment show their safety line."""
 import os
 import subprocess
 import sys
@@ -73,6 +74,11 @@ for lang, f in (("tr", "GUIDED_EXPERIMENTS_TR.md"), ("en", "GUIDED_EXPERIMENTS_E
           all(g.title[i] in student and g.title[i] in teacher and g.answer[i] not in student and g.answer[i] in teacher for g in PARTICLE + OPTICS))
     check(f"docs/{f}: the prediction with room to write in the student part, what you will see only in the instructor part",
           all(g.predict[i] in student and g.observe[i] not in student and g.observe[i] in teacher for g in PARTICLE + OPTICS) and student.count("." * 90) == 2 * len(PARTICLE + OPTICS))
+    check(f"docs/{f}: three levels for every experiment in the student part (question, going deeper, research), with the note on levels",
+          all(g.question[i] in student and g.deeper[i] in student and g.research[i] in student for g in PARTICLE + OPTICS)
+          and ("Üç düzey" if lang == "tr" else "Three levels") in student)
+readme = (ROOT / "README.md").read_text(encoding="utf-8")
+check("README: the three levels in Turkish and English", "**Üç düzey:**" in readme and "**Three levels:**" in readme and "doktora" in readme.lower() and "doctorate" in readme.lower())
 
 # ------------------------------------------------------------------------------------------------------ the windows
 try:
@@ -126,7 +132,8 @@ for lab, mod, guided, cls_pages in (("particle", "particle_lab.gui", PARTICLE, N
             w.save_prediction()
             root.update()
             text = w.box.get("1.0", "end")
-            check(f"{lab}/{lang}/{g.key}: after the prediction it shows what you will see and the question", g.question[i] in text and g.observe[i] in text)
+            check(f"{lab}/{lang}/{g.key}: after the prediction it shows what you will see and the question at three levels",
+                  g.question[i] in text and g.observe[i] in text and g.deeper[i] in text and g.research[i] in text)
             check(f"{lab}/{lang}/{g.key}: the answer is hidden until asked", g.answer[i] not in text and w.btn_answer.cget("text") == COMMON["gd_show"][i])
             w.toggle()
             text = w.box.get("1.0", "end")

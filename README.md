@@ -19,12 +19,19 @@ yürür. Sonuçlar yayımlanmış değerlerle otomatik olarak sınanır (`tests/
 
 | Laboratuvar | Sayfalar |
 |---|---|
-| **Parçacık ve Hızlandırıcı Laboratuvarı** | Çekirdek (NUBASE2020 ile kararlılık vadisi, bozunma zincirleri, füzyon, fisyon, Rutherford, kabuk modeli), maddeden geçiş, çarpışma ve bozunum, FODO hızlandırıcısı, ışık kaynakları (ondülatör, MBA halkası, serbest elektron lazeri, plazma hızlandırıcı), kristale çarpma |
+| **Parçacık ve Hızlandırıcı Laboratuvarı** | Çekirdek (NUBASE2020 ile kararlılık vadisi, bozunma zincirleri, füzyon, fisyon, Rutherford, kabuk modeli), beta ve gama bozunması (Kurie çizimi, log ft, kendi spektrumunuz, Weisskopf hızları), maddeden geçiş, çarpışma ve bozunum, FODO hızlandırıcısı, ışık kaynakları (ondülatör, MBA halkası, serbest elektron lazeri, plazma hızlandırıcı), kristale çarpma |
 | **Optik ve Lazer Laboratuvarı** | Gauss demetleri ve rezonatörler, polarizasyon ve elektro-optik, kırınım ve girişim, ince filmler, lazer dinamiği, ikinci harmonik, fotonik (fiber, halka rezonatör, fotodiyot, fotonik kristal) |
 
 **Rehberli deneyler:** Her sekmede en az bir hazır deney (amaç, ayarlar, ne görüleceği, soru, cevap, modelin sınırı);
 pencerenin üstündeki **Deney** menüsü → Rehberli deney; föyler de bu menüden açılır. Öğrenci föyü ve eğitmen notu: [`docs/GUIDED_EXPERIMENTS_TR.md`](docs/GUIDED_EXPERIMENTS_TR.md).
 Öğrenci önce tahminini yazar; ne göreceği ve soru ondan sonra açılır (föyde tahmin için yer var, ne görüleceği eğitmen notunda).
+
+**Üç düzey:** Program üniversitede lisans, yüksek lisans ve doktora çalışması için hazırlanmıştır. Her rehberli deneyin üç düzeyi var:
+1. **Lisans:** rehberli kısım; tahmin, ölçüm ve soru, cevabı eğitmen notunda.
+2. **Yüksek lisans:** derinleştirme; sonucu türetmek, sistematik hataları kestirmek, kendi ayarlarınızla sınamak.
+3. **Doktora:** araştırma; kendi verinizi ya da yayımlanmış veriyi yükleyip gerçek hesap yapmak ve sonucu kaynağıyla birlikte yayımlanmış değerle karşılaştırmak.
+
+Eğitmen hangi düzeylerin yapılacağını söyler; cevap anahtarı 1. düzey içindir.
 
 **Ölçüm ve belirsizlik:** **Deney → Ölçüm tablosu** (Ctrl+M): öğrenci okumalarını belirsizlikleriyle yazar ya da bir
 tablodan yapıştırır; aynı x'teki okumalar ortalanır (s/√n okuma belirsizliğiyle karesel toplanır), doğru, orijinden doğru,
@@ -91,7 +98,7 @@ laboratory; a click opens that laboratory in its own window. Experiments run liv
 
 | Laboratory | Pages |
 |---|---|
-| **Particle & Accelerator Lab** | Nucleus (valley of stability from NUBASE2020, decay chains, fusion, fission, Rutherford, shell model), particles through matter, collisions and decays, FODO accelerator, light sources (undulator, MBA ring, free-electron laser, plasma accelerator), a hit on a crystal |
+| **Particle & Accelerator Lab** | Nucleus (valley of stability from NUBASE2020, decay chains, fusion, fission, Rutherford, shell model), beta and gamma decay (Kurie plot, log ft, your own spectrum, Weisskopf rates), particles through matter, collisions and decays, FODO accelerator, light sources (undulator, MBA ring, free-electron laser, plasma accelerator), a hit on a crystal |
 | **Optics & Laser Lab** | Gaussian beams and resonators, polarisation and electro-optics, diffraction and interference, thin films, laser dynamics, second harmonic, photonics (fibre, ring resonator, photodiode, photonic crystal) |
 
 **Guided experiments:** at least one prepared experiment per tab (goal, settings, what you will see, question, answer, limits of
@@ -99,6 +106,13 @@ the model); the **Experiment** menu at the top of the window → Guided experime
 [`docs/GUIDED_EXPERIMENTS_EN.md`](docs/GUIDED_EXPERIMENTS_EN.md).
 The student writes a prediction first; what they will see and the question open after it (the sheet has room for the
 prediction, and what they will see is in the instructor note).
+
+**Three levels:** the program is made for undergraduate, master's and doctoral work at university. Every guided experiment has three levels:
+1. **Undergraduate:** the guided part; prediction, measurement and question, with the answer in the instructor note.
+2. **Master's:** going deeper; derive the result, estimate the systematic errors, test it with settings of your own.
+3. **Doctorate:** research; load your own or published data, make a real calculation and compare the result, with its source, with a published value.
+
+The instructor says which levels to do; the answer key is for level 1.
 
 **Measurement and uncertainty:** **Experiment → Measurement table** (Ctrl+M): the student types the readings with their
 uncertainties or pastes them from a spreadsheet; readings at the same x are averaged (s/√n added in quadrature to the
