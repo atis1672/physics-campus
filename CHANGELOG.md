@@ -2,6 +2,15 @@
 
 ## 1.1.0 (hazırlanıyor / in preparation)
 
+- **Lisans metinleri kurulum paketinde (pls-17):** Windows kurulum programı NumPy, SciPy ve Pillow'u içeriyordu ama SciPy'ın
+  (OpenBLAS, LAPACK ve GCC çalışma kitaplığıyla), Pillow'un ve Windows Python'unun (Tcl/Tk ile) lisans metinlerini içermiyordu;
+  BSD ve MIT-CMU kodla birlikte bu metnin de verilmesini ister. Artık kurulu programın `_internal/licenses` klasöründe her paket
+  için kendi lisans dosyaları vardır; biri eksikse paket kurulmaz. Programın kendisi değişmedi. /
+  *Licence texts in the installer (pls-17): the Windows installer carried NumPy, SciPy and Pillow but not the licence texts of
+  SciPy (with OpenBLAS, LAPACK and the GCC runtime), Pillow and the Windows Python (with Tcl/Tk); BSD and MIT-CMU ask for the text
+  to go with the code. The installed program now has each package's own licence files in `_internal/licenses`; the build stops
+  when one is missing. The program itself did not change.*
+
 - **Dedektör tasarımı sekmesi, TURNA (pls-16):** Hızlandırıcı grubunda yeni sekme. TURNA, bu programın öğretim için yaptığı
   bir çarpıştırıcı dedektörü başvuru tasarımıdır (4 piksel ve 6 şerit katmanı, 80 ps uçuş süresi katmanı, 25,8 X₀ PbWO₄ ECAL,
   2 T bobin, 7,3 λ çelik/sintilatör HCAL, demir boyunduruk içinde üç müon istasyonu); gerçek bir dedektör değildir. *İzleyici*:

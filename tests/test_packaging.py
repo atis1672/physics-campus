@@ -89,7 +89,8 @@ check("release workflow: checksum in the release text", "Get-FileHash" in wf and
 
 # ------------------------------------------------------------------------------------------------------------ check_bundle
 sys.path.insert(0, str(ROOT / "packaging"))
-import check_bundle as CB  # noqa: E402
+import check_bundle as CB
+import bundle_licenses as BL  # noqa: E402
 
 fake = Path(tempfile.mkdtemp()) / "PhysicsCampus"
 for name in CB.PROGRAMS:
@@ -100,7 +101,32 @@ for rel in CB.DATA:
     p = fake / "_internal" / rel
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text("x", encoding="utf-8")
+for lic in BL.REQUIRED:
+    (fake / "_internal" / "licenses" / f"{lic}-1.0").mkdir(parents=True)
+    (fake / "_internal" / "licenses" / f"{lic}-1.0" / "LICENSE.txt").write_text("x", encoding="utf-8")
+(fake / "_internal" / "licenses" / "Python").mkdir(parents=True)
+(fake / "_internal" / "licenses" / "Python" / "LICENSE.txt").write_text("x", encoding="utf-8")
 check("check_bundle: a complete folder passes", CB.problems(fake, True) == [], CB.problems(fake, True))
+(fake / "_internal" / "licenses" / "scipy-1.0" / "LICENSE.txt").unlink()
+check("check_bundle: a missing licence text (SciPy) is reported", [b for b in CB.problems(fake, True) if "licence" in b] == ["licence text not in the package: scipy"],
+      CB.problems(fake, True))
+(fake / "_internal" / "licenses" / "scipy-1.0" / "LICENSE.txt").write_text("x", encoding="utf-8")
+(fake / "_internal" / "licenses" / "Python" / "LICENSE.txt").unlink()
+check("check_bundle: on Windows the licence of Python is required too", [b for b in CB.problems(fake, True) if "licence" in b] == ["licence text not in the package: Python"]
+      and not [b for b in CB.problems(fake, False) if "licence" in b])
+(fake / "_internal" / "licenses" / "Python" / "LICENSE.txt").write_text("x", encoding="utf-8")
+_found = BL.licence_datas()
+from importlib import metadata as _md  # noqa: E402
+_installed = []
+for _n in BL.PACKAGES:
+    try:
+        _md.distribution(_n)
+        _installed.append(_n)
+    except _md.PackageNotFoundError:
+        pass
+check("the licence files of NumPy, SciPy and Pillow (those installed here) are found in their installed metadata",
+      _installed and all(any(d.startswith(f"licenses/{n}-") for _s, d in _found) for n in _installed), (_installed, sorted({d for _s, d in _found})[:6]))
+check("spec: the licence texts go into the package", "datas += licence_datas()" in read("packaging/physics_campus.spec"))
 (fake / "Optics Lab (console).exe").unlink()
 (fake / "_internal" / "matplotlib").mkdir()
 (fake / "_internal" / "extras" / "ase").mkdir(parents=True)

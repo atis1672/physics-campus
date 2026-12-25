@@ -18,7 +18,7 @@ data are reformatted, numbers unchanged. The full list of methods and sources of
 
 **Windows installer** (`Physics_Campus_Setup_*.exe`). It carries, as unchanged files: Python (PSF License), Tcl/Tk,
 NumPy and SciPy (with the OpenBLAS (BSD-3-Clause) and GCC runtime libraries (GPL-3.0 with the GCC Runtime Library
-Exception) of their wheels) and Pillow. ASE, Matplotlib and the voice packages are not in it (installers before 1.1.0
+Exception) of their wheels) and Pillow; their licence texts, and that of Python, are in the folder `_internal/licenses` of the installed program. ASE, Matplotlib and the voice packages are not in it (installers before 1.1.0
 carried ASE; the new one removes that folder). It is built with
 PyInstaller (GPL-2.0-or-later with its bootloader exception, which allows any licence for the built program) and
 Inno Setup (Inno Setup licence); neither is part of the program.

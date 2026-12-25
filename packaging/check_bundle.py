@@ -10,6 +10,9 @@ sys.path.insert(0, str(ROOT))
 
 from campus.labs import LABS  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from bundle_licenses import missing as missing_licences  # noqa: E402
+
 PROGRAMS = ["Physics Campus"] + [lab.exe for lab in LABS]
 DATA = ["LICENSE", "THIRD_PARTY_LICENSES.md", "README.md", "CITATION.cff", "PARTICLE_LAB.md", "OPTICS_LAB.md",
         "docs/GUIDED_EXPERIMENTS_TR.md", "docs/GUIDED_EXPERIMENTS_EN.md"] + [f"assets/icons/{lab.icon}-icon-256.png" for lab in LABS] + ["assets/icons/physics-campus-icon-256.png"]
@@ -32,6 +35,7 @@ def problems(folder: Path, windows: bool) -> list[str]:
             out.append(f"should not be bundled: _internal/{pkg}")
     if (inside / "extras").exists():
         out.append("an extras folder is bundled (it held ase before 1.1.0)")
+    out += [f"licence text not in the package: {n}" for n in missing_licences(folder, windows)]
     return out
 
 

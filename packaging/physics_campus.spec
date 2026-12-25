@@ -25,6 +25,11 @@ datas = []
 for name in ("LICENSE", "THIRD_PARTY_LICENSES.md", "README.md", "CHANGELOG.md", "CITATION.cff", "PARTICLE_LAB.md", "OPTICS_LAB.md"):
     datas.append((os.path.join(ROOT, name), "."))
 datas += [(os.path.join(ROOT, "assets"), "assets"), (os.path.join(ROOT, "docs"), "docs")]
+# the licence text of every package passed on with the program (PyInstaller leaves most of them out): folder "licenses"
+sys.path.insert(0, SPECPATH)
+from bundle_licenses import licence_datas  # noqa: E402
+sys.path.remove(SPECPATH)
+datas += licence_datas()
 
 EXCLUDES = ["ase", "matplotlib", "pytest", "IPython", "notebook", "jupyter", "torch", "pandas",
             "vosk", "sounddevice", "faster_whisper", "ctranslate2", "onnxruntime", "av", "tokenizers", "huggingface_hub"]
