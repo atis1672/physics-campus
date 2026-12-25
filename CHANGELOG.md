@@ -2,6 +2,25 @@
 
 ## 1.1.0 (hazırlanıyor / in preparation)
 
+- **Araştırma modu ve Ising'de sonlu boyut ölçeklemesi (pls-20):** Bütün laboratuvarların kullanacağı ortak araştırma motoru
+  (`lab_common/research.py`): pencerenin hesabı bir alanın taraması ve bir seri boyunca tekrarlarla çalışır; her noktanın tohumu
+  yazılır. Çıktı: girdi dosyası (aynı çalışmayı yeniden yapmak için), her tekrar ve birleşmiş sonuçlar (CSV), her büyüklük için
+  SVG grafik, yöntem metni (sürümler, tohumlar, kaynaklar). Deney menüsünde **Araştırma modu** penceresi; pencere açmadan
+  `launch_stat_lab.py --research girdi.json`. Ising'de T taraması ve L serisiyle Binder kesişimi ve T_c'de β/ν, γ/ν uydurması;
+  yeni Swendsen–Wang küme yöntemi (NumPy/SciPy) bunu hızlı yapar. T_c'nin tam değeri taramaya ek nokta olarak girer; az
+  tekrarda hata, tekrarların yayılımı ile koşuların kendi hatalarından büyük olanıdır; yöntem metni yalnız kullanılan algoritmayı
+  ve kaynağını yazar. Test: `tests/test_research.py` (kesişim ve γ/ν kesin değerlerle 3σ içinde, Swendsen–Wang ve Wolff ile;
+  hata paylarının kapsama sınaması). /
+  *Research mode and finite-size scaling for Ising (pls-20): a shared research engine for every laboratory
+  (`lab_common/research.py`): the window's calculation runs over a sweep of a field and a series, with repeats; the seed of every
+  point is written down. Output: the input file (to repeat the study), every repeat and the joined results (CSV), an SVG chart
+  per quantity, a methods text (versions, seeds, references). A **Research mode** window in the Experiment menu; without the
+  window `launch_stat_lab.py --research input.json`. For Ising, a sweep of T with a series of L gives the Binder crossing and fits
+  of β/ν and γ/ν at T_c; the new Swendsen–Wang cluster method (NumPy/SciPy) makes this fast. The exact T_c is added to the
+  sweep as an extra point; with few repeats the error is the larger of the repeats' spread and the runs' own errors; the methods
+  text names only the algorithm used and its reference. Test: `tests/test_research.py` (crossing and γ/ν within 3σ of the exact
+  values, with Swendsen–Wang and with Wolff; a coverage check of the errors).*
+
 - **İstatistiksel Fizik ve Termodinamik Laboratuvarı, ilk sekme: Ising modeli (pls-19):** Üçüncü laboratuvar başlangıç
   ekranında kendi kartıyla. Ising sekmesinde dört deney: tek sıcaklıkta kare örgü (Metropolis ya da Wolff kümesi Monte Carlo;
   ⟨e⟩, ⟨|m|⟩, ısı sığası, alınganlık, Binder kümülantı bütün seriden, hataları jackknife ve özilinti süresinden, seri kısaysa
