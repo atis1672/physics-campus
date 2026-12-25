@@ -374,6 +374,44 @@ This file is written from the program's list of experiments (`python tools/make_
 
 **Research (level 3, doctorate):** Generate points from the dispersion formula of the Corning SMF-28 data sheet (D(λ) = (S₀/4)·(λ − λ₀⁴/λ³)), enter them into the Measurement table and compare with the program's dispersion at the same wavelengths; try to explain the difference with the material dispersion of the Ge-doped core (Fleming, Appl. Opt. 23, 4486, 1984).
 
+### Statistical Physics and Thermodynamics Laboratory
+
+#### 1. Phase transition: where does the magnetisation go?
+
+**Goal:** See the spontaneous magnetisation of the Ising model on a square lattice and how it goes away at the critical temperature.
+
+**Settings:** Ising model: lattice at one temperature; L = 48, T = 2, H = 0, Metropolis, 1000 sweeps, seed 1.
+
+**Your prediction (before the experiment):** When the temperature goes from 2 to 2.6, what happens to the magnetisation: does it drop a little, or suddenly? How does the picture of the lattice change?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Set the temperature to 2.6 and start, then set it to 2.27. How do ⟨|m|⟩, the picture and the heat capacity c change?
+
+**Going deeper (level 2, master's):** Derive T_c^MF = 4 from the mean-field equation m = tanh(4m/T) and compare with Onsager's 2.269; discuss fluctuations as the reason for the difference. With the temperature scan, read where c peaks for L = 8, 16 and 32 and plot it against 1/L in the Measurement table. Systematic error: are the sweeps thrown away for equilibrium (a fifth of the measured ones) enough near T_c? Study the series in the e and |m| per sweep graph and show how dropping its first part changes ⟨|m|⟩.
+
+**Research (level 3, doctorate):** Run the temperature scan for L = 8, 16, 32 and 64 and save the data. Find T_c from the temperature where the curves of the Binder cumulant U₄ cross, and β/ν from how ⟨|m|⟩ at T_c depends on L (m ∝ L^(−β/ν)), with their errors. Compare with Onsager's T_c and β/ν = 1/8. Source: K. Binder, Z. Phys. B 43, 119 (1981); for the crossing value U₄* ≈ 0.611 G. Kamieniarz, H.W.J. Blöte, J. Phys. A 26, 201 (1993).
+
+#### 2. Is the Monte Carlo right? Every state of the 4×4 lattice
+
+**Goal:** Compare Monte Carlo averages, within their errors, with the exact values of a small lattice whose states are all counted.
+
+**Settings:** Ising model: 4×4 lattice: every state; T = 2.27, 20000 sweeps, seed 1.
+
+**Your prediction (before the experiment):** How far will the Monte Carlo result be from the exact count? When the number of sweeps is ten times smaller, by how much does the error grow?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Lower the number of sweeps to 2000. What happens to the error bars? Why does the 4×4 lattice give 0.84 when the infinite lattice has m = 0 at 2.27?
+
+**Going deeper (level 2, master's):** Write the partition function Z = Σ exp(−E/T) and derive ⟨E⟩ = −∂ln Z/∂β and c = β²(⟨E²⟩ − ⟨E⟩²)/N. Count the 16 states of the 2×2 lattice by hand and write ⟨e⟩ in closed form. Derive the Metropolis acceptance min(1, e^(−ΔE/T)) from detailed balance. Systematic error: with the autocorrelation time τ from the info box, work out the error of ⟨e⟩ by hand as √(2τ·var(e)/n) and compare it with σ/√n, which ignores τ; explain why correlated samples can make the error look smaller than it is.
+
+**Research (level 3, doctorate):** Write Ferdinand and Fisher's exact result for the partition function of a finite square lattice (A.E. Ferdinand, M.E. Fisher, Phys. Rev. 185, 832, 1969) for 4×4 and 8×8, and compare with the program's count of every state and with the Monte Carlo. Study how the position and height of the heat capacity peak change with L (peak ∝ ln L).
+
 ## Instructor note
 
 The settings and expected results of each student: Experiment → Instructor: answer key (with the class code and a range of numbers).
@@ -541,3 +579,21 @@ The settings and expected results of each student: Experiment → Instructor: an
 **Answer (level 1):** The model has a step profile, a Δ independent of wavelength, and takes the core material from pure silica. In the real fibre the material dispersion of the Ge-doped core and the graded profile change the waveguide dispersion; manufacturing tolerance widens the range.
 
 **Where the model departs from reality:** Weak guidance (LP modes), a round and straight fibre; no bending, birefringence or polarisation mode dispersion.
+
+### Statistical Physics and Thermodynamics Laboratory
+
+#### 1. Phase transition: where does the magnetisation go?
+
+**What you will see:** The lattice is nearly one colour with small islands. ⟨|m|⟩ ≈ 0.912; Yang's value for the infinite lattice is 0.9113. ⟨e⟩ ≈ −1.746, Onsager −1.7456.
+
+**Answer (level 1):** At 2.6 ⟨|m|⟩ falls to about 0.1 and the two colours form small mixed regions; on the infinite lattice m = 0 above T_c = 2.269, the small value left on the 48×48 lattice comes from its finite size. At 2.27 there are regions of every size, the series fluctuates strongly and c is near its largest value: the correlation length exceeds the lattice.
+
+**Where the model departs from reality:** Nearest neighbours and ±1 spins; in a real magnet a spin can point anywhere, the lattice has defects and there is the magnetic dipole interaction.
+
+#### 2. Is the Monte Carlo right? Every state of the 4×4 lattice
+
+**What you will see:** Counting every state gives ⟨e⟩ = −1.5650 and ⟨|m|⟩ = 0.8436; the Monte Carlo finds them within a few parts in a thousand, within a few σ.
+
+**Answer (level 1):** The errors grow by about √10 ≈ 3 (the error goes as 1/√N). On the 4×4 lattice the correlation length is larger than the lattice; the whole lattice turns together and |m| stays large. A finite lattice has no real phase transition; its curves are smooth.
+
+**Where the model departs from reality:** The exact values hold only for this small lattice; the behaviour of the infinite lattice (the jump at T_c, a diverging c) shows only at large L.

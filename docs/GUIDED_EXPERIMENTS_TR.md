@@ -374,6 +374,44 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Araştırma (3. düzey, doktora):** Corning SMF-28 veri sayfasının dağılım formülünden (D(λ) = (S₀/4)·(λ − λ₀⁴/λ³)) noktalar üretip Ölçüm tablosuna girin, aynı dalga boylarında programın dağılımıyla karşılaştırın; farkı Ge katkılı çekirdeğin malzeme dağılımıyla (Fleming, Appl. Opt. 23, 4486, 1984) açıklamaya çalışın.
 
+### İstatistiksel Fizik ve Termodinamik Laboratuvarı
+
+#### 1. Faz geçişi: mıknatıslanma nerede kaybolur?
+
+**Amaç:** Kare örgüde Ising modelinin kendiliğinden mıknatıslanmasını ve onun kritik sıcaklıkta kayboluşunu görmek.
+
+**Ayarlar:** Ising modeli: tek sıcaklıkta örgü; L = 48, T = 2, H = 0, Metropolis, 1000 tarama, tohum 1.
+
+**Tahmininiz (deneyden önce):** Sıcaklık 2'den 2,6'ya çıkınca mıknatıslanma ne olur: biraz mı azalır, birden mi düşer? Örgünün resmi nasıl değişir?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** Sıcaklığı 2,6 yapıp başlatın, sonra 2,27 yapın. ⟨|m|⟩, resim ve ısı sığası c nasıl değişir?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Ortalama alan yaklaşımında m = tanh(4m/T) denkleminden T_c^OA = 4'ü türetin ve Onsager'in 2,269'uyla karşılaştırın; farkın nedeni olarak dalgalanmaları tartışın. Sıcaklık taramasıyla L = 8, 16 ve 32 için c'nin tepesinin yerini okuyup Ölçüm tablosunda 1/L'ye karşı çizin. Sistematik hata: denge için atılan taramalar (ölçülenlerin beşte biri) T_c yakınında yeter mi? Seriyi Tarama başına e ve |m| grafiğinde inceleyip ilk kısmı atmanın ⟨|m|⟩'yi nasıl değiştirdiğini gösterin.
+
+**Araştırma (3. düzey, doktora):** Sıcaklık taramasını L = 8, 16, 32 ve 64 için yapıp verileri kaydedin. Binder kümülantı U₄'ün eğrilerinin kesiştiği sıcaklıktan T_c'yi, ⟨|m|⟩'nin T_c'deki L'ye bağlılığından (m ∝ L^(−β/ν)) β/ν'yü bulun ve hatalarıyla verin. Onsager'in T_c'si ve β/ν = 1/8 ile karşılaştırın. Kaynak: K. Binder, Z. Phys. B 43, 119 (1981); kesişim değeri U₄* ≈ 0,611 için G. Kamieniarz, H.W.J. Blöte, J. Phys. A 26, 201 (1993).
+
+#### 2. Monte Carlo doğru mu? 4×4 örgüde tam sayım
+
+**Amaç:** Monte Carlo ortalamalarını, bütün durumları sayılan küçük bir örgünün kesin değerleriyle hatası içinde karşılaştırmak.
+
+**Ayarlar:** Ising modeli: 4×4 örgü: tam sayım; T = 2.27, 20000 tarama, tohum 1.
+
+**Tahmininiz (deneyden önce):** Monte Carlo sonucu tam sayımdan ne kadar uzak olur? Tarama sayısını 10 kat azaltınca hata kaç kat büyür?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** Tarama sayısını 2000'e indirin. Hata çubukları ne olur? Sonsuz örgüde 2,27'de m = 0 iken 4×4 örgü neden 0,84 verir?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Bölüşüm fonksiyonunu Z = Σ exp(−E/T) olarak yazıp ⟨E⟩ = −∂ln Z/∂β ve c = β²(⟨E²⟩ − ⟨E⟩²)/N bağıntılarını türetin. 2×2 örgünün 16 durumunu elle sayıp ⟨e⟩'yi kapalı biçimde yazın. Ayrıntılı denge koşulundan Metropolis kabul olasılığını min(1, e^(−ΔE/T)) türetin. Sistematik hata: bilgi kutusundaki özilinti süresi τ ile ⟨e⟩'nin hatasını √(2τ·var(e)/n) olarak elle hesaplayın ve τ'yu yok sayan σ/√n ile karşılaştırın; ilintili örneklerde hatanın neden olduğundan küçük görünebileceğini açıklayın.
+
+**Araştırma (3. düzey, doktora):** Ferdinand ve Fisher'ın sonlu kare örgünün bölüşüm fonksiyonu için verdiği kesin sonucu (A.E. Ferdinand, M.E. Fisher, Phys. Rev. 185, 832, 1969) 4×4 ve 8×8 için yazıp programın tam sayımıyla ve Monte Carlo ile karşılaştırın. Isı sığası tepesinin yerinin ve yüksekliğinin L ile değişimini (tepe ∝ ln L) inceleyin.
+
 ## Eğitmen notu
 
 Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğitmen: cevap anahtarı (sınıf kodu ve numara aralığı ile).
@@ -541,3 +579,21 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğit
 **Cevap (1. düzey):** Model basamak profilli, Δ dalga boyundan bağımsız ve çekirdek katkısını yalnız saf silikadan alıyor. Gerçek fiberde Ge katkılı çekirdeğin malzeme dağılımı ve dereceli profil dalga kılavuzu dağılımını değiştirir; üretim toleransı da aralığı açar.
 
 **Modelin sınırı:** Zayıf yönlendirme (LP modları), dairesel ve düz fiber; bükülme, çift kırılma ve polarizasyon mod dağılımı yoktur.
+
+### İstatistiksel Fizik ve Termodinamik Laboratuvarı
+
+#### 1. Faz geçişi: mıknatıslanma nerede kaybolur?
+
+**Ne göreceksiniz:** Örgü neredeyse tek renk, içinde küçük adacıklar. ⟨|m|⟩ ≈ 0,912; Yang'ın sonsuz örgü değeri 0,9113. ⟨e⟩ ≈ −1,746, Onsager −1,7456.
+
+**Cevap (1. düzey):** 2,6'da ⟨|m|⟩ ≈ 0,1'e düşer, iki renk karışık küçük bölgeler yapar; sonsuz örgüde T_c = 2,269'un üstünde m = 0'dır, 48×48 örgüde kalan küçük değer sonlu boyuttan gelir. 2,27'de her boyda bölge vardır, seri çok dalgalanır ve c en büyük değerine yakındır: ilinti uzunluğu örgüyü aşar.
+
+**Modelin sınırı:** En yakın komşular ve ±1 spinler; gerçek mıknatısta spin her yöne dönebilir, örgü kusurludur ve manyetik dipol etkileşmesi vardır.
+
+#### 2. Monte Carlo doğru mu? 4×4 örgüde tam sayım
+
+**Ne göreceksiniz:** Tam sayım ⟨e⟩ = −1,5650 ve ⟨|m|⟩ = 0,8436 verir; Monte Carlo bunları birkaç binde bir içinde, birkaç σ içinde bulur.
+
+**Cevap (1. düzey):** Hatalar yaklaşık √10 ≈ 3 kat büyür (hata 1/√N ile gider). 4×4 örgüde ilinti uzunluğu örgüden büyüktür; bütün örgü birlikte döner ve |m| büyük kalır. Sonlu örgüde gerçek bir faz geçişi yoktur, eğriler yumuşaktır.
+
+**Modelin sınırı:** Kesin değerler yalnız bu küçük örgü içindir; sonsuz örgünün davranışı (T_c'de sıçrama, ıraksayan c) ancak büyük L'de görülür.
