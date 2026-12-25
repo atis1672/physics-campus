@@ -19,7 +19,7 @@ yürür. Sonuçlar yayımlanmış değerlerle otomatik olarak sınanır (`tests/
 
 | Laboratuvar | Sayfalar |
 |---|---|
-| **Nükleer ve Parçacık Fiziği Laboratuvarı** | Çekirdek (NUBASE2020 ile kararlılık vadisi, bozunma zincirleri, füzyon, fisyon, Rutherford, kabuk modeli), beta ve gama bozunması (Kurie çizimi, log ft, kendi spektrumunuz, Weisskopf hızları, NaI ve HPGe gama spektrumları), elektron saçılması (Mott, form faktörü, çekirdeğin boyu), nötrino salınımı (iki ve üç tat, madde etkisi, NuFIT 6.0), maddeden geçiş, çarpışma ve bozunum, FODO hızlandırıcısı, ışık kaynakları (ondülatör, MBA halkası, serbest elektron lazeri, plazma hızlandırıcı), kristale çarpma |
+| **Nükleer ve Parçacık Fiziği Laboratuvarı** | Çekirdek (NUBASE2020 ile kararlılık vadisi, bozunma zincirleri, füzyon, fisyon, Rutherford, kabuk modeli), beta ve gama bozunması (Kurie çizimi, log ft, kendi spektrumunuz, Weisskopf hızları, NaI ve HPGe gama spektrumları), elektron saçılması (Mott, form faktörü, çekirdeğin boyu), nötrino salınımı (iki ve üç tat, madde etkisi, NuFIT 6.0), maddeden geçiş, çarpışma ve bozunum, dedektör tasarımı (TURNA: iz çözünürlüğü, malzeme, sağanak sızması, uçuş süresi), FODO hızlandırıcısı, ışık kaynakları (ondülatör, MBA halkası, serbest elektron lazeri, plazma hızlandırıcı), kristale çarpma |
 | **Optik ve Lazer Laboratuvarı** | Gauss demetleri ve rezonatörler, polarizasyon ve elektro-optik, kırınım ve girişim, ince filmler, lazer dinamiği, ikinci harmonik, fotonik (fiber, halka rezonatör, fotodiyot, fotonik kristal) |
 
 **Rehberli deneyler:** Her sekmede en az bir hazır deney (amaç, ayarlar, ne görüleceği, soru, cevap, modelin sınırı);
@@ -98,7 +98,7 @@ laboratory; a click opens that laboratory in its own window. Experiments run liv
 
 | Laboratory | Pages |
 |---|---|
-| **Nuclear and Particle Physics Laboratory** | Nucleus (valley of stability from NUBASE2020, decay chains, fusion, fission, Rutherford, shell model), beta and gamma decay (Kurie plot, log ft, your own spectrum, Weisskopf rates, NaI and HPGe gamma spectra), electron scattering (Mott, form factor, size of the nucleus), neutrino oscillation (two and three flavours, matter effect, NuFIT 6.0), particles through matter, collisions and decays, FODO accelerator, light sources (undulator, MBA ring, free-electron laser, plasma accelerator), a hit on a crystal |
+| **Nuclear and Particle Physics Laboratory** | Nucleus (valley of stability from NUBASE2020, decay chains, fusion, fission, Rutherford, shell model), beta and gamma decay (Kurie plot, log ft, your own spectrum, Weisskopf rates, NaI and HPGe gamma spectra), electron scattering (Mott, form factor, size of the nucleus), neutrino oscillation (two and three flavours, matter effect, NuFIT 6.0), particles through matter, collisions and decays, detector design (TURNA: track resolution, material, shower leakage, time of flight), FODO accelerator, light sources (undulator, MBA ring, free-electron laser, plasma accelerator), a hit on a crystal |
 | **Optics and Laser Laboratory** | Gaussian beams and resonators, polarisation and electro-optics, diffraction and interference, thin films, laser dynamics, second harmonic, photonics (fibre, ring resonator, photodiode, photonic crystal) |
 
 **Guided experiments:** at least one prepared experiment per tab (goal, settings, what you will see, question, answer, limits of

@@ -228,6 +228,24 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Araştırma (3. düzey, doktora):** DUNE'un Teknik Tasarım Raporundaki (DUNE Collaboration, arXiv:2002.03005) νe görünme spektrumunu okuyun; programın P(νμ→νe) eğrisini aynı sıralama ve δ değerleri için çizip doruğun yerini ve yüksekliğini karşılaştırın. Farkı (demet spektrumu, tesir kesiti, yoğunluk profili) tartışın. NuFIT 6.0'ın 1σ aralıklarıyla (JHEP 12 (2024) 216, tablo 1) sin²θ₂₃ ve δ'yı değiştirip 2,5 GeV'teki olasılığın belirsizliğini kestirin; sonuçları T2K ve NOvA'nın yayımlanmış ölçümleriyle karşılaştırın.
 
+#### 13. Dedektör tasarımı: TURNA'nın momentum çözünürlüğü
+
+**Amaç:** TURNA izleyicisinin momentum çözünürlüğünü isabet hatalarından ve çoklu saçılmadan hesaplamak; manyetik alanın onu nasıl değiştirdiğini görmek.
+
+**Ayarlar:** Tür: izleyici; B = 2 T, nokta çözünürlüğü piksel 10 µm, şerit 25 µm, katman başına %1 X₀, 6 şerit katmanı, dış yarıçap 1 m, η = 0.
+
+**Tahmininiz (deneyden önce):** Manyetik alanı yarıya indirirseniz 100 GeV/c'lik bir izin momentum çözünürlüğü ne olur: aynı mı kalır, iki katına mı çıkar, dört katına mı?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** Alanı 1 T yapın. 100 GeV/c'deki çözünürlük ne olur? Sonra alanı 2 T'ye getirip dış yarıçapı 1,5 m yapın: hangisi daha çok kazandırır?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Eşit aralıklı N noktaya parabol uydurmanın eğrilik hatasını en küçük kareler yöntemiyle türetin ve Gluckstern'in formülünü (σκ = σ/L²·√(720(N−1)³/((N−2)N(N+1)(N+2)))) elde edin; programın 10 noktalık sonucuyla karşılaştırın. Çoklu saçılma teriminin neden momentumdan bağımsız olduğunu θ₀ ∝ 1/p'den gösterin. Katman başına malzemeyi %0,5 ile %2 arasında değiştirip b'nin √x ile büyüdüğünü doğrulayın. Sistematik hata: θ₀ formülündeki logaritmayı her katmana ayrı uygulamak b'yi ne kadar değiştirir?
+
+**Araştırma (3. düzey, doktora):** CMS ve ATLAS'ın dedektör makalelerindeki (CMS Collaboration, JINST 3 (2008) S08004; ATLAS Collaboration, JINST 3 (2008) S08003) momentum ve çarpma parametresi çözünürlüklerini okuyun; TURNA'yı onların alanı, yarıçapı ve malzemesiyle yeniden kurup sonuçları karşılaştırın. Farkların (uç kapaklar, servis malzemesi, alan, nokta çözünürlüğü) hangisinden geldiğini tartışın. Kalorimetre sekmesinde hadron sağanağı modelinin sızmasını ATLAS Tile ölçümüyle (arXiv:1604.01415) karşılaştırın.
+
 ### Optik ve Lazer Laboratuvarı
 
 #### 1. Rezonatör: hangi uzunlukta kararlı?
@@ -457,6 +475,14 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğit
 **Cevap (1. düzey):** Nötrinoda 0,072'den 0,039'a düşer, karşı nötrinoda 0,029'dan 0,058'e çıkar. Yerkabuğunun elektronları elektron nötrinolarına ek bir potansiyel verir: normal sıralamada nötrino olasılığını, ters sıralamada karşı nötrino olasılığını büyütür. Etki uzaklık ve enerjiyle büyür; 1300 km'de CP fazının etkisinden ayrılacak kadar büyüktür.
 
 **Modelin sınırı:** Yoğunluk yol boyunca sabittir (gerçekte kabuk katmanları vardır, fark küçüktür); demetin enerji dağılımı, akı, tesir kesitleri ve dedektör verimi yoktur, bunlar olasılıklardır. Parametreler NuFIT 6.0'ın en iyi değerleridir, belirsizlikleri hesaba girmez; θ₂₃'ün sekizi ve δ hâlâ iyi bilinmez.
+
+#### 13. Dedektör tasarımı: TURNA'nın momentum çözünürlüğü
+
+**Ne göreceksiniz:** σ(pT)/pT = a·pT ⊕ b, a ≈ 2,6·10⁻⁴ /GeV, b ≈ %0,61. Düşük momentumda çoklu saçılma, yüksek momentumda isabet hataları baskındır; ikisi yaklaşık 23 GeV/c'de eşitlenir. 100 GeV/c'de çözünürlük %2,7, çarpma parametresi 8,3 µm.
+
+**Cevap (1. düzey):** 1 T'de %5,4: iki katı, çünkü eğrilik κ = 0,3·B/pT alanla orantılıdır, hatası ise alana bağlı değildir. Kol uzunluğu L'yi büyütmek a'yı yaklaşık 1/L² ile küçültür: 1,5 m'de çözünürlük %1,3'e iner, alanı 3 T yapmak ise yalnız %1,8'e indirir. Büyük yarıçap aynı oranda güçlü alandan daha çok kazandırır; bedeli kalorimetrenin ve bobinin büyümesidir.
+
+**Modelin sınırı:** İzleyici yalnız namlu katmanlarıdır (uç kapaklar yoktur), katmanlar ince ve tekdüzedir, η = 1,6'ya kadar. Çoklu saçılma Gauss'tur (PDG θ₀), enerji kaybı ve alan düzensizliği yoktur; hizalama hataları ve hiç isabet kaybı yoktur. TURNA gerçek bir dedektör değildir.
 
 ### Optik ve Lazer Laboratuvarı
 

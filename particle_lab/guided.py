@@ -172,6 +172,20 @@ def _dune():
             ("first maximum at 295 km (GeV); T2K's off-axis beam peaks at 0.6 GeV", NU.K * no.dm31 * 295 / (math.pi / 2), 0.6, 0.01)]
 
 
+def _turna():
+    from particle_lab import design as D
+    L = D.turna()
+    a, b = D.resolution_terms(L)
+    eq = [D.Layer(f"x{i}", "strip", 0.1 + 0.9 * i / 9, 0.0003, "si", 0.01, 25.0) for i in range(10)]
+    return [("TURNA: a of sigma(pT)/pT = a pT (+) b (1/GeV), hit errors alone", a, 2.628e-4, 0.005),
+            ("TURNA: b, multiple scattering alone, 10 GeV pion", b, 6.10e-3, 0.01),
+            ("sigma(pT)/pT at 100 GeV/c, 2 T", D.track_fit(L, 100.0)[0], 0.02706, 0.005),
+            ("the same at 1 T: twice as large", D.track_fit(D.turna(b=1.0), 100.0, 0.0, 1.0)[0], 0.05412, 0.005),
+            ("least-squares fit of 10 equally spaced points against Gluckstern's exact formula (1/m)", D.track_fit(eq, 1.0, scatter=False)[2],
+             D.gluckstern_exact(10, 0.9, 25e-6), 1e-6),
+            ("material in front of the calorimeter at eta = 0 (X0)", float(D.budget(L, 0.0)), 0.1323, 0.005)]
+
+
 _GUIDED = (
     Guided("rutherford", "nuclear", "rutherford", {"proj": "He-4", "target": "Au-197", "e_lab": "5", "count": "60"},
            ("Rutherford saçılması: alfa ne kadar yaklaşır?", "Rutherford scattering: how close does the alpha come?"),
@@ -449,11 +463,36 @@ _GUIDED = (
             "flux, cross sections or detector efficiency: these are probabilities. The parameters are the best values of NuFIT 6.0, their uncertainties "
             "are not included; the octant of θ₂₃ and δ are still poorly known."),
            check=_dune),
+    Guided("turna", "design", "tracking", {"b_t": "2", "sig_pix": "10", "sig_strip": "25", "x_layer": "1", "n_strip": "6", "r_out": "1", "eta": "0"},
+           ("Dedektör tasarımı: TURNA'nın momentum çözünürlüğü", "Detector design: the momentum resolution of TURNA"),
+           ("TURNA izleyicisinin momentum çözünürlüğünü isabet hatalarından ve çoklu saçılmadan hesaplamak; manyetik alanın onu nasıl değiştirdiğini görmek.",
+            "Work out the momentum resolution of the TURNA tracker from the hit errors and from multiple scattering; see how the magnetic field changes it."),
+           ("Tür: izleyici; B = 2 T, nokta çözünürlüğü piksel 10 µm, şerit 25 µm, katman başına %1 X₀, 6 şerit katmanı, dış yarıçap 1 m, η = 0.",
+            "Kind: tracker; B = 2 T, point resolution pixel 10 µm, strip 25 µm, 1 % X₀ per layer, 6 strip layers, outer radius 1 m, η = 0."),
+           ("σ(pT)/pT = a·pT ⊕ b, a ≈ 2,6·10⁻⁴ /GeV, b ≈ %0,61. Düşük momentumda çoklu saçılma, yüksek momentumda isabet hataları baskındır; "
+            "ikisi yaklaşık 23 GeV/c'de eşitlenir. 100 GeV/c'de çözünürlük %2,7, çarpma parametresi 8,3 µm.",
+            "σ(pT)/pT = a·pT ⊕ b, a ≈ 2.6·10⁻⁴ /GeV, b ≈ 0.61 %. At low momentum multiple scattering dominates, at high momentum the hit errors; "
+            "the two are equal at about 23 GeV/c. At 100 GeV/c the resolution is 2.7 %, the impact parameter 8.3 µm."),
+           ("Alanı 1 T yapın. 100 GeV/c'deki çözünürlük ne olur? Sonra alanı 2 T'ye getirip dış yarıçapı 1,5 m yapın: hangisi daha çok kazandırır?",
+            "Set the field to 1 T. What is the resolution at 100 GeV/c? Then go back to 2 T and make the outer radius 1.5 m: which gains more?"),
+           ("1 T'de %5,4: iki katı, çünkü eğrilik κ = 0,3·B/pT alanla orantılıdır, hatası ise alana bağlı değildir. Kol uzunluğu L'yi büyütmek a'yı "
+            "yaklaşık 1/L² ile küçültür: 1,5 m'de çözünürlük %1,3'e iner, alanı 3 T yapmak ise yalnız %1,8'e indirir. Büyük yarıçap aynı oranda "
+            "güçlü alandan daha çok kazandırır; bedeli kalorimetrenin ve bobinin büyümesidir.",
+            "5.4 % at 1 T, twice as much, because the curvature κ = 0.3·B/pT grows with the field while its error does not. A longer lever "
+            "arm L shrinks a roughly as 1/L²: at 1.5 m the resolution falls to 1.3 %, while 3 T only takes it to 1.8 %. A larger radius gains more than "
+            "the same factor in field; the price is a larger calorimeter and coil."),
+           ("İzleyici yalnız namlu katmanlarıdır (uç kapaklar yoktur), katmanlar ince ve tekdüzedir, η = 1,6'ya kadar. Çoklu saçılma Gauss'tur "
+            "(PDG θ₀), enerji kaybı ve alan düzensizliği yoktur; hizalama hataları ve hiç isabet kaybı yoktur. TURNA gerçek bir dedektör değildir.",
+            "The tracker is barrel layers only (no end caps), thin and uniform, up to η = 1.6. Multiple scattering is Gaussian (PDG θ₀); no energy loss, "
+            "no field non-uniformity; no misalignment and no lost hits. TURNA is not a real detector."),
+           check=_turna),
 )
 
 
 # ------------------------------------------------------------------------------------- prediction first, data for each student
 PREDICT = {
+    "turna": ("Manyetik alanı yarıya indirirseniz 100 GeV/c'lik bir izin momentum çözünürlüğü ne olur: aynı mı kalır, iki katına mı çıkar, dört katına mı?",
+              "If you halve the magnetic field, what happens to the momentum resolution of a 100 GeV/c track: does it stay, double or grow four times?"),
     "rutherford": ("Kafa kafaya gelen bir alfa çekirdeğe ne kadar yaklaşır: birkaç fm mi, onlarca fm mi? Saçılan alfaların çoğu küçük açılara mı, büyük açılara mı gider?",
                    "How close does an alpha coming head on get to the nucleus: a few fm or tens of fm? Do most scattered alphas go to small angles or to large ones?"),
     "bragg": ("Protonlar enerjilerini suda nasıl bırakır: girişte mi, yol boyunca eşit mi, yolun sonunda mı? Kaç cm gider?",
@@ -647,10 +686,23 @@ def _a_dune(f):
             (("Δm²₃₁ teriminin ilk doruğu, 1300 km", "first maximum of the Δm²₃₁ term, 1300 km"), NU.K * m.dm31 * 1300 / (math.pi / 2), "GeV")]
 
 
+def _v_turna(rng):
+    return {"b_t": _pick(rng, ("1", "1.5", "3", "4")), "sig_strip": _pick(rng, ("15", "20", "30", "40"))}
+
+
+def _a_turna(f):
+    from particle_lab import design as D
+    b = float(f["b_t"])
+    L = D.turna(b=b, sig_strip=float(f["sig_strip"]))
+    a, bb = D.resolution_terms(L, b)
+    return [(("a (yalnız isabet hataları)", "a (hit errors alone)"), a, "/GeV"), (("b (yalnız çoklu saçılma)", "b (multiple scattering alone)"), 100 * bb, "%"),
+            (("100 GeV/c'de σ(pT)/pT", "σ(pT)/pT at 100 GeV/c"), 100 * D.track_fit(L, 100.0, 0.0, b)[0], "%")]
+
+
 VARIANT = {"rutherford": _v_rutherford, "bragg": _v_bragg, "zpeak": _v_zpeak, "fodo": _v_fodo, "undulator": _v_undulator, "knock": _v_knock, "kurie": _v_kurie, "gspec": _v_gspec,
-           "weisskopf": _v_weisskopf, "dune": _v_dune, "carbon": _v_carbon}
+           "weisskopf": _v_weisskopf, "dune": _v_dune, "carbon": _v_carbon, "turna": _v_turna}
 ANSWERS = {"rutherford": _a_rutherford, "bragg": _a_bragg, "zpeak": _a_zpeak, "tof": _a_tof, "fodo": _a_fodo, "undulator": _a_undulator, "knock": _a_knock, "kurie": _a_kurie, "gspec": _a_gspec,
-           "weisskopf": _a_weisskopf, "dune": _a_dune, "carbon": _a_carbon}
+           "weisskopf": _a_weisskopf, "dune": _a_dune, "carbon": _a_carbon, "turna": _a_turna}
 
 GUIDED = tuple(replace(g, predict=PREDICT[g.key], variant=VARIANT.get(g.key), answers=ANSWERS.get(g.key), deeper=DEEPER[g.key], research=RESEARCH[g.key])
                for g in _GUIDED)

@@ -1,5 +1,5 @@
-"""Particle Lab window: pages in three groups (nucleus, decays, scattering, neutrinos; through matter, crystal; collisions, accelerator,
-light sources), one 3D view, three graphs, a command line and voice.
+"""Particle Lab window: pages in three groups (nucleus, decays, scattering, neutrinos; through matter, crystal; collisions, detector design,
+accelerator, light sources), one 3D view, three graphs, a command line and voice.
 
 Calculations run in a thread and report through a queue; only the Tk thread draws."""
 from __future__ import annotations
@@ -22,6 +22,7 @@ from particle_lab import readout as RO
 from particle_lab import transport as TR
 from particle_lab.gui_decay import DecayPage
 from particle_lab.gui_light import LightPage
+from particle_lab.gui_design import DesignPage
 from particle_lab.gui_neutrino import NeutrinoPage
 from particle_lab.gui_nuclear import NuclearPage
 from particle_lab.gui_scatter import ScatterPage
@@ -438,7 +439,7 @@ class EventsPage(Page):
     def scene(self):
         v, d = self.app.view, V.Detector()
         v.clear()
-        v.look(-0.75, 0.3, (0, 0, 0), 3.1)
+        v.look(-0.75, 0.3, (0, 0, 0), 3.1, fit_frames=True)
         v.frames, v.faces = [], []
         for r, col in ((d.r_track, (60, 90, 130)), (d.r_cal, (70, 120, 95)), (d.r_cal * 1.75, (120, 75, 85))):
             for z in np.linspace(-d.half_z, d.half_z, 3):
@@ -953,8 +954,8 @@ class App(shell.LabApp):
     from particle_lab import catalog as CATALOG
     KEY, USES_SEED = "particle", True
     PAGES = {"nuclear": NuclearPage, "decay": DecayPage, "scatter": ScatterPage, "neutrino": NeutrinoPage, "matter": MatterPage, "crystal": CrystalPage, "events": EventsPage,
-             "ring": RingPage, "light": LightPage}
-    GROUPS = (("g_nuclear", ("nuclear", "decay", "scatter", "neutrino")), ("g_matter", ("matter", "crystal")), ("g_accel", ("events", "ring", "light")))
+             "design": DesignPage, "ring": RingPage, "light": LightPage}
+    GROUPS = (("g_nuclear", ("nuclear", "decay", "scatter", "neutrino")), ("g_matter", ("matter", "crystal")), ("g_accel", ("events", "design", "ring", "light")))
     # what each tab reads its numbers from (PARTICLE_LAB.md, Data and methods); shown in File → Export → Report
     SOURCES = {
         "nuclear": ("F.G. Kondev et al., NUBASE2020, *Chin. Phys. C* 45, 030001 (2021), CC BY 3.0: masses, half-lives, decay modes",
@@ -978,6 +979,15 @@ class App(shell.LabApp):
         "events": ("Particle Data Group, *Review of Particle Physics*: masses, lifetimes and widths of the particles",
                    "Particle Data Group, *Review of Particle Physics*: Kinematics; Passage of particles through matter; Particle detectors at accelerators "
                    "(event reading: momentum from curvature, time of flight, mass from p and β, calorimeter resolutions, transverse mass)"),
+        "design": ("Particle Data Group, *Atomic and Nuclear Properties of Materials*: X0, interaction lengths, critical energies, Molière radii, "
+                   "minimum ionisation of Be, Si, Al, PbWO4, Fe, polystyrene",
+                   "Particle Data Group, *Review of Particle Physics*, Passage of particles through matter: multiple scattering (θ0), "
+                   "longitudinal profile of electromagnetic showers, critical energy, Molière radius",
+                   "R.L. Gluckstern, *Nucl. Instrum. Methods* 24, 381 (1963): curvature from N points (comparison); "
+                   "J. Stachel, *Detectors in Nuclear and Particle Physics*, Heidelberg lecture notes (2015), sec. 9.1: depth of hadron showers",
+                   "T. Carli, C. Helsens, A. Henriques Correia, C. Solans Sánchez, CERN note (2018), arXiv:1604.01415, table 2: 98 % containment "
+                   "measured with the ATLAS Tile calorimeter (comparison)",
+                   "TURNA itself (layers, radii, point resolutions, resolution terms of the calorimeters) is a design of this program, not a real detector"),
         "ring": ("Particle Data Group, *Review of Particle Physics*: masses, lifetimes and widths of the particles",),
         "light": ("K.-J. Kim in *X-Ray Data Booklet*: undulator radiation; T. Tanaka, H. Kitamura, *J. Synchrotron Rad.* 16, 380 (2009): energy spread",
                   "P. Elleaume et al., *Nucl. Instrum. Methods A* 455, 503 (2000): undulator gap",
@@ -1011,7 +1021,8 @@ class App(shell.LabApp):
             return "neutrino"
         if "kind" in d:
             k = d["kind"]
-            return "decay" if k in DecayPage.kinds else "neutrino" if k in NeutrinoPage.kinds else "scatter" if k in ScatterPage.kinds else "light"
+            return ("decay" if k in DecayPage.kinds else "neutrino" if k in NeutrinoPage.kinds else "scatter" if k in ScatterPage.kinds
+                    else "design" if k in DesignPage.kinds else "light")
         if "process" in d:
             return "events"
         if "metal" in d or "direction" in d or "threshold" in d:

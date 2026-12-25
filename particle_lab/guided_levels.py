@@ -91,6 +91,15 @@ DEEPER = {
         "chapter 10. Explain why the partial γ half-life follows from the level half-life as T½(γ) = T½·(1 + α)/branch. Systematic error: by what factor "
         "does R = 1.4 A^(1/3) fm instead of 1.2 A^(1/3) fm change the E2 estimate? How does an unknown mixing ratio δ of a mixed M1 + E2 transition "
         "affect B?"),
+    "turna": (
+        "Eşit aralıklı N noktaya parabol uydurmanın eğrilik hatasını en küçük kareler yöntemiyle türetin ve Gluckstern'in formülünü "
+        "(σκ = σ/L²·√(720(N−1)³/((N−2)N(N+1)(N+2)))) elde edin; programın 10 noktalık sonucuyla karşılaştırın. Çoklu saçılma teriminin neden "
+        "momentumdan bağımsız olduğunu θ₀ ∝ 1/p'den gösterin. Katman başına malzemeyi %0,5 ile %2 arasında değiştirip b'nin √x ile büyüdüğünü "
+        "doğrulayın. Sistematik hata: θ₀ formülündeki logaritmayı her katmana ayrı uygulamak b'yi ne kadar değiştirir?",
+        "Derive the curvature error of a parabola fitted to N equally spaced points by least squares and obtain Gluckstern's formula "
+        "(σκ = σ/L²·√(720(N−1)³/((N−2)N(N+1)(N+2)))); compare with the program's result for 10 points. Show from θ₀ ∝ 1/p why the multiple "
+        "scattering term does not depend on the momentum. Vary the material per layer between 0.5 % and 2 % and check that b grows as √x. "
+        "Systematic error: by how much does applying the logarithm of the θ₀ formula to each layer separately change b?"),
     "dune": (
         "İki tat için P = sin²2θ·sin²(1,267·Δm²·L/E) bağıntısını Schrödinger denkleminden türetin; ilk doruğun 1,267·Δm²·L/E = π/2'de olduğunu "
         "gösterin. Maddede elektron nötrinosunun potansiyelini V = √2·G_F·N_e olarak yazıp 2,848 g/cm³ için rezonans enerjisini hesaplayın ve "
@@ -201,6 +210,15 @@ RESEARCH = {
         "(nndc.bnl.gov); work out B(E2) in Weisskopf units with the program and compare with the compilation of Pritychenko et al. (At. Data Nucl. "
         "Data Tables 107, 1, 2016). Plot B(E2) against the neutron number and show that it is small at closed shells and large in the deformed "
         "region."),
+    "turna": (
+        "CMS ve ATLAS'ın dedektör makalelerindeki (CMS Collaboration, JINST 3 (2008) S08004; ATLAS Collaboration, JINST 3 (2008) S08003) "
+        "momentum ve çarpma parametresi çözünürlüklerini okuyun; TURNA'yı onların alanı, yarıçapı ve malzemesiyle yeniden kurup sonuçları "
+        "karşılaştırın. Farkların (uç kapaklar, servis malzemesi, alan, nokta çözünürlüğü) hangisinden geldiğini tartışın. Kalorimetre sekmesinde "
+        "hadron sağanağı modelinin sızmasını ATLAS Tile ölçümüyle (arXiv:1604.01415) karşılaştırın.",
+        "Read the momentum and impact parameter resolutions in the detector papers of CMS and ATLAS (CMS Collaboration, JINST 3 (2008) S08004; "
+        "ATLAS Collaboration, JINST 3 (2008) S08003); rebuild TURNA with their field, radius and material and compare. Discuss which of the "
+        "differences (end caps, service material, field, point resolution) causes what. In the calorimeter experiment compare the leakage of the "
+        "hadron shower model with the ATLAS Tile measurement (arXiv:1604.01415)."),
     "dune": (
         "DUNE'un Teknik Tasarım Raporundaki (DUNE Collaboration, arXiv:2002.03005) νe görünme spektrumunu okuyun; programın P(νμ→νe) eğrisini "
         "aynı sıralama ve δ değerleri için çizip doruğun yerini ve yüksekliğini karşılaştırın. Farkı (demet spektrumu, tesir kesiti, yoğunluk profili) "

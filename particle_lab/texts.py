@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from lab_common.texts import COMMON
 from particle_lab import texts_decay as _D
+from particle_lab import texts_design as _DZ
 from particle_lab import texts_light as _L
 from particle_lab import texts_neutrino as _NU
 from particle_lab import texts_nuclear as _N
@@ -10,7 +11,7 @@ from particle_lab import texts_readout as _R
 from particle_lab import texts_scatter as _S
 
 T = {
-    **COMMON, **_N.T, **_L.T, **_R.T, **_D.T, **_NU.T, **_S.T,
+    **COMMON, **_N.T, **_L.T, **_R.T, **_D.T, **_NU.T, **_S.T, **_DZ.T,
     "g_nuclear": ("Çekirdek", "Nuclei"), "g_matter": ("Madde", "Matter"), "g_accel": ("Hızlandırıcı", "Accelerators"),
     "title": ("Nükleer ve Parçacık Fiziği Laboratuvarı", "Nuclear and Particle Physics Laboratory"),
     "safety_dose": ("Doz ya da zırh hesabı değildir (bunun için Geant4, FLUKA).", "No dose or shielding calculation (for that: Geant4, FLUKA)."),

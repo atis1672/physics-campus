@@ -2,6 +2,32 @@
 
 ## 1.1.0 (hazırlanıyor / in preparation)
 
+- **Dedektör tasarımı sekmesi, TURNA (pls-16):** Hızlandırıcı grubunda yeni sekme. TURNA, bu programın öğretim için yaptığı
+  bir çarpıştırıcı dedektörü başvuru tasarımıdır (4 piksel ve 6 şerit katmanı, 80 ps uçuş süresi katmanı, 25,8 X₀ PbWO₄ ECAL,
+  2 T bobin, 7,3 λ çelik/sintilatör HCAL, demir boyunduruk içinde üç müon istasyonu); gerçek bir dedektör değildir. *İzleyici*:
+  isabetlere en küçük kareler çember uydurmasıyla σ(pT)/pT ve çarpma parametresi çözünürlüğü (isabet hataları ve her katmanın
+  ilişkili çoklu saçılması kovaryansta), η'ya karşı malzeme; başvuru tasarımında a = 2,6·10⁻⁴ /GeV, b = %0,61 (Olaylar
+  sekmesinin varsaydığı 3·10⁻⁴ ve %0,8'e yakın). *Kalorimetreler*: PDG gama fonksiyonu profiliyle EM sağanağı ve ECAL'den sızma,
+  hadron sağanağının derinliği (ATLAS Tile ölçümü yanında), müonun istasyonlara varma momentumu. *Uçuş süresi*: e/π, π/K, K/p
+  ayrımı ve 3σ sınırının zaman çözünürlüğüne bağlılığı. Rehberli deney "TURNA'nın momentum çözünürlüğü" üç düzeyiyle. Grafiklerdeki
+  kesikli çizgilerin etiketleri de artık eğrinin geçmediği yüksekliğe, yer yoksa grafiğin üstündeki bir şeride yazılır; y
+  ekseninin en üst etiketi başlığa binmez. Çarpışma ve bozunum sekmesinin 3B dedektörü ilk çizimde görünümden taşıyordu, artık
+  sığar. Testler: `tests/test_design.py`; `tests/test_view_fit.py` iki laboratuvarın her sekmesinde ve her deneyinde 3B
+  çerçevelerin ilk çizimde ve Sığdır'dan sonra görünümün içinde kaldığını denetler. /
+  *Detector design tab, TURNA (pls-16): a new tab in the Accelerators group. TURNA is a reference design of a collider
+  detector made by this program for teaching (4 pixel and 6 strip layers, an 80 ps time-of-flight layer, a 25.8 X₀ PbWO₄ ECAL,
+  a 2 T coil, a 7.3 λ steel/scintillator HCAL, three muon stations in an iron yoke); it is not a real detector. Tracker:
+  σ(pT)/pT and the impact parameter resolution from a least-squares circle fit to the hits (hit errors and the correlated
+  multiple scattering of every layer in the covariance), material against η; the reference design gives a = 2.6·10⁻⁴ /GeV,
+  b = 0.61 % (close to the 3·10⁻⁴ and 0.8 % the Events tab assumes). Calorimeters: electromagnetic showers with PDG's
+  gamma-function profile and the leakage out of the ECAL, the depth of hadron showers (with the ATLAS Tile measurement next to
+  it), the momentum a muon needs to reach the stations. Time of flight: e/π, π/K, K/p separation and how the 3σ limit depends on
+  the time resolution. Guided experiment "The momentum resolution of TURNA" with its three levels. The labels of the dashed lines
+  in the charts now also go to a height that no curve crosses, or into a strip above the plot when there is none; the top label of
+  the y axis no longer runs into the title. The 3D detector of the Collisions and decays tab ran out of the view at first
+  drawing; it now fits. Tests: `tests/test_design.py`; `tests/test_view_fit.py` checks in every tab and experiment of both
+  laboratories that the 3D frames stay inside the view at first drawing and after Fit.*
+
 - **Saçılma ve Nötrino sekmeleri, gruplu sekme satırı (pls-15):** Nükleer ve Parçacık Fiziği Laboratuvarının sekmeleri üç gruba
   ayrıldı (Çekirdek, Madde, Hızlandırıcı); satır bir grubun sekmelerini gösterir, grup düğmesi o grupta en son açık sekmeye döner.
   *Saçılma*: elektronların çekirdekten esnek saçılması; Rutherford ve Mott tesir kesiti (geri tepmeyle), birinci Born

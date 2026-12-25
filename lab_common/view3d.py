@@ -273,13 +273,16 @@ class Plot(tk.Canvas):
         if s is None or w < 80 or h < 60:
             return
         small = ("TkDefaultFont", 8)
-        self.create_text(8, 11, anchor="w", text=s["title"], fill=p["ink"], font=("TkDefaultFont", 9, "bold"))
+        self.title_box = self.bbox(self.create_text(8, 11, anchor="w", text=s["title"], fill=p["ink"], font=("TkDefaultFont", 9, "bold")))
+        self.tick_boxes = []                             # the labels of the y axis (tests check that none touches the title)
         x0, x1, y0, y1 = 46, w - 10, 24 + (13 if s["note"] else 0), h - 30
         if s["note"]:
             self.create_text(8, 26, anchor="w", text=s["note"], fill=p["muted"], font=small)
         strip = s.get("_strip", 0)                       # rows of legend above the plot, when no corner is free of curves
+        mstrip = s.get("_mstrip", 0)                     # rows for the labels of the dashed marks, when no height beside a mark is free
         legend_top = y0
-        y0 += strip
+        mark_top = y0 + strip
+        y0 += strip + mstrip
         ylab_y = 11                                      # the unit goes under the title when both do not fit on one line
         if s["ylabel"] and self._text_width(s["title"], ("TkDefaultFont", 9, "bold")) + self._text_width(s["ylabel"], small) + 24 > w:
             ylab_y = y0 + 2
@@ -311,10 +314,16 @@ class Plot(tk.Canvas):
             if not s["xticks"]:
                 self.create_line(x, y0, x, y1, fill=p["line"])
             self.create_text(x, y1 + 8, text=lab, fill=p["muted"], font=small)
+        try:                                             # a label of the top tick must not run into the title above it
+            from tkinter import font as tkfont
+            lab_min = 11 + int(tkfont.Font(root=self, font=("TkDefaultFont", 9, "bold")).metrics("linespace")) / 2 \
+                + int(tkfont.Font(root=self, font=small).metrics("linespace")) / 2 + 1
+        except Exception:
+            lab_min = 26
         for v, lab in yticks:
             y = y1 - (v - c) / (d - c) * (y1 - y0)
             self.create_line(x0, y, x1, y, fill=p["line"])
-            self.create_text(x0 - 4, y, anchor="e", text=lab, fill=p["muted"], font=small)
+            self.tick_boxes.append(self.bbox(self.create_text(x0 - 4, max(y, lab_min), anchor="e", text=lab, fill=p["muted"], font=small)))
         self.create_text(x1, h - 8, anchor="e", text=s["xlabel"], fill=p["muted"], font=small)
         self.create_text(x1, ylab_y, anchor="e", text=s["ylabel"], fill=p["muted"], font=small)
         with np.errstate(divide="ignore", invalid="ignore"):
@@ -341,32 +350,69 @@ class Plot(tk.Canvas):
                     for u, v in zip(px.tolist(), py.tolist()):
                         if x0 - 2 <= u <= x1 + 2:
                             self.create_oval(u - r, v - r, u + r, v + r, fill=col, outline="")
-        rows: list[list] = []                       # (left, right) of the labels already written on each row
-        marks_drawn: list = []                      # their boxes, which the legend keeps clear of
+        marks_drawn: list = []                      # boxes of the labels on the marks, which the legend keeps clear of
         try:
             from tkinter import font as tkfont
             lh = int(tkfont.Font(root=self, font=small).metrics("linespace")) + 1
         except Exception:
             lh = 13
+        pts = self._curve_points(s, X, Y, x0, x1, y0, y1)
+        self.curve_pts = pts
+        self.mark_boxes = []                        # where the labels of the marks were drawn (tests check them too)
+        slots = max(1, int((y1 - y0 - 4) // lh))
+        crowded = False
+        strip_rows: list[list] = []                 # (left, right) of the labels already in each row of the mark strip
         for v, col, text in sorted(s["marks"], key=lambda m: m[0]):
             if xa <= v <= xb:
                 x = float(X(v))
-                self.create_line(x, y0, x, y1, fill=col, dash=(3, 2))
                 wide = self._text_width(text, small) + 4
-                right_side = x + 3 + wide < x1                # the label goes left of its line where it would run off the plot
-                span = (x + 1, x + 3 + wide) if right_side else (x - 3 - wide, x - 1)
-                row = next((i for i, used in enumerate(rows) if all(span[1] < a or span[0] > b for a, b in used)), len(rows))
-                if row == len(rows):
-                    rows.append([])
-                rows[row].append(span)                # two labels close together (20 and 28) go one under the other
-                marks_drawn.append(self._label(x + (3 if right_side else -3), y0 + 2 + lh // 2 + lh * row, "w" if right_side else "e", text, col, small))
+                if mstrip:                          # all labels above the plot, a row each where two would touch
+                    self.create_line(x, mark_top, x, y1, fill=col, dash=(3, 2))
+                    right_side = x + 3 + wide < x1
+                    span = (x + 1, x + 3 + wide) if right_side else (x - 3 - wide, x - 1)
+                    row = next((i for i, used in enumerate(strip_rows) if all(span[1] + 2 < a or span[0] - 2 > b for a, b in used)), len(strip_rows))
+                    if row == len(strip_rows):
+                        strip_rows.append([])
+                    strip_rows[row].append(span)
+                    box = self._label(x + (3 if right_side else -3), mark_top + lh // 2 + lh * row, "w" if right_side else "e", text, col, small)
+                    marks_drawn.append(box)
+                    self.mark_boxes.append(box)
+                    continue
+                self.create_line(x, y0, x, y1, fill=col, dash=(3, 2))
+                best = None                         # the label goes beside its line, at the height where no curve and no other label is
+                for row in range(slots):
+                    top = y0 + 2 + lh * row
+                    for right_side in (True, False):
+                        span = (x + 1, x + 3 + wide) if right_side else (x - 3 - wide, x - 1)
+                        if span[0] < x0 or span[1] > x1:
+                            continue
+                        hit = int(((pts[:, 0] > span[0] - 2) & (pts[:, 0] < span[1] + 2) & (pts[:, 1] > top - 2) & (pts[:, 1] < top + lh + 1)).sum())
+                        hit += 1000 * sum(1 for b in marks_drawn if b and b[0] < span[1] + 2 and b[2] > span[0] - 2 and b[1] < top + lh and b[3] > top)
+                        key = (hit, row, not right_side)
+                        if best is None or key < best[0]:
+                            best = (key, top, right_side)
+                    if best and best[0][0] == 0:
+                        break
+                if best is None or best[0][0] > 0:
+                    crowded = True
+                    continue
+                _k, top, right_side = best
+                box = self._label(x + (3 if right_side else -3), top + lh // 2, "w" if right_side else "e", text, col, small)
+                marks_drawn.append(box)
+                self.mark_boxes.append(box)
+        if mstrip and len(strip_rows) * lh + 2 > mstrip:   # more rows than were kept free
+            s["_mstrip"] = len(strip_rows) * lh + 2
+            self.redraw()
+            return
+        if crowded:                                 # some label would cover a curve: all of them go to rows above the plot
+            n = len([m for m in s["marks"] if xa <= m[0] <= xb])
+            s["_mstrip"] = lh * max(1, min(n, 3)) + 2
+            self.redraw()
+            return
         names = [(q[3], q[4]) for q in s["series"] if q[4]]
         self.legend_boxes = []                           # where the legend was drawn (tests check that no curve runs through it)
-        self.curve_pts = np.zeros((0, 2))
         if names:                                        # the legend goes in a corner that no curve crosses, else in a strip above the plot
             widths = [self._text_width(n, small) for _c, n in names]
-            pts = self._curve_points(s, X, Y, x0, x1, y0, y1)
-            self.curve_pts = pts
             if strip:
                 rows_, right, top = [], x1 - 4, legend_top
                 for (col, name), wd in reversed(list(zip(names, widths))):

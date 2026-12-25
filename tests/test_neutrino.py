@@ -209,10 +209,10 @@ if root is not None:
                     bad = []
                     for i, g in enumerate(app.plots):
                         pts = getattr(g, "curve_pts", np.zeros((0, 2)))
-                        for b in getattr(g, "legend_boxes", []):
+                        for b in list(getattr(g, "legend_boxes", [])) + list(getattr(g, "mark_boxes", [])):
                             if b and len(pts) and ((pts[:, 0] >= b[0]) & (pts[:, 0] <= b[2]) & (pts[:, 1] >= b[1]) & (pts[:, 1] <= b[3])).any():
                                 bad.append((i, g.spec["title"], b))
-                    check(f"{theme} {lang} {page}/{kind}: no legend covers a curve", not bad and all(g.spec for g in app.plots), bad)
+                    check(f"{theme} {lang} {page}/{kind}: no legend and no label of a dashed mark covers a curve", not bad and all(g.spec for g in app.plots), bad)
                     app.close()
 
 print(f"\n{sum(results)}/{len(results)} passed")

@@ -228,6 +228,24 @@ This file is written from the program's list of experiments (`python tools/make_
 
 **Research (level 3, doctorate):** Read the νe appearance spectrum in DUNE's Technical Design Report (DUNE Collaboration, arXiv:2002.03005); plot the program's P(νμ→νe) for the same ordering and δ and compare the position and height of the maximum. Discuss the difference (beam spectrum, cross section, density profile). With the 1σ ranges of NuFIT 6.0 (JHEP 12 (2024) 216, table 1) vary sin²θ₂₃ and δ and estimate the uncertainty of the probability at 2.5 GeV; compare the results with the published measurements of T2K and NOvA.
 
+#### 13. Detector design: the momentum resolution of TURNA
+
+**Goal:** Work out the momentum resolution of the TURNA tracker from the hit errors and from multiple scattering; see how the magnetic field changes it.
+
+**Settings:** Kind: tracker; B = 2 T, point resolution pixel 10 µm, strip 25 µm, 1 % X₀ per layer, 6 strip layers, outer radius 1 m, η = 0.
+
+**Your prediction (before the experiment):** If you halve the magnetic field, what happens to the momentum resolution of a 100 GeV/c track: does it stay, double or grow four times?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Set the field to 1 T. What is the resolution at 100 GeV/c? Then go back to 2 T and make the outer radius 1.5 m: which gains more?
+
+**Going deeper (level 2, master's):** Derive the curvature error of a parabola fitted to N equally spaced points by least squares and obtain Gluckstern's formula (σκ = σ/L²·√(720(N−1)³/((N−2)N(N+1)(N+2)))); compare with the program's result for 10 points. Show from θ₀ ∝ 1/p why the multiple scattering term does not depend on the momentum. Vary the material per layer between 0.5 % and 2 % and check that b grows as √x. Systematic error: by how much does applying the logarithm of the θ₀ formula to each layer separately change b?
+
+**Research (level 3, doctorate):** Read the momentum and impact parameter resolutions in the detector papers of CMS and ATLAS (CMS Collaboration, JINST 3 (2008) S08004; ATLAS Collaboration, JINST 3 (2008) S08003); rebuild TURNA with their field, radius and material and compare. Discuss which of the differences (end caps, service material, field, point resolution) causes what. In the calorimeter experiment compare the leakage of the hadron shower model with the ATLAS Tile measurement (arXiv:1604.01415).
+
 ### Optics and Laser Laboratory
 
 #### 1. Resonator: at which lengths is it stable?
@@ -457,6 +475,14 @@ The settings and expected results of each student: Experiment → Instructor: an
 **Answer (level 1):** For neutrinos it falls from 0.072 to 0.039, for antineutrinos it rises from 0.029 to 0.058. The electrons of the Earth's crust give electron neutrinos an extra potential: in the normal ordering it raises the neutrino probability, in the inverted one the antineutrino probability. The effect grows with distance and energy; at 1300 km it is large enough to be told apart from the effect of the CP phase.
 
 **Where the model departs from reality:** The density is constant along the way (in reality the crust has layers; the difference is small); there is no energy spread of the beam, no flux, cross sections or detector efficiency: these are probabilities. The parameters are the best values of NuFIT 6.0, their uncertainties are not included; the octant of θ₂₃ and δ are still poorly known.
+
+#### 13. Detector design: the momentum resolution of TURNA
+
+**What you will see:** σ(pT)/pT = a·pT ⊕ b, a ≈ 2.6·10⁻⁴ /GeV, b ≈ 0.61 %. At low momentum multiple scattering dominates, at high momentum the hit errors; the two are equal at about 23 GeV/c. At 100 GeV/c the resolution is 2.7 %, the impact parameter 8.3 µm.
+
+**Answer (level 1):** 5.4 % at 1 T, twice as much, because the curvature κ = 0.3·B/pT grows with the field while its error does not. A longer lever arm L shrinks a roughly as 1/L²: at 1.5 m the resolution falls to 1.3 %, while 3 T only takes it to 1.8 %. A larger radius gains more than the same factor in field; the price is a larger calorimeter and coil.
+
+**Where the model departs from reality:** The tracker is barrel layers only (no end caps), thin and uniform, up to η = 1.6. Multiple scattering is Gaussian (PDG θ₀); no energy loss, no field non-uniformity; no misalignment and no lost hits. TURNA is not a real detector.
 
 ### Optics and Laser Laboratory
 
