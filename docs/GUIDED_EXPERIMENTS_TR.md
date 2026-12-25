@@ -412,6 +412,42 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Araştırma (3. düzey, doktora):** Ferdinand ve Fisher'ın sonlu kare örgünün bölüşüm fonksiyonu için verdiği kesin sonucu (A.E. Ferdinand, M.E. Fisher, Phys. Rev. 185, 832, 1969) 4×4 ve 8×8 için yazıp programın tam sayımıyla ve Monte Carlo ile karşılaştırın. Isı sığası tepesinin yerinin ve yüksekliğinin L ile değişimini (tepe ∝ ln L) inceleyin.
 
+#### 3. Difüzyon nereden gelir? Yürüyücülerin yayılması
+
+**Amaç:** Bağımsız rastgele adımlardan ⟨r²⟩ = 2dDt yasasını ve dağılımın Gauss biçimini Monte Carlo ile bulmak.
+
+**Ayarlar:** Rastgele yürüyüş ve difüzyon: yürüyücüler; d = 2, örgüde birim adım, n = 1000, 2000 yürüyücü, tohum 1.
+
+**Tahmininiz (deneyden önce):** Adım sayısı dört katına çıkınca yürüyücüler başlangıçtan ortalama ne kadar uzaklaşır: dört kat mı, iki kat mı?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** Adım sayısını 4000 yapın. ⟨r²⟩, dağılımın genişliği ve D nasıl değişir? Sonra boyutu 3 yapın: D ne olur?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Merkezi limit teoremiyle n adımdan sonra bir koordinatın dağılımının Gauss olduğunu, varyansının n/d olduğunu türetin. 1B örgüde ⟨x⁴⟩ = 3n² − 2n'yi adımların bağımsızlığından hesaplayıp ⟨x⁴⟩/⟨x²⟩² = 3 − 2/n'yi bulun ve grafikteki kesin eğriyle karşılaştırın. Einstein bağıntısı ⟨r²⟩ = 2dDt'den D'yi adım uzunluğu a ve adım süresi τ ile yazın (D = a²/(2dτ)). Sistematik hata: ⟨r²⟩'nin farklı zamanlardaki değerleri aynı yürüyücülerden geldiği için ilintilidir; bütün eğriye doğru uydurmak yerine D'yi neden son zamandan aldığımızı ve hatanın nasıl yanlış küçük çıkabileceğini açıklayın.
+
+**Araştırma (3. düzey, doktora):** Araştırma modunda adım sayısını 100'den 10 000'e tarayıp boyutu seri yapın (d = 1, 2, 3) ve log ⟨r²⟩'ye karşı log n eğiminden difüzyon üssünü (kesin 1) ve D'yi hatalarıyla verin. Kendi verinizle (örneğin bir parçacık izleme deneyinden ya da bir MD yörüngesinden ⟨r²⟩) karşılaştırın; normal difüzyondan sapmayı (alt-difüzyon, üs < 1) tartışın. Kaynak: A. Einstein, Ann. Phys. 17, 549 (1905); J. Perrin, Ann. Chim. Phys. 18, 5 (1909) (Brown hareketinden Avogadro sayısı).
+
+#### 4. Sarhoş eve döner mi? Pólya'nın teoremi
+
+**Amaç:** Bir yürüyücünün başlangıca dönme olasılığının boyuta nasıl bağlı olduğunu Monte Carlo ve kesin sonuçla görmek.
+
+**Ayarlar:** Rastgele yürüyüş ve difüzyon: başlangıca dönüş; d = 3, n = 1000, 20000 yürüyücü, tohum 1.
+
+**Tahmininiz (deneyden önce):** 3B örgüde başlayan bir yürüyücü er geç başlangıç noktasına döner mi? 1B ve 2B'de?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** Boyutu 2, sonra 1 yapıp başlatın. 1000 adımda kaç yürüyücü döner? Sağdaki grafikte 2B eğrisi 100 000 adımda nerededir?
+
+**Derinleştirme (2. düzey, yüksek lisans):** u_2m = C(2m, m)/4^m'yi (1B) sayarak türetin ve Stirling'le u_2m ≈ 1/√(πm) bulun; Σu = ∞ olduğundan dönüşün kesin olduğunu gösterin. Yenileme denklemi u_n = Σ f_k u_(n−k)'dan dönme olasılığı F = 1 − 1/Σu'yu türetin. 2B'de u_2m ≈ 1/(πm) ile 1 − F(n) ≈ π/ln n'yi kestirip sağdaki grafikle karşılaştırın. Sistematik hata: Monte Carlo oranının hatası √(F(1−F)/N); 20 000 yürüyücüyle 3B'de 0,331 ile sonsuz adım değeri 0,3405'i ayırabilir misiniz?
+
+**Araştırma (3. düzey, doktora):** Araştırma modunda 3B'de adım sayısını tarayıp dönme oranının Monte Carlo değerlerini yenileme denkleminin kesin değerleriyle σ biriminde karşılaştırın; büyük n'de 1 − F(n) − (1 − F(∞)) ∝ n^(−1/2) yaklaşımını uydurarak F(∞)'u kestirin ve Watson'ın 0,340537'siyle karşılaştırın. Kaynak: G. Pólya, Math. Ann. 84, 149 (1921); G.N. Watson, Q. J. Math. 10, 266 (1939); B.D. Hughes, Random Walks and Random Environments, vol. 1 (1995).
+
 ## Eğitmen notu
 
 Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğitmen: cevap anahtarı (sınıf kodu ve numara aralığı ile).
@@ -597,3 +633,19 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğit
 **Cevap (1. düzey):** Hatalar yaklaşık √10 ≈ 3 kat büyür (hata 1/√N ile gider). 4×4 örgüde ilinti uzunluğu örgüden büyüktür; bütün örgü birlikte döner ve |m| büyük kalır. Sonlu örgüde gerçek bir faz geçişi yoktur, eğriler yumuşaktır.
 
 **Modelin sınırı:** Kesin değerler yalnız bu küçük örgü içindir; sonsuz örgünün davranışı (T_c'de sıçrama, ıraksayan c) ancak büyük L'de görülür.
+
+#### 3. Difüzyon nereden gelir? Yürüyücülerin yayılması
+
+**Ne göreceksiniz:** ⟨r²⟩ zamanla doğru gibi büyür; 1000 adımda ⟨r²⟩ ≈ 1005 ± 22, kesin değer n = 1000. D ≈ 0,251 ± 0,006, kesin 1/(2d) = 0,25. x'in dağılımı Gauss eğrisine oturur.
+
+**Cevap (1. düzey):** ⟨r²⟩ dört katına çıkar, genişlik yalnız iki katına (√n ile büyür): yürüyücü uzaklaşır ama yavaşlayarak. D değişmez; D bir malzeme sabiti gibi yürüyüşün özelliğidir. 3B'de adımlar üç eksene bölünür: ⟨r²⟩ yine n'dir, D = 1/6 olur.
+
+**Modelin sınırı:** Adımlar bağımsız ve eşit uzunlukta; gerçek bir parçacığın adımları kısa sürede ilintilidir ve yoğun ortamda parçacıklar birbirini iter. Uzun zamanda ⟨r²⟩ ∝ t yine geçerlidir.
+
+#### 4. Sarhoş eve döner mi? Pólya'nın teoremi
+
+**Ne göreceksiniz:** 1000 adım içinde yürüyücülerin 0,3353 ± 0,0033'ü döner; kesin değer 0,3315. Eğri hızla düzleşir: sonsuz adımda bile yalnız 0,3405 (Pólya, Watson).
+
+**Cevap (1. düzey):** 1B'de 0,975, 2B'de 0,678. 2B'de dönüş kesindir ama çok yavaş gelir: 100 000 adımda bile ancak 0,78 (1 − F ∝ 1/ln n). 3B'de yürüyücünün gidebileceği yer o kadar çoktur ki üçte ikisi hiç dönmez.
+
+**Modelin sınırı:** Sonsuz, kusursuz basit kübik örgü ve eşit olasılıklı en yakın komşu adımları; gerçek örgüde kusurlar ve sınırlar vardır.

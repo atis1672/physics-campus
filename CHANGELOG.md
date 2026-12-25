@@ -2,6 +2,23 @@
 
 ## 1.1.0 (hazırlanıyor / in preparation)
 
+- **İstatistiksel Fizik laboratuvarı, ikinci sekme: Rastgele yürüyüş ve difüzyon (pls-21):** Üç deney: 1B, 2B ve 3B'de
+  yürüyücüler (⟨r²⟩ ve hatası, D = 1/(2d), bir koordinatın dağılımının Gauss'a yaklaşması, hepsi kesin değerlerle yan yana);
+  başlangıca dönüş (Monte Carlo, kesin dönme olasılıkları yenileme denkleminden; Pólya'nın teoremi, 3B'de Watson'ın 0,340537'si);
+  difüzyon denklemi (kendi Crank–Nicolson çözücüsü, soğuran ya da yansıtan uçlar, kesin çözüm görüntüler yöntemiyle, sapma ve
+  ∫u dx). Üçü de araştırma modunda (difüzyon üssü, dönme oranları χ², çözücünün yakınsama derecesi). Rehberli iki deney üç
+  düzeyiyle, katalogda kesin sonuçlar kaynaklarıyla. `Statistical_Physics_Lab.sh` yine çalıştırılabilir (web'den yüklenen
+  pls-19 ve pls-20 izni düşürmüştü); `test_campus` artık her `.sh` dosyasının git'teki iznini denetler. Test:
+  `tests/test_walk.py`. /
+  *Statistical Physics lab, second tab: Random walk and diffusion (pls-21): three experiments: walkers in 1D, 2D and 3D
+  (⟨r²⟩ and its error, D = 1/(2d), the distribution of one coordinate approaching a Gaussian, all next to the exact values);
+  return to the origin (Monte Carlo, exact probabilities of return from the renewal equation; Pólya's theorem, Watson's
+  0.340537 in 3D); the diffusion equation (own Crank–Nicolson solver, absorbing or reflecting ends, the exact solution by the
+  method of images, the deviation and ∫u dx). All three in research mode (diffusion exponent, χ² of the returns, order of
+  convergence of the solver). Two guided experiments with their three levels, the exact results with their sources in the
+  catalogue. `Statistical_Physics_Lab.sh` is executable again (the web uploads of pls-19 and pls-20 lost the bit);
+  `test_campus` now checks the git mode of every `.sh` file. Test: `tests/test_walk.py`.*
+
 - **Araştırma modu ve Ising'de sonlu boyut ölçeklemesi (pls-20):** Bütün laboratuvarların kullanacağı ortak araştırma motoru
   (`lab_common/research.py`): pencerenin hesabı bir alanın taraması ve bir seri boyunca tekrarlarla çalışır; her noktanın tohumu
   yazılır. Çıktı: girdi dosyası (aynı çalışmayı yeniden yapmak için), her tekrar ve birleşmiş sonuçlar (CSV), her büyüklük için

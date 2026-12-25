@@ -215,7 +215,11 @@ class View3D(tk.Canvas):
             x, y, _d = self.project(np.asarray(pt, float), w, h)
             dr.text((float(x) + 5 * k, float(y) - 8 * k), text, fill=(205, 212, 225), font=f)
         for i, text in enumerate(self.caption):
-            dr.text((12 * k, (8 + 18 * i) * k), text, fill=(235, 238, 245) if i == 0 else (165, 174, 192), font=f)
+            at = (12 * k, (8 + 18 * i) * k)
+            if hasattr(dr, "textbbox"):                      # a dark backing, so that a caption stays readable over a light picture
+                x0, y0, x1, y1 = dr.textbbox(at, text, font=f)
+                dr.rectangle((x0 - 3 * k, y0 - 2 * k, x1 + 3 * k, y1 + 2 * k), fill=(14, 18, 27))
+            dr.text(at, text, fill=(235, 238, 245) if i == 0 else (165, 174, 192), font=f)
         for i, (c, text) in enumerate(reversed(self.legend)):
             y = h - (22 + 17 * i) * k
             dr.ellipse((12 * k, y + 4 * k, 20 * k, y + 12 * k), fill=tuple(int(v) for v in c))

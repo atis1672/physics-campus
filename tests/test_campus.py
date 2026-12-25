@@ -5,6 +5,7 @@ requirements)."""
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -128,6 +129,11 @@ for name in ("requirements.txt", "requirements-voice.txt"):
 check("no ase: no crystal list, nothing in requirements.txt", not (ROOT / "requirements-crystal.txt").exists() and "ase" not in read("requirements.txt").lower())
 check("pyproject: only the voice extra", not re.search(r"crystal\s*=\s*\[", pyproject) and re.search(r"voice\s*=\s*\[", pyproject) and "ase==" not in pyproject)
 check("Windows install and start files", all((ROOT / n).exists() for n in ("Install.bat", "Physics_Campus.bat", "install.sh", "Physics_Campus.sh")))
+_git = subprocess.run(["git", "ls-files", "-s", "*.sh"], cwd=ROOT, capture_output=True, text=True) if shutil.which("git") and (ROOT / ".git").exists() else None
+if _git is not None and _git.returncode == 0 and _git.stdout.strip():
+    _modes = {ln.split()[3]: ln.split()[0] for ln in _git.stdout.splitlines()}
+    check("Linux and macOS start scripts are executable in git (100755), also after an upload through the web",
+          all(m == "100755" for m in _modes.values()), {k: v for k, v in _modes.items() if v != "100755"})
 check("Windows batch files keep CRLF in git, shell scripts LF", "*.bat text eol=crlf" in read(".gitattributes") and "*.sh text eol=lf" in read(".gitattributes"))
 
 # ---- the start screen ---------------------------------------------------------------------------------------------

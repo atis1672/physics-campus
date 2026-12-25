@@ -6,7 +6,7 @@ from lab_common.texts import COMMON
 T = {
     **COMMON,
     "title": ("İstatistiksel Fizik ve Termodinamik Laboratuvarı", "Statistical Physics and Thermodynamics Laboratory"),
-    "cmd_hint": ("örnek: Ising başlat · sıcaklık 2,3 · tarama · Wolff", "example: Ising start · temperature 2.3 · scan · Wolff"),
+    "cmd_hint": ("örnek: Ising başlat · sıcaklık 2,3 · rastgele yürüyüş · boyut 3", "example: Ising start · temperature 2.3 · random walk · dimension 3"),
     "ising": ("Ising modeli", "Ising model"),
     "ising_d": ("Kare örgüde mıknatıslanma ve faz geçişi: Monte Carlo ve kesin çözümler.",
                 "Magnetisation and the phase transition on a square lattice: Monte Carlo and exact solutions."),
@@ -81,6 +81,70 @@ T = {
     "l_onsager": ("Onsager (sonsuz)", "Onsager (infinite)"), "l_mc": ("Monte Carlo", "Monte Carlo"), "l_exact": ("4×4 tam", "4×4 exact"),
     "l_this": ("bu T", "this T"), "l_half": ("T/2", "T/2"), "l_double": ("2T", "2T"),
     "cap_lattice": ("L = {L}, T = {t:.4g}, H = {h:.3g}", "L = {L}, T = {t:.4g}, H = {h:.3g}"), "cap_sweep": ("tarama {k}", "sweep {k}"),
+    # tab 2: random walk and diffusion
+    "walk": ("Rastgele yürüyüş ve difüzyon", "Random walk and diffusion"),
+    "walk_d": ("Yürüyücülerin yayılması, başlangıca dönüş ve difüzyon denklemi: Monte Carlo, sayısal çözüm ve kesin sonuçlar.",
+               "How walkers spread, return to the start, and the diffusion equation: Monte Carlo, a numerical solution and exact results."),
+    "k_walk": ("Yürüyücüler: ⟨r²⟩ ve D", "Walkers: ⟨r²⟩ and D"), "k_return": ("Başlangıca dönüş (Pólya)", "Return to the origin (Pólya)"),
+    "k_diffusion": ("Difüzyon denklemi", "Diffusion equation"),
+    "w_dim": ("Boyut d", "Dimension d"), "w_d1": ("1B", "1D"), "w_d2": ("2B", "2D"), "w_d3": ("3B", "3D"),
+    "w_step": ("Adım", "Step"), "w_lattice": ("örgüde birim adım", "unit step on a lattice"), "w_gauss": ("Gauss adım (her bileşen σ = 1)", "Gaussian step (each component σ = 1)"),
+    "w_steps": ("Adım sayısı n", "Number of steps n"), "w_walkers": ("Yürüyücü sayısı", "Number of walkers"),
+    "w_bc": ("Uçlar", "Ends"), "w_absorbing": ("soğuran (u = 0)", "absorbing (u = 0)"), "w_reflecting": ("yansıtan (∂u/∂x = 0)", "reflecting (∂u/∂x = 0)"),
+    "w_start": ("Başlangıç", "Start"), "w_peak": ("ortada dar tepe", "narrow peak in the middle"), "w_stepfn": ("sol yarı dolu (basamak)", "left half full (step)"),
+    "w_D": ("Difüzyon katsayısı D", "Diffusion coefficient D"), "w_length": ("Uzunluk L", "Length L"), "w_points": ("Izgara noktası", "Grid points"),
+    "w_tend": ("Son zaman t", "End time t"), "w_dt": ("Zaman adımı Δt", "Time step Δt"),
+    "w_long": ("Bu ayarlarla hesap çok uzun sürer (yürüyücü × adım × d en çok {n:.3g} olabilir).",
+               "These settings would take too long (walkers × steps × d can be at most {n:.3g})."),
+    "w_many_steps": ("Zaman adımı çok küçük: en çok 2 milyon adım.", "The time step is too small: at most 2 million steps."),
+    "i_note_walk": ("Hesap: yürüyücüler birbirinden bağımsız Monte Carlo; ⟨r²⟩'nin hatası r²'nin yürüyücüler arası yayılımı / √N, "
+                    "⟨x⁴⟩/⟨x²⟩²'ninki 100 grupla jackknife. Gösterim: ilk yürüyücülerin yolları (1B'de x zamana karşı, 3B'de x–y izdüşümü), "
+                    "sonunda bütün yürüyücülerin vardığı yerler gri.",
+                    "Calculation: independent walkers, Monte Carlo; the error of ⟨r²⟩ is the spread of r² over the walkers / √N, that of "
+                    "⟨x⁴⟩/⟨x²⟩² a jackknife over 100 groups. Picture: the paths of the first walkers (in 1D x against time, in 3D the x–y "
+                    "projection), at the end where all walkers arrived in grey."),
+    "i_msd": ("n = {n} adımdan sonra ⟨r²⟩ = {v:.5g} ± {dv:.3g}; kesin {x:.5g}", "After n = {n} steps ⟨r²⟩ = {v:.5g} ± {dv:.3g}; exact {x:.5g}"),
+    "i_D": ("D = ⟨r²⟩/(2dn) = {v:.5f} ± {dv:.5f}; kesin {x:.5f} ({z:+.1f} σ; Einstein 1905, adım başına birim zaman)",
+            "D = ⟨r²⟩/(2dn) = {v:.5f} ± {dv:.5f}; exact {x:.5f} ({z:+.1f} σ; Einstein 1905, one step per unit time)"),
+    "i_kurt": ("Bir koordinatın ⟨x⁴⟩/⟨x²⟩² = {v:.4f} ± {dv:.4f}; kesin {x:.4f} (Gauss dağılımında 3: merkezi limit teoremi)",
+               "⟨x⁴⟩/⟨x²⟩² of one coordinate = {v:.4f} ± {dv:.4f}; exact {x:.4f} (3 for a Gaussian: the central limit theorem)"),
+    "i_note_return": ("Hesap: her yürüyücünün başlangıca ilk dönüş adımı, Monte Carlo (hata ikiterimli); kesin eğri u_2m'den yenileme "
+                      "denklemiyle (Feller). Gösterim: sekiz örnek yol (3B'de x–y izdüşümü), daire başlangıç.",
+                      "Calculation: the step of each walker's first return to the origin, Monte Carlo (binomial error); the exact curve "
+                      "from u_2m through the renewal equation (Feller). Picture: eight sample paths (in 3D the x–y projection), the circle "
+                      "is the origin."),
+    "i_ret": ("{n} adım içinde dönenler: {v:.4f} ± {dv:.4f}; kesin {x:.4f} ({z:+.1f} σ)", "Returned within {n} steps: {v:.4f} ± {dv:.4f}; exact {x:.4f} ({z:+.1f} σ)"),
+    "i_ret_limit": ("Sonsuz adımda dönme olasılığı (d = {d}): {x:.6f}", "Probability to return at all (d = {d}): {x:.6f}"),
+    "i_polya": ("Pólya (1921): 1B ve 2B'de yürüyücü er geç döner, 3B'de yalnız %34'ü (Watson 1939: 0,340537).",
+                "Pólya (1921): in 1D and 2D a walker comes back sooner or later, in 3D only 34 % do (Watson 1939: 0.340537)."),
+    "i_note_diff": ("Hesap: ∂u/∂t = D ∂²u/∂x², Crank–Nicolson (ilk adım dört örtük Euler çeyrek adımı), uzay ve zamanda ikinci dereceden; "
+                    "kesin çözüm görüntüler yöntemiyle. Gösterim: u(x, t), x yatay, zaman aşağı.",
+                    "Calculation: ∂u/∂t = D ∂²u/∂x², Crank–Nicolson (the first step four implicit Euler quarter steps), second order in "
+                    "space and time; the exact solution by the method of images. Picture: u(x, t), x across, time down."),
+    "i_grid": ("Izgara h = {h:.4g}, Δt = {dt:.4g}, DΔt/h² = {r:.3g} (Crank–Nicolson her değerde kararlıdır)",
+               "Grid h = {h:.4g}, Δt = {dt:.4g}, DΔt/h² = {r:.3g} (Crank–Nicolson is stable for every value)"),
+    "i_err": ("Kesin çözümden L2 sapma: sonda {e:.3g}, en büyük {m:.3g}", "L2 deviation from the exact solution: {e:.3g} at the end, {m:.3g} at most"),
+    "i_mass": ("∫u dx sonda {v:.6g}; kesin {x:.6g} (yansıtan uçlarda korunur, soğuranlarda azalır)",
+               "∫u dx at the end {v:.6g}; exact {x:.6g} (kept with reflecting ends, lost through absorbing ones)"),
+    "i_spread": ("Yayılma uzunluğu √(2Dt) = {s:.4g}", "Spreading length √(2Dt) = {s:.4g}"),
+    "p_msd": ("Ortalama kare yer değiştirme", "Mean square displacement"), "p_end": ("x'in dağılımı, sonda", "Distribution of x at the end"),
+    "p_kurt": ("x'in dağılımı Gauss'a yaklaşır", "The distribution of x approaches a Gaussian"),
+    "p_ret": ("n adım içinde dönme olasılığı", "Probability of a return within n steps"),
+    "p_first": ("İlk dönüş adımının dağılımı", "Distribution of the step of first return"), "p_first_y": ("adım başına olasılık", "probability per step"),
+    "p_polya": ("Uzun yürüyüşte F(n)", "F(n) for long walks"),
+    "p_profile": ("u(x) bu anda", "u(x) at this time"), "p_err": ("Kesin çözümden sapma", "Deviation from the exact solution"), "p_err_y": ("L2 sapma", "L2 deviation"),
+    "p_mass": ("∫u dx", "∫u dx"), "p_mass_y": ("∫u dx", "∫u dx"),
+    "step_ax": ("adım", "step"), "time_ax": ("t", "t"),
+    "l_kesin": ("kesin", "exact"), "l_exact_msd": ("kesin ⟨r²⟩", "exact ⟨r²⟩"), "l_walkers": ("yürüyücüler", "walkers"),
+    "l_walkers_d": ("yürüyücüler, {d}B", "walkers, {d}D"), "l_dexact": ("kesin, {d}B", "exact, {d}D"),
+    "l_binomial": ("ikiterimli (kesin)", "binomial (exact)"), "l_gauss": ("Gauss (merkezi limit)", "Gaussian (central limit)"),
+    "l_cn": ("Crank–Nicolson", "Crank–Nicolson"), "l_start": ("başlangıç", "start"),
+    "l_walkers_bins": ("yürüyücüler (aralıklı)", "walkers (binned)"), "l_l2": ("L2", "L2"),
+    "cap_walk": ("{d}B, {a}", "{d}D, {a}"), "cap_walkers": ("{m} yürüyücü", "{m} walkers"), "cap_step": ("adım {k}/{n}", "step {k}/{n}"),
+    "cap_return": ("{d}B örgü, {m} yürüyücü", "{d}D lattice, {m} walkers"),
+    "cap_diff": ("{b} uçlar", "{b} ends"), "cap_diff2": ("D = {D:g}, L = {L:g}", "D = {D:g}, L = {L:g}"), "cap_time": ("t = {t:.4g}", "t = {t:.4g}"),
+    "a_lattice": ("örgü adımı", "lattice steps"), "a_gauss": ("Gauss adımı", "Gaussian steps"), "s_peak": ("tepe", "peak"), "s_step": ("basamak", "step"),
+    "b_absorbing": ("soğuran", "absorbing"), "b_reflecting": ("yansıtan", "reflecting"),
     "cap_chain": ("1B zincir, T = {t:.4g}, H = {h:.3g}", "1D chain, T = {t:.4g}, H = {h:.3g}"),
 }
 
@@ -89,6 +153,8 @@ HELP = ("""KOMUTLAR (yazın ya da 🎤 / Ctrl+Boşluk ile söyleyin)
   Ising başlat                 sıcaklık 2,3        tarama
   tam sayım                    zincir              Wolff, Swendsen Wang
   alan 0,1                     L 64                Metropolis
+  rastgele yürüyüş             boyut 3             adım 1000, yürüyücü 5000, Gauss adım
+  başlangıca dönüş (Pólya)     difüzyon            yansıtan, soğuran, basamak, tepe
   durdur, tekrar, yavaş, hızlı, yakınlaş, uzaklaş, sığdır
   resim kaydet, animasyon kaydet, veri kaydet, rapor kaydet, yeni deney
 
@@ -103,11 +169,16 @@ NE GERÇEK, NE YALINLAŞTIRILMIŞ?
   program uyarır (T_c yakınında küme yöntemleri önerilir).
 • Kesin sonuçlar: Onsager (enerji, ısı sığası, T_c) ve Yang (mıknatıslanma) sonsuz kare örgü ve H = 0 içindir.
 • 1B zincir: aktarım matrisi kesindir; sonlu sıcaklıkta faz geçişi yoktur.
+• Rastgele yürüyüş: adımlar bağımsız ve eşit uzunlukta, yürüyücüler birbirini görmez; gerçek parçacıkta adımlar ilintilidir
+  (eylemsizlik), yoğun ortamda parçacıklar birbirini iter. ⟨r²⟩ = 2dDt uzun zamanda bu ilintilerden bağımsızdır.
+• Difüzyon denklemi: D sabit, kaynak ve akış yok; sayısal çözüm ızgaraya bağlıdır, kesin çözümle karşılaştırılarak sınanır.
 """, """COMMANDS (type them, or say them with 🎤 / Ctrl+Space)
 
   Ising start                  temperature 2.3     scan
   every state                  chain               Wolff, Swendsen Wang
   field 0.1                    L 64                Metropolis
+  random walk                  dimension 3         steps 1000, walkers 5000, Gaussian step
+  return to the origin (Pólya) diffusion           reflecting, absorbing, step start, peak
   stop, replay, slower, faster, zoom in, zoom out, fit
   save picture, save animation, save data, save report, new experiment
 
@@ -122,6 +193,11 @@ WHAT IS REAL AND WHAT IS SIMPLIFIED?
   blocks and the autocorrelation time; the program warns when the series is short (cluster methods are recommended near T_c).
 • Exact results: Onsager (energy, heat capacity, T_c) and Yang (magnetisation) are for the infinite square lattice at H = 0.
 • 1D chain: the transfer matrix is exact; there is no phase transition at a finite temperature.
+• Random walk: steps independent and of equal length, the walkers do not see each other; a real particle's steps are
+  correlated (inertia), and in a dense medium particles push each other. ⟨r²⟩ = 2dDt at long times does not depend on these
+  correlations.
+• Diffusion equation: constant D, no sources and no flow; the numerical solution depends on the grid and is checked against
+  the exact solution.
 """)
 
 

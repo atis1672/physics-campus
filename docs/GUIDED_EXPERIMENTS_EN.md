@@ -412,6 +412,42 @@ This file is written from the program's list of experiments (`python tools/make_
 
 **Research (level 3, doctorate):** Write Ferdinand and Fisher's exact result for the partition function of a finite square lattice (A.E. Ferdinand, M.E. Fisher, Phys. Rev. 185, 832, 1969) for 4×4 and 8×8, and compare with the program's count of every state and with the Monte Carlo. Study how the position and height of the heat capacity peak change with L (peak ∝ ln L).
 
+#### 3. Where does diffusion come from? How walkers spread
+
+**Goal:** Find the law ⟨r²⟩ = 2dDt and the Gaussian shape of the spread from independent random steps, by Monte Carlo.
+
+**Settings:** Random walk and diffusion: walkers; d = 2, unit step on a lattice, n = 1000, 2000 walkers, seed 1.
+
+**Your prediction (before the experiment):** When the number of steps is four times larger, how much further do the walkers get from the start on average: four times, or twice?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Set the number of steps to 4000. How do ⟨r²⟩, the width of the distribution and D change? Then set the dimension to 3: what happens to D?
+
+**Going deeper (level 2, master's):** With the central limit theorem derive that after n steps one coordinate is Gaussian with variance n/d. On the 1D lattice work out ⟨x⁴⟩ = 3n² − 2n from the independence of the steps, find ⟨x⁴⟩/⟨x²⟩² = 3 − 2/n and compare with the exact curve in the graph. From Einstein's relation ⟨r²⟩ = 2dDt write D with the step length a and the step time τ (D = a²/(2dτ)). Systematic error: the values of ⟨r²⟩ at different times come from the same walkers and are correlated; explain why D is taken from the last time instead of a straight line fitted to the whole curve, and how such a fit can give too small an error.
+
+**Research (level 3, doctorate):** In research mode sweep the number of steps from 100 to 10 000 with the dimension as a series (d = 1, 2, 3) and give the diffusion exponent (exactly 1) from the slope of log ⟨r²⟩ against log n, and D, with their errors. Compare with your own data (for example ⟨r²⟩ from a particle-tracking experiment or an MD trajectory); discuss departures from normal diffusion (subdiffusion, exponent < 1). Sources: A. Einstein, Ann. Phys. 17, 549 (1905); J. Perrin, Ann. Chim. Phys. 18, 5 (1909) (Avogadro's number from Brownian motion).
+
+#### 4. Does the drunkard get home? Pólya's theorem
+
+**Goal:** See how the probability that a walker comes back to its start depends on the dimension, with Monte Carlo and the exact result.
+
+**Settings:** Random walk and diffusion: return to the origin; d = 3, n = 1000, 20000 walkers, seed 1.
+
+**Your prediction (before the experiment):** Does a walker that starts on a 3D lattice come back to its start sooner or later? In 1D and 2D?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Set the dimension to 2, then 1, and start. How many walkers come back within 1000 steps? Where is the 2D curve at 100 000 steps in the right-hand graph?
+
+**Going deeper (level 2, master's):** Derive u_2m = C(2m, m)/4^m (1D) by counting and find u_2m ≈ 1/√(πm) with Stirling; since Σu = ∞ the return is certain. From the renewal equation u_n = Σ f_k u_(n−k) derive the probability of return F = 1 − 1/Σu. In 2D estimate 1 − F(n) ≈ π/ln n from u_2m ≈ 1/(πm) and compare with the right-hand graph. Systematic error: the Monte Carlo fraction has the error √(F(1−F)/N); with 20 000 walkers in 3D, can you tell 0.331 from the infinite-step value 0.3405?
+
+**Research (level 3, doctorate):** In research mode sweep the number of steps in 3D and compare the Monte Carlo fractions of returns with the exact values of the renewal equation in units of σ; at large n fit F(∞) − F(n) ∝ n^(−1/2) to estimate F(∞) and compare it with Watson's 0.340537. Sources: G. Pólya, Math. Ann. 84, 149 (1921); G.N. Watson, Q. J. Math. 10, 266 (1939); B.D. Hughes, Random Walks and Random Environments, vol. 1 (1995).
+
 ## Instructor note
 
 The settings and expected results of each student: Experiment → Instructor: answer key (with the class code and a range of numbers).
@@ -597,3 +633,19 @@ The settings and expected results of each student: Experiment → Instructor: an
 **Answer (level 1):** The errors grow by about √10 ≈ 3 (the error goes as 1/√N). On the 4×4 lattice the correlation length is larger than the lattice; the whole lattice turns together and |m| stays large. A finite lattice has no real phase transition; its curves are smooth.
 
 **Where the model departs from reality:** The exact values hold only for this small lattice; the behaviour of the infinite lattice (the jump at T_c, a diverging c) shows only at large L.
+
+#### 3. Where does diffusion come from? How walkers spread
+
+**What you will see:** ⟨r²⟩ grows like a straight line in time; after 1000 steps ⟨r²⟩ ≈ 1005 ± 22, the exact value is n = 1000. D ≈ 0.251 ± 0.006, exact 1/(2d) = 0.25. The distribution of x sits on the Gaussian curve.
+
+**Answer (level 1):** ⟨r²⟩ grows four times, the width only twice (it grows as √n): the walker gets further away, but ever more slowly. D does not change; like a material constant it belongs to the walk. In 3D the steps are shared by three axes: ⟨r²⟩ is still n and D = 1/6.
+
+**Where the model departs from reality:** The steps are independent and of equal length; a real particle's steps are correlated over short times, and in a dense medium particles push each other. At long times ⟨r²⟩ ∝ t still holds.
+
+#### 4. Does the drunkard get home? Pólya's theorem
+
+**What you will see:** Within 1000 steps 0.3353 ± 0.0033 of the walkers come back; the exact value is 0.3315. The curve levels off quickly: even after infinitely many steps only 0.3405 (Pólya, Watson).
+
+**Answer (level 1):** 0.975 in 1D, 0.678 in 2D. In 2D the return is certain but comes very slowly: even at 100 000 steps only 0.78 (1 − F ∝ 1/ln n). In 3D there are so many places to go that two walkers in three never come back.
+
+**Where the model departs from reality:** An infinite, perfect simple cubic lattice and equally likely nearest-neighbour steps; a real lattice has defects and edges.

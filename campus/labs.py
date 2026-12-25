@@ -41,9 +41,9 @@ LABS: tuple = (
         ("beam", "polar", "waves", "film", "laser", "shg", "photon"), "#4DAFE8"),
     Lab("stat", "stat_lab", "launch_stat_lab.py", "Statistical Physics Lab", "stat-lab",
         ("İstatistiksel Fizik ve Termodinamik Laboratuvarı", "Statistical Physics and Thermodynamics Laboratory"),
-        ("Ising modeli: kare örgüde Monte Carlo (Metropolis, Wolff), sıcaklık taraması, Onsager ve Yang'ın kesin çözümleri, 4×4 örgüde tam sayım, 1B zincir.",
-         "Ising model: Monte Carlo on a square lattice (Metropolis, Wolff), temperature scan, Onsager's and Yang's exact solutions, every state of a 4×4 lattice, the 1D chain."),
-        ("ising",), "#8FC46A"),
+        ("Ising modeli: Monte Carlo, Onsager ve Yang'ın kesin çözümleri, 4×4 örgüde tam sayım, 1B zincir. Rastgele yürüyüş ve difüzyon: ⟨r²⟩, Pólya, difüzyon denklemi.",
+         "Ising model: Monte Carlo, Onsager's and Yang's exact solutions, every state of a 4×4 lattice, the 1D chain. Random walk and diffusion: ⟨r²⟩, Pólya, the diffusion equation."),
+        ("ising", "walk"), "#8FC46A"),
 )
 
 

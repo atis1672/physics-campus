@@ -4,8 +4,10 @@ from __future__ import annotations
 
 from lab_common.catalog import Entry
 from stat_lab import ising as I
+from stat_lab import walk as W
 
 G_ISING = ("Ising modeli: kesin sonuçlar", "Ising model: exact results")
+G_WALK = ("Rastgele yürüyüş ve difüzyon: kesin sonuçlar", "Random walk and diffusion: exact results")
 
 
 def entries(text, lang) -> list:
@@ -29,4 +31,22 @@ def entries(text, lang) -> list:
     out.append(Entry("ising:chain", G_ISING, "1B zincir" if lang == "tr" else "1D chain", "T_c = 0", rows,
                      "H.A. Kramers, G.H. Wannier, Phys. Rev. 60, 252 (1941); E. Ising, Z. Phys. 31, 253 (1925)",
                      ("sonsuz zincir, en yakın komşular", "infinite chain, nearest neighbours"), ("ising", "chain", {"T": "1"})))
+    rows = [(("⟨r²⟩, örgüde n adım", "⟨r²⟩ after n lattice steps"), "n", False),
+            (("D = 1/(2d): 1B, 2B, 3B", "D = 1/(2d): 1D, 2D, 3D"), "0.5, 0.25, 0.1667", True),
+            (("⟨x⁴⟩/⟨x²⟩², 1B, n = 100: 3 − 2/n", "⟨x⁴⟩/⟨x²⟩², 1D, n = 100: 3 − 2/n"), f"{float(W.kurtosis_exact(100, 1)):.4f}", True)]
+    out.append(Entry("walk:msd", G_WALK, "⟨r²⟩ = 2dDt", "D = 1/(2d)", rows, "A. Einstein, Ann. Phys. 17, 549 (1905); W. Feller, An Introduction to Probability Theory, vol. 1 (1968)",
+                     ("bağımsız adımlar, adım başına birim zaman", "independent steps, one step per unit time"), ("walk", "walk", {"dim": "2"})))
+    f1, f2, f3 = (float(W.returned_by(1000, d)[0]) for d in (1, 2, 3))
+    rows = [(("Dönme olasılığı, sonsuz adım: 1B, 2B", "Probability of return, infinitely many steps: 1D, 2D"), "1, 1", False),
+            (("Dönme olasılığı, 3B (Watson integrali)", "Probability of return, 3D (Watson's integral)"), f"{W.POLYA_3D:.6f}", False),
+            (("1000 adım içinde: 1B, 2B, 3B", "Within 1000 steps: 1D, 2D, 3D"), f"{f1:.4f}, {f2:.4f}, {f3:.4f}", True)]
+    out.append(Entry("walk:polya", G_WALK, "Pólya", f"{W.POLYA_3D:.4f}", rows,
+                     "G. Pólya, Math. Ann. 84, 149 (1921); G.N. Watson, Q. J. Math. 10, 266 (1939); renewal equation: W. Feller (1968), ch. XIII",
+                     ("basit kübik örgü, en yakın komşu adımları", "simple cubic lattice, nearest-neighbour steps"), ("walk", "return", {"dim": "3"})))
+    rows = [(("Tepeden: Gauss dağılımı, varyansı", "From a peak: a Gaussian, its variance"), "σ₀² + 2Dt", False),
+            (("Sonsuz çizgide basamaktan", "From a step on an infinite line"), "½ erfc(x/√(4Dt))", False),
+            (("Crank–Nicolson hata derecesi", "Order of the Crank–Nicolson error"), "2", False)]
+    out.append(Entry("walk:diffusion", G_WALK, "∂u/∂t = D∂²u/∂x²", "h², Δt²", rows,
+                     "J. Crank, The Mathematics of Diffusion (1975); J. Crank, P. Nicolson, Proc. Camb. Phil. Soc. 43, 50 (1947)",
+                     ("sabit D, kaynak yok; uçlarda görüntüler yöntemi", "constant D, no sources; the ends by the method of images"), ("walk", "diffusion", {"bc": "absorbing"})))
     return out

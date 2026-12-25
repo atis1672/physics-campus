@@ -1,14 +1,17 @@
 """Commands of the Statistical Physics and Thermodynamics Laboratory, typed or spoken, in Turkish or English:
-"Ising başlat", "sıcaklık 2,3", "tarama", "Wolff", "alan 0,1", "L 64"."""
+"Ising başlat", "sıcaklık 2,3", "tarama", "Wolff", "alan 0,1", "L 64", "rastgele yürüyüş", "boyut 3", "adım 1000",
+"başlangıca dönüş", "difüzyon", "yansıtan"."""
 from __future__ import annotations
 
 from lab_common.words import ACTIONS, fold, match, numbers
 
 # a word followed by a number sets a field: "sıcaklık 2,3", "temperature 2.3", "alan 0,1", "L 64"
 NAMED = {"sicaklik": "T", "sicakligi": "T", "temperature": "T", "temp": "T", "t": "T", "alan": "H", "field": "H", "h": "H",
-         "kenar": "L", "side": "L", "boyut": "L", "size": "L", "l": "L", "tarama sayisi": "sweeps", "sweeps": "sweeps"}
-SETTINGS = ("page", "kind", "algo", "T", "H", "L", "sweeps")
-PAGE_OF = {"lattice": "ising", "scan": "ising", "exact": "ising", "chain": "ising"}
+         "kenar": "L", "side": "L", "size": "L", "l": "L", "tarama sayisi": "sweeps", "sweeps": "sweeps",
+         "boyut": "dim", "dimension": "dim", "adim": "steps", "adim sayisi": "steps", "steps": "steps", "yuruyucu": "walkers",
+         "walkers": "walkers", "points": "points", "zaman": "tend", "time": "tend"}
+SETTINGS = ("page", "kind", "algo", "T", "H", "L", "sweeps", "dim", "step", "steps", "walkers", "bc", "start", "points", "tend")
+PAGE_OF = {"lattice": "ising", "scan": "ising", "exact": "ising", "chain": "ising", "walk": "walk", "return": "walk", "diffusion": "walk"}
 WORDS = [
     ("ising", "page", "ising"), ("mikinatis", "page", "ising"), ("miknatis", "page", "ising"), ("magnet", "page", "ising"),
     ("sicaklik taramasi", "kind", "scan"), ("temperature scan", "kind", "scan"), ("tarama", "kind", "scan"), ("scan", "kind", "scan"),
@@ -17,6 +20,17 @@ WORDS = [
     ("tek sicaklik", "kind", "lattice"), ("one temperature", "kind", "lattice"), ("orgu", "kind", "lattice"), ("lattice", "kind", "lattice"),
     ("wolff", "algo", "wolff"), ("kume", "algo", "wolff"), ("cluster", "algo", "wolff"), ("metropolis", "algo", "metropolis"),
     ("swendsen", "algo", "sw"), ("swendsen wang", "algo", "sw"),
+    ("rastgele yuruyus", "kind", "walk"), ("random walk", "kind", "walk"), ("yuruyus", "kind", "walk"), ("walk", "kind", "walk"),
+    ("ortalama kare", "kind", "walk"), ("mean square", "kind", "walk"),
+    ("baslangica donus", "kind", "return"), ("return to the origin", "kind", "return"), ("geri donus", "kind", "return"),
+    ("donus", "kind", "return"), ("return", "kind", "return"), ("polya", "kind", "return"),
+    ("difuzyon denklemi", "kind", "diffusion"), ("diffusion equation", "kind", "diffusion"), ("difuzyon", "kind", "diffusion"),
+    ("diffusion", "kind", "diffusion"), ("crank nicolson", "kind", "diffusion"),
+    ("gauss adim", "step", "gauss"), ("gaussian step", "step", "gauss"), ("gauss", "step", "gauss"), ("orgu adimi", "step", "lattice"),
+    ("lattice step", "step", "lattice"),
+    ("sogurucu", "bc", "absorbing"), ("soguran", "bc", "absorbing"), ("absorbing", "bc", "absorbing"),
+    ("yansitan", "bc", "reflecting"), ("reflecting", "bc", "reflecting"),
+    ("basamak", "start", "step"), ("step start", "start", "step"), ("tepe", "start", "peak"), ("peak", "start", "peak"),
 ] + ACTIONS
 WORDS.sort(key=lambda w: -len(w[0]))
 SHORT = {"dur", "run", "fit"}
@@ -41,9 +55,15 @@ def parse(text: str) -> list[tuple]:
         rest.append(w)
         i += 1
     match(rest, WORDS, {}, SHORT, SETTINGS, found, actions)
-    for k in ("L", "sweeps"):
+    for k in ("L", "sweeps", "steps", "walkers", "points"):
         if k in found:
             found[k] = int(round(found[k]))
+    if "dim" in found:
+        d = int(round(found["dim"]))
+        if d in (1, 2, 3):
+            found["dim"] = str(d)
+        else:
+            del found["dim"]
     return [(k, found[k]) for k in SETTINGS if k in found] + actions
 
 
@@ -51,10 +71,12 @@ def vocabulary(lang: str) -> list[str]:
     """Words for the speech recogniser."""
     tr = ["başlat", "çalıştır", "durdur", "tekrar", "yakınlaş", "uzaklaş", "sığdır", "yavaş", "hızlan", "yardım", "ising", "mıknatıs", "tarama",
           "sıcaklık taraması", "tam sayım", "zincir", "aktarım matrisi", "örgü", "tek sıcaklık", "wolff", "küme", "metropolis", "sıcaklık", "alan",
+          "rastgele yürüyüş", "başlangıca dönüş", "difüzyon", "boyut", "adım", "yürüyücü", "yansıtan", "soğuran", "basamak", "tepe", "gauss",
           "resim kaydet", "veri kaydet", "animasyon kaydet", "sıfır", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz", "on",
           "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan", "yüz", "bin", "buçuk", "nokta", "virgül"]
     en = ["start", "run", "stop", "replay", "zoom in", "zoom out", "fit", "slower", "faster", "help", "ising", "magnet", "scan", "temperature scan",
           "every state", "chain", "transfer matrix", "lattice", "one temperature", "wolff", "cluster", "metropolis", "temperature", "field",
+          "random walk", "return", "diffusion", "dimension", "steps", "walkers", "reflecting", "absorbing", "step start", "peak", "gaussian",
           "save picture", "save data", "save animation", "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
           "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "hundred", "thousand", "point"]
     return tr if lang == "tr" else en
