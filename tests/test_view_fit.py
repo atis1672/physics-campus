@@ -1,4 +1,4 @@
-"""Every 3D view and every chart of both laboratories fits at first drawing (pls-16).
+"""Every 3D view and every chart of every laboratory fits at first drawing (pls-16).
 
 For each tab, each of its experiments (and each topic of the Nucleus tab), in Turkish and English, at the window size of
 1536x864 at 125 % and of the test window (1320x774): the wire frames of the 3D view lie inside the view at the first
@@ -50,8 +50,9 @@ except Exception as exc:
     print(f"SKIP window ({exc})")
 
 if window:
-    for lab in ("particle", "optics"):
-        App = __import__(f"{lab}_lab.gui", fromlist=["App"]).App
+    from campus.labs import LABS
+    for lab, package in ((x.key, x.package) for x in LABS):
+        App = __import__(f"{package}.gui", fromlist=["App"]).App
         for lang, geometry in (("tr", "1536x824+0+0"), ("en", "1536x824+0+0"), ("tr", "1320x774+0+0")):
             with open(os.path.join(os.environ["PHYSICS_CAMPUS_SETTINGS_DIR"], "settings.json"), "w", encoding="utf-8") as fh:
                 json.dump({"theme": "light", "language": lang}, fh)

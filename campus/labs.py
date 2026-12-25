@@ -1,7 +1,7 @@
 """The laboratories of Physics Campus. A laboratory is a package of its own (particle_lab, optics_lab, ...) with a launcher
 script next to it; adding one means adding its folder, its launcher, its icons and one entry in LABS, nothing in the
-others. After v1.1.0 the next laboratories come in this order: statistical physics and
-thermodynamics, quantum physics, solid state physics, plasma physics.
+others. Statistical physics and thermodynamics is the third; quantum physics, solid state physics and plasma physics
+follow, in this order, before v1.1.0.
 
 Each laboratory starts as a separate program: from source as ``python launch_<key>_lab.py``, in the installed build as
 ``<exe>.exe`` next to the start screen's own program."""
@@ -39,6 +39,11 @@ LABS: tuple = (
         ("Gauss demetleri, polarizasyon, kırınım ve girişim, ince filmler, lazer, ikinci harmonik ve fotonik.",
          "Gaussian beams, polarisation, diffraction and interference, thin films, lasers, second harmonic and photonics."),
         ("beam", "polar", "waves", "film", "laser", "shg", "photon"), "#4DAFE8"),
+    Lab("stat", "stat_lab", "launch_stat_lab.py", "Statistical Physics Lab", "stat-lab",
+        ("İstatistiksel Fizik ve Termodinamik Laboratuvarı", "Statistical Physics and Thermodynamics Laboratory"),
+        ("Ising modeli: kare örgüde Monte Carlo (Metropolis, Wolff), sıcaklık taraması, Onsager ve Yang'ın kesin çözümleri, 4×4 örgüde tam sayım, 1B zincir.",
+         "Ising model: Monte Carlo on a square lattice (Metropolis, Wolff), temperature scan, Onsager's and Yang's exact solutions, every state of a 4×4 lattice, the 1D chain."),
+        ("ising",), "#8FC46A"),
 )
 
 

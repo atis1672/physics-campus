@@ -97,7 +97,7 @@ c2 = RP.citation("1.0.0", tmp / "cff")
 check("report: after the release the citation carries the year and the DOI", "(2027)" in c2 and "https://doi.org/10.5281/zenodo.1" in c2, c2)
 check("report: every text in Turkish and English", all(isinstance(v, tuple) and len(v) == 2 and all(v) for v in RP.TEXTS.values()))
 
-for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui")):
+for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"), ("stat", "stat_lab.gui")):
     App = __import__(mod, fromlist=["App"]).App
     check(f"{lab}: every tab lists its sources (empty only for tabs of closed formulas)", set(App.SOURCES) == set(App.PAGES)
           and all(isinstance(v, tuple) for v in App.SOURCES.values()), sorted(App.SOURCES))
@@ -148,15 +148,16 @@ for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"))
     check(f"{lab}: the title shows the file", f1.name in root.title(), root.title())
     pg.vars[name].set("7")
     check(f"{lab}: Save writes the same file again without a dialog", app.save() == str(f1) and json.loads(f1.read_text(encoding="utf-8"))["fields"][name] == "7")
-    other = next(k for k in App.PAGES if k != first)
-    app.show_page(other)
-    try:
-        app.save()
-        asked = False
-    except AssertionError:
-        asked = True
-    check(f"{lab}: on another tab Save asks for a new file and does not write over the first", asked and json.loads(f1.read_text(encoding="utf-8"))["page"] == first)
-    app.show_page(first)
+    other = next((k for k in App.PAGES if k != first), None)
+    if other is not None:                        # a laboratory with one tab has no other tab to save from
+        app.show_page(other)
+        try:
+            app.save()
+            asked = False
+        except AssertionError:
+            asked = True
+        check(f"{lab}: on another tab Save asks for a new file and does not write over the first", asked and json.loads(f1.read_text(encoding="utf-8"))["page"] == first)
+        app.show_page(first)
     f2 = tmp / f"{lab}_2{EX.EXT}"
     app.save_experiment(str(f2))
     rec = app.recent()
@@ -313,7 +314,7 @@ shell._finish_workers(0.1)
 # ---------------------------------------------------------------- clipping at 125 % (1536 x 864), both languages, dark theme
 from lab_common.settings import write_settings  # noqa: E402
 write_settings(theme="dark")
-for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui")):
+for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"), ("stat", "stat_lab.gui")):
     App = __import__(mod, fromlist=["App"]).App
     for lang in ("tr", "en"):
         root = tk.Tk()

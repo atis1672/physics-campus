@@ -12,9 +12,10 @@ from lab_common.guided import worksheet  # noqa: E402
 from lab_common.version import __version__  # noqa: E402
 from optics_lab.guided import GUIDED as OPTICS  # noqa: E402
 from particle_lab.guided import GUIDED as PARTICLE  # noqa: E402
+from stat_lab.guided import GUIDED as STAT  # noqa: E402
 
-LABS = {"tr": [("Nükleer ve Parçacık Fiziği Laboratuvarı", PARTICLE), ("Optik ve Lazer Laboratuvarı", OPTICS)],
-        "en": [("Nuclear and Particle Physics Laboratory", PARTICLE), ("Optics and Laser Laboratory", OPTICS)]}
+LABS = {"tr": [("Nükleer ve Parçacık Fiziği Laboratuvarı", PARTICLE), ("Optik ve Lazer Laboratuvarı", OPTICS), ("İstatistiksel Fizik ve Termodinamik Laboratuvarı", STAT)],
+        "en": [("Nuclear and Particle Physics Laboratory", PARTICLE), ("Optics and Laser Laboratory", OPTICS), ("Statistical Physics and Thermodynamics Laboratory", STAT)]}
 FILES = {"tr": ROOT / "docs" / "GUIDED_EXPERIMENTS_TR.md", "en": ROOT / "docs" / "GUIDED_EXPERIMENTS_EN.md"}
 
 

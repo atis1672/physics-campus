@@ -2,6 +2,24 @@
 
 ## 1.1.0 (hazırlanıyor / in preparation)
 
+- **İstatistiksel Fizik ve Termodinamik Laboratuvarı, ilk sekme: Ising modeli (pls-19):** Üçüncü laboratuvar başlangıç
+  ekranında kendi kartıyla. Ising sekmesinde dört deney: tek sıcaklıkta kare örgü (Metropolis ya da Wolff kümesi Monte Carlo;
+  ⟨e⟩, ⟨|m|⟩, ısı sığası, alınganlık, Binder kümülantı bütün seriden, hataları jackknife ve özilinti süresinden, seri kısaysa
+  uyarı; dış alan), sıcaklık taraması (sonsuz örgünün
+  Onsager ve Yang eğrileriyle yan yana), 4×4 örgüde 65 536 durumun hepsinin sayımı (Monte Carlo'yla σ biriminde
+  karşılaştırma) ve 1B zincirin aktarım matrisi. Her sonuç neyin hesap, neyin gösterim olduğunu yazar; rastgele tohum
+  ayarlanabilir. Rehberli iki deney üç düzeyiyle (lisans, yüksek lisans, doktora), katalogda kesin sonuçlar kaynaklarıyla.
+  Simge bir öneridir. Ayrıntılar: `STAT_LAB.md`; test: `tests/test_stat_lab.py`. /
+  *Statistical Physics and Thermodynamics Laboratory, first tab: the Ising model (pls-19): the third laboratory, with its
+  own card on the start screen. Four experiments on the Ising tab: a square lattice at one temperature (Metropolis or Wolff
+  cluster Monte Carlo; ⟨e⟩, ⟨|m|⟩, heat capacity, susceptibility, Binder cumulant from the whole series, errors from a jackknife
+  and the autocorrelation time, a warning when the series is short; an outer field), a
+  temperature scan (next to Onsager's and Yang's curves of the infinite lattice), all 65 536 states of a 4×4 lattice counted
+  (compared with Monte Carlo in units of σ) and the transfer matrix of the 1D chain. Every result says what is a calculation
+  and what is a picture; the random seed can be set. Two guided experiments with their three levels (undergraduate,
+  master's, doctorate), the exact results with their sources in the catalogue. The icon is a proposal. Details:
+  `STAT_LAB.md`; test: `tests/test_stat_lab.py`.*
+
 - **Kapanan pencerelerin zamanlayıcıları (pls-18):** Bir pencere ya da sayfa kapandığında, ona bağlı bekleyen zamanlayıcılar
   Tk'de kalıyordu. tkinter geri çağrıların adını nesnenin kimlik numarası ile fonksiyonun adından yapar; boşalan numara yeni bir
   geri çağrıya (ör. yeni bir lambda) verilince eski zamanlayıcı onu çağırabiliyordu: yanlış bağımsız değişkenle ya da hiç

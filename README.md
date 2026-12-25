@@ -21,6 +21,7 @@ yürür. Sonuçlar yayımlanmış değerlerle otomatik olarak sınanır (`tests/
 |---|---|
 | **Nükleer ve Parçacık Fiziği Laboratuvarı** | Çekirdek (NUBASE2020 ile kararlılık vadisi, bozunma zincirleri, füzyon, fisyon, Rutherford, kabuk modeli), beta ve gama bozunması (Kurie çizimi, log ft, kendi spektrumunuz, Weisskopf hızları, NaI ve HPGe gama spektrumları), elektron saçılması (Mott, form faktörü, çekirdeğin boyu), nötrino salınımı (iki ve üç tat, madde etkisi, NuFIT 6.0), maddeden geçiş, çarpışma ve bozunum, dedektör tasarımı (TURNA: iz çözünürlüğü, malzeme, sağanak sızması, uçuş süresi), FODO hızlandırıcısı, ışık kaynakları (ondülatör, MBA halkası, serbest elektron lazeri, plazma hızlandırıcı), kristale çarpma |
 | **Optik ve Lazer Laboratuvarı** | Gauss demetleri ve rezonatörler, polarizasyon ve elektro-optik, kırınım ve girişim, ince filmler, lazer dinamiği, ikinci harmonik, fotonik (fiber, halka rezonatör, fotodiyot, fotonik kristal) |
+| **İstatistiksel Fizik ve Termodinamik Laboratuvarı** | Ising modeli (kare örgüde Metropolis ve Wolff Monte Carlo, sıcaklık taraması, Onsager ve Yang'ın kesin çözümleri, 4×4 örgüde bütün durumların sayımı, 1B zincirin aktarım matrisi); rastgele yürüyüş, kuantum dağılımları, ısı sığası ve ideal gaz sırada |
 
 **Rehberli deneyler:** Her sekmede en az bir hazır deney (amaç, ayarlar, ne görüleceği, soru, cevap, modelin sınırı);
 pencerenin üstündeki **Deney** menüsü → Rehberli deney; föyler de bu menüden açılır. Öğrenci föyü ve eğitmen notu: [`docs/GUIDED_EXPERIMENTS_TR.md`](docs/GUIDED_EXPERIMENTS_TR.md).
@@ -60,7 +61,7 @@ Lab'de kendi n, k dosyanı ekleyebilirsin; kopyası ayar klasöründe tutulur ve
 kalorimetre enerjisi, nerede durduğu; uçuş süresi türleri ayıramıyorsa bunu söyler. Önce tahmin, sonra cevap. Seçilen
 parçacıkların değişmez kütlesi, eksik enine enerji (W → μν'de enine kütle), olayın ve bütün olayların CSV'si.
 
-Yöntemler, sınamalar ve sınırlar: [`PARTICLE_LAB.md`](PARTICLE_LAB.md), [`OPTICS_LAB.md`](OPTICS_LAB.md).
+Yöntemler, sınamalar ve sınırlar: [`PARTICLE_LAB.md`](PARTICLE_LAB.md), [`OPTICS_LAB.md`](OPTICS_LAB.md), [`STAT_LAB.md`](STAT_LAB.md).
 
 **Kullanım sınırı:** Program öğretim ve gösterim içindir. Işınlama dozu ya da zırh hesabı yapmaz (bunun için Geant4 ya da
 FLUKA kullanın), lazer güvenlik sınıfı, izin verilen maruziyet ya da güvenli uzaklık vermez; gözlük seçimi için kullanmayın.
@@ -77,7 +78,7 @@ komut yoktur; sesli komut için aşağıdaki kaynak kurulumunu kullanın.
 2. Önce **bir kez** `Install.bat` dosyasına çift tıklayın: programın kendi Python ortamını `%LOCALAPPDATA%\PhysicsCampus\env`
    altına kurar. Sesli komut paketleri isteğe bağlıdır; kurulum sorar.
    `Physics_Campus.bat` bu kurulum olmadan açılmaz; kurulum yoksa Install.bat'ı şimdi çalıştırmayı önerir.
-3. Sonra `Physics_Campus.bat` ile açın. Laboratuvarlar doğrudan `Particle_Lab.bat` ve `Optics_Lab.bat` ile de açılır.
+3. Sonra `Physics_Campus.bat` ile açın. Laboratuvarlar doğrudan `Particle_Lab.bat`, `Optics_Lab.bat` ve `Statistical_Physics_Lab.bat` ile de açılır.
 
 Linux ve macOS: `bash install.sh`, sonra `./Physics_Campus.sh` (macOS'ta `Physics_Campus.command`).
 
@@ -100,6 +101,7 @@ laboratory; a click opens that laboratory in its own window. Experiments run liv
 |---|---|
 | **Nuclear and Particle Physics Laboratory** | Nucleus (valley of stability from NUBASE2020, decay chains, fusion, fission, Rutherford, shell model), beta and gamma decay (Kurie plot, log ft, your own spectrum, Weisskopf rates, NaI and HPGe gamma spectra), electron scattering (Mott, form factor, size of the nucleus), neutrino oscillation (two and three flavours, matter effect, NuFIT 6.0), particles through matter, collisions and decays, detector design (TURNA: track resolution, material, shower leakage, time of flight), FODO accelerator, light sources (undulator, MBA ring, free-electron laser, plasma accelerator), a hit on a crystal |
 | **Optics and Laser Laboratory** | Gaussian beams and resonators, polarisation and electro-optics, diffraction and interference, thin films, laser dynamics, second harmonic, photonics (fibre, ring resonator, photodiode, photonic crystal) |
+| **Statistical Physics and Thermodynamics Laboratory** | Ising model (Metropolis and Wolff Monte Carlo on a square lattice, temperature scan, Onsager's and Yang's exact solutions, every state of a 4×4 lattice counted, transfer matrix of the 1D chain); random walk, quantum distributions, heat capacity and the ideal gas follow |
 
 **Guided experiments:** at least one prepared experiment per tab (goal, settings, what you will see, question, answer, limits of
 the model); the **Experiment** menu at the top of the window → Guided experiment; the worksheets also open there. Student sheet and instructor note:
@@ -143,7 +145,7 @@ measured separately, the energy in the EM and hadronic calorimeters, and where i
 tell the types apart it says so. Guess first, then see the answer. Invariant mass of the particles picked, missing
 transverse energy (transverse mass for W → μν), the event and all events as CSV.
 
-Methods, checks and limits: [`PARTICLE_LAB.md`](PARTICLE_LAB.md), [`OPTICS_LAB.md`](OPTICS_LAB.md).
+Methods, checks and limits: [`PARTICLE_LAB.md`](PARTICLE_LAB.md), [`OPTICS_LAB.md`](OPTICS_LAB.md), [`STAT_LAB.md`](STAT_LAB.md).
 
 **Limits of use:** for teaching and demonstration. No dose or shielding work (use Geant4 or FLUKA), no laser safety
 class, permissible exposure or safe distance; do not choose goggles with it.
@@ -160,7 +162,7 @@ no voice commands; for those use the installation from the source below.
 2. Double-click `Install.bat` **once** first: it installs the program's own Python environment under
    `%LOCALAPPDATA%\PhysicsCampus\env`. The voice packages are optional; it asks.
    `Physics_Campus.bat` does not start without it; if it is missing it offers to run Install.bat now.
-3. Then start with `Physics_Campus.bat`. The laboratories also start directly with `Particle_Lab.bat` and `Optics_Lab.bat`.
+3. Then start with `Physics_Campus.bat`. The laboratories also start directly with `Particle_Lab.bat`, `Optics_Lab.bat` and `Statistical_Physics_Lab.bat`.
 
 Linux and macOS: `bash install.sh`, then `./Physics_Campus.sh` (`Physics_Campus.command` on macOS).
 

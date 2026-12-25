@@ -3,7 +3,7 @@
 Seed: on every page of the Particle Lab that draws random numbers, the same seed gives the same result, another seed another
 one, "new seed at every start" shows the seed it drew so that the run can be repeated, a wrong seed gives a clear message,
 and the seed row is shown only where it means something.
-Experiment file: on every tab and every experiment of both laboratories, a saved file opens to the same state (tab,
+Experiment file: on every tab and every experiment of every laboratory, a saved file opens to the same state (tab,
 experiment, every field, seed); an old, newer, damaged or foreign file gives a clear message in both languages and leaves
 the window as it was; a file from an older version with fewer fields opens and says which fields kept their default."""
 import json
@@ -387,6 +387,25 @@ m = app.open_experiment(str(TMP / "a.json"))
 check("optics: a Particle Lab file is refused with both names", "Particle Lab" in m and "Optics Lab" in m, m)
 app.close()
 check("optics: no error in the window", not errors, errors)
+
+# ------------------------------------------------------------------------------------------------------ the Statistical Physics Lab
+root = tk.Tk()
+root.report_callback_exception = lambda *e: errors.append(repr(e[1]))
+from stat_lab.gui import App as Stat  # noqa: E402
+
+app = Stat(root)
+root.update()
+check("stat: the seed row is shown (Monte Carlo)", app.seed_row.winfo_ismapped())
+roundtrip(app, "stat")
+app.page.set_kind("lattice")
+app.seed_auto.set(False)
+app.seed_var.set("77")
+d = app.experiment()
+check("stat: its files keep the seed", d["seed"] == 77 and d["lab"] == "stat", d)
+m = app.open_experiment(str(TMP / "a.json"))
+check("stat: a Particle Lab file is refused with both names", "Particle Lab" in m and "Statistical Physics Lab" in m, m)
+app.close()
+check("stat: no error in the window", not errors, errors)
 
 print(f"\n{sum(results)}/{len(results)} passed")
 sys.exit(0 if all(results) else 1)
