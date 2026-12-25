@@ -448,6 +448,60 @@ This file is written from the program's list of experiments (`python tools/make_
 
 **Research (level 3, doctorate):** In research mode sweep the number of steps in 3D and compare the Monte Carlo fractions of returns with the exact values of the renewal equation in units of σ; at large n fit F(∞) − F(n) ∝ n^(−1/2) to estimate F(∞) and compare it with Watson's 0.340537. Sources: G. Pólya, Math. Ann. 84, 149 (1921); G.N. Watson, Q. J. Math. 10, 266 (1939); B.D. Hughes, Random Walks and Random Environments, vol. 1 (1995).
 
+#### 5. Why do the electrons in a metal not warm up? The Fermi gas
+
+**Goal:** Work out the chemical potential, energy and heat capacity of the ideal Fermi gas with exact integrals and compare them with the Sommerfeld expansion.
+
+**Settings:** Quantum distributions: ideal quantum gas; Fermi–Dirac, T = 0.1 T_F.
+
+**Your prediction (before the experiment):** At a temperature of 0.1 T_F, is the heat capacity of the Fermi gas larger or smaller than the classical value 3/2? Why?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Set the temperature to 1, then 3. What happens to the occupation curve, μ and C? If T_F ≈ 50 000 K in a metal, what is room temperature in units of T_F?
+
+**Going deeper (level 2, master's):** With the density of states g(ε) ∝ √ε write N = ∫g f dε and E = ∫ε g f dε and derive E/N = 3E_F/5 and P = 2nE_F/5 at T = 0. With the Sommerfeld expansion find μ = E_F[1 − (π²/12)(T/T_F)²] and C = (π²/2)Nk T/T_F; compare them with the program's μ and C curves between 0.05 and 0.3 T_F and show where the expansion fails. Systematic error: the gas is taken spinless; how does T_F change with g = 2?
+
+**Research (level 3, doctorate):** In research mode sweep the temperature from 0.02 to 0.4 T_F and estimate π²/2, with its error, by fitting the low-temperature slope of C/(Nk T/T_F). Compare the measured electronic heat capacity coefficient γ of a metal (C = γT) with the free-electron value and give the effective mass ratio m*/m = γ_measured/γ_free. Sources: N.W. Ashcroft, N.D. Mermin, Solid State Physics (1976), ch. 2 and table 2.3; C. Kittel, Introduction to Solid State Physics, 8th ed. (2005), table 6.3.
+
+#### 6. Bose–Einstein condensation: how infinite are a thousand atoms?
+
+**Goal:** Compare the condensed fraction of N bosons in a harmonic trap from the exact canonical calculation, the grand canonical sum and the thermodynamic limit.
+
+**Settings:** Quantum distributions: Bose condensation in a trap; N = 1000, T = 0.5 T_c.
+
+**Your prediction (before the experiment):** In a trap with 1000 atoms, is the condensed fraction larger or smaller than the formula 1 − (T/T_c)³ of the infinite system?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Lower the number of atoms to 100, then raise it to 4000. How does the canonical curve approach the limit? Why do the canonical and grand canonical values part at T = 0.9?
+
+**Going deeper (level 2, master's):** Count the degeneracy of the levels in a harmonic trap as (n+1)(n+2)/2 and derive T_c from N = ζ(3)(kT/ħω)³; find the formula 1 − t³. Expanding the correction from the zero-point energy, derive N₀/N ≈ 1 − t³ − (3ζ(2)/(2ζ(3)^(2/3))) t² N^(−1/3) and show that the coefficient is 2.18. Systematic error: below T_c the grand canonical sum gives fluctuations of N₀ of the order of ⟨N₀⟩; compare with the canonical calculation.
+
+**Research (level 3, doctorate):** In research mode sweep the temperature for N = 125, 1000 and 8000 and plot 1 − t³ − N₀/N against N; fit the exponent (−1/3) and the coefficient with their errors and compare with 2.18 t². Compare the condensed fractions and the shift of T_c measured by Ensher et al. with the ideal-gas prediction. Sources: S. Grossmann, M. Holthaus, Phys. Lett. A 208, 188 (1995); W. Ketterle, N.J. van Druten, Phys. Rev. A 54, 656 (1996); J.R. Ensher et al., Phys. Rev. Lett. 77, 4984 (1996).
+
+#### 7. Why is the Sun white? Planck's law
+
+**Goal:** Work out the peak of the black-body spectrum (Wien) and the total exitance (Stefan–Boltzmann) from Planck's law.
+
+**Settings:** Quantum distributions: black-body radiation; T = 5772 K (the Sun's surface).
+
+**Your prediction (before the experiment):** In which colour does the Sun's spectrum peak? How many times weaker does a lamp at 3000 K radiate?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Lower the temperature to 3000 K (an incandescent lamp). What happens to the peak and the colour? By how much does the total exitance fall?
+
+**Going deeper (level 2, master's):** Turn Planck's law from B_λ into B_ν with dλ = −c dν/ν² and show that the two peaks are not in the same place. From the peak condition derive x = 5(1 − e^(−x)) and solve it with Lambert W (x = 4.965). Work out the total exitance with ∫x³/(eˣ−1) dx = π⁴/15 and find σ = 2π⁵k⁴/(15h³c²). Systematic error: discuss the limits of treating the Sun's spectrum as a black body.
+
+**Research (level 3, doctorate):** In research mode sweep the temperature from 300 to 30 000 K and give the Stefan–Boltzmann exponent (4) and σ with their errors from the slope of log M against log T. Fit a spectrum you measured or a published one (for example the cosmic microwave background from COBE/FIRAS) with the Planck curve, find its temperature and compare it with 2.72548 ± 0.00057 K. Sources: M. Planck, Ann. Phys. 4, 553 (1901); D.J. Fixsen, Astrophys. J. 707, 916 (2009); CODATA 2018.
+
 ## Instructor note
 
 The settings and expected results of each student: Experiment → Instructor: answer key (with the class code and a range of numbers).
@@ -649,3 +703,27 @@ The settings and expected results of each student: Experiment → Instructor: an
 **Answer (level 1):** 0.975 in 1D, 0.678 in 2D. In 2D the return is certain but comes very slowly: even at 100 000 steps only 0.78 (1 − F ∝ 1/ln n). In 3D there are so many places to go that two walkers in three never come back.
 
 **Where the model departs from reality:** An infinite, perfect simple cubic lattice and equally likely nearest-neighbour steps; a real lattice has defects and edges.
+
+#### 5. Why do the electrons in a metal not warm up? The Fermi gas
+
+**What you will see:** The levels below μ are full and those above empty; the occupation softens only within kT around ε ≈ μ. μ = 0.99164 kT_F, Sommerfeld 0.99165. C/Nk = 0.477: not even a third of the classical 3/2; Sommerfeld's first term π²T/(2T_F) = 0.4935. The pressure P/nkT = 4.16: the Fermi pressure, left even at zero temperature.
+
+**Answer (level 1):** At T = T_F μ falls nearly to zero, at 3 T_F it is −5.6 kT_F and the three statistics come close: C/Nk = 1.48, near the classical value. Room temperature is 300/50 000 = 0.006 T_F: only electrons within kT of μ warm up, which is why the electronic heat capacity of metals is small and proportional to T.
+
+**Where the model departs from reality:** The electrons do not interact and are free in a box; in a real metal the periodic potential of the lattice and the electron–electron interaction change the effective mass and the density of states.
+
+#### 6. Bose–Einstein condensation: how infinite are a thousand atoms?
+
+**What you will see:** A narrow peak in the middle of the cloud: the condensate. kT_c = 9.405 ħω. N₀/N canonical 0.8139, grand canonical 0.8142, limit 1 − t³ = 0.875; with the finite-N term 2.18 t² N^(−1/3) 0.820. The condensate ends earlier than in the limit and the transition is smooth.
+
+**Answer (level 1):** At N = 100 N₀/N = 0.742 (0.13 below the limit); the difference shrinks as N^(−1/3). Near T_c the grand canonical sum lets the number of atoms in the lowest level fluctuate strongly; a real trap with fixed N has no such fluctuation and the canonical result is the right one (N = 1000, T = 0.9: 0.080 and 0.093).
+
+**Where the model departs from reality:** The atoms do not interact and the trap is isotropic; in a real condensate the interaction between atoms shifts T_c by a few per cent and changes the shape of the condensate; traps are often anisotropic.
+
+#### 7. Why is the Sun white? Planck's law
+
+**What you will see:** The peak is at 502.04 nm, in the middle of the visible range; but the spectrum covers the whole visible range and the colour is nearly white. The frequency spectrum peaks at 339.3 THz (c/ν = 883 nm): where the peak lies depends on the variable you plot. The total exitance is 62.94 MW/m², the same as σT⁴.
+
+**Answer (level 1):** The peak moves to 965.9 nm, into the infrared; red dominates the visible range and the colour turns orange: most of the lamp's light is heat. The total exitance falls by (5772/3000)⁴ ≈ 13.7.
+
+**Where the model departs from reality:** An ideal black body; the Sun's spectrum has absorption lines and its surface is not at one temperature; the atmosphere changes the spectrum too. The colour picture is limited by the colour range of the screen.

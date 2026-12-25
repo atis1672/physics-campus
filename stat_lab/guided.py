@@ -51,6 +51,38 @@ def _polya():
             ("within 100000 steps, 2D, exact", float(W.returned_by(100000, 2)[0]), 0.780, 0.002)]
 
 
+def _fermi():
+    from stat_lab import qstat as Q
+    g = Q.gas("fd", 0.1)
+    hot = Q.gas("fd", 3.0)
+    return [("mu/E_F of the ideal Fermi gas at T = 0.1 T_F", g["mu"], 0.99164, 1e-5),
+            ("Sommerfeld: 1 - pi^2/12 t^2 - pi^4/80 t^4", float(Q.sommerfeld_mu(0.1)), 0.99165, 1e-5),
+            ("C/Nk at T = 0.1 T_F", g["c"], 0.4772, 0.001),
+            ("Sommerfeld's first term pi^2/2 t", float(Q.sommerfeld_c(0.1)), 0.4935, 0.001),
+            ("P/nkT at T = 0.1 T_F (Fermi pressure)", g["p"], 4.162, 0.001),
+            ("C/Nk at T = 3 T_F, near the classical 3/2", hot["c"], 1.481, 0.001)]
+
+
+def _bec():
+    from stat_lab import qstat as Q
+    c, g = Q.trap_canonical(1000, 0.5), Q.trap_grand(1000, 0.5)
+    return [("kT_c/hbar omega for N = 1000", Q.trap_tc(1000), 9.405, 0.001),
+            ("N0/N, canonical (exact), N = 1000, T = 0.5 T_c", c["n0"], 0.8139, 0.001),
+            ("N0/N, grand canonical", g["n0"], 0.8142, 0.001),
+            ("N0/N, limit 1 - t^3", float(Q.trap_limit(0.5)), 0.875, 0),
+            ("N0/N with the finite-N term 2.18 t^2 N^(-1/3)", float(Q.trap_limit(0.5, 1000)), 0.8204, 0.001),
+            ("C/Nk at T_c in the limit, 12 zeta(4)/zeta(3)", float(Q.trap_limit_c(1.0)), 10.80, 0.001)]
+
+
+def _planck():
+    from stat_lab import qstat as Q
+    return [("peak wavelength at 5772 K (nm)", Q.peak_lambda(5772) * 1e9, 502.04, 1e-4),
+            ("peak wavelength at 3000 K (nm)", Q.peak_lambda(3000) * 1e9, 965.92, 1e-4),
+            ("peak frequency at 5772 K (THz)", Q.peak_nu(5772) / 1e12, 339.33, 1e-4),
+            ("total exitance at 5772 K, numerical (MW/m^2)", Q.exitance_numeric(5772) / 1e6, 62.94, 1e-3),
+            ("sigma T^4 at 5772 K (MW/m^2)", Q.SIGMA * 5772 ** 4 / 1e6, 62.94, 1e-3)]
+
+
 _GUIDED = (
     Guided("order", "ising", "lattice", {"L": "48", "T": "2", "H": "0", "algo": "metropolis", "sweeps": "1000"},
            ("Faz geçişi: mıknatıslanma nerede kaybolur?", "Phase transition: where does the magnetisation go?"),
@@ -134,6 +166,81 @@ _GUIDED = (
            ("Sonsuz, kusursuz basit kübik örgü ve eşit olasılıklı en yakın komşu adımları; gerçek örgüde kusurlar ve sınırlar vardır.",
             "An infinite, perfect simple cubic lattice and equally likely nearest-neighbour steps; a real lattice has defects and edges."),
            seed=1, check=_polya),
+    Guided("fermi", "qstat", "gas", {"qs": "fd", "T": "0.1"},
+           ("Metaldeki elektronlar neden ısınmaz? Fermi gazı", "Why do the electrons in a metal not warm up? The Fermi gas"),
+           ("İdeal Fermi gazında kimyasal potansiyeli, enerjiyi ve ısı sığasını kesin integrallerle hesaplayıp Sommerfeld açılımıyla "
+            "karşılaştırmak.",
+            "Work out the chemical potential, energy and heat capacity of the ideal Fermi gas with exact integrals and compare them with the "
+            "Sommerfeld expansion."),
+           ("Kuantum dağılımları: ideal kuantum gazı; Fermi–Dirac, T = 0.1 T_F.", "Quantum distributions: ideal quantum gas; Fermi–Dirac, T = 0.1 T_F."),
+           ("Düzeyler μ'nün altında dolu, üstünde boş; doluluk eğrisi yalnız ε ≈ μ civarında kT genişliğinde yumuşar. μ = 0,99164 kT_F, "
+            "Sommerfeld 0,99165. C/Nk = 0,477: klasik 3/2'nin üçte biri bile değil; Sommerfeld'in ilk terimi π²T/(2T_F) = 0,4935. Basınç P/nkT "
+            "= 4,16: sıfır sıcaklıkta bile kalan Fermi basıncı.",
+            "The levels below μ are full and those above empty; the occupation softens only within kT around ε ≈ μ. μ = 0.99164 kT_F, "
+            "Sommerfeld 0.99165. C/Nk = 0.477: not even a third of the classical 3/2; Sommerfeld's first term π²T/(2T_F) = 0.4935. The "
+            "pressure P/nkT = 4.16: the Fermi pressure, left even at zero temperature."),
+           ("Sıcaklığı 1, sonra 3 yapın. Doluluk eğrisi, μ ve C ne olur? Bir metalde T_F ≈ 50 000 K ise oda sıcaklığı kaç T_F'dir?",
+            "Set the temperature to 1, then 3. What happens to the occupation curve, μ and C? If T_F ≈ 50 000 K in a metal, what is room "
+            "temperature in units of T_F?"),
+           ("T = T_F'de μ neredeyse sıfıra iner, 3 T_F'de −5,6 kT_F olur ve üç istatistik birbirine yaklaşır: C/Nk = 1,48, klasik değere yakın. "
+            "Oda sıcaklığı 300/50 000 = 0,006 T_F'dir: yalnız μ'ye kT kadar yakın elektronlar ısınır, bu yüzden metallerin elektronik ısı "
+            "sığası küçüktür ve T ile doğru orantılıdır.",
+            "At T = T_F μ falls nearly to zero, at 3 T_F it is −5.6 kT_F and the three statistics come close: C/Nk = 1.48, near the classical "
+            "value. Room temperature is 300/50 000 = 0.006 T_F: only electrons within kT of μ warm up, which is why the electronic heat "
+            "capacity of metals is small and proportional to T."),
+           ("Elektronlar etkileşmez ve kutu içinde serbesttir; gerçek metalde örgünün periyodik potansiyeli ve elektron–elektron etkileşmesi "
+            "etkin kütleyi ve durum yoğunluğunu değiştirir.",
+            "The electrons do not interact and are free in a box; in a real metal the periodic potential of the lattice and the "
+            "electron–electron interaction change the effective mass and the density of states."),
+           check=_fermi),
+    Guided("bec", "qstat", "trap", {"N": "1000", "T": "0.5"},
+           ("Bose–Einstein yoğuşması: bin atom ne kadar sonsuzdur?", "Bose–Einstein condensation: how infinite are a thousand atoms?"),
+           ("Harmonik tuzakta N bozonun yoğuşan oranını kesin kanonik hesapla, büyük kanonik toplamla ve termodinamik limitle karşılaştırmak.",
+            "Compare the condensed fraction of N bosons in a harmonic trap from the exact canonical calculation, the grand canonical sum and "
+            "the thermodynamic limit."),
+           ("Kuantum dağılımları: tuzakta Bose yoğuşması; N = 1000, T = 0.5 T_c.", "Quantum distributions: Bose condensation in a trap; N = 1000, T = 0.5 T_c."),
+           ("Bulutun ortasında dar bir tepe: yoğuşma. kT_c = 9,405 ħω. N₀/N kanonik 0,8139, büyük kanonik 0,8142, limit 1 − t³ = 0,875; "
+            "sonlu N terimi 2,18 t² N^(−1/3) ile 0,820. Yoğuşma limitten erken biter ve geçiş yumuşaktır.",
+            "A narrow peak in the middle of the cloud: the condensate. kT_c = 9.405 ħω. N₀/N canonical 0.8139, grand canonical 0.8142, limit "
+            "1 − t³ = 0.875; with the finite-N term 2.18 t² N^(−1/3) 0.820. The condensate ends earlier than in the limit and the transition "
+            "is smooth."),
+           ("Atom sayısını 100'e indirin, sonra 4000'e çıkarın. Kanonik eğri limite nasıl yaklaşır? T = 0,9'da kanonik ve büyük kanonik değerler "
+            "neden ayrılır?",
+            "Lower the number of atoms to 100, then raise it to 4000. How does the canonical curve approach the limit? Why do the canonical "
+            "and grand canonical values part at T = 0.9?"),
+           ("N = 100'de N₀/N = 0,742 (limitten 0,13 aşağıda); fark N^(−1/3) ile küçülür. T_c yakınında büyük kanonik toplam en alt düzeyde "
+            "atom sayısının çok dalgalanmasına izin verir; sabit N'li gerçek tuzakta bu dalgalanma yoktur, kanonik hesap doğru olandır "
+            "(N = 1000, T = 0,9: 0,080 ve 0,093).",
+            "At N = 100 N₀/N = 0.742 (0.13 below the limit); the difference shrinks as N^(−1/3). Near T_c the grand canonical sum lets the number "
+            "of atoms in the lowest level fluctuate strongly; a real trap with fixed N has no such fluctuation and the canonical result is the "
+            "right one (N = 1000, T = 0.9: 0.080 and 0.093)."),
+           ("Atomlar etkileşmez ve tuzak izotropiktir; gerçek yoğuşmada atomlar arası etkileşme T_c'yi birkaç yüzde kaydırır ve yoğuşmanın "
+            "biçimini değiştirir; tuzaklar çoğu zaman eşyönsüzdür.",
+            "The atoms do not interact and the trap is isotropic; in a real condensate the interaction between atoms shifts T_c by a few "
+            "per cent and changes the shape of the condensate; traps are often anisotropic."),
+           check=_bec),
+    Guided("planck", "qstat", "blackbody", {"TK": "5772"},
+           ("Güneş neden beyaz? Planck yasası", "Why is the Sun white? Planck's law"),
+           ("Kara cisim tayfının tepesini (Wien) ve toplam ışınımı (Stefan–Boltzmann) Planck yasasından hesaplamak.",
+            "Work out the peak of the black-body spectrum (Wien) and the total exitance (Stefan–Boltzmann) from Planck's law."),
+           ("Kuantum dağılımları: kara cisim ışıması; T = 5772 K (Güneş'in yüzeyi).", "Quantum distributions: black-body radiation; T = 5772 K (the Sun's surface)."),
+           ("Tepe 502,04 nm'de, görünür bölgenin ortasında; ama tayf bütün görünür bölgeyi kaplar ve renk neredeyse beyazdır. Frekans tayfının "
+            "tepesi 339,3 THz'de (c/ν = 883 nm): tepenin yeri çizdiğiniz değişkene bağlıdır. Toplam ışınım 62,94 MW/m², σT⁴ ile aynı.",
+            "The peak is at 502.04 nm, in the middle of the visible range; but the spectrum covers the whole visible range and the colour is "
+            "nearly white. The frequency spectrum peaks at 339.3 THz (c/ν = 883 nm): where the peak lies depends on the variable you plot. "
+            "The total exitance is 62.94 MW/m², the same as σT⁴."),
+           ("Sıcaklığı 3000 K'e indirin (akkor lamba). Tepe ve renk ne olur? Toplam ışınım kaç kat azalır?",
+            "Lower the temperature to 3000 K (an incandescent lamp). What happens to the peak and the colour? By how much does the total "
+            "exitance fall?"),
+           ("Tepe 965,9 nm'ye, kızılötesine kayar; görünür bölgede kırmızı ağır basar ve renk turuncuya döner: lambanın ışığının çoğu ısıdır. "
+            "Toplam ışınım (5772/3000)⁴ ≈ 13,7 kat azalır.",
+            "The peak moves to 965.9 nm, into the infrared; red dominates the visible range and the colour turns orange: most of the lamp's "
+            "light is heat. The total exitance falls by (5772/3000)⁴ ≈ 13.7."),
+           ("İdeal kara cisim; Güneş'in tayfında soğurma çizgileri vardır ve yüzey tek sıcaklıkta değildir; atmosfer de tayfı değiştirir. "
+            "Rengin resmi ekranın renk aralığıyla sınırlıdır.",
+            "An ideal black body; the Sun's spectrum has absorption lines and its surface is not at one temperature; the atmosphere changes "
+            "the spectrum too. The colour picture is limited by the colour range of the screen."),
+           check=_planck),
 )
 
 PREDICT = {
@@ -148,6 +255,12 @@ PREDICT = {
             "twice?"),
     "polya": ("3B örgüde başlayan bir yürüyücü er geç başlangıç noktasına döner mi? 1B ve 2B'de?",
               "Does a walker that starts on a 3D lattice come back to its start sooner or later? In 1D and 2D?"),
+    "fermi": ("Sıcaklık 0,1 T_F iken Fermi gazının ısı sığası klasik değer 3/2'ye göre büyük mü, küçük mü olur? Neden?",
+              "At a temperature of 0.1 T_F, is the heat capacity of the Fermi gas larger or smaller than the classical value 3/2? Why?"),
+    "bec": ("1000 atomluk tuzakta, sonsuz sistemin 1 − (T/T_c)³ formülüne göre yoğuşan oran daha mı büyük, daha mı küçük olur?",
+            "In a trap with 1000 atoms, is the condensed fraction larger or smaller than the formula 1 − (T/T_c)³ of the infinite system?"),
+    "planck": ("Güneş'in tayfının tepesi hangi renkte? 3000 K'deki bir lambanın ışıması kaç kat zayıftır?",
+               "In which colour does the Sun's spectrum peak? How many times weaker does a lamp at 3000 K radiate?"),
 }
 
 
@@ -202,8 +315,42 @@ def _a_polya(f):
             (("Sonsuz adımda dönme olasılığı", "Probability of a return at all"), W.RETURN_LIMIT[d], "")]
 
 
-VARIANT = {"order": _v_order, "exact4": _v_exact4, "msd": _v_msd, "polya": _v_polya}
-ANSWERS = {"order": _a_order, "exact4": _a_exact4, "msd": _a_msd, "polya": _a_polya}
+def _v_fermi(rng):
+    return {"qs": "fd", "T": _pick(rng, ("0.05", "0.08", "0.1", "0.15", "0.2"))}
+
+
+def _a_fermi(f):
+    from stat_lab import qstat as Q
+    t = float(f["T"])
+    g = Q.gas("fd", t)
+    return [(("μ/E_F, kesin", "μ/E_F, exact"), g["mu"], ""), (("μ/E_F, Sommerfeld", "μ/E_F, Sommerfeld"), float(Q.sommerfeld_mu(t)), ""),
+            (("C/Nk, kesin", "C/Nk, exact"), g["c"], ""), (("C/Nk, π²t/2", "C/Nk, π²t/2"), float(Q.sommerfeld_c(t)), "")]
+
+
+def _v_bec(rng):
+    return {"N": _pick(rng, ("200", "500", "1000", "2000")), "T": _pick(rng, ("0.3", "0.5", "0.7"))}
+
+
+def _a_bec(f):
+    from stat_lab import qstat as Q
+    n, t = int(f["N"]), float(f["T"])
+    return [(("kT_c/ħω", "kT_c/ħω"), Q.trap_tc(n), ""), (("N₀/N, kanonik", "N₀/N, canonical"), Q.trap_canonical(n, t)["n0"], ""),
+            (("N₀/N, limit", "N₀/N, limit"), float(Q.trap_limit(t)), ""), (("N₀/N, sonlu N terimiyle", "N₀/N, with the finite-N term"), float(Q.trap_limit(t, n)), "")]
+
+
+def _v_planck(rng):
+    return {"TK": _pick(rng, ("1500", "2700", "3500", "6500", "10000"))}
+
+
+def _a_planck(f):
+    from stat_lab import qstat as Q
+    T = float(f["TK"])
+    return [(("Tepe dalgaboyu", "Peak wavelength"), Q.peak_lambda(T) * 1e9, "nm"), (("Tepe frekansı", "Peak frequency"), Q.peak_nu(T) / 1e12, "THz"),
+            (("Toplam ışınım σT⁴", "Total exitance σT⁴"), Q.SIGMA * T ** 4, "W/m²")]
+
+
+VARIANT = {"order": _v_order, "exact4": _v_exact4, "msd": _v_msd, "polya": _v_polya, "fermi": _v_fermi, "bec": _v_bec, "planck": _v_planck}
+ANSWERS = {"order": _a_order, "exact4": _a_exact4, "msd": _a_msd, "polya": _a_polya, "fermi": _a_fermi, "bec": _a_bec, "planck": _a_planck}
 
 GUIDED = tuple(replace(g, predict=PREDICT[g.key], variant=VARIANT.get(g.key), answers=ANSWERS.get(g.key), deeper=DEEPER[g.key], research=RESEARCH[g.key])
                for g in _GUIDED)

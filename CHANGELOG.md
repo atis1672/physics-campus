@@ -2,6 +2,22 @@
 
 ## 1.1.0 (hazırlanıyor / in preparation)
 
+- **İstatistiksel Fizik laboratuvarı, üçüncü sekme: Kuantum dağılımları (pls-22):** Üç deney: ideal kuantum gazı (spinsiz
+  Fermi–Dirac, Bose–Einstein ve Maxwell–Boltzmann gazı aynı yoğunlukta; μ, enerji, basınç, ısı sığası ve yoğuşan oran kendi
+  Fermi–Dirac ve Bose–Einstein integralleriyle; Fermi gazında Sommerfeld açılımı yanında); tuzakta Bose yoğuşması (N bozonun
+  kanonik bölüşüm fonksiyonu özyinelemeyle kesin, büyük kanonik toplam, termodinamik limit ve sonlu N terimi, ısı sığasının
+  limiti); kara cisim ışıması (Planck yasası, Wien ve Stefan–Boltzmann, cismin rengi). Üçü de araştırma modunda (Sommerfeld
+  eğimi, T_c'de C, sonlu N üssü, Stefan–Boltzmann üssü). Rehberli üç deney üç düzeyiyle, katalogda kesin sonuçlar kaynaklarıyla.
+  Test: `tests/test_qstat.py`. /
+  *Statistical Physics lab, third tab: Quantum distributions (pls-22): three experiments: the ideal quantum gas (spinless
+  Fermi–Dirac, Bose–Einstein and Maxwell–Boltzmann gases at one density; μ, energy, pressure, heat capacity and the condensed
+  fraction from our own Fermi–Dirac and Bose–Einstein integrals; the Sommerfeld expansion next to the Fermi gas); Bose
+  condensation in a trap (the canonical partition function of N bosons exactly by recursion, the grand canonical sum, the
+  thermodynamic limit and the finite-N term, the limit of the heat capacity); black-body radiation (Planck's law, Wien and
+  Stefan–Boltzmann, the colour of the body). All three in research mode (the Sommerfeld slope, C at T_c, the finite-N exponent,
+  the Stefan–Boltzmann exponent). Three guided experiments with their three levels, the exact results with their sources in
+  the catalogue. Test: `tests/test_qstat.py`.*
+
 - **İstatistiksel Fizik laboratuvarı, ikinci sekme: Rastgele yürüyüş ve difüzyon (pls-21):** Üç deney: 1B, 2B ve 3B'de
   yürüyücüler (⟨r²⟩ ve hatası, D = 1/(2d), bir koordinatın dağılımının Gauss'a yaklaşması, hepsi kesin değerlerle yan yana);
   başlangıca dönüş (Monte Carlo, kesin dönme olasılıkları yenileme denkleminden; Pólya'nın teoremi, 3B'de Watson'ın 0,340537'si);

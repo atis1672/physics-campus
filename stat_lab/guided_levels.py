@@ -42,6 +42,30 @@ DEEPER = {
         "renewal equation u_n = Σ f_k u_(n−k) derive the probability of return F = 1 − 1/Σu. In 2D estimate 1 − F(n) ≈ π/ln n from "
         "u_2m ≈ 1/(πm) and compare with the right-hand graph. Systematic error: the Monte Carlo fraction has the error √(F(1−F)/N); with "
         "20 000 walkers in 3D, can you tell 0.331 from the infinite-step value 0.3405?"),
+    "fermi": (
+        "Durum yoğunluğu g(ε) ∝ √ε ile N = ∫g f dε ve E = ∫ε g f dε yazıp T = 0'da E/N = 3E_F/5 ve P = 2nE_F/5'i türetin. Sommerfeld "
+        "açılımıyla μ = E_F[1 − (π²/12)(T/T_F)²] ve C = (π²/2)Nk T/T_F'yi bulun; programın μ ve C eğrisiyle 0,05–0,3 T_F arasında "
+        "karşılaştırın ve açılımın nerede bozulduğunu gösterin. Sistematik hata: spinsiz gaz varsayımı; g = 2 alınca T_F nasıl değişir?",
+        "With the density of states g(ε) ∝ √ε write N = ∫g f dε and E = ∫ε g f dε and derive E/N = 3E_F/5 and P = 2nE_F/5 at T = 0. With "
+        "the Sommerfeld expansion find μ = E_F[1 − (π²/12)(T/T_F)²] and C = (π²/2)Nk T/T_F; compare them with the program's μ and C curves "
+        "between 0.05 and 0.3 T_F and show where the expansion fails. Systematic error: the gas is taken spinless; how does T_F change "
+        "with g = 2?"),
+    "bec": (
+        "Harmonik tuzakta düzeylerin katlılığını (n+1)(n+2)/2 olarak sayıp N = ζ(3)(kT/ħω)³ ile T_c'yi türetin; 1 − t³ formülünü bulun. "
+        "Sıfır noktası enerjisinden gelen düzeltmeyi açarak N₀/N ≈ 1 − t³ − (3ζ(2)/(2ζ(3)^(2/3))) t² N^(−1/3) terimini türetin ve katsayının "
+        "2,18 olduğunu gösterin. Sistematik hata: büyük kanonik toplam T_c altında N₀'ın dalgalanmasını ⟨N₀⟩ mertebesinde verir; bunu "
+        "kanonik hesapla karşılaştırın.",
+        "Count the degeneracy of the levels in a harmonic trap as (n+1)(n+2)/2 and derive T_c from N = ζ(3)(kT/ħω)³; find the formula "
+        "1 − t³. Expanding the correction from the zero-point energy, derive N₀/N ≈ 1 − t³ − (3ζ(2)/(2ζ(3)^(2/3))) t² N^(−1/3) and show that "
+        "the coefficient is 2.18. Systematic error: below T_c the grand canonical sum gives fluctuations of N₀ of the order of ⟨N₀⟩; compare "
+        "with the canonical calculation."),
+    "planck": (
+        "Planck yasasını B_λ biçiminden B_ν biçimine dλ = −c dν/ν² ile geçirin ve iki tepenin aynı yerde olmadığını gösterin. Tepe "
+        "koşulundan x = 5(1 − e^(−x)) denklemini türetip Lambert W ile çözün (x = 4,965). Toplam ışınımı ∫x³/(eˣ−1) dx = π⁴/15 ile "
+        "hesaplayıp σ = 2π⁵k⁴/(15h³c²)'yi bulun. Sistematik hata: Güneş'in tayfını kara cisim saymanın sınırlarını tartışın.",
+        "Turn Planck's law from B_λ into B_ν with dλ = −c dν/ν² and show that the two peaks are not in the same place. From the peak "
+        "condition derive x = 5(1 − e^(−x)) and solve it with Lambert W (x = 4.965). Work out the total exitance with ∫x³/(eˣ−1) dx = π⁴/15 "
+        "and find σ = 2π⁵k⁴/(15h³c²). Systematic error: discuss the limits of treating the Sun's spectrum as a black body."),
 }
 
 RESEARCH = {
@@ -78,4 +102,31 @@ RESEARCH = {
         "renewal equation in units of σ; at large n fit F(∞) − F(n) ∝ n^(−1/2) to estimate F(∞) and compare it with Watson's 0.340537. "
         "Sources: G. Pólya, Math. Ann. 84, 149 (1921); G.N. Watson, Q. J. Math. 10, 266 (1939); B.D. Hughes, Random Walks and Random "
         "Environments, vol. 1 (1995)."),
+    "fermi": (
+        "Araştırma modunda sıcaklığı 0,02'den 0,4 T_F'ye tarayıp düşük sıcaklıkta C/(NkT/T_F) eğimini uydurarak π²/2'yi hatasıyla "
+        "kestirin. Bir metalin ölçülmüş elektronik ısı sığası katsayısı γ ile (C = γT) serbest elektron değerini karşılaştırıp etkin kütle "
+        "oranını m*/m = γ_ölçülen/γ_serbest olarak verin. Kaynak: N.W. Ashcroft, N.D. Mermin, Solid State Physics (1976), bölüm 2 ve tablo 2.3; "
+        "C. Kittel, Introduction to Solid State Physics, 8. baskı (2005), tablo 6.3.",
+        "In research mode sweep the temperature from 0.02 to 0.4 T_F and estimate π²/2, with its error, by fitting the low-temperature slope of "
+        "C/(Nk T/T_F). Compare the measured electronic heat capacity coefficient γ of a metal (C = γT) with the free-electron value and give "
+        "the effective mass ratio m*/m = γ_measured/γ_free. Sources: N.W. Ashcroft, N.D. Mermin, Solid State Physics (1976), ch. 2 and table "
+        "2.3; C. Kittel, Introduction to Solid State Physics, 8th ed. (2005), table 6.3."),
+    "bec": (
+        "Araştırma modunda N = 125, 1000, 8000 için sıcaklığı tarayıp 1 − t³ − N₀/N farkını N'ye karşı çizin; üssü (−1/3) ve katsayıyı "
+        "hatalarıyla uydurup 2,18 t² ile karşılaştırın. Ensher ve arkadaşlarının ölçtüğü yoğuşan oranları ve T_c kaymasını ideal gaz "
+        "öngörüsüyle karşılaştırın. Kaynak: S. Grossmann, M. Holthaus, Phys. Lett. A 208, 188 (1995); W. Ketterle, N.J. van Druten, "
+        "Phys. Rev. A 54, 656 (1996); J.R. Ensher ve ark., Phys. Rev. Lett. 77, 4984 (1996).",
+        "In research mode sweep the temperature for N = 125, 1000 and 8000 and plot 1 − t³ − N₀/N against N; fit the exponent (−1/3) and the "
+        "coefficient with their errors and compare with 2.18 t². Compare the condensed fractions and the shift of T_c measured by Ensher et "
+        "al. with the ideal-gas prediction. Sources: S. Grossmann, M. Holthaus, Phys. Lett. A 208, 188 (1995); W. Ketterle, N.J. van Druten, "
+        "Phys. Rev. A 54, 656 (1996); J.R. Ensher et al., Phys. Rev. Lett. 77, 4984 (1996)."),
+    "planck": (
+        "Araştırma modunda sıcaklığı 300'den 30 000 K'e tarayıp log M'ye karşı log T eğiminden Stefan–Boltzmann üssünü (4) ve σ'yı hatalarıyla "
+        "verin. Kendi ölçtüğünüz ya da yayımlanmış bir tayfı (örneğin COBE/FIRAS kozmik mikrodalga arka planı) Planck eğrisine uydurup "
+        "sıcaklığı bulun ve 2,72548 ± 0,00057 K ile karşılaştırın. Kaynak: M. Planck, Ann. Phys. 4, 553 (1901); D.J. Fixsen, Astrophys. J. "
+        "707, 916 (2009); CODATA 2018.",
+        "In research mode sweep the temperature from 300 to 30 000 K and give the Stefan–Boltzmann exponent (4) and σ with their errors from "
+        "the slope of log M against log T. Fit a spectrum you measured or a published one (for example the cosmic microwave background from "
+        "COBE/FIRAS) with the Planck curve, find its temperature and compare it with 2.72548 ± 0.00057 K. Sources: M. Planck, Ann. Phys. 4, "
+        "553 (1901); D.J. Fixsen, Astrophys. J. 707, 916 (2009); CODATA 2018."),
 }

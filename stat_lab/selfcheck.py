@@ -9,6 +9,7 @@ def run_physics_check(log=print) -> None:
     import numpy as np
 
     from stat_lab import ising as I
+    from stat_lab import qstat as Q
     from stat_lab import walk as W
     ex = I.enumerate_lattice(4, [2.0])[0]
     mc = I.run(4, 2.0, 20000, seed=7)[0].results()
@@ -21,6 +22,10 @@ def run_physics_check(log=print) -> None:
         ("4x4 lattice, Monte Carlo <e> against every state", mc["e"][0], float(ex[0]), 0.01),
         ("random walk: return within 1000 steps in 1D = 1 - C(1000,500)/2^1000", float(W.returned_by(1000, 1)[0]), 0.9747749818, 1e-8),
         ("random walk: D = 1/(2d) from 4000 walkers in 2D", W.results(W.walk(2, 4000, 400, seed=3))["D"][0], 0.25, 0.015),
+        ("Fermi gas: mu/E_F at T = 0.02 T_F against Sommerfeld", Q.gas("fd", 0.02)["mu"], float(Q.sommerfeld_mu(0.02)), 1e-8),
+        ("Bose gas: C/Nk just above T_c (1.925671)", Q.gas("be", 1.0 + 1e-7)["c"], 1.925671, 1e-4),
+        ("trap: canonical N0/N for N = 1000, T = 0.5 T_c (Borrmann-Franke)", Q.trap_canonical(1000, 0.5)["n0"], 0.8138547, 1e-6),
+        ("black body: numerical exitance against sigma T^4 at 5772 K", Q.exitance_numeric(5772.0) / (Q.SIGMA * 5772.0 ** 4), 1.0, 1e-9),
         ("diffusion: Crank-Nicolson against the exact solution (L2)", W.profile_error(W.diffuse(10, 1, "reflecting", "peak", 201, 1.0, 0.01, frames=1), 10, 1, "reflecting", "peak"), 0.0, 1e-3),
     ]
     for name, got, want, tol in rows:
@@ -38,7 +43,8 @@ def run_window_check(log=print) -> None:
     root.report_callback_exception = lambda *e: errors.append(e[1])
     app = App(root)
     for s in ("örgü başlat", "tam sayım başlat", "zincir başlat", "lattice L 24 wolff start", "scan start", "rastgele yürüyüş başlat",
-              "return dimension 2 start", "difüzyon yansıtan basamak başlat"):
+              "return dimension 2 start", "difüzyon yansıtan basamak başlat", "kuantum gazı bose başlat", "trap atoms 300 start",
+              "kara cisim başlat"):
         if not app.command(s):
             raise RuntimeError(f"not understood: {s}")
         end = time.time() + 60

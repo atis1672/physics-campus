@@ -1,11 +1,12 @@
 """Statistical Physics and Thermodynamics Laboratory window, on the window that the laboratories share (lab_common.shell).
-Tabs: the Ising model, random walk and diffusion; quantum distributions, heat capacity and the ideal gas follow."""
+Tabs: the Ising model, random walk and diffusion, quantum distributions; heat capacity and the ideal gas follow."""
 from __future__ import annotations
 
 from lab_common import shell
 from stat_lab import commands
 from stat_lab.pages.ising import IsingPage
 from stat_lab.pages.walk import WalkPage
+from stat_lab.pages.qstat import QstatPage
 from stat_lab.texts import HELP, text
 
 
@@ -16,7 +17,7 @@ class App(shell.LabApp):
     from stat_lab.guided import GUIDED
     from stat_lab import catalog as CATALOG
     from stat_lab.studies import STUDIES
-    PAGES = {"ising": IsingPage, "walk": WalkPage}
+    PAGES = {"ising": IsingPage, "walk": WalkPage, "qstat": QstatPage}
     # what each tab reads its numbers from (STAT_LAB.md); shown in File → Export → Report
     SOURCES = {
         "ising": ("L. Onsager, *Phys. Rev.* 65, 117 (1944): T_c, energy and heat capacity of the square lattice",
@@ -29,6 +30,10 @@ class App(shell.LabApp):
                  "W. Feller, *An Introduction to Probability Theory and Its Applications*, vol. 1, 3rd ed. (1968), ch. III and XIII: u_2m and the renewal equation",
                  "J. Crank, P. Nicolson, *Proc. Camb. Phil. Soc.* 43, 50 (1947); R. Rannacher, *Numer. Math.* 43, 309 (1984): the numerical solution",
                  "J. Crank, *The Mathematics of Diffusion*, 2nd ed. (1975), ch. 2–4: exact solutions, method of images"),
+        "qstat": ("K. Huang, *Statistical Mechanics*, 2nd ed. (1987), ch. 8, 11, 12; R.K. Pathria, P.D. Beale, *Statistical Mechanics*, 3rd ed. (2011), ch. 7, 8: ideal quantum gases",
+                  "J.E. Robinson, *Phys. Rev.* 83, 678 (1951): the Bose–Einstein integrals near η = 0",
+                  "P. Borrmann, G. Franke, *J. Chem. Phys.* 98, 2484 (1993): canonical recursion; S. Grossmann, M. Holthaus, *Phys. Lett. A* 208, 188 (1995); W. Ketterle, N.J. van Druten, *Phys. Rev. A* 54, 656 (1996): finite N in a trap",
+                  "M. Planck, *Ann. Phys.* 4, 553 (1901); CODATA 2018 constants (SciPy); C. Wyman, P.-P. Sloan, P. Shirley, *J. Comput. Graph. Tech.* 2, 1 (2013): colour matching fits"),
     }
 
     def text(self, key, **kw):
@@ -37,10 +42,15 @@ class App(shell.LabApp):
     def route(self, d):
         if "kind" in d:
             return commands.PAGE_OF.get(d["kind"])
+        pg = getattr(self, "page", None)                     # a field the open tab has goes to that tab ("sıcaklık 0,3")
+        if pg is not None and d and all(k in pg.vars for k in d):
+            return pg.key
         if "algo" in d or "T" in d or "H" in d or "L" in d:
             return "ising"
         if any(k in d for k in ("dim", "step", "steps", "walkers", "bc", "start", "D", "length", "points", "tend", "dt")):
             return "walk"
+        if any(k in d for k in ("qs", "N", "TK")):
+            return "qstat"
         return None
 
 

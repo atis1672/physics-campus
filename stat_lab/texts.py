@@ -145,6 +145,65 @@ T = {
     "cap_diff": ("{b} uçlar", "{b} ends"), "cap_diff2": ("D = {D:g}, L = {L:g}", "D = {D:g}, L = {L:g}"), "cap_time": ("t = {t:.4g}", "t = {t:.4g}"),
     "a_lattice": ("örgü adımı", "lattice steps"), "a_gauss": ("Gauss adımı", "Gaussian steps"), "s_peak": ("tepe", "peak"), "s_step": ("basamak", "step"),
     "b_absorbing": ("soğuran", "absorbing"), "b_reflecting": ("yansıtan", "reflecting"),
+    # tab 3: quantum distributions
+    "qstat": ("Kuantum dağılımları", "Quantum distributions"),
+    "qstat_d": ("Fermi, Bose ve klasik ideal gaz, tuzakta Bose–Einstein yoğuşması ve kara cisim ışıması: kesin hesaplar.",
+                "The ideal Fermi, Bose and classical gases, Bose–Einstein condensation in a trap and black-body radiation: exact calculations."),
+    "k_gas": ("İdeal kuantum gazı", "Ideal quantum gas"), "k_trap": ("Tuzakta Bose yoğuşması", "Bose condensation in a trap"),
+    "k_blackbody": ("Kara cisim ışıması", "Black-body radiation"),
+    "q_stat": ("İstatistik", "Statistics"), "q_fd": ("Fermi–Dirac", "Fermi–Dirac"), "q_be": ("Bose–Einstein", "Bose–Einstein"),
+    "q_mb": ("Maxwell–Boltzmann", "Maxwell–Boltzmann"),
+    "q_t": ("Sıcaklık T/T_F", "Temperature T/T_F"), "q_N": ("Atom sayısı N", "Number of atoms N"),
+    "q_t_trap": ("Sıcaklık T/T_c", "Temperature T/T_c"), "q_TK": ("Sıcaklık T (K)", "Temperature T (K)"),
+    "i_note_gas": ("Hesap: 3B kutuda ideal gaz, üçü de spinsiz ve aynı yoğunlukta; μ Fermi–Dirac ve Bose–Einstein integrallerinden, E, P ve C "
+                   "aynı integrallerden (kesin). T ve enerji T_F biriminde (bozonlar T_c = {tc:.4f} T_F'de yoğuşur). Gösterim: eşit düzeyler; "
+                   "on nokta bir parçacık, dolu düzey okla ve ⟨n⟩ ile biter; bozonlarda alttaki çubuk N₀/N; kesikli kırmızı çizgi μ.",
+                   "Calculation: ideal gas in a 3D box, all three spinless at one density; μ from the Fermi–Dirac and Bose–Einstein integrals, "
+                   "E, P and C from the same integrals (exact). T and energy in units of T_F (bosons condense at T_c = {tc:.4f} T_F). Picture: "
+                   "equal levels; ten dots are one particle, a fuller level ends in an arrow and ⟨n⟩; for bosons the bottom bar is N₀/N; "
+                   "dashed red line: μ."),
+    "i_gas_mu": ("μ = {m:.5f} kT_F; μ/kT = {e:.5f}", "μ = {m:.5f} kT_F; μ/kT = {e:.5f}"),
+    "i_gas_e": ("E/N = {e:.5f} kT_F = {k:.5f} kT; P/nkT = {p:.5f}", "E/N = {e:.5f} kT_F = {k:.5f} kT; P/nkT = {p:.5f}"),
+    "i_gas_c": ("Isı sığası C/Nk = {c:.5f} (klasik gazda 3/2)", "Heat capacity C/Nk = {c:.5f} (3/2 for the classical gas)"),
+    "i_sommerfeld": ("Sommerfeld açılımı (T ≪ T_F): μ/E_F ≈ {m:.5f}, C/Nk ≈ {c:.5f}", "Sommerfeld expansion (T ≪ T_F): μ/E_F ≈ {m:.5f}, C/Nk ≈ {c:.5f}"),
+    "i_bec": ("Yoğuşan oran N₀/N = 1 − (T/T_c)^(3/2) = {n:.5f} (T_c = {tc:.4f} T_F); T_c'de C/Nk = 15ζ(5/2)/(4ζ(3/2)) = {c:.5f}",
+              "Condensed fraction N₀/N = 1 − (T/T_c)^(3/2) = {n:.5f} (T_c = {tc:.4f} T_F); at T_c C/Nk = 15ζ(5/2)/(4ζ(3/2)) = {c:.5f}"),
+    "i_classical": ("Klasik gazda nλ³ = {l:.4g}; nλ³ ≳ 1 olunca kuantum etkileri önemlidir", "For the classical gas nλ³ = {l:.4g}; quantum effects matter once nλ³ ≳ 1"),
+    "i_note_trap": ("Hesap: izotropik harmonik tuzakta N bozon (ħω = 1); kanonik bölüşüm fonksiyonu özyinelemeyle kesin (Borrmann–Franke), "
+                    "büyük kanonik toplam aynı ortalama N ile, ısı sığası ln Z'nin ikinci türevinden. Gösterim: bulutun sütun yoğunluğu "
+                    "(yoğuşma dar tepe, ısıl atomlar geniş bulut).",
+                    "Calculation: N bosons in an isotropic harmonic trap (ħω = 1); the canonical partition function exactly by the recursion "
+                    "(Borrmann–Franke), the grand canonical sum at the same mean N, the heat capacity from the second derivative of ln Z. "
+                    "Picture: the column density of the cloud (the condensate a narrow peak, the thermal atoms a wide cloud)."),
+    "i_trap_tc": ("N = {n}: kT_c = ħω (N/ζ(3))^(1/3) = {tc:.4f} ħω (termodinamik limit)", "N = {n}: kT_c = ħω (N/ζ(3))^(1/3) = {tc:.4f} ħω (thermodynamic limit)"),
+    "i_trap_n0": ("N₀/N: kanonik {c:.5f}, büyük kanonik {g:.5f}, limit 1 − t³ = {l:.5f}, sonlu N düzeltmesiyle {f:.5f}",
+                  "N₀/N: canonical {c:.5f}, grand canonical {g:.5f}, limit 1 − t³ = {l:.5f}, with the finite-N correction {f:.5f}"),
+    "i_trap_c": ("C/Nk: kanonik {c:.4f}, büyük kanonik {g:.4f}", "C/Nk: canonical {c:.4f}, grand canonical {g:.4f}"),
+    "i_note_body": ("Hesap: Planck yasası (CODATA sabitleri), tepeler Lambert W ile kesin, toplam ışınım sayısal integralle σT⁴'e karşı. "
+                    "Gösterim: disk cismin renginde, CIE 1931 renk eşleme fonksiyonlarının analitik uydurmasıyla (Wyman ve ark. 2013); parlaklık "
+                    "yalnız çevresindeki halede.",
+                    "Calculation: Planck's law (CODATA constants), the peaks exactly with Lambert W, the total exitance by numerical "
+                    "integration against σT⁴. Picture: the disc in the colour of the body, with the analytic fit of the CIE 1931 colour "
+                    "matching functions (Wyman et al. 2013); the brightness only in the halo around it."),
+    "i_wien": ("Tepe dalgaboyu λ_max = {l:.2f} nm (sayısal tepe {n:.2f} nm); λ_max·T = {b:.6f} mm·K (Wien)",
+               "Peak wavelength λ_max = {l:.2f} nm (numerical peak {n:.2f} nm); λ_max·T = {b:.6f} mm·K (Wien)"),
+    "i_wien_nu": ("Frekansta tepe ν_max = {f:.2f} THz (c/ν_max = {l:.1f} nm: λ ve ν tayflarının tepeleri farklı yerdedir)",
+                  "Peak in frequency ν_max = {f:.2f} THz (c/ν_max = {l:.1f} nm: the λ and ν spectra peak at different places)"),
+    "i_sb": ("Toplam ışınım M = {m:.6g} W/m² (sayısal); σT⁴ = {s:.6g} W/m² (bağıl fark {r:.1e})",
+             "Total exitance M = {m:.6g} W/m² (numerical); σT⁴ = {s:.6g} W/m² (relative difference {r:.1e})"),
+    "i_photons": ("Foton yoğunluğu 2ζ(3)/π² (kT/ħc)³ = {n:.4g} m⁻³", "Photon density 2ζ(3)/π² (kT/ħc)³ = {n:.4g} m⁻³"),
+    "p_occ": ("Ortalama doluluk ⟨n⟩", "Mean occupation ⟨n⟩"), "p_mu": ("Kimyasal potansiyel μ", "Chemical potential μ"),
+    "p_cv": ("Isı sığası C/Nk", "Heat capacity C/Nk"), "p_n0": ("Yoğuşan oran N₀/N", "Condensed fraction N₀/N"),
+    "p_ctrap": ("Isı sığası C/Nk", "Heat capacity C/Nk"), "p_levels": ("En alt düzeylerdeki atomlar", "Atoms in the lowest levels"),
+    "p_blambda": ("Planck tayfı, dalgaboyu", "Planck spectrum, wavelength"), "p_bnu": ("Planck tayfı, frekans", "Planck spectrum, frequency"),
+    "p_sb": ("Toplam ışınım ve sıcaklık", "Total exitance against temperature"),
+    "q_level_ax": ("düzey (ħω)", "level (ħω)"), "q_frac_ax": ("atom oranı", "fraction of atoms"),
+    "l_sommerfeld": ("Sommerfeld", "Sommerfeld"), "l_limit": ("limit", "limit"), "l_finite": ("sonlu N düzeltmesi", "finite-N correction"),
+    "l_grand": ("büyük kanonik", "grand canonical"), "l_canonical": ("kanonik (kesin)", "canonical (exact)"), "l_numeric": ("sayısal", "numerical"),
+    "l_TK": ("{T:.0f} K", "{T:.0f} K"),
+    "cap_gas": ("{s} gazı", "{s} gas"), "cap_t": ("T = {t:.4g} T_F", "T = {t:.4g} T_F"), "cap_t_c": ("T = {t:.4g} T_c", "T = {t:.4g} T_c"),
+    "cap_mu": ("μ = {m:.4g}", "μ = {m:.4g}"), "cap_trap": ("{n} bozon, tuzakta", "{n} bosons in a trap"), "cap_n0": ("N₀/N = {f:.3f}", "N₀/N = {f:.3f}"),
+    "cap_body": ("kara cisim", "black body"), "cap_TK": ("T = {T:.0f} K", "T = {T:.0f} K"),
     "cap_chain": ("1B zincir, T = {t:.4g}, H = {h:.3g}", "1D chain, T = {t:.4g}, H = {h:.3g}"),
 }
 
@@ -155,6 +214,7 @@ HELP = ("""KOMUTLAR (yazın ya da 🎤 / Ctrl+Boşluk ile söyleyin)
   alan 0,1                     L 64                Metropolis
   rastgele yürüyüş             boyut 3             adım 1000, yürüyücü 5000, Gauss adım
   başlangıca dönüş (Pólya)     difüzyon            yansıtan, soğuran, basamak, tepe
+  kuantum gazı, fermi, bose    tuzak, atom 1000    kara cisim, kelvin 3000
   durdur, tekrar, yavaş, hızlı, yakınlaş, uzaklaş, sığdır
   resim kaydet, animasyon kaydet, veri kaydet, rapor kaydet, yeni deney
 
@@ -172,6 +232,9 @@ NE GERÇEK, NE YALINLAŞTIRILMIŞ?
 • Rastgele yürüyüş: adımlar bağımsız ve eşit uzunlukta, yürüyücüler birbirini görmez; gerçek parçacıkta adımlar ilintilidir
   (eylemsizlik), yoğun ortamda parçacıklar birbirini iter. ⟨r²⟩ = 2dDt uzun zamanda bu ilintilerden bağımsızdır.
 • Difüzyon denklemi: D sabit, kaynak ve akış yok; sayısal çözüm ızgaraya bağlıdır, kesin çözümle karşılaştırılarak sınanır.
+• Kuantum gazları: parçacıklar birbiriyle etkileşmez (ideal gaz); gerçek metallerde elektronlar etkileşir, gerçek yoğuşmada
+  atomlar çarpışır. Tuzaktaki yoğuşma ideal izotropik tuzak içindir; deneylerde tuzak çoğu zaman eşyönsüzdür.
+• Kara cisim: ideal soğurucu; gerçek yüzeylerin yayınırlığı 1'den küçüktür ve dalgaboyuna bağlıdır. Renk resmi yaklaşıktır.
 """, """COMMANDS (type them, or say them with 🎤 / Ctrl+Space)
 
   Ising start                  temperature 2.3     scan
@@ -179,6 +242,7 @@ NE GERÇEK, NE YALINLAŞTIRILMIŞ?
   field 0.1                    L 64                Metropolis
   random walk                  dimension 3         steps 1000, walkers 5000, Gaussian step
   return to the origin (Pólya) diffusion           reflecting, absorbing, step start, peak
+  quantum gas, fermi, bose     trap, atoms 1000    black body, kelvin 3000
   stop, replay, slower, faster, zoom in, zoom out, fit
   save picture, save animation, save data, save report, new experiment
 
@@ -198,6 +262,10 @@ WHAT IS REAL AND WHAT IS SIMPLIFIED?
   correlations.
 • Diffusion equation: constant D, no sources and no flow; the numerical solution depends on the grid and is checked against
   the exact solution.
+• Quantum gases: the particles do not interact (ideal gas); electrons in real metals interact and atoms in a real
+  condensate collide. The condensation in a trap is for an ideal isotropic trap; experiments often use anisotropic ones.
+• Black body: a perfect absorber; real surfaces have an emissivity below 1 that depends on the wavelength. The colour picture
+  is approximate.
 """)
 
 

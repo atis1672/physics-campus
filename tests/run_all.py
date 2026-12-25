@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TESTS = ["test_campus.py", "test_lab_independence.py", "test_particle_lab.py", "test_optics_lab.py", "test_no_ase.py", "test_experiment_file.py", "test_guided.py", "test_packaging.py", "test_file_menu.py", "test_catalog.py", "test_readout.py", "test_measure.py", "test_decay.py", "test_gammaspec.py", "test_neutrino.py", "test_scatter.py", "test_design.py", "test_view_fit.py", "test_timers.py", "test_stat_lab.py", "test_research.py", "test_walk.py"]
+TESTS = ["test_campus.py", "test_lab_independence.py", "test_particle_lab.py", "test_optics_lab.py", "test_no_ase.py", "test_experiment_file.py", "test_guided.py", "test_packaging.py", "test_file_menu.py", "test_catalog.py", "test_readout.py", "test_measure.py", "test_decay.py", "test_gammaspec.py", "test_neutrino.py", "test_scatter.py", "test_design.py", "test_view_fit.py", "test_timers.py", "test_stat_lab.py", "test_research.py", "test_walk.py", "test_qstat.py"]
 
 LIMIT = 1200                                   # seconds for one test file (the slowest takes about 4 minutes on a laptop)
 if hasattr(sys.stdout, "reconfigure"):

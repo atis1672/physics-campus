@@ -858,6 +858,7 @@ class LabApp:
 
     def start(self):
         self.stop(quiet=True)
+        self.user_run = True
         self.guard(self.page.start)
 
     def stop(self, quiet=False):
@@ -865,6 +866,7 @@ class LabApp:
         self.stop_flag = threading.Event()
         self.job += 1
         self.worker = None
+        self.user_run = False                            # a calculation the page starts by itself when it opens is not a run
         if self.page is not None:
             self.page.halt()
         if not quiet:
@@ -902,7 +904,9 @@ class LabApp:
                     self.say(self.t("error", e=data), error=True)
                 elif kind == "finished":
                     self.worker = None
-                    self.say(self.t("done"))
+                    # a page that fills itself in when it opens keeps the pointer to its guided experiment in the status line
+                    if getattr(self, "user_run", True) or self.status.cget("text") != self.t("gd_hint"):
+                        self.say(self.t("done"))
                 else:
                     self.guard(page.message, kind, data)
                 if time.time() - t0 > 0.05:

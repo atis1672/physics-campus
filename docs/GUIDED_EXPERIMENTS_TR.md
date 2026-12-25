@@ -448,6 +448,60 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Araştırma (3. düzey, doktora):** Araştırma modunda 3B'de adım sayısını tarayıp dönme oranının Monte Carlo değerlerini yenileme denkleminin kesin değerleriyle σ biriminde karşılaştırın; büyük n'de 1 − F(n) − (1 − F(∞)) ∝ n^(−1/2) yaklaşımını uydurarak F(∞)'u kestirin ve Watson'ın 0,340537'siyle karşılaştırın. Kaynak: G. Pólya, Math. Ann. 84, 149 (1921); G.N. Watson, Q. J. Math. 10, 266 (1939); B.D. Hughes, Random Walks and Random Environments, vol. 1 (1995).
 
+#### 5. Metaldeki elektronlar neden ısınmaz? Fermi gazı
+
+**Amaç:** İdeal Fermi gazında kimyasal potansiyeli, enerjiyi ve ısı sığasını kesin integrallerle hesaplayıp Sommerfeld açılımıyla karşılaştırmak.
+
+**Ayarlar:** Kuantum dağılımları: ideal kuantum gazı; Fermi–Dirac, T = 0.1 T_F.
+
+**Tahmininiz (deneyden önce):** Sıcaklık 0,1 T_F iken Fermi gazının ısı sığası klasik değer 3/2'ye göre büyük mü, küçük mü olur? Neden?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** Sıcaklığı 1, sonra 3 yapın. Doluluk eğrisi, μ ve C ne olur? Bir metalde T_F ≈ 50 000 K ise oda sıcaklığı kaç T_F'dir?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Durum yoğunluğu g(ε) ∝ √ε ile N = ∫g f dε ve E = ∫ε g f dε yazıp T = 0'da E/N = 3E_F/5 ve P = 2nE_F/5'i türetin. Sommerfeld açılımıyla μ = E_F[1 − (π²/12)(T/T_F)²] ve C = (π²/2)Nk T/T_F'yi bulun; programın μ ve C eğrisiyle 0,05–0,3 T_F arasında karşılaştırın ve açılımın nerede bozulduğunu gösterin. Sistematik hata: spinsiz gaz varsayımı; g = 2 alınca T_F nasıl değişir?
+
+**Araştırma (3. düzey, doktora):** Araştırma modunda sıcaklığı 0,02'den 0,4 T_F'ye tarayıp düşük sıcaklıkta C/(NkT/T_F) eğimini uydurarak π²/2'yi hatasıyla kestirin. Bir metalin ölçülmüş elektronik ısı sığası katsayısı γ ile (C = γT) serbest elektron değerini karşılaştırıp etkin kütle oranını m*/m = γ_ölçülen/γ_serbest olarak verin. Kaynak: N.W. Ashcroft, N.D. Mermin, Solid State Physics (1976), bölüm 2 ve tablo 2.3; C. Kittel, Introduction to Solid State Physics, 8. baskı (2005), tablo 6.3.
+
+#### 6. Bose–Einstein yoğuşması: bin atom ne kadar sonsuzdur?
+
+**Amaç:** Harmonik tuzakta N bozonun yoğuşan oranını kesin kanonik hesapla, büyük kanonik toplamla ve termodinamik limitle karşılaştırmak.
+
+**Ayarlar:** Kuantum dağılımları: tuzakta Bose yoğuşması; N = 1000, T = 0.5 T_c.
+
+**Tahmininiz (deneyden önce):** 1000 atomluk tuzakta, sonsuz sistemin 1 − (T/T_c)³ formülüne göre yoğuşan oran daha mı büyük, daha mı küçük olur?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** Atom sayısını 100'e indirin, sonra 4000'e çıkarın. Kanonik eğri limite nasıl yaklaşır? T = 0,9'da kanonik ve büyük kanonik değerler neden ayrılır?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Harmonik tuzakta düzeylerin katlılığını (n+1)(n+2)/2 olarak sayıp N = ζ(3)(kT/ħω)³ ile T_c'yi türetin; 1 − t³ formülünü bulun. Sıfır noktası enerjisinden gelen düzeltmeyi açarak N₀/N ≈ 1 − t³ − (3ζ(2)/(2ζ(3)^(2/3))) t² N^(−1/3) terimini türetin ve katsayının 2,18 olduğunu gösterin. Sistematik hata: büyük kanonik toplam T_c altında N₀'ın dalgalanmasını ⟨N₀⟩ mertebesinde verir; bunu kanonik hesapla karşılaştırın.
+
+**Araştırma (3. düzey, doktora):** Araştırma modunda N = 125, 1000, 8000 için sıcaklığı tarayıp 1 − t³ − N₀/N farkını N'ye karşı çizin; üssü (−1/3) ve katsayıyı hatalarıyla uydurup 2,18 t² ile karşılaştırın. Ensher ve arkadaşlarının ölçtüğü yoğuşan oranları ve T_c kaymasını ideal gaz öngörüsüyle karşılaştırın. Kaynak: S. Grossmann, M. Holthaus, Phys. Lett. A 208, 188 (1995); W. Ketterle, N.J. van Druten, Phys. Rev. A 54, 656 (1996); J.R. Ensher ve ark., Phys. Rev. Lett. 77, 4984 (1996).
+
+#### 7. Güneş neden beyaz? Planck yasası
+
+**Amaç:** Kara cisim tayfının tepesini (Wien) ve toplam ışınımı (Stefan–Boltzmann) Planck yasasından hesaplamak.
+
+**Ayarlar:** Kuantum dağılımları: kara cisim ışıması; T = 5772 K (Güneş'in yüzeyi).
+
+**Tahmininiz (deneyden önce):** Güneş'in tayfının tepesi hangi renkte? 3000 K'deki bir lambanın ışıması kaç kat zayıftır?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** Sıcaklığı 3000 K'e indirin (akkor lamba). Tepe ve renk ne olur? Toplam ışınım kaç kat azalır?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Planck yasasını B_λ biçiminden B_ν biçimine dλ = −c dν/ν² ile geçirin ve iki tepenin aynı yerde olmadığını gösterin. Tepe koşulundan x = 5(1 − e^(−x)) denklemini türetip Lambert W ile çözün (x = 4,965). Toplam ışınımı ∫x³/(eˣ−1) dx = π⁴/15 ile hesaplayıp σ = 2π⁵k⁴/(15h³c²)'yi bulun. Sistematik hata: Güneş'in tayfını kara cisim saymanın sınırlarını tartışın.
+
+**Araştırma (3. düzey, doktora):** Araştırma modunda sıcaklığı 300'den 30 000 K'e tarayıp log M'ye karşı log T eğiminden Stefan–Boltzmann üssünü (4) ve σ'yı hatalarıyla verin. Kendi ölçtüğünüz ya da yayımlanmış bir tayfı (örneğin COBE/FIRAS kozmik mikrodalga arka planı) Planck eğrisine uydurup sıcaklığı bulun ve 2,72548 ± 0,00057 K ile karşılaştırın. Kaynak: M. Planck, Ann. Phys. 4, 553 (1901); D.J. Fixsen, Astrophys. J. 707, 916 (2009); CODATA 2018.
+
 ## Eğitmen notu
 
 Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğitmen: cevap anahtarı (sınıf kodu ve numara aralığı ile).
@@ -649,3 +703,27 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğit
 **Cevap (1. düzey):** 1B'de 0,975, 2B'de 0,678. 2B'de dönüş kesindir ama çok yavaş gelir: 100 000 adımda bile ancak 0,78 (1 − F ∝ 1/ln n). 3B'de yürüyücünün gidebileceği yer o kadar çoktur ki üçte ikisi hiç dönmez.
 
 **Modelin sınırı:** Sonsuz, kusursuz basit kübik örgü ve eşit olasılıklı en yakın komşu adımları; gerçek örgüde kusurlar ve sınırlar vardır.
+
+#### 5. Metaldeki elektronlar neden ısınmaz? Fermi gazı
+
+**Ne göreceksiniz:** Düzeyler μ'nün altında dolu, üstünde boş; doluluk eğrisi yalnız ε ≈ μ civarında kT genişliğinde yumuşar. μ = 0,99164 kT_F, Sommerfeld 0,99165. C/Nk = 0,477: klasik 3/2'nin üçte biri bile değil; Sommerfeld'in ilk terimi π²T/(2T_F) = 0,4935. Basınç P/nkT = 4,16: sıfır sıcaklıkta bile kalan Fermi basıncı.
+
+**Cevap (1. düzey):** T = T_F'de μ neredeyse sıfıra iner, 3 T_F'de −5,6 kT_F olur ve üç istatistik birbirine yaklaşır: C/Nk = 1,48, klasik değere yakın. Oda sıcaklığı 300/50 000 = 0,006 T_F'dir: yalnız μ'ye kT kadar yakın elektronlar ısınır, bu yüzden metallerin elektronik ısı sığası küçüktür ve T ile doğru orantılıdır.
+
+**Modelin sınırı:** Elektronlar etkileşmez ve kutu içinde serbesttir; gerçek metalde örgünün periyodik potansiyeli ve elektron–elektron etkileşmesi etkin kütleyi ve durum yoğunluğunu değiştirir.
+
+#### 6. Bose–Einstein yoğuşması: bin atom ne kadar sonsuzdur?
+
+**Ne göreceksiniz:** Bulutun ortasında dar bir tepe: yoğuşma. kT_c = 9,405 ħω. N₀/N kanonik 0,8139, büyük kanonik 0,8142, limit 1 − t³ = 0,875; sonlu N terimi 2,18 t² N^(−1/3) ile 0,820. Yoğuşma limitten erken biter ve geçiş yumuşaktır.
+
+**Cevap (1. düzey):** N = 100'de N₀/N = 0,742 (limitten 0,13 aşağıda); fark N^(−1/3) ile küçülür. T_c yakınında büyük kanonik toplam en alt düzeyde atom sayısının çok dalgalanmasına izin verir; sabit N'li gerçek tuzakta bu dalgalanma yoktur, kanonik hesap doğru olandır (N = 1000, T = 0,9: 0,080 ve 0,093).
+
+**Modelin sınırı:** Atomlar etkileşmez ve tuzak izotropiktir; gerçek yoğuşmada atomlar arası etkileşme T_c'yi birkaç yüzde kaydırır ve yoğuşmanın biçimini değiştirir; tuzaklar çoğu zaman eşyönsüzdür.
+
+#### 7. Güneş neden beyaz? Planck yasası
+
+**Ne göreceksiniz:** Tepe 502,04 nm'de, görünür bölgenin ortasında; ama tayf bütün görünür bölgeyi kaplar ve renk neredeyse beyazdır. Frekans tayfının tepesi 339,3 THz'de (c/ν = 883 nm): tepenin yeri çizdiğiniz değişkene bağlıdır. Toplam ışınım 62,94 MW/m², σT⁴ ile aynı.
+
+**Cevap (1. düzey):** Tepe 965,9 nm'ye, kızılötesine kayar; görünür bölgede kırmızı ağır basar ve renk turuncuya döner: lambanın ışığının çoğu ısıdır. Toplam ışınım (5772/3000)⁴ ≈ 13,7 kat azalır.
+
+**Modelin sınırı:** İdeal kara cisim; Güneş'in tayfında soğurma çizgileri vardır ve yüzey tek sıcaklıkta değildir; atmosfer de tayfı değiştirir. Rengin resmi ekranın renk aralığıyla sınırlıdır.

@@ -11,7 +11,7 @@ import math
 
 import numpy as np
 
-from lab_common.research import COLOURS, Study, svg_chart
+from lab_common.research import COLOURS, Study, grid, svg_chart
 from stat_lab import ising as I
 
 FIELDS_LATTICE = {"L": "32", "T": "2.269", "H": "0", "algo": "sw", "sweeps": "4000"}
@@ -409,6 +409,182 @@ def _analyse_diff(spec, rows, lang):
     return lines, ([("analysis_convergence.svg", svg_chart("ln L2", "ln h", "ln L2", ln))] if ln else [])
 
 
+# ------------------------------------------------------------------------------------------------- quantum distributions
+FIELDS_GAS = {"qs": "fd", "T": "0.2"}
+FIELDS_TRAP = {"N": "1000", "T": "0.5"}
+FIELDS_BODY = {"TK": "5772"}
+
+
+def _measure_gas(f, seed, stopped):
+    from stat_lab import qstat as Q
+    stat = f.get("qs") if f.get("qs") in Q.STATS else "fd"
+    g = Q.gas_tf(stat, float(f["T"]))
+    return {k: (float(g[k]), 0.0) for k in ("mu", "e", "p", "c", "n0")}
+
+
+def _exact_gas(f, key):
+    """The limits the numbers are compared with: Sommerfeld for fermions at low T, 1 − (T/T_c)^(3/2) for the condensate."""
+    from stat_lab import qstat as Q
+    g = {**FIELDS_GAS, **f}
+    t = float(g["T"])
+    if g["qs"] == "fd" and t <= 0.3:
+        return {"mu": float(Q.sommerfeld_mu(t)), "c": float(Q.sommerfeld_c(t))}.get(key)
+    if g["qs"] == "be" and key == "n0":
+        return max(0.0, 1 - (t / Q.TC_OVER_TF) ** 1.5)
+    if g["qs"] == "mb":
+        return {"c": 1.5, "p": 1.0}.get(key)
+    return None
+
+
+def _extra_gas(spec):
+    from stat_lab import qstat as Q
+    sw = spec.get("sweep") or {}
+    if sw.get("field") != "T":
+        return []
+    vals = grid(spec)
+    return [round(Q.TC_OVER_TF, 10)] if vals and min(vals) < Q.TC_OVER_TF < max(vals) else []
+
+
+def _series_value(spec, fields, name, g, x):
+    """The value of one field in a summary row: the swept field takes x, the series field takes g, the rest come from fields."""
+    if (spec.get("sweep") or {}).get("field") == name:
+        return x
+    if (spec.get("series") or {}).get("field") == name:
+        return g
+    return fields[name]
+
+
+def _analyse_gas(spec, rows, lang):
+    from stat_lab import qstat as Q
+    tr = lang == "tr"
+    fields = {**FIELDS_GAS, **{k: str(v) for k, v in spec.get("fields", {}).items()}}
+    if (spec.get("sweep") or {}).get("field") != "T":
+        return [], []
+    se = (spec.get("series") or {}).get("field")
+    lines = []
+    for g in sorted({r["series"] for r in rows}, key=lambda v: (v is None, v)):
+        sub = sorted((r for r in rows if r["series"] == g), key=lambda r: r["x"])
+        stat = fields["qs"]
+        name = f"{se} = {_num_str(g)}: " if se else ""
+        if stat == "fd":
+            low = [r for r in sub if 0 < r["x"] <= 0.1 + 1e-9]
+            if len(low) >= 4:
+                t = np.array([r["x"] for r in low])
+                c = np.array([r["c"] for r in low])
+                a, b, _c5 = np.linalg.lstsq(np.column_stack([t, t ** 3, t ** 5]), c, rcond=None)[0]
+                lines.append((f"{name}T ≤ 0,1 T_F'de C/Nk = a t + b t³ + c t⁵ uydurması: a = {a:.5f}, Sommerfeld π²/2 = {math.pi ** 2 / 2:.5f} "
+                              f"(bağıl fark {a / (math.pi ** 2 / 2) - 1:+.1e}); b = {b:.2f}, kesin −3π⁴/20 = {-3 * math.pi ** 4 / 20:.2f}" if tr else
+                              f"{name}fit C/Nk = a t + b t³ + c t⁵ for T ≤ 0.1 T_F: a = {a:.5f}, Sommerfeld π²/2 = {math.pi ** 2 / 2:.5f} "
+                              f"(relative difference {a / (math.pi ** 2 / 2) - 1:+.1e}); b = {b:.2f}, exact −3π⁴/20 = {-3 * math.pi ** 4 / 20:.2f}"))
+            else:
+                lines.append((f"{name}Sommerfeld eğimi için T ≤ 0,1 T_F'de en az 4 nokta gerekir." if tr else
+                              f"{name}the Sommerfeld slope needs at least 4 points at T ≤ 0.1 T_F."))
+        elif stat == "be":
+            above = Q.gas_tf("be", Q.TC_OVER_TF * (1 + 1e-7))["c"]           # from the integrals, approaching T_c from above
+            lines.append((f"{name}T_c = {Q.TC_OVER_TF:.5f} T_F'ye yukarıdan yaklaşırken C/Nk = {above:.5f} (integrallerden); T_c altındaki "
+                          f"15ζ(5/2)/(4ζ(3/2)) (T/T_c)^(3/2) T_c'de {Q.C_TC:.5f}: C süreklidir, eğimi sıçrar" if tr else
+                          f"{name}approaching T_c = {Q.TC_OVER_TF:.5f} T_F from above C/Nk = {above:.5f} (from the integrals); below T_c "
+                          f"15ζ(5/2)/(4ζ(3/2)) (T/T_c)^(3/2) is {Q.C_TC:.5f} at T_c: C is continuous, its slope jumps"))
+            if sub:
+                top = max(sub, key=lambda r: r["c"])
+                lines.append((f"{name}C'nin en büyük değeri T = {top['x']:.5f} T_F'de ({top['c']:.5f})" if tr else
+                              f"{name}C is largest at T = {top['x']:.5f} T_F ({top['c']:.5f})"))
+        else:
+            dev = max((abs(r["c"] - 1.5) for r in sub), default=0.0)
+            lines.append((f"{name}klasik gaz: C/Nk ile 3/2 arasındaki en büyük fark {dev:.1e}" if tr else
+                          f"{name}classical gas: largest difference between C/Nk and 3/2: {dev:.1e}"))
+    return lines, []
+
+
+def _measure_trap(f, seed, stopped):
+    from stat_lab import qstat as Q
+    n, t = int(float(f["N"])), float(f["T"])
+    c, g = Q.trap_canonical(n, t), Q.trap_grand(n, t)
+    return {"n0": (float(c["n0"]), 0.0), "n0g": (float(g["n0"]), 0.0), "c": (float(c["c"]), 0.0), "cg": (float(g["c"]), 0.0)}
+
+
+def _exact_trap(f, key):
+    from stat_lab import qstat as Q
+    g = {**FIELDS_TRAP, **f}
+    t = float(g["T"])
+    if key in ("n0", "n0g"):
+        return float(Q.trap_limit(t))
+    if key in ("c", "cg"):
+        return float(Q.trap_limit_c(t))
+    return None
+
+
+def _analyse_trap(spec, rows, lang):
+    """Finite size: at each T below T_c, 1 − t³ − N₀/N against N as a power law; the leading term is 2.18 t² N^(−1/3)."""
+    from stat_lab import qstat as Q
+    tr = lang == "tr"
+    fields = {**FIELDS_TRAP, **{k: str(v) for k, v in spec.get("fields", {}).items()}}
+    pts = {}
+    for r in rows:
+        n = float(_series_value(spec, fields, "N", r["series"], r["x"]))
+        t = float(_series_value(spec, fields, "T", r["series"], r["x"]))
+        if t < 1:
+            pts.setdefault(round(t, 9), []).append((n, 1 - t ** 3 - r["n0"]))
+    lines, ln = [], []
+    for j, (t, p) in enumerate(sorted(pts.items())):
+        p = sorted(q for q in p if q[1] > 0)
+        if len(p) < 3:
+            continue
+        k, e = power_fit([(n, d, 0.0) for n, d in p])
+        x = np.log([q[0] for q in p])
+        y = np.log([q[1] for q in p])
+        coef = float(np.exp(np.mean(y + x / 3))) / t ** 2
+        lines.append((f"T = {t:g} T_c: 1 − t³ − N₀/N ∝ N^k, k = {k:.3f} ± {e:.3f} (öncü terim −1/3); katsayı/t² = {coef:.3f} "
+                      f"(öncü terim {Q.TRAP_SHIFT:.4f}; küçük N'de sonraki terimler katsayıyı büyütür)" if tr else
+                      f"T = {t:g} T_c: 1 − t³ − N₀/N ∝ N^k, k = {k:.3f} ± {e:.3f} (leading term −1/3); coefficient/t² = {coef:.3f} "
+                      f"(leading term {Q.TRAP_SHIFT:.4f}; at small N the next terms make the coefficient larger)"))
+        col = COLOURS[j % len(COLOURS)]
+        ln.append((f"T = {t:g} T_c", list(x), list(y), None, col, False))
+        ln.append(("", list(x), [math.log(Q.TRAP_SHIFT * t ** 2) - v / 3 for v in x], None, col, True))
+    if not lines:
+        lines.append(("Sonlu N uydurması için T_c altında aynı sıcaklıkta en az 3 farklı N gerekir (N'yi tarayın ya da seri yapın)." if tr else
+                      "The finite-N fit needs at least 3 different N at one temperature below T_c (sweep N or make it the series)."))
+    return lines, ([("analysis_finite_n.svg", svg_chart("ln(1 − t³ − N₀/N)", "ln N", "ln(1 − t³ − N₀/N)", ln))] if ln else [])
+
+
+def _measure_body(f, seed, stopped):
+    from scipy.optimize import minimize_scalar
+
+    from stat_lab import qstat as Q
+    T = float(f["TK"])
+    lam0 = Q.peak_lambda(T)
+    lam = minimize_scalar(lambda x: -Q.planck_lambda(x * lam0, T), bounds=(0.5, 2.0), method="bounded", options={"xatol": 1e-12}).x * lam0
+    return {"M": (Q.exitance_numeric(T), 0.0), "lam": (float(lam) * 1e9, 0.0), "n": (Q.photon_density(T), 0.0)}
+
+
+def _exact_body(f, key):
+    from stat_lab import qstat as Q
+    T = float({**FIELDS_BODY, **f}["TK"])
+    return {"M": Q.SIGMA * T ** 4, "lam": Q.peak_lambda(T) * 1e9}.get(key)
+
+
+def _analyse_body(spec, rows, lang):
+    from stat_lab import qstat as Q
+    tr = lang == "tr"
+    if (spec.get("sweep") or {}).get("field") != "TK":
+        return [], []
+    sub = sorted((r for r in rows if r["x"] > 0 and r["M"] > 0), key=lambda r: r["x"])
+    if len(sub) < 2:
+        return [], []
+    k, e = power_fit([(r["x"], r["M"], 0.0) for r in sub])
+    sig = float(np.mean([r["M"] / r["x"] ** 4 for r in sub]))
+    b = float(np.mean([r["lam"] * r["x"] for r in sub])) * 1e-6
+    lines = [(f"log M ile log T'nin eğimi = {k:.6f} ± {e:.1e}; Stefan–Boltzmann 4" if tr else f"slope of log M against log T = {k:.6f} ± {e:.1e}; Stefan–Boltzmann 4"),
+             (f"M/T⁴ ortalaması = {sig:.6e} W m⁻² K⁻⁴; σ = {Q.SIGMA:.6e} (bağıl fark {sig / Q.SIGMA - 1:+.1e})" if tr else
+              f"mean of M/T⁴ = {sig:.6e} W m⁻² K⁻⁴; σ = {Q.SIGMA:.6e} (relative difference {sig / Q.SIGMA - 1:+.1e})"),
+             (f"λ_max·T ortalaması = {b:.7f} mm·K; Wien sabiti b = {Q.peak_lambda(1.0) * 1e3:.7f} mm·K" if tr else
+              f"mean of λ_max·T = {b:.7f} mm·K; Wien's constant b = {Q.peak_lambda(1.0) * 1e3:.7f} mm·K")]
+    x = [math.log(r["x"]) for r in sub]
+    chart = svg_chart("ln M", "ln T", "ln M", [("M", x, [math.log(r["M"]) for r in sub], None, COLOURS[0], False),
+                                              ("σT⁴", x, [math.log(Q.SIGMA) + 4 * v for v in x], None, "#111827", True)])
+    return lines, [("analysis_stefan_boltzmann.svg", chart)]
+
+
 STUDIES = {
     ("ising", "lattice"): Study(
         quantities=(("e", ("Enerji/spin ⟨e⟩", "Energy per spin ⟨e⟩"), "J"), ("m", ("Mıknatıslanma/spin ⟨|m|⟩", "Magnetisation per spin ⟨|m|⟩"), ""),
@@ -465,6 +641,54 @@ STUDIES = {
         labels={"points": ("ızgara noktası", "grid points"), "dt": ("Δt", "Δt"), "tend": ("t", "t"), "D": ("D", "D"), "length": ("L", "L")},
         defaults={"field": "points", "start": 26, "stop": 426, "step": 100, "series": None, "values": "", "repeats": 1,
                   "fields": {"dt": "0.001"}}),
+    ("qstat", "gas"): Study(
+        quantities=(("mu", ("Kimyasal potansiyel μ/kT_F", "Chemical potential μ/kT_F"), ""), ("e", ("Enerji E/NkT_F", "Energy E/NkT_F"), ""),
+                    ("p", ("Basınç P/nkT", "Pressure P/nkT"), ""), ("c", ("Isı sığası C/Nk", "Heat capacity C/Nk"), ""),
+                    ("n0", ("Yoğuşan oran N₀/N", "Condensed fraction N₀/N"), "")),
+        measure=_measure_gas,
+        method=("3B kutuda spinsiz ideal gaz; üç istatistik aynı yoğunlukta, sıcaklık ve enerji o yoğunluktaki fermiyonların T_F'si biriminde. "
+                "μ, n λ³ = f_{3/2}(η) (Fermi–Dirac) ya da g_{3/2}(η) (Bose–Einstein) denkleminin Brent yöntemiyle çözümünden; F–D integralleri "
+                "SciPy quad ile, B–E integralleri η yakınında Robinson serisiyle, uzakta kuvvet serisiyle. E, P ve C aynı integrallerden "
+                "kapalı biçimde. Hesap belirlenimcidir: hata sütunları sıfırdır.",
+                "Spinless ideal gas in a 3D box; the three statistics at one density, temperature and energy in units of T_F of fermions at that "
+                "density. μ from solving n λ³ = f_{3/2}(η) (Fermi–Dirac) or g_{3/2}(η) (Bose–Einstein) with Brent's method; the F–D integrals "
+                "with SciPy quad, the B–E integrals near η = 0 with Robinson's series and further away with the power series. E, P and C in "
+                "closed form from the same integrals. The calculation is deterministic: the error columns are zero."),
+        sources=("K. Huang, Statistical Mechanics, 2nd ed. (1987), ch. 8, 11, 12", "R.K. Pathria, P.D. Beale, Statistical Mechanics, 3rd ed. (2011), ch. 7, 8",
+                 "J.E. Robinson, Phys. Rev. 83, 678 (1951)"),
+        exact=_exact_gas, analyse=_analyse_gas, extra=_extra_gas, numeric=("T",),
+        labels={"T": ("T/T_F", "T/T_F")},
+        defaults={"field": "T", "start": 0.02, "stop": 0.6, "step": 0.02, "series": None, "values": "", "repeats": 1, "fields": {}}),
+    ("qstat", "trap"): Study(
+        quantities=(("n0", ("N₀/N, kanonik", "N₀/N, canonical"), ""), ("n0g", ("N₀/N, büyük kanonik", "N₀/N, grand canonical"), ""),
+                    ("c", ("C/Nk, kanonik", "C/Nk, canonical"), ""), ("cg", ("C/Nk, büyük kanonik", "C/Nk, grand canonical"), "")),
+        measure=_measure_trap,
+        method=("İzotropik harmonik tuzakta N ideal bozon (ħω = 1, düzey katlılığı (n+1)(n+2)/2). Kanonik bölüşüm fonksiyonu Z_N "
+                "özyinelemeyle Z_N = (1/N) Σ_k Z₁(kβ) Z_(N−k) kesin, logaritmik ölçekte; N₀ = Σ_k e^(...)Z_(N−k)/Z_N; ısı sığası ln Z'nin β'ya "
+                "göre sayısal ikinci türevinden. Büyük kanonik toplam aynı ortalama N için fugasiteyi Brent yöntemiyle çözer. Sıcaklık "
+                "termodinamik limitin T_c'si biriminde. Kanonik ve büyük kanonik ile karşılaştırılan limitler: 1 − t³ ve 12ζ(4)/ζ(3) t³.",
+                "N ideal bosons in an isotropic harmonic trap (ħω = 1, degeneracy of the levels (n+1)(n+2)/2). The canonical partition function "
+                "Z_N exactly by the recursion Z_N = (1/N) Σ_k Z₁(kβ) Z_(N−k), on a logarithmic scale; N₀ from the same sums; the heat capacity "
+                "from the numerical second derivative of ln Z with respect to β. The grand canonical sum solves the fugacity for the same mean N "
+                "with Brent's method. Temperature in units of T_c of the thermodynamic limit. The limits compared: 1 − t³ and 12ζ(4)/ζ(3) t³."),
+        sources=("P. Borrmann, G. Franke, J. Chem. Phys. 98, 2484 (1993)", "S. Grossmann, M. Holthaus, Phys. Lett. A 208, 188 (1995)",
+                 "W. Ketterle, N.J. van Druten, Phys. Rev. A 54, 656 (1996)"),
+        exact=_exact_trap, analyse=_analyse_trap, numeric=("N", "T"),
+        labels={"N": ("N", "N"), "T": ("T/T_c", "T/T_c")},
+        defaults={"field": "T", "start": 0.1, "stop": 1.4, "step": 0.1, "series": "N", "values": "125, 1000, 8000", "repeats": 1, "fields": {}}),
+    ("qstat", "blackbody"): Study(
+        quantities=(("M", ("Toplam ışınım M (sayısal)", "Total exitance M (numerical)"), "W/m²"), ("lam", ("Tepe dalgaboyu (sayısal)", "Peak wavelength (numerical)"), "nm"),
+                    ("n", ("Foton yoğunluğu", "Photon density"), "m⁻³")),
+        measure=_measure_body,
+        method=("Planck yasası CODATA 2018 sabitleriyle (SciPy). Toplam ışınım B_λ'nın π ile çarpılıp sayısal integralinden (SciPy quad), tepe "
+                "dalgaboyu B_λ'nın sayısal en büyüğünden (Brent); bunlar σT⁴ ve Wien yasasıyla karşılaştırılır. Foton yoğunluğu 2ζ(3)/π² (kT/ħc)³.",
+                "Planck's law with the CODATA 2018 constants (SciPy). The total exitance from the numerical integral of π B_λ (SciPy quad), the "
+                "peak wavelength from the numerical maximum of B_λ (Brent); these are compared with σT⁴ and Wien's law. Photon density "
+                "2ζ(3)/π² (kT/ħc)³."),
+        sources=("M. Planck, Ann. Phys. 4, 553 (1901)", "E. Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021) (CODATA 2018)"),
+        exact=_exact_body, analyse=_analyse_body, numeric=("TK",),
+        labels={"TK": ("T (K)", "T (K)")},
+        defaults={"field": "TK", "start": 1000, "stop": 10000, "step": 1000, "series": None, "values": "", "repeats": 1, "fields": {}}),
 }
 DEFAULT_FIELDS = {("ising", "lattice"): FIELDS_LATTICE, ("walk", "walk"): FIELDS_WALK, ("walk", "return"): FIELDS_RETURN,
-                  ("walk", "diffusion"): FIELDS_DIFF}
+                  ("walk", "diffusion"): FIELDS_DIFF, ("qstat", "gas"): FIELDS_GAS, ("qstat", "trap"): FIELDS_TRAP, ("qstat", "blackbody"): FIELDS_BODY}

@@ -2,12 +2,16 @@
 checked against, each with its source. Values marked calculated come from the program's own formulas."""
 from __future__ import annotations
 
+import math
+
 from lab_common.catalog import Entry
 from stat_lab import ising as I
+from stat_lab import qstat as Q
 from stat_lab import walk as W
 
 G_ISING = ("Ising modeli: kesin sonuçlar", "Ising model: exact results")
 G_WALK = ("Rastgele yürüyüş ve difüzyon: kesin sonuçlar", "Random walk and diffusion: exact results")
+G_QSTAT = ("Kuantum dağılımları: kesin sonuçlar", "Quantum distributions: exact results")
 
 
 def entries(text, lang) -> list:
@@ -49,4 +53,29 @@ def entries(text, lang) -> list:
     out.append(Entry("walk:diffusion", G_WALK, "∂u/∂t = D∂²u/∂x²", "h², Δt²", rows,
                      "J. Crank, The Mathematics of Diffusion (1975); J. Crank, P. Nicolson, Proc. Camb. Phil. Soc. 43, 50 (1947)",
                      ("sabit D, kaynak yok; uçlarda görüntüler yöntemi", "constant D, no sources; the ends by the method of images"), ("walk", "diffusion", {"bc": "absorbing"})))
+    rows = [(("Fermi gazı, T = 0: E/N = 3E_F/5, P = 2nE_F/5", "Fermi gas at T = 0: E/N = 3E_F/5, P = 2nE_F/5"), "0.6, 0.4", False),
+            (("C/Nk, T ≪ T_F: π²T/(2T_F)", "C/Nk for T ≪ T_F: π²T/(2T_F)"), f"{math.pi ** 2 / 2:.5f} T/T_F", False),
+            (("Bose gazı: kT_c = 2πħ²/m (n/ζ(3/2))^(2/3); T_c/T_F, aynı yoğunluk, spinsiz", "Bose gas: kT_c = 2πħ²/m (n/ζ(3/2))^(2/3); T_c/T_F, one density, spinless"), f"{Q.TC_OVER_TF:.5f}", True),
+            (("C/Nk, T_c'de: 15ζ(5/2)/(4ζ(3/2))", "C/Nk at T_c: 15ζ(5/2)/(4ζ(3/2))"), f"{Q.C_TC:.5f}", False),
+            (("μ/E_F, T = 0,1 T_F (kesin integral)", "μ/E_F at T = 0.1 T_F (exact integral)"), f"{Q.gas('fd', 0.1)['mu']:.6f}", True)]
+    out.append(Entry("qstat:gas", G_QSTAT, "Fermi, Bose", f"T_c = {Q.TC_OVER_TF:.4f} T_F", rows,
+                     "K. Huang, Statistical Mechanics (1987), ch. 8, 11, 12; R.K. Pathria, P.D. Beale, Statistical Mechanics (2011), ch. 7, 8; "
+                     "A. Sommerfeld, Z. Phys. 47, 1 (1928)",
+                     ("3B kutuda ideal gaz, etkileşme yok", "ideal gas in a 3D box, no interaction"), ("qstat", "gas", {"qs": "fd", "T": "0.1"})))
+    rows = [(("kT_c = ħω (N/ζ(3))^(1/3), N = 1000", "kT_c = ħω (N/ζ(3))^(1/3), N = 1000"), f"{Q.trap_tc(1000):.4f} ħω", True),
+            (("N₀/N, limit", "N₀/N, limit"), "1 − (T/T_c)³", False),
+            (("Sonlu N terimi: 3ζ(2)/(2ζ(3)^(2/3)) t² N^(−1/3)", "Finite-N term: 3ζ(2)/(2ζ(3)^(2/3)) t² N^(−1/3)"), f"{Q.TRAP_SHIFT:.4f} t² N^(−1/3)", True),
+            (("C/Nk, T_c'de: 12ζ(4)/ζ(3); sıçrama 9ζ(3)/ζ(2)", "C/Nk at T_c: 12ζ(4)/ζ(3); jump 9ζ(3)/ζ(2)"), f"{12 * Q.Z4 / Q.Z3:.4f}; {9 * Q.Z3 / Q.Z2:.4f}", True),
+            (("N₀/N, N = 1000, T = 0,5 T_c, kanonik", "N₀/N, N = 1000, T = 0.5 T_c, canonical"), f"{Q.trap_canonical(1000, 0.5)['n0']:.5f}", True)]
+    out.append(Entry("qstat:trap", G_QSTAT, "BEC", f"{Q.TRAP_SHIFT:.4f}", rows,
+                     "S. Grossmann, M. Holthaus, Phys. Lett. A 208, 188 (1995); W. Ketterle, N.J. van Druten, Phys. Rev. A 54, 656 (1996); "
+                     "P. Borrmann, G. Franke, J. Chem. Phys. 98, 2484 (1993)",
+                     ("izotropik harmonik tuzakta ideal bozonlar", "ideal bosons in an isotropic harmonic trap"), ("qstat", "trap", {"N": "1000", "T": "0.5"})))
+    rows = [(("σ = 2π⁵k⁴/(15h³c²)", "σ = 2π⁵k⁴/(15h³c²)"), f"{Q.SIGMA:.6e} W m⁻² K⁻⁴", True),
+            (("Wien: λ_max T = hc/(x k), x = 4,965114", "Wien: λ_max T = hc/(x k), x = 4.965114"), f"{Q.peak_lambda(1.0) * 1e3:.7f} mm·K", True),
+            (("ν_max/T = x k/h, x = 2,821439", "ν_max/T = x k/h, x = 2.821439"), f"{Q.peak_nu(1.0) / 1e9:.5f} GHz/K", True),
+            (("Foton yoğunluğu, 1 K", "Photon density at 1 K"), f"{Q.photon_density(1.0):.5e} m⁻³", True)]
+    out.append(Entry("qstat:planck", G_QSTAT, "Planck", f"σ = {Q.SIGMA:.4e}", rows,
+                     "M. Planck, Ann. Phys. 4, 553 (1901); CODATA 2018: E. Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)",
+                     ("ideal kara cisim", "ideal black body"), ("qstat", "blackbody", {"TK": "5772"})))
     return out
