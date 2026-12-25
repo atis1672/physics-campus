@@ -127,7 +127,7 @@ for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"),
         check(f"{lab}: shortcut {seq}", bool(root.bind(seq)))
     exp = app.exp_button.nametowidget(app.exp_button.cget("menu"))
     check(f"{lab}: the Experiment menu keeps the guided experiment and the worksheets, then the measurement table, student data and the answer key",
-          labels(exp) == [COMMON[k][i] for k in ("guided", "f_worksheet", "m_menu", "st_menu", "key_menu")], labels(exp))
+          labels(exp) == [COMMON[k][i] for k in ("guided", "f_worksheet", "m_menu") + (("rs_menu",) if App.STUDIES else ()) + ("st_menu", "key_menu")], labels(exp))
     check(f"{lab}: no save buttons left under the picture (they are in File → Export)", not any(
         w.winfo_class() == "TButton" and w.cget("text") in (COMMON["save_picture"][i], COMMON["save_data"][i]) for w in all_widgets(root)))
     p = app.pal

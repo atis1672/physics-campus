@@ -1,6 +1,7 @@
 """Statistical Physics and Thermodynamics Lab: the Ising model (more tabs follow).
 
-    python launch_stat_lab.py [--page ising] [--selftest | --guitest | --version]"""
+    python launch_stat_lab.py [--page ising] [--selftest | --guitest | --version]
+    python launch_stat_lab.py --research input.json [--out folder] [--lang tr|en]   (research mode without the window)"""
 import sys
 from pathlib import Path
 
@@ -32,6 +33,14 @@ if __name__ == "__main__":
     if "--selftest" in argv:
         from stat_lab.selfcheck import run_physics_check
         sys.exit(_check(run_physics_check, "selftest"))
+    if "--research" in argv:
+        from lab_common.research import cli
+        from stat_lab.studies import DEFAULT_FIELDS, STUDIES
+        from stat_lab.texts import text
+
+        def names(lang, page, experiment):
+            return "Statistical Physics Lab", text(lang, page), text(lang, f"k_{experiment}")
+        sys.exit(cli("stat", STUDIES, DEFAULT_FIELDS, names, argv))
     if "--guitest" in argv:
         from stat_lab.selfcheck import run_window_check
         sys.exit(_check(run_window_check, "guitest"))

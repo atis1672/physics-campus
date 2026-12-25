@@ -93,7 +93,7 @@ corr = float((smp[:, 1:] * smp[:, :-1]).mean())
 near("chain picture: neighbours agree as tanh(1/T) on average (drawn exactly)", corr, math.tanh(1.0), 0.03)
 
 # ---------------------------------------------------------------------------------------------- Monte Carlo
-for alg in ("metropolis", "wolff"):
+for alg in ("metropolis", "wolff", "sw"):
     for t in (1.8, 2.27, 3.0):
         ex = I.enumerate_lattice(4, [t])[0]
         r = I.run(4, t, 30000, algorithm=alg, seed=11)[0].results()
@@ -172,7 +172,7 @@ check("a run stops when asked and keeps what it measured", 0 < len(s.e) < 1000, 
 for text, want in (("Ising başlat", {"page": "ising", "run": None}), ("sıcaklık 2,3", {"T": 2.3}), ("temperature 2.3", {"T": 2.3}),
                    ("tarama", {"kind": "scan"}), ("temperature scan start", {"kind": "scan", "run": None}), ("Wolff", {"algo": "wolff"}),
                    ("alan 0,1", {"H": 0.1}), ("L 64", {"L": 64}), ("tam sayım", {"kind": "exact"}), ("every state", {"kind": "exact"}),
-                   ("zincir T 1.5", {"kind": "chain", "T": 1.5}), ("lattice L 24 wolff start", {"kind": "lattice", "L": 24, "algo": "wolff", "run": None})):
+                   ("zincir T 1.5", {"kind": "chain", "T": 1.5}), ("Swendsen Wang", {"algo": "sw"}), ("lattice L 24 wolff start", {"kind": "lattice", "L": 24, "algo": "wolff", "run": None})):
     check(f"command: {text}", dict(parse(text)) == want, parse(text))
 
 # ---------------------------------------------------------------------------------------------- the window
