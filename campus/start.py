@@ -10,6 +10,7 @@ from campus.texts import text
 from lab_common import settings, theme
 from lab_common.icon import apply_app_icon, icon_png
 from lab_common.version import __version__
+from lab_common.wrapfit import WrapFitter
 
 CARD_W = 330                                   # width of a card, px at 100 %; the window grows with the number of cards
 WRAP = 290
@@ -24,6 +25,7 @@ class StartWindow:
         self.images: dict = {}
         apply_app_icon(root, "physics-campus")
         root.minsize(560, 340)
+        self.fitter = WrapFitter(root)          # wraps the texts to their real width without a resize loop (see lab_common.wrapfit)
         self.build()
 
     def t(self, key, **kw):
@@ -37,6 +39,7 @@ class StartWindow:
         theme.apply_ttk(root, p)
         root.configure(bg=p["bg"])
         root.title(self.t("title"))
+        self.fitter.reset()
         self.outer = outer = tk.Frame(root, bg=p["bg"], padx=24, pady=18)
         outer.pack(fill="both", expand=True)
 
@@ -61,10 +64,6 @@ class StartWindow:
             row.columnconfigure(i, weight=1, uniform="card")
             self.cards[lab.key] = self._card(row, lab, i)
 
-        def fit_top(e):
-            self.tagline.configure(wraplength=max(e.width - self.settings_btn.winfo_reqwidth() - 120, 200))
-            self.limits.configure(wraplength=max(e.width - 120, 200))
-        outer.bind("<Configure>", fit_top, add="+")
 
         foot = tk.Frame(outer, bg=p["bg"])
         foot.pack(fill="x")
@@ -74,6 +73,8 @@ class StartWindow:
                                wraplength=CARD_W * len(labs.LABS) - 40)
         self.limits.pack(side="left", fill="x", expand=True)
         tk.Label(foot, text=self.t("version", v=__version__), bg=p["bg"], fg=p["muted"], font=(theme.FONT, 8)).pack(side="right")
+        self.fitter.add(outer, lambda w: max(w - self.settings_btn.winfo_reqwidth() - 120, 200), self.tagline)
+        self.fitter.add(outer, lambda w: max(w - 120, 200), self.limits)
 
     def _image(self, name, size, sub=1):
         key = (name, size, sub)
@@ -107,11 +108,9 @@ class StartWindow:
             w.bind("<Button-1>", lambda _e, k=lab.key: self.open_lab(k))
         card._parts = {"icon": icon, "name": name, "desc": desc, "button": btn}
 
-        def fit(e):                                 # wrap the words to the card's real width (any scaling, any window size)
-            inner = max(e.width - 34, 120)
-            desc.configure(wraplength=inner)
-            name.configure(wraplength=max(inner - icon.winfo_reqwidth() - 12, 100))
-        card.bind("<Configure>", fit, add="+")
+        # wrap the words to the card's real width (any scaling, any window size), from an idle call and only when it changes
+        self.fitter.add(card, lambda w: max(w - 34, 120), desc)
+        self.fitter.add(card, lambda w: max(w - 34 - icon.winfo_reqwidth() - 12, 100), name)
         return card
 
     def open_lab(self, key):

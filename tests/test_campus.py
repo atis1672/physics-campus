@@ -137,9 +137,57 @@ if _git is not None and _git.returncode == 0 and _git.stdout.strip():
 check("Windows batch files keep CRLF in git, shell scripts LF", "*.bat text eol=crlf" in read(".gitattributes") and "*.sh text eol=lf" in read(".gitattributes"))
 
 # ---- the start screen ---------------------------------------------------------------------------------------------
+# First in its own process with a time limit: a window that never settles (wrap lengths and window size feeding each other)
+# must fail here, not hang the test. The window may change its size only a few times and must then be still; it is also
+# tried with a maximum size below what it asks for, as Windows does on a small screen.
+PROBE = r"""
+import json, os, sys, time, tkinter as tk
+sys.path.insert(0, sys.argv[1])
+scale, maxw, lang = float(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
+os.environ["PHYSICS_CAMPUS_LANG"] = lang
+root = tk.Tk()
+root.tk.call("tk", "scaling", scale)
+if maxw:
+    root.maxsize(maxw, 4000)
+n, last = [0], [time.time()]
+def seen(e):
+    if e.widget is root:
+        n[0] += 1
+        last[0] = time.time()
+root.bind("<Configure>", seen, add="+")
+from campus.start import StartWindow
+w = StartWindow(root, popen=lambda *a, **k: None)
+end = time.time() + 2.5
+while time.time() < end:
+    root.update()
+    time.sleep(0.005)
+print(json.dumps({"events": n[0], "quiet": time.time() - last[0], "w": root.winfo_width(), "sw": root.winfo_screenwidth(), "cards": len(w.cards)}))
+"""
+start_ok = True
+for scale, maxw, lang in ((96 / 72, 0, "en"), (96 * 1.25 / 72, 0, "tr"), (96 / 72, 900, "en"), (96 * 1.25 / 72, 760, "tr")):
+    tag = f"{scale * 72 / 96:.0%}" + (f", at most {maxw} px wide" if maxw else "")
+    r = None
+    try:
+        r = subprocess.run([sys.executable, "-c", PROBE, str(ROOT), str(scale), str(maxw), lang], capture_output=True, text=True, timeout=60,
+                           encoding="utf-8", env=dict(os.environ))
+        out = json.loads(r.stdout.strip().splitlines()[-1]) if r.returncode == 0 and r.stdout.strip() else None
+    except subprocess.TimeoutExpired:
+        out = None
+    except (ValueError, IndexError):
+        out = None
+    if out is None and r is not None and "no display" in (r.stderr or "").lower():
+        print(f"SKIP start screen in its own process ({tag}): no display")
+        continue
+    ok = out is not None and out["cards"] == len(labs.LABS) and out["events"] <= 30 and out["quiet"] >= 1.0 and out["w"] <= max(out["sw"], 1)
+    check(f"start screen ({tag}): settles in its own process, a few size changes and then still, not wider than the screen", ok,
+          out if out is not None else "no answer in 60 s (or an error)")
+    start_ok = start_ok and ok
+
 try:
     import tkinter as tk
-    root = tk.Tk()
+    root = tk.Tk() if start_ok else None              # a start screen that does not settle would hang the checks below
+    if root is None:
+        print("SKIP start screen checks in this process: the window did not settle in its own process")
 except Exception as exc:
     root = None
     print(f"SKIP start screen ({exc})")

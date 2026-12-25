@@ -1,5 +1,5 @@
 """Statistical Physics and Thermodynamics Laboratory window, on the window that the laboratories share (lab_common.shell).
-Tabs: the Ising model, random walk and diffusion, quantum distributions; heat capacity and the ideal gas follow."""
+Tabs: the Ising model, random walk and diffusion, quantum distributions, heat capacity; the ideal gas follows."""
 from __future__ import annotations
 
 from lab_common import shell
@@ -7,6 +7,7 @@ from stat_lab import commands
 from stat_lab.pages.ising import IsingPage
 from stat_lab.pages.walk import WalkPage
 from stat_lab.pages.qstat import QstatPage
+from stat_lab.pages.heat import HeatPage
 from stat_lab.texts import HELP, text
 
 
@@ -17,7 +18,7 @@ class App(shell.LabApp):
     from stat_lab.guided import GUIDED
     from stat_lab import catalog as CATALOG
     from stat_lab.studies import STUDIES
-    PAGES = {"ising": IsingPage, "walk": WalkPage, "qstat": QstatPage}
+    PAGES = {"ising": IsingPage, "walk": WalkPage, "qstat": QstatPage, "heat": HeatPage}
     # what each tab reads its numbers from (STAT_LAB.md); shown in File → Export → Report
     SOURCES = {
         "ising": ("L. Onsager, *Phys. Rev.* 65, 117 (1944): T_c, energy and heat capacity of the square lattice",
@@ -34,6 +35,9 @@ class App(shell.LabApp):
                   "J.E. Robinson, *Phys. Rev.* 83, 678 (1951): the Bose–Einstein integrals near η = 0",
                   "P. Borrmann, G. Franke, *J. Chem. Phys.* 98, 2484 (1993): canonical recursion; S. Grossmann, M. Holthaus, *Phys. Lett. A* 208, 188 (1995); W. Ketterle, N.J. van Druten, *Phys. Rev. A* 54, 656 (1996): finite N in a trap",
                   "M. Planck, *Ann. Phys.* 4, 553 (1901); CODATA 2018 constants (SciPy); C. Wyman, P.-P. Sloan, P. Shirley, *J. Comput. Graph. Tech.* 2, 1 (2013): colour matching fits"),
+        "heat": ("P. Debye, *Ann. Phys.* 39, 789 (1912); A. Einstein, *Ann. Phys.* 22, 180 (1907)",
+                 "C. Kittel, *Introduction to Solid State Physics*, 8th ed. (2005), ch. 5 table 1 (θ_D) and ch. 6 table 2 (γ)",
+                 "N.W. Ashcroft, N.D. Mermin, *Solid State Physics* (1976), ch. 23; W. Schottky, *Phys. Z.* 23, 448 (1922)"),
     }
 
     def text(self, key, **kw):
@@ -51,6 +55,8 @@ class App(shell.LabApp):
             return "walk"
         if any(k in d for k in ("qs", "N", "TK")):
             return "qstat"
+        if any(k in d for k in ("mat", "theta", "gamma", "gap", "tfit", "atoms")):
+            return "heat"
         return None
 
 

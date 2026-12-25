@@ -6,12 +6,14 @@ import math
 
 from lab_common.catalog import Entry
 from stat_lab import ising as I
+from stat_lab import heat as H
 from stat_lab import qstat as Q
 from stat_lab import walk as W
 
 G_ISING = ("Ising modeli: kesin sonuçlar", "Ising model: exact results")
 G_WALK = ("Rastgele yürüyüş ve difüzyon: kesin sonuçlar", "Random walk and diffusion: exact results")
 G_QSTAT = ("Kuantum dağılımları: kesin sonuçlar", "Quantum distributions: exact results")
+G_HEAT = ("Isı sığası: kesin sonuçlar", "Heat capacity: exact results")
 
 
 def entries(text, lang) -> list:
@@ -78,4 +80,18 @@ def entries(text, lang) -> list:
     out.append(Entry("qstat:planck", G_QSTAT, "Planck", f"σ = {Q.SIGMA:.4e}", rows,
                      "M. Planck, Ann. Phys. 4, 553 (1901); CODATA 2018: E. Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)",
                      ("ideal kara cisim", "ideal black body"), ("qstat", "blackbody", {"TK": "5772"})))
+    rows = [(("Düşük T: C = (12π⁴/5) R (T/θ_D)³", "Low T: C = (12π⁴/5) R (T/θ_D)³"), f"{H.DEBYE_LOW:.4f} R (T/θ_D)³", True),
+            (("Yüksek T: C → 3R [1 − (θ_D/T)²/20]", "High T: C → 3R [1 − (θ_D/T)²/20]"), f"3R = {3 * H.R:.4f} J mol⁻¹ K⁻¹", True),
+            (("Bakır, Debye, T = 20 K (θ_D = 343 K)", "Copper, Debye, T = 20 K (θ_D = 343 K)"), f"{float(H.total(20, 343, 0)):.5f} J mol⁻¹ K⁻¹", True),
+            (("θ_D ve γ: Cu, Al, Pb", "θ_D and γ: Cu, Al, Pb"), "343 K, 0.695; 428 K, 1.35; 105 K, 2.98 (mJ mol⁻¹ K⁻²)", False)]
+    out.append(Entry("heat:debye", G_HEAT, "Debye", f"{H.DEBYE_LOW:.3f}", rows,
+                     "P. Debye, Ann. Phys. 39, 789 (1912); C. Kittel, Introduction to Solid State Physics, 8th ed. (2005), ch. 5 table 1 and ch. 6 table 2",
+                     ("tek θ_D, harmonik örgü, mol atom başına", "one θ_D, harmonic lattice, per mole of atoms"), ("heat", "solid", {"mat": "Cu", "T": "20"})))
+    tp, cp = H.schottky_peak(1.0)
+    rows = [(("Tepe, g₀ = g₁: T/(Δ/k), x tanh(x/2) = 2'den", "Peak, g₀ = g₁: T/(Δ/k), from x tanh(x/2) = 2"), f"{tp:.5f}", True),
+            (("Tepe yüksekliği C/Nk", "Peak height C/Nk"), f"{cp:.5f}", True),
+            (("Sıcakta entropi S/Nk", "Entropy when hot S/Nk"), "ln(1 + g₁/g₀)", False)]
+    out.append(Entry("heat:schottky", G_HEAT, "Schottky", f"{tp:.4f} Δ/k", rows,
+                     "W. Schottky, Phys. Z. 23, 448 (1922); E.S.R. Gopal, Specific Heats at Low Temperatures (1966)",
+                     ("bağımsız iki düzey", "independent two levels"), ("heat", "schottky", {"gap": "10"})))
     return out

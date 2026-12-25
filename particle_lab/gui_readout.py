@@ -72,7 +72,10 @@ class ReadoutWindow:
         self.tree.configure(yscrollcommand=bar.set)
         self.tree.pack(side="left", fill="both", expand=True)
         bar.pack(side="left", fill="y")
-        w.bind("<Configure>", lambda _e: self._wrap())
+        from lab_common.wrapfit import WrapFitter                # re-wraps from an idle call, only when the width changes
+        self.fitter = WrapFitter(w, grow=False)
+        for lab in (self.head, self.met, self.mass, self.note):
+            self.fitter.add(w, lambda width: max(width - self.app.px(30), 200), lab)
         self.tree.bind("<<TreeviewSelect>>", lambda _e: self.show())
         self.guess_box.bind("<<ComboboxSelected>>", lambda _e: self.set_guess())
         w.bind("<Escape>", lambda _e: self.close())
@@ -80,11 +83,6 @@ class ReadoutWindow:
         self.fill()
 
     # ----------------------------------------------------------------------------------------------------- content
-    def _wrap(self):
-        wl = max(self.win.winfo_width() - self.app.px(30), 200)
-        for lab in (self.head, self.met, self.mass, self.note):
-            lab.configure(wraplength=wl)
-
     def fill(self):
         """A new event: forget the guesses and answers."""
         pg, t = self.page, self.app.t

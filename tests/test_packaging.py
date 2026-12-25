@@ -82,7 +82,11 @@ try:
 except ImportError:
     check("release workflow: two jobs (text)", "windows-installer:" in wf and "needs: windows-installer" in wf)
 check("release workflow: builds on every push to main and on v* tags", "branches: [main]" in wf and 'tags: ["v*"]' in wf)
-check("release workflow: tests the built programs", all(s in wf for s in ("--version", "--selftest", "--guitest", "Particle Lab", "Optics Lab")))
+check("release workflow: tests the built programs, every laboratory", all(s in wf for s in ("--version", "--selftest", "--guitest", "Particle Lab", "Optics Lab", "Statistical Physics Lab")))
+check("release workflow: the steps that run the programs have a time limit", wf.count("timeout-minutes:") >= 3)
+_tw = read(".github/workflows/tests.yml")
+check("test workflow: every step that runs tests has a time limit, the window test runs, and the start screen on a 1024 x 768 screen",
+      _tw.count("timeout-minutes:") >= 6 and "--guitest" in _tw and "1024x768" in _tw)
 check("release workflow: installs and checks that the installed program runs the crystal hit", "/COMPONENTS" not in wf and "ok: energy drift of a crystal hit" in wf)
 check("release workflow: refuses a tag that is not the version or not ready", 'test "v$VER" = "${GITHUB_REF_NAME}"' in wf and "tools/release.py --check" in wf)
 check("release workflow: checksum in the release text", "Get-FileHash" in wf and "SHA-256" in wf)

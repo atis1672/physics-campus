@@ -28,9 +28,19 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y xvfb fonts-dejavu-core
       - name: All tests (Linux, virtual display)
         if: runner.os == 'Linux'
+        timeout-minutes: 30
         run: xvfb-run -a -s "-screen 0 1536x864x24" python tests/run_all.py
+      - name: Start screen on a 1024 x 768 screen (Linux, virtual display)
+        if: runner.os == 'Linux'
+        timeout-minutes: 5
+        run: xvfb-run -a -s "-screen 0 1024x768x24" python tests/test_campus.py
       - name: All tests (Windows)
         if: runner.os == 'Windows'
+        timeout-minutes: 30
         run: python tests/run_all.py
       - name: Self-tests of every laboratory
+        timeout-minutes: 15
         run: python launch_campus.py --selftest
+      - name: Window test (start screen and every laboratory, each with a time limit)
+        timeout-minutes: 10
+        run: ${{ runner.os == 'Linux' && 'xvfb-run -a -s "-screen 0 1536x864x24" ' || '' }}python launch_campus.py --guitest

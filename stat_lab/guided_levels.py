@@ -66,6 +66,27 @@ DEEPER = {
         "Turn Planck's law from B_λ into B_ν with dλ = −c dν/ν² and show that the two peaks are not in the same place. From the peak "
         "condition derive x = 5(1 − e^(−x)) and solve it with Lambert W (x = 4.965). Work out the total exitance with ∫x³/(eˣ−1) dx = π⁴/15 "
         "and find σ = 2π⁵k⁴/(15h³c²). Systematic error: discuss the limits of treating the Sun's spectrum as a black body."),
+    "debye": (
+        "Debye modelinde durum yoğunluğunu g(ω) ∝ ω² olarak ω_D'ye kadar alıp C = 9Nk (T/θ_D)³ ∫ x⁴eˣ/(eˣ−1)² dx'i türetin; T ≪ θ_D'de "
+        "∫₀^∞ = 4π⁴/15 ile T³ yasasını, T ≫ θ_D'de C → 3Nk[1 − (θ_D/T)²/20]'yi bulun. Einstein modelinde C'nin düşük T'de neden üstel "
+        "düştüğünü açıklayın. Sistematik hata: θ_E = √(3/5) θ_D seçiminin yüksek T'de iki modeli nasıl eşitlediğini gösterin.",
+        "In the Debye model take the density of states g(ω) ∝ ω² up to ω_D and derive C = 9Nk (T/θ_D)³ ∫ x⁴eˣ/(eˣ−1)² dx; for T ≪ θ_D find "
+        "the T³ law with ∫₀^∞ = 4π⁴/15, for T ≫ θ_D C → 3Nk[1 − (θ_D/T)²/20]. Explain why C of the Einstein model falls exponentially at "
+        "low T. Systematic error: show how the choice θ_E = √(3/5) θ_D makes the two models agree at high T."),
+    "cfit": (
+        "C/T = γ + βT² doğrusunun ağırlıklı en küçük kareler çözümünü ve kovaryansını yazın; θ_D'nin hatasını σ_θ = θ σ_β/(3β) olarak "
+        "türetin. Düşük T sınırını 8'den 40 K'e tarayıp θ_D ve χ²/sd'nin değişimini çizin; istatistik ve sistematik hatanın dengelendiği "
+        "aralığı seçin. χ²/sd < 1 iken hataların neden büyütülmediğini tartışın.",
+        "Write the weighted least-squares solution of the line C/T = γ + βT² and its covariance; derive the error of θ_D as σ_θ = θ σ_β/(3β). "
+        "Sweep the low-T limit from 8 to 40 K and plot θ_D and χ²/dof; choose the range where statistical and systematic errors balance. "
+        "Discuss why the errors are not widened when χ²/dof < 1."),
+    "schottky": (
+        "Z = g₀ + g₁e^(−Δ/kT) ile E, C ve S'yi türetin; g₀ = g₁ için tepenin x = Δ/kT'de x tanh(x/2) = 2 koşulundan geldiğini gösterin ve "
+        "x ≈ 2,40 bulun. ∫ C/T dT = k ln(1 + g₁/g₀) olduğunu gösterin. Sistematik hata: bir ölçümde Schottky katkısını örgü ve elektron "
+        "katkısından nasıl ayırırsınız?",
+        "Derive E, C and S from Z = g₀ + g₁e^(−Δ/kT); for g₀ = g₁ show that the peak follows from x tanh(x/2) = 2 with x = Δ/kT and find "
+        "x ≈ 2.40. Show that ∫ C/T dT = k ln(1 + g₁/g₀). Systematic error: how would you separate the Schottky part of a measurement from "
+        "the lattice and electron parts?"),
 }
 
 RESEARCH = {
@@ -129,4 +150,29 @@ RESEARCH = {
         "the slope of log M against log T. Fit a spectrum you measured or a published one (for example the cosmic microwave background from "
         "COBE/FIRAS) with the Planck curve, find its temperature and compare it with 2.72548 ± 0.00057 K. Sources: M. Planck, Ann. Phys. 4, "
         "553 (1901); D.J. Fixsen, Astrophys. J. 707, 916 (2009); CODATA 2018."),
+    "debye": (
+        "Araştırma modunda sıcaklığı θ_D/200'den 2θ_D'ye tarayıp düşük T'de log C ile log T'nin eğiminden üssü (3) ve β'dan θ_D'yi verin. "
+        "Bir elementin yayımlanmış ısı sığası verisini dosya olarak yükleyip (örneğin bakır için NIST ya da Kittel'in kaynakları) "
+        "Debye + γT ile uydurun ve θ_D'yi tablo değeriyle karşılaştırın. Kaynak: P. Debye, Ann. Phys. 39, 789 (1912); C. Kittel, "
+        "Introduction to Solid State Physics (2005), bölüm 5 ve 6.",
+        "In research mode sweep the temperature from θ_D/200 to 2θ_D and give the exponent (3) from the slope of log C against log T at "
+        "low T, and θ_D from β. Load a published heat-capacity data set of an element as a file (for example for copper from NIST or "
+        "Kittel's sources), fit Debye + γT and compare θ_D with the tabulated value. Sources: P. Debye, Ann. Phys. 39, 789 (1912); "
+        "C. Kittel, Introduction to Solid State Physics (2005), ch. 5 and 6."),
+    "cfit": (
+        "Kendi ölçtüğünüz ya da yayımlanmış bir düşük sıcaklık ısı sığası verisini (T, C, hata) dosya olarak yükleyin; araştırma modunda "
+        "düşük T sınırını tarayıp γ ve θ_D'nin aralığa bağlılığını hatalarıyla verin ve en iyi aralığı gerekçelendirin. Sonucu metal için "
+        "serbest elektron γ'sıyla karşılaştırıp etkin kütle oranını hesaplayın. Kaynak: N.W. Ashcroft, N.D. Mermin, Solid State Physics "
+        "(1976), bölüm 2 ve 23.",
+        "Load your own or a published low-temperature heat-capacity data set (T, C, error) as a file; in research mode sweep the low-T "
+        "limit and give how γ and θ_D depend on the range, with their errors, and justify the best range. For a metal compare the result "
+        "with the free-electron γ and compute the effective mass ratio. Source: N.W. Ashcroft, N.D. Mermin, Solid State Physics (1976), "
+        "ch. 2 and 23."),
+    "schottky": (
+        "Araştırma modunda sıcaklığı tarayıp tepenin yerini ve yüksekliğini g₁ = 1, 2, 3 için hatasız hesapla bulun ve analitik "
+        "koşulla karşılaştırın. Bir paramanyetik tuzun ya da bir camın düşük sıcaklık ısı sığasında Schottky tepesini yayımlanmış bir "
+        "veriyle tartışın. Kaynak: W. Schottky, Phys. Z. 23, 448 (1922); E.S.R. Gopal, Specific Heats at Low Temperatures (1966).",
+        "In research mode sweep the temperature and find where the peak is and how high, for g₁ = 1, 2, 3, and compare with the analytic "
+        "condition. Discuss the Schottky peak in the low-temperature heat capacity of a paramagnetic salt or a glass with published data. "
+        "Sources: W. Schottky, Phys. Z. 23, 448 (1922); E.S.R. Gopal, Specific Heats at Low Temperatures (1966)."),
 }

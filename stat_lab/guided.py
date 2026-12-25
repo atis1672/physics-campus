@@ -2,6 +2,7 @@
 texts are checked against the program by check() in tests/test_guided.py."""
 from __future__ import annotations
 
+import math
 from dataclasses import replace
 
 from lab_common.guided import Guided
@@ -81,6 +82,43 @@ def _planck():
             ("peak frequency at 5772 K (THz)", Q.peak_nu(5772) / 1e12, 339.33, 1e-4),
             ("total exitance at 5772 K, numerical (MW/m^2)", Q.exitance_numeric(5772) / 1e6, 62.94, 1e-3),
             ("sigma T^4 at 5772 K (MW/m^2)", Q.SIGMA * 5772 ** 4 / 1e6, 62.94, 1e-3)]
+
+
+def _debye():
+    from stat_lab import heat as H
+    return [("Debye C of copper at 20 K (J/(mol K)), theta = 343 K", float(H.total(20, 343, 0)), 0.38529, 1e-4),
+            ("the T^3 law (12 pi^4/5) R (T/theta)^3 at 20 K", H.DEBYE_LOW * H.R * (20 / 343) ** 3, 0.38535, 1e-4),
+            ("electronic gamma T at 20 K, gamma = 0.695 mJ/(mol K^2)", 0.695e-3 * 20, 0.0139, 1e-9),
+            ("Debye C at 300 K as a fraction of 3R", float(H.total(300, 343, 0)) / (3 * H.R), 0.9376, 1e-4),
+            ("temperature where gamma T = beta T^3 (K)", (0.695e-3 / (H.DEBYE_LOW * H.R / 343 ** 3)) ** 0.5, 3.80, 2e-3),
+            ("Einstein C at 20 K, theta_E = sqrt(3/5) 343 K (far below Debye)", float(H.total(20, H.einstein_match(343), 0, model="einstein")), 0.00749, 2e-3)]
+
+
+def _cfit():
+    from stat_lab import heat as H
+    T, C, s = H.example_data()
+    lo = H.low_fit(T, C, s, tmax=12)
+    full = H.debye_fit(T, C, s, theta0=lo["theta"])
+    wide = H.low_fit(T, C, s, tmax=40)
+    return [("low-T fit to 12 K: gamma (mJ/(mol K^2)), example data, seed 1", lo["gamma"], 0.698, 0.002),
+            ("low-T fit to 12 K: theta_D (K)", lo["theta"], 342.9, 0.001),
+            ("its error (K)", lo["theta_err"], 0.60, 0.02),
+            ("whole Debye curve: theta_D (K)", full["theta"], 343.2, 0.001),
+            ("low-T fit to 40 K: chi^2/dof (the T^5 term shows)", wide["chi2"], 1.88, 0.01),
+            ("low-T fit to 40 K: gamma", wide["gamma"], 0.707, 0.002)]
+
+
+def _schottky():
+    from stat_lab import heat as H
+    tp, cp = H.schottky_peak(10)
+    tp2, cp2 = H.schottky_peak(10, 1, 2)
+    return [("Schottky peak, gap 10 K, g0 = g1 = 1: temperature (K)", tp, 4.168, 1e-3),
+            ("its height C/Nk", cp, 0.4392, 1e-3),
+            ("C/Nk at 4 K", float(H.schottky(4, 10)), 0.4381, 1e-3),
+            ("fraction in the upper level at 4 K", float(H.schottky_energy(4, 10)) / 10, 0.0759, 1e-3),
+            ("entropy when hot, ln 2", math.log(2), 0.6931, 1e-4),
+            ("peak with g1 = 2: temperature (K) and height", tp2, 3.767, 1e-3),
+            ("height with g1 = 2", cp2, 0.7618, 1e-3)]
 
 
 _GUIDED = (
@@ -241,6 +279,70 @@ _GUIDED = (
             "An ideal black body; the Sun's spectrum has absorption lines and its surface is not at one temperature; the atmosphere changes "
             "the spectrum too. The colour picture is limited by the colour range of the screen."),
            check=_planck),
+    Guided("debye", "heat", "solid", {"mat": "Cu", "theta": "343", "gamma": "0.695", "T": "20"},
+           ("Soğukta katılar neden ısı tutmaz? Debye'nin T³ yasası", "Why do solids hold so little heat when cold? Debye's T³ law"),
+           ("Bakırın ısı sığasını Debye ve Einstein modelleriyle hesaplamak, düşük sıcaklıkta T³ yasasını ve elektronların payını görmek.",
+            "Work out the heat capacity of copper with the Debye and Einstein models and see the T³ law and the share of the electrons at low "
+            "temperature."),
+           ("Isı sığası: katı; bakır, θ_D = 343 K, γ = 0.695 mJ mol⁻¹ K⁻², T = 20 K.", "Heat capacity: solid; copper, θ_D = 343 K, γ = 0.695 mJ mol⁻¹ K⁻², T = 20 K."),
+           ("20 K'de C = 0,3853 J mol⁻¹ K⁻¹, 3R'nin yalnız %1,5'i; T³ yasası 0,3853 ile aynısını verir. Elektronlar 0,0139 katar. Einstein "
+            "modeli 0,0075 verir: 50 kat küçük, çünkü düşük frekanslı titreşimler onda yoktur.",
+            "At 20 K C = 0.3853 J mol⁻¹ K⁻¹, only 1.5 % of 3R; the T³ law gives the same 0.3853. The electrons add 0.0139. The Einstein model "
+            "gives 0.0075: fifty times smaller, because it has no low-frequency vibrations."),
+           ("Sıcaklığı 300 K'e çıkarın, sonra 2 K'e indirin. C 3R'ye ne kadar yaklaşır? 2 K'de örgü mü, elektronlar mı ağır basar?",
+            "Raise the temperature to 300 K, then lower it to 2 K. How close does C come to 3R? At 2 K, do the lattice or the electrons dominate?"),
+           ("300 K'de C, 3R'nin %93,8'idir (Dulong–Petit). 2 K'de örgü βT³ = 0,000385, elektronlar γT = 0,00139 J mol⁻¹ K⁻¹ verir: "
+            "3,8 K'in altında elektronlar ağır basar. Bu yüzden metallerde γ, C/T'nin T² ile çiziminin kesiminden ölçülür.",
+            "At 300 K C is 93.8 % of 3R (Dulong–Petit). At 2 K the lattice gives βT³ = 0.000385 and the electrons γT = 0.00139 J mol⁻¹ K⁻¹: "
+            "below 3.8 K the electrons dominate. This is why γ of a metal is read from the intercept of C/T plotted against T²."),
+           ("Debye modeli tek bir θ_D ile bütün fonon tayfını yaklaştırır; gerçek bakırda θ_D sıcaklıkla birkaç yüzde değişir, yüksek "
+            "sıcaklıkta ölçülen C_p, C_v'den büyüktür.",
+            "The Debye model replaces the whole phonon spectrum by one θ_D; in real copper θ_D changes by a few per cent with temperature, "
+            "and the measured C_p at high temperature is larger than C_v."),
+           check=_debye),
+    Guided("cfit", "heat", "fit", {"atoms": "1", "metal": "yes", "tfit": "12"},
+           ("Ölçümden θ_D ve γ: uydurma ve sistematik hata", "θ_D and γ from a measurement: fitting and systematic error"),
+           ("Bir ısı sığası ölçümünden Debye sıcaklığını ve elektronik katsayıyı hatalarıyla bulmak; uydurma aralığının sonucu nasıl "
+            "değiştirdiğini görmek.",
+            "Find the Debye temperature and the electronic coefficient with their errors from a heat-capacity measurement, and see how the "
+            "fitting range changes the result."),
+           ("Isı sığası: ölçüme uydurma; dosya boş (programın örnek verisi, tohum 1), 1 atom, metal, düşük T sınırı 12 K.",
+            "Heat capacity: fit to a measurement; no file (the program's example data, seed 1), 1 atom, metal, low-T limit 12 K."),
+           ("12 K'e kadar 11 noktayla γ = 0,698 ± 0,007, θ_D = 342,9 ± 0,6 K; bütün eğri θ_D = 343,2 ± 0,3 K. Örneğin doğru değerleri "
+            "343 K ve 0,695: ikisi de hataları içinde. Sapmalar ±2σ içinde dağılır.",
+            "With 11 points up to 12 K γ = 0.698 ± 0.007, θ_D = 342.9 ± 0.6 K; the whole curve θ_D = 343.2 ± 0.3 K. The example's true values "
+            "are 343 K and 0.695: both within their errors. The deviations scatter within ±2σ."),
+           ("Düşük T sınırını 40 K yapın. γ, θ_D ve χ²/sd ne olur? Neden?",
+            "Set the low-T limit to 40 K. What happens to γ, θ_D and χ²/dof? Why?"),
+           ("χ²/sd 1,88'e çıkar, γ 0,707'ye kayar: 40 K'e kadar Debye eğrisi artık γ + βT² doğrusu değildir, T⁵ terimi doğruyu büker. "
+            "Daha çok nokta istatistik hatayı küçültür ama modelin geçmediği yerde sistematik hata getirir.",
+            "χ²/dof rises to 1.88 and γ moves to 0.707: up to 40 K the Debye curve is no longer the line γ + βT², the T⁵ term bends it. More "
+            "points shrink the statistical error but bring a systematic one where the model does not hold."),
+           ("Örnek veri programın yaptığı, ölçüm değil; gerçek ölçümde ayrıca çekirdek Schottky katkısı, safsızlık ve kalorimetre "
+            "sistematiği olur.",
+            "The example data are made by the program, not measured; a real measurement also has nuclear Schottky contributions, impurities "
+            "and calorimeter systematics."),
+           check=_cfit),
+    Guided("schottky", "heat", "schottky", {"gap": "10", "g0": "1", "g1": "1", "T": "4"},
+           ("İki düzey: Schottky tepesi", "Two levels: the Schottky peak"),
+           ("İki enerji düzeyli bir sistemin ısı sığasının neden bir tepe yaptığını ve entropinin nereye gittiğini görmek.",
+            "See why the heat capacity of a two-level system has a peak and where the entropy goes."),
+           ("Isı sığası: iki düzey; Δ/k = 10 K, g₀ = g₁ = 1, T = 4 K.", "Heat capacity: two levels; Δ/k = 10 K, g₀ = g₁ = 1, T = 4 K."),
+           ("Tepe T = 4,168 K'de (Δ/k'nin 0,417'si), C/Nk = 0,439. 4 K'de parçacıkların 0,076'sı üst düzeyde. Isındıkça iki düzey eşit dolar "
+            "ve entropi ln 2 = 0,693'e gider.",
+            "The peak is at T = 4.168 K (0.417 of Δ/k), C/Nk = 0.439. At 4 K 0.076 of the particles are in the upper level. As it warms the "
+            "two levels fill equally and the entropy goes to ln 2 = 0.693."),
+           ("Üst düzeyin katlılığını g₁ = 2 yapın. Tepe nereye kayar, yüksekliği ne olur, entropi nereye gider?",
+            "Set the degeneracy of the upper level to g₁ = 2. Where does the peak move, what happens to its height, where does the entropy go?"),
+           ("Tepe 3,767 K'e iner ve 0,762'ye yükselir; entropi ln 3 = 1,099'a gider. Sıcakta parçacıklar üç duruma eşit dağılır. Isı sığası "
+            "sıcakta sıfıra düşer: sınırlı sayıda durum dolunca enerji artık soğurulmaz.",
+            "The peak moves down to 3.767 K and up to 0.762; the entropy goes to ln 3 = 1.099. When hot the particles share three states "
+            "equally. The heat capacity falls to zero when hot: once a limited number of states is full, no more energy is taken up."),
+           ("Düzeyler birbirinden bağımsız; gerçek paramanyetik tuzlarda ve kusurlarda düzeyler arası etkileşme ve kristal alanı tepeyi "
+            "genişletir.",
+            "The levels are independent; in real paramagnetic salts and defects the interaction between them and the crystal field broaden "
+            "the peak."),
+           check=_schottky),
 )
 
 PREDICT = {
@@ -261,6 +363,12 @@ PREDICT = {
             "In a trap with 1000 atoms, is the condensed fraction larger or smaller than the formula 1 − (T/T_c)³ of the infinite system?"),
     "planck": ("Güneş'in tayfının tepesi hangi renkte? 3000 K'deki bir lambanın ışıması kaç kat zayıftır?",
                "In which colour does the Sun's spectrum peak? How many times weaker does a lamp at 3000 K radiate?"),
+    "debye": ("20 K'de bakırın ısı sığası Dulong–Petit değeri 3R'nin yaklaşık yüzde kaçıdır: yarısı mı, onda biri mi, daha mı az?",
+              "At 20 K, what fraction of the Dulong–Petit value 3R is the heat capacity of copper: half, a tenth, or less?"),
+    "cfit": ("Düşük T uydurmasına daha yüksek sıcaklıkları da katarsanız θ_D'nin hatası küçülür mü? Sonuç doğruya yaklaşır mı?",
+             "If you add higher temperatures to the low-T fit, does the error of θ_D shrink? Does the result come closer to the true value?"),
+    "schottky": ("İki düzeyli bir sistemi ısıttıkça ısı sığası sürekli artar mı, bir tepe yapıp azalır mı?",
+                 "As you warm a two-level system, does its heat capacity keep growing, or does it peak and fall?"),
 }
 
 
@@ -349,8 +457,47 @@ def _a_planck(f):
             (("Toplam ışınım σT⁴", "Total exitance σT⁴"), Q.SIGMA * T ** 4, "W/m²")]
 
 
-VARIANT = {"order": _v_order, "exact4": _v_exact4, "msd": _v_msd, "polya": _v_polya, "fermi": _v_fermi, "bec": _v_bec, "planck": _v_planck}
-ANSWERS = {"order": _a_order, "exact4": _a_exact4, "msd": _a_msd, "polya": _a_polya, "fermi": _a_fermi, "bec": _a_bec, "planck": _a_planck}
+def _v_debye(rng):
+    m = _pick(rng, ("Cu", "Al", "Pb", "Ag"))
+    return {"mat": m, "T": _pick(rng, ("5", "10", "20", "50"))}
+
+
+def _a_debye(f):
+    from stat_lab import heat as H
+    th, g = H.MATERIALS[f["mat"]]
+    T = float(f["T"])
+    return [(("Debye C", "Debye C"), float(H.total(T, th, 0)), "J mol⁻¹ K⁻¹"), (("βT³", "βT³"), H.DEBYE_LOW * H.R * (T / th) ** 3, "J mol⁻¹ K⁻¹"),
+            (("γT", "γT"), (g or 0) * 1e-3 * T, "J mol⁻¹ K⁻¹"), (("θ_D", "θ_D"), th, "K")]
+
+
+def _v_cfit(rng):
+    return {"tfit": _pick(rng, ("8", "10", "12", "15", "20"))}
+
+
+def _a_cfit(f):
+    from stat_lab import heat as H
+    T, C, s = H.example_data()
+    lo = H.low_fit(T, C, s, tmax=float(f["tfit"]))
+    return [(("γ, düşük T uydurması", "γ, low-T fit"), lo["gamma"], "mJ mol⁻¹ K⁻²"), (("θ_D, düşük T uydurması", "θ_D, low-T fit"), lo["theta"], "K"),
+            (("θ_D hatası", "error of θ_D"), lo["theta_err"], "K")]
+
+
+def _v_schottky(rng):
+    return {"gap": _pick(rng, ("2", "5", "10", "20")), "g0": "1", "g1": _pick(rng, ("1", "2", "3"))}
+
+
+def _a_schottky(f):
+    from stat_lab import heat as H
+    gap, g1 = float(f["gap"]), int(f["g1"])
+    tp, cp = H.schottky_peak(gap, 1, g1)
+    return [(("Tepe sıcaklığı", "Peak temperature"), tp, "K"), (("Tepe yüksekliği C/Nk", "Peak height C/Nk"), cp, ""),
+            (("Sıcakta entropi ln(1 + g₁)", "Entropy when hot ln(1 + g₁)"), math.log(1 + g1), "")]
+
+
+VARIANT = {"order": _v_order, "exact4": _v_exact4, "msd": _v_msd, "polya": _v_polya, "fermi": _v_fermi, "bec": _v_bec, "planck": _v_planck,
+           "debye": _v_debye, "cfit": _v_cfit, "schottky": _v_schottky}
+ANSWERS = {"order": _a_order, "exact4": _a_exact4, "msd": _a_msd, "polya": _a_polya, "fermi": _a_fermi, "bec": _a_bec, "planck": _a_planck,
+           "debye": _a_debye, "cfit": _a_cfit, "schottky": _a_schottky}
 
 GUIDED = tuple(replace(g, predict=PREDICT[g.key], variant=VARIANT.get(g.key), answers=ANSWERS.get(g.key), deeper=DEEPER[g.key], research=RESEARCH[g.key])
                for g in _GUIDED)

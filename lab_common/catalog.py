@@ -9,6 +9,7 @@ A laboratory lists its entries in its own catalog.py (entries(lang) -> list of E
 from __future__ import annotations
 
 import tkinter as tk
+import tkinter.font as tkfont
 from dataclasses import dataclass, field
 from tkinter import ttk
 
@@ -84,8 +85,21 @@ def find(entries, text: str, group: str | None, lang: str) -> list:
     return sorted(hits, key=lambda e: 0 if e.name.lower() == q else 1 if e.name.lower().startswith(q) else 2) if q else hits   # U-238, then U-..., then the rest
 
 
+GROUP_CHARS = 24          # widest the group box gets, in characters
+
+
 class CatalogWindow:
     """Search box, group list, a table of entries and the details of the one picked; not modal."""
+
+    @staticmethod
+    def _wide_list(win, groups) -> str:
+        """A combobox style whose drop-down list is wide enough for the longest group name (ttk -postoffset adds to its width)."""
+        font = tkfont.nametofont("TkDefaultFont")
+        box = font.measure("0") * (min(max(len(g) for g in groups), GROUP_CHARS) + 2)
+        extra = max(0, max(font.measure(g) for g in groups) + font.measure("00") - box)
+        name = f"Catalog{extra}.TCombobox"
+        ttk.Style(win).configure(name, postoffset=(0, 0, extra, 0))
+        return name
 
     def __init__(self, app):
         self.app, lang, p = app, app.lang, app.pal
@@ -99,11 +113,13 @@ class CatalogWindow:
         top.pack(fill="x", padx=10, pady=(10, 4))
         tk.Label(top, text=tr("c_search", lang), bg=p["bg"], fg=p["ink"]).pack(side="left")
         self.query = tk.StringVar(master=w)
-        self.search = ttk.Entry(top, textvariable=self.query, width=30)
+        self.search = ttk.Entry(top, textvariable=self.query, width=24)
         self.search.pack(side="left", padx=6)
         tk.Label(top, text=tr("c_group", lang), bg=p["bg"], fg=p["ink"]).pack(side="left", padx=(12, 0))
         groups = [tr("c_all", lang)] + list(dict.fromkeys(e.group[0 if lang == "tr" else 1] for e in self.entries))
-        self.group = ttk.Combobox(top, values=groups, state="readonly", width=max(len(g) for g in groups) + 2)
+        # The box is at most GROUP_CHARS wide, so the row fits however long the group names get; its list opens wide enough for the longest.
+        self.group = ttk.Combobox(top, values=groups, state="readonly", width=min(max(len(g) for g in groups), GROUP_CHARS) + 2,
+                                  style=self._wide_list(w, groups))
         self.group.set(groups[0])
         self.group.pack(side="left", padx=6)
         self.count = tk.Label(top, bg=p["bg"], fg=p["muted"])

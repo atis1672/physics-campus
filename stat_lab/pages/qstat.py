@@ -112,6 +112,17 @@ class QstatPage(KindPage):
         else:
             self.field("TK", "q_TK", 5772)
 
+    def start(self):
+        """A calculation that finishes at once still plays its animation: the run is marked as playing before it."""
+        self.u = 0.0
+        self.playing = self.running = True
+        try:
+            self.compute()
+        except Exception:
+            self.playing = self.running = False
+            raise
+        self.app.say(self.t("running"))
+
     def uses_seed(self) -> bool:
         return False
 

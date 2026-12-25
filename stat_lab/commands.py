@@ -9,10 +9,11 @@ from lab_common.words import ACTIONS, fold, match, numbers
 NAMED = {"sicaklik": "T", "sicakligi": "T", "temperature": "T", "temp": "T", "t": "T", "alan": "H", "field": "H", "h": "H",
          "kenar": "L", "side": "L", "size": "L", "l": "L", "tarama sayisi": "sweeps", "sweeps": "sweeps",
          "boyut": "dim", "dimension": "dim", "adim": "steps", "adim sayisi": "steps", "steps": "steps", "yuruyucu": "walkers",
-         "walkers": "walkers", "points": "points", "zaman": "tend", "time": "tend", "atom": "N", "atoms": "N", "kelvin": "TK"}
-SETTINGS = ("page", "kind", "algo", "T", "H", "L", "sweeps", "dim", "step", "steps", "walkers", "bc", "start", "points", "tend", "qs", "N", "TK")
+         "walkers": "walkers", "points": "points", "zaman": "tend", "time": "tend", "atom": "N", "atoms": "N", "kelvin": "TK", "theta": "theta", "θ": "theta", "debye sicakligi": "theta",
+         "debye temperature": "theta", "gamma": "gamma", "aralik": "gap", "gap": "gap"}
+SETTINGS = ("page", "kind", "algo", "T", "H", "L", "sweeps", "dim", "step", "steps", "walkers", "bc", "start", "points", "tend", "qs", "N", "TK", "mat", "theta", "gamma", "gap")
 PAGE_OF = {"lattice": "ising", "scan": "ising", "exact": "ising", "chain": "ising", "walk": "walk", "return": "walk", "diffusion": "walk",
-           "gas": "qstat", "trap": "qstat", "blackbody": "qstat"}
+           "gas": "qstat", "trap": "qstat", "blackbody": "qstat", "solid": "heat", "fit": "heat", "schottky": "heat"}
 WORDS = [
     ("ising", "page", "ising"), ("mikinatis", "page", "ising"), ("miknatis", "page", "ising"), ("magnet", "page", "ising"),
     ("sicaklik taramasi", "kind", "scan"), ("temperature scan", "kind", "scan"), ("tarama", "kind", "scan"), ("scan", "kind", "scan"),
@@ -40,6 +41,14 @@ WORDS = [
     ("bose yogusmasi", "kind", "trap"), ("bose condensation", "kind", "trap"), ("yogusma", "kind", "trap"), ("condensate", "kind", "trap"),
     ("tuzak", "kind", "trap"), ("trap", "kind", "trap"),
     ("kara cisim", "kind", "blackbody"), ("black body", "kind", "blackbody"), ("blackbody", "kind", "blackbody"), ("planck", "kind", "blackbody"),
+    ("isi sigasi", "kind", "solid"), ("heat capacity", "kind", "solid"), ("debye", "kind", "solid"), ("einstein", "kind", "solid"),
+    ("dulong petit", "kind", "solid"), ("olcume uydurma", "kind", "fit"), ("uydurma", "kind", "fit"), ("veri", "kind", "fit"),
+    ("fit to a measurement", "kind", "fit"), ("data", "kind", "fit"), ("schottky", "kind", "schottky"), ("duzeyli", "kind", "schottky"), ("duzey", "kind", "schottky"),
+    ("levels", "kind", "schottky"), ("level system", "kind", "schottky"),
+    ("bakir", "mat", "Cu"), ("copper", "mat", "Cu"), ("gumus", "mat", "Ag"), ("silver", "mat", "Ag"), ("altin", "mat", "Au"), ("gold", "mat", "Au"),
+    ("aluminyum", "mat", "Al"), ("aluminium", "mat", "Al"), ("aluminum", "mat", "Al"), ("kursun", "mat", "Pb"), ("lead", "mat", "Pb"),
+    ("sodyum", "mat", "Na"), ("sodium", "mat", "Na"), ("demir", "mat", "Fe"), ("iron", "mat", "Fe"), ("silisyum", "mat", "Si"),
+    ("silicon", "mat", "Si"), ("elmas", "mat", "C (elmas/diamond)"), ("diamond", "mat", "C (elmas/diamond)"),
 ] + ACTIONS
 WORDS.sort(key=lambda w: -len(w[0]))
 SHORT = {"dur", "run", "fit"}
@@ -82,12 +91,14 @@ def vocabulary(lang: str) -> list[str]:
           "sıcaklık taraması", "tam sayım", "zincir", "aktarım matrisi", "örgü", "tek sıcaklık", "wolff", "küme", "metropolis", "sıcaklık", "alan",
           "rastgele yürüyüş", "başlangıca dönüş", "difüzyon", "boyut", "adım", "yürüyücü", "yansıtan", "soğuran", "basamak", "tepe", "gauss",
           "kuantum gazı", "fermi", "bose", "klasik", "tuzak", "yoğuşma", "kara cisim", "atom", "kelvin",
+          "ısı sığası", "debye", "einstein", "uydurma", "schottky", "iki düzey", "bakır", "alüminyum", "kurşun",
           "resim kaydet", "veri kaydet", "animasyon kaydet", "sıfır", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz", "on",
           "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan", "yüz", "bin", "buçuk", "nokta", "virgül"]
     en = ["start", "run", "stop", "replay", "zoom in", "zoom out", "fit", "slower", "faster", "help", "ising", "magnet", "scan", "temperature scan",
           "every state", "chain", "transfer matrix", "lattice", "one temperature", "wolff", "cluster", "metropolis", "temperature", "field",
           "random walk", "return", "diffusion", "dimension", "steps", "walkers", "reflecting", "absorbing", "step start", "peak", "gaussian",
           "quantum gas", "fermi", "bose", "classical", "trap", "condensate", "black body", "atoms", "kelvin",
+          "heat capacity", "debye", "einstein", "fit", "schottky", "two levels", "copper", "aluminium", "lead",
           "save picture", "save data", "save animation", "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
           "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "hundred", "thousand", "point"]
     return tr if lang == "tr" else en

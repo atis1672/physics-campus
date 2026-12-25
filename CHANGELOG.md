@@ -2,6 +2,50 @@
 
 ## 1.1.0 (hazırlanıyor / in preparation)
 
+- **İstatistiksel Fizik laboratuvarı, dördüncü sekme: Isı sığası (pls-23):** Üç deney: katı (Debye ve Einstein modelleri,
+  metalde elektronik γT, birkaç elementin θ_D ve γ değerleri Kittel'den; C(T), C/T ve T², log–log çizimde T³ ve T yasaları);
+  ölçüme uydurma (kullanıcının T, C, hata dosyası ya da programın örnek verisi; düşük T doğrusu C/T = γ + βT² ve bütün eğriye
+  Debye + γT uydurması, θ_D ve γ hatalarıyla); iki düzey (Schottky tepesi, nüfuslar, entropi). Üçü de araştırma modunda (T³
+  üssü ve θ_D, uydurma aralığının taraması, Schottky tepesi). Rehberli üç deney üç düzeyiyle, katalogda kesin sonuçlar.
+  İki düzeyde entropi mutlaktır (soğukta ln g₀, sıcakta ln(g₀ + g₁)); düşük T doğrusu uydurulamazsa bütün eğri yine uydurulur ve
+  nedeni yazılır; hatası 0 ya da negatif olan satırlar atlanır ve sayısı söylenir; Al ve Pb için süperiletkenlik notu.
+  Hemen biten hesaplarda da animasyon oynar. Test: `tests/test_heat.py`. /
+  *Statistical Physics lab, fourth tab: Heat capacity (pls-23): three experiments: the solid (Debye and Einstein models, the
+  electronic γT of a metal, θ_D and γ of a few elements from Kittel; C(T), C/T against T², the T³ and T laws on a log–log plot);
+  fit to a measurement (the user's T, C, error file or the program's example data; the low-T line C/T = γ + βT² and Debye + γT
+  fitted to the whole curve, θ_D and γ with their errors); two levels (the Schottky peak, the populations, the entropy). All
+  three in research mode (the T³ exponent and θ_D, a sweep of the fitting range, the Schottky peak). Three guided experiments
+  with their three levels, the exact results in the catalogue. Calculations that finish at once also play their animation.
+  For two levels the entropy is absolute (ln g₀ when cold, ln(g₀ + g₁) when hot); when the low-T line cannot be fitted the
+  whole curve is still fitted and the reason is given; rows with an error of 0 or below are left out and counted; a note on
+  superconductivity for Al and Pb.
+  Test: `tests/test_heat.py`.*
+- **Katalog penceresinin üst satırı dar ekranda taşıyordu (pls-23):** İstatistik laboratuvarında grup adları uzun olduğu için
+  arama, grup ve kayıt sayısı satırı GitHub'ın Linux testinde (DejaVu yazı tipi, 125 %) pencereye sığmıyordu. Grup kutusu en çok
+  24 karakter genişliğinde, açılan liste en uzun grup adına göre geniş; test artık pencerenin onda biri kadar pay istiyor. /
+  *The top row of the catalogue window overflowed on a narrow screen (pls-23): with the statistical lab's long group names the row
+  of search, group and entry count did not fit the window in GitHub's Linux test (DejaVu font, 125 %). The group box is at most
+  24 characters wide and its list opens as wide as the longest group name; the test now asks for a tenth of the window to spare.*
+- **Açılış ekranı GitHub'ın Windows'unda donuyordu (pls-23):** pls-22'den sonra `test_campus` ve kurulu programın `--guitest`'i
+  windows-latest'te bitmedi. Kartların ve üst yazıların sarma genişliği `<Configure>` içinde pencerenin genişliğinden
+  ayarlanıyordu; pencere de boyutunu bu yazılardan alıyordu. Ayrıca 1024 px'lik ekranda pencere 1059 px genişliğindeydi.
+  Yeni `lab_common/wrapfit.py`: sarma yalnız boşta ve genişlik gerçekten değişince ayarlanır, pencere birkaç turda yazılara
+  göre büyür (ekrandan geniş olmaz) ve sonra boyutu sabitlenir; parçacık laboratuvarının okuma penceresi de aynı yolu kullanır.
+  Açılış ekranı testi ayrı süreçte süre sınırıyla çalışır ve boyut değişimlerini sayar; `--guitest` her laboratuvara süre sınırı
+  koyar; iş akışı adımlarında süre sınırı var; sürüm iş akışı İstatistiksel Fizik Laboratuvarı'nı da sınar. Windows'ta
+  doğrulanmadı: kesin sonucu GitHub gösterecek. /
+  *The start screen hung on GitHub's Windows (pls-23): after pls-22, `test_campus` and `--guitest` of the built program did not
+  finish on windows-latest. The wrap length of the cards and of the top texts was set from the window's width inside
+  `<Configure>`, while the window took its size from those texts; on a 1024 px screen the window was also 1059 px wide. New
+  `lab_common/wrapfit.py`: wraps change only from an idle call and only when the width really changes, the window grows for a
+  few rounds to fit its texts (never wider than the screen) and then keeps its size; the particle lab's readout window uses it
+  too. The start-screen test runs in its own process with a time limit and counts the size changes; `--guitest` gives every
+  laboratory a time limit; the workflow steps have time limits; the release workflow also tests the Statistical Physics Lab.
+  Not verified on Windows: GitHub will show the result.*
+- **GitHub'ın yazı tipiyle (DejaVu) denetim (pls-23):** Isı sığasının uydurma notu DejaVu ile bilgi kutusundan taşıyordu,
+  kısaltıldı; kara cisim çiziminin İngilizce başlığı kısaldı. / *Checked with GitHub's font (DejaVu) (pls-23): the heat-capacity
+  fit note overflowed the info box with DejaVu and was shortened; the English title of the black-body plot is shorter.*
+
 - **İstatistiksel Fizik laboratuvarı, üçüncü sekme: Kuantum dağılımları (pls-22):** Üç deney: ideal kuantum gazı (spinsiz
   Fermi–Dirac, Bose–Einstein ve Maxwell–Boltzmann gazı aynı yoğunlukta; μ, enerji, basınç, ısı sığası ve yoğuşan oran kendi
   Fermi–Dirac ve Bose–Einstein integralleriyle; Fermi gazında Sommerfeld açılımı yanında); tuzakta Bose yoğuşması (N bozonun

@@ -196,7 +196,7 @@ T = {
     "p_cv": ("Isı sığası C/Nk", "Heat capacity C/Nk"), "p_n0": ("Yoğuşan oran N₀/N", "Condensed fraction N₀/N"),
     "p_ctrap": ("Isı sığası C/Nk", "Heat capacity C/Nk"), "p_levels": ("En alt düzeylerdeki atomlar", "Atoms in the lowest levels"),
     "p_blambda": ("Planck tayfı, dalgaboyu", "Planck spectrum, wavelength"), "p_bnu": ("Planck tayfı, frekans", "Planck spectrum, frequency"),
-    "p_sb": ("Toplam ışınım ve sıcaklık", "Total exitance against temperature"),
+    "p_sb": ("Toplam ışınım ve sıcaklık", "Total exitance against T"),
     "q_level_ax": ("düzey (ħω)", "level (ħω)"), "q_frac_ax": ("atom oranı", "fraction of atoms"),
     "l_sommerfeld": ("Sommerfeld", "Sommerfeld"), "l_limit": ("limit", "limit"), "l_finite": ("sonlu N düzeltmesi", "finite-N correction"),
     "l_grand": ("büyük kanonik", "grand canonical"), "l_canonical": ("kanonik (kesin)", "canonical (exact)"), "l_numeric": ("sayısal", "numerical"),
@@ -204,6 +204,79 @@ T = {
     "cap_gas": ("{s} gazı", "{s} gas"), "cap_t": ("T = {t:.4g} T_F", "T = {t:.4g} T_F"), "cap_t_c": ("T = {t:.4g} T_c", "T = {t:.4g} T_c"),
     "cap_mu": ("μ = {m:.4g}", "μ = {m:.4g}"), "cap_trap": ("{n} bozon, tuzakta", "{n} bosons in a trap"), "cap_n0": ("N₀/N = {f:.3f}", "N₀/N = {f:.3f}"),
     "cap_body": ("kara cisim", "black body"), "cap_TK": ("T = {T:.0f} K", "T = {T:.0f} K"),
+    # tab 4: heat capacity
+    "heat": ("Isı sığası", "Heat capacity"),
+    "heat_d": ("Katıların ısı sığası (Debye, Einstein, elektronlar), kendi ölçümünüze uydurma ve iki düzeyli sistemin Schottky tepesi.",
+               "The heat capacity of solids (Debye, Einstein, electrons), a fit to your own measurement and the Schottky peak of a two-level system."),
+    "k_solid": ("Katı: Debye ve Einstein", "Solid: Debye and Einstein"), "k_fit": ("Ölçüme uydurma", "Fit to a measurement"),
+    "k_schottky": ("İki düzey: Schottky", "Two levels: Schottky"),
+    "h_mat": ("Malzeme", "Material"), "h_own": ("kendi değerlerim", "my own values"), "h_theta": ("Debye θ_D (K)", "Debye θ_D (K)"),
+    "h_gamma": ("γ (mJ mol⁻¹ K⁻²)", "γ (mJ mol⁻¹ K⁻²)"), "h_T": ("T (K)", "T (K)"),
+    "h_file": ('Veri dosyası (T, C, hata)',
+               'Data file (T, C, error)'),
+    "h_pick": ("Dosya seç…", "Choose a file…"), "h_atoms": ("Formüldeki atom sayısı", "Atoms per formula unit"),
+    "h_metal": ("Metal (γT terimi)", "Metal (γT term)"), "h_yes": ("evet", "yes"), "h_no": ("hayır", "no"),
+    "h_tfit": ('Düşük T sınırı (K)',
+               'Low-T limit (K)'),
+    "h_err_file": ("Dosya açılamadı: {f}", "The file cannot be opened: {f}"),
+    "h_err_rows": ("Dosyada 3'ten az sayı satırı var (T, C ve isteğe bağlı hata sütunları gerekir).",
+                   "The file has fewer than 3 rows of numbers (columns T, C and an optional error are needed)."),
+    "h_err_low": ("Düşük T uydurması için sınırın altında en az 3 nokta gerekir: sınırı yükseltin.",
+                  "The low-T fit needs at least 3 points below the limit: raise the limit."),
+    "h_err_beta": ("T³ terimi negatif çıktı: düşük T sınırını düşürün.", "The T³ term came out negative: lower the low-T limit."),
+    "h_err_sigma": ("Hata sütununda 0 ya da negatif değerler var; geriye 3'ten az satır kaldı. Hataları düzeltin ya da sütunu silin.",
+                    "The error column has values of 0 or below, and fewer than 3 rows are left. Correct the errors or remove the column."),
+    "h_err_fit": ("Debye eğrisi verilere uydurulamadı.", "The Debye curve could not be fitted to the data."),
+    "h_gap": ("Düzey aralığı Δ/k (K)", "Level spacing Δ/k (K)"), "h_deg": ("Katlılık g₀, g₁", "Degeneracy g₀, g₁"),
+    "i_note_solid": ('Hesap: mol atom başına C; Debye modeli kesin integralle, Einstein θ_E = √(3/5) θ_D ile, metalde γT. Gösterim: atomlar yerleri çevresinde titreşir (genlik Einstein ⟨u²⟩ ∝ coth(θ_E/2T) ile, büyütülmüş).',
+                     'Calculation: C per mole of atoms; the Debye model by its exact integral, Einstein with θ_E = √(3/5) θ_D, in a metal γT. Picture: the atoms vibrate about their sites (amplitude from the Einstein ⟨u²⟩ ∝ coth(θ_E/2T), enlarged).'),
+    "i_solid_c": ('T = {T:g} K: Debye C = {d:.5g} J mol⁻¹ K⁻¹ = {f:.4f}·3R; Einstein {e:.5g}',
+                  'T = {T:g} K: Debye C = {d:.5g} J mol⁻¹ K⁻¹ = {f:.4f}·3R; Einstein {e:.5g}'),
+    "i_solid_low": ('Düşük T: C = βT³, β = (12π⁴/5)R/θ_D³ = {b:.5g} mJ mol⁻¹ K⁻⁴; βT³ = {x:.5g}',
+                    'Low T: C = βT³, β = (12π⁴/5)R/θ_D³ = {b:.5g} mJ mol⁻¹ K⁻⁴; βT³ = {x:.5g}'),
+    "i_solid_el": ('Elektronlar: γT = {c:.5g} (γ = {g:g}); γT = βT³ olduğu sıcaklık √(γ/β) = {x:.3g} K',
+                   'Electrons: γT = {c:.5g} (γ = {g:g}); γT = βT³ at √(γ/β) = {x:.3g} K'),
+    "i_solid_src": ('θ_D, γ: C. Kittel (2005), 5. ve 6. bölüm tabloları.',
+                    'θ_D, γ: C. Kittel (2005), tables of ch. 5 and 6.'),
+    "i_solid_own": ("θ_D ve γ sizin değerleriniz.", "θ_D and γ are your own values."),
+    "i_solid_sc": ("{m}: γ normal hâl değeri; T_c = {tc:g} K altında süperiletken, orada C başkadır.",
+                   "{m}: γ is the normal-state value; below T_c = {tc:g} K it is a superconductor and C differs."),
+    "i_note_fit": ("Hesap: düşük T'de C/T = γ + βT², bütün eğriye Debye + γT (curve_fit); γ mJ mol⁻¹ K⁻²; hata kovaryanstan (χ²/sd > 1 ise büyütülür). Gösterim: θ_D/2'de örgü.",
+                   'Calculation: C/T = γ + βT² at low T, Debye + γT on the whole curve (curve_fit); γ in mJ mol⁻¹ K⁻²; errors from the covariance (widened if χ²/dof > 1). Picture: lattice at θ_D/2.'),
+    "i_fit_src": ("Veri: {f}", "Data: {f}"),
+    "i_fit_dropped": ("Hatası 0 ya da negatif olan {n} satır uydurmaya alınmadı.", "{n} row(s) with an error of 0 or below were left out of the fit."),
+    "i_fit_nolow": ("Düşük T doğrusu uydurulamadı: {why}", "No low-T line: {why}"),
+    "i_fit_example": ('Veri: programın örneği, ölçüm değil (θ_D = 343 K, γ = 0,695, %1 gürültü)',
+                      "Data: the program's example, not a measurement (θ_D = 343 K, γ = 0.695, 1 % noise)"),
+    "i_fit_low": ('T ≤ {tm:g} K ({n}): γ = {g:.4f} ± {dg:.4f}, θ_D = {th:.1f} ± {dth:.1f} K, χ²/sd {c:.2f}',
+                  'T ≤ {tm:g} K ({n}): γ = {g:.4f} ± {dg:.4f}, θ_D = {th:.1f} ± {dth:.1f} K, χ²/dof {c:.2f}'),
+    "i_fit_full": ('Bütün eğri ({n}): θ_D = {th:.1f} ± {dth:.1f} K, γ = {g:.4f} ± {dg:.4f}, χ²/sd {c:.2f}',
+                   'Whole curve ({n}): θ_D = {th:.1f} ± {dth:.1f} K, γ = {g:.4f} ± {dg:.4f}, χ²/dof {c:.2f}'),
+    "i_fit_full_ins": ("Bütün eğri ({n}, yalıtkan): θ_D = {th:.1f} ± {dth:.1f} K, χ²/sd {c:.2f}",
+                       "Whole curve ({n}, insulator): θ_D = {th:.1f} ± {dth:.1f} K, χ²/dof {c:.2f}"),
+    "i_note_schottky": ("Hesap: Δ aralıklı, g₀ ve g₁ katlı iki düzey; C, düzey nüfusları ve entropi kapalı biçimde, tepe sayısal en büyükle. "
+                        "Gösterim: 40 parçacık iki düzeye ortalama nüfuslarına göre dağıtılır.",
+                        "Calculation: two levels with spacing Δ and degeneracies g₀ and g₁; C, the level populations and the entropy in closed "
+                        "form, the peak by numerical maximisation. Picture: 40 particles shared between the levels by their mean populations."),
+    "i_sch_peak": ("Schottky tepesi T = {tp:.4g} K'de (Δ/k'nin {r:.4f}'i), C/Nk = {c:.4f}", "Schottky peak at T = {tp:.4g} K ({r:.4f} of Δ/k), C/Nk = {c:.4f}"),
+    "i_sch_now": ("T = {T:g} K: C/Nk = {c:.5f}, üst düzeyde {f:.4f}", "T = {T:g} K: C/Nk = {c:.5f}, {f:.4f} in the upper level"),
+    "i_sch_s": ("Entropi S/Nk = {s:.5f}; soğukta ln g₀ = {a:.5f}, sıcakta ln(g₀ + g₁) = {b:.5f}, artış ln(1 + g₁/g₀) = {d:.5f}",
+                "Entropy S/Nk = {s:.5f}; cold ln g₀ = {a:.5f}, hot ln(g₀ + g₁) = {b:.5f}, rise ln(1 + g₁/g₀) = {d:.5f}"),
+    "p_heat": ("Isı sığası C(T)", "Heat capacity C(T)"), "p_hct": ("Düşük T: C/T ve T²", "Low T: C/T against T²"),
+    "p_loglog": ("Isı sığası, log–log", "Heat capacity, log–log"), "p_fitc": ("Veri ve uydurma", "Data and fit"),
+    "p_ctfit": ("C/T ve T²: düşük T uydurması", "C/T against T²: low-T fit"), "p_resid": ("Uydurmadan sapma", "Deviation from the fit"),
+    "p_schottky": ("Schottky ısı sığası", "Schottky heat capacity"), "p_pop": ("Düzey nüfusları", "Level populations"),
+    "p_entropy": ("Entropi", "Entropy"),
+    "l_debye": ("Debye", "Debye"), "l_einstein": ("Einstein (θ_E = {te:.0f} K)", "Einstein (θ_E = {te:.0f} K)"), "l_dulong": ("3R (Dulong–Petit)", "3R (Dulong–Petit)"),
+    "l_total": ("Debye + γT", "Debye + γT"), "l_debye_g": ("Debye + γT, kesin", "Debye + γT, exact"), "l_lowlaw": ("γ + βT²", "γ + βT²"),
+    "l_t3": ("βT³", "βT³"), "l_electron": ("γT", "γT"), "l_fitcurve": ("Debye + γT uydurması", "Debye + γT fit"), "l_data": ("veri", "data"),
+    "l_lowfit": ("düşük T uydurması", "low-T fit"), "l_schottky": ("iki düzey", "two levels"),
+    "l_peak": ("tepe", "peak"), "l_lower": ("alt düzey", "lower level"), "l_upper": ("üst düzey", "upper level"), "l_shot": ("ln(g₀ + g₁)", "ln(g₀ + g₁)"), "l_scold": ("ln g₀", "ln g₀"),
+    "q_resid_ax": ("(veri − uydurma)/σ", "(data − fit)/σ"), "q_resid_rel": ("(veri − uydurma)/(%1 · uydurma)", "(data − fit)/(1 % · fit)"),
+    "q_pop_ax": ("nüfus oranı", "fraction"),
+    "cap_solid": ("katı, θ_D = {th:g} K", "solid, θ_D = {th:g} K"), "cap_T": ("T = {T:.3g} K", "T = {T:.3g} K"), "cap_fit": ("uydurma", "fit"),
+    "cap_theta_fit": ("θ_D = {th:.1f} K", "θ_D = {th:.1f} K"), "cap_schottky": ("iki düzey, Δ = {d:g} K", "two levels, Δ = {d:g} K"),
+    "cap_up": ("üstte {f:.3f}", "{f:.3f} above"),
     "cap_chain": ("1B zincir, T = {t:.4g}, H = {h:.3g}", "1D chain, T = {t:.4g}, H = {h:.3g}"),
 }
 
@@ -215,6 +288,7 @@ HELP = ("""KOMUTLAR (yazın ya da 🎤 / Ctrl+Boşluk ile söyleyin)
   rastgele yürüyüş             boyut 3             adım 1000, yürüyücü 5000, Gauss adım
   başlangıca dönüş (Pólya)     difüzyon            yansıtan, soğuran, basamak, tepe
   kuantum gazı, fermi, bose    tuzak, atom 1000    kara cisim, kelvin 3000
+  ısı sığası, debye, bakır      veri, uydurma       schottky, iki düzey
   durdur, tekrar, yavaş, hızlı, yakınlaş, uzaklaş, sığdır
   resim kaydet, animasyon kaydet, veri kaydet, rapor kaydet, yeni deney
 
@@ -234,6 +308,9 @@ NE GERÇEK, NE YALINLAŞTIRILMIŞ?
 • Difüzyon denklemi: D sabit, kaynak ve akış yok; sayısal çözüm ızgaraya bağlıdır, kesin çözümle karşılaştırılarak sınanır.
 • Kuantum gazları: parçacıklar birbiriyle etkileşmez (ideal gaz); gerçek metallerde elektronlar etkileşir, gerçek yoğuşmada
   atomlar çarpışır. Tuzaktaki yoğuşma ideal izotropik tuzak içindir; deneylerde tuzak çoğu zaman eşyönsüzdür.
+• Isı sığası: Debye modeli tek bir θ_D ile bütün fonon tayfını yaklaştırır; gerçek katılarda θ_D sıcaklıkla değişir ve
+  yüksek sıcaklıkta ısıl genleşme ve anharmoniklik C'yi 3R'nin üstüne çıkarabilir (C_p ile C_v farkı). Al ve Pb'nin γ'sı normal
+  hâl içindir; T_c altında (Al 1,14 K, Pb 7,19 K) süperiletken hâlde elektronların katkısı γT değildir.
 • Kara cisim: ideal soğurucu; gerçek yüzeylerin yayınırlığı 1'den küçüktür ve dalgaboyuna bağlıdır. Renk resmi yaklaşıktır.
 """, """COMMANDS (type them, or say them with 🎤 / Ctrl+Space)
 
@@ -243,6 +320,7 @@ NE GERÇEK, NE YALINLAŞTIRILMIŞ?
   random walk                  dimension 3         steps 1000, walkers 5000, Gaussian step
   return to the origin (Pólya) diffusion           reflecting, absorbing, step start, peak
   quantum gas, fermi, bose     trap, atoms 1000    black body, kelvin 3000
+  heat capacity, debye, copper data, fit           schottky, two levels
   stop, replay, slower, faster, zoom in, zoom out, fit
   save picture, save animation, save data, save report, new experiment
 
@@ -264,6 +342,9 @@ WHAT IS REAL AND WHAT IS SIMPLIFIED?
   the exact solution.
 • Quantum gases: the particles do not interact (ideal gas); electrons in real metals interact and atoms in a real
   condensate collide. The condensation in a trap is for an ideal isotropic trap; experiments often use anisotropic ones.
+• Heat capacity: the Debye model replaces the whole phonon spectrum by one θ_D; in real solids θ_D changes with temperature,
+  and at high temperature thermal expansion and anharmonicity can lift C above 3R (the difference between C_p and C_v). The γ of
+  Al and Pb is for the normal state; below T_c (Al 1.14 K, Pb 7.19 K) the electrons of the superconductor do not give γT.
 • Black body: a perfect absorber; real surfaces have an emissivity below 1 that depends on the wavelength. The colour picture
   is approximate.
 """)

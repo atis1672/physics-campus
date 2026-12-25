@@ -27,12 +27,13 @@ jobs:
         run: packaging\build_windows.bat
       - name: Test the built program
         shell: pwsh
+        timeout-minutes: 20
         run: |
           $d = "dist\PhysicsCampus"
           $expected = (python -c "from lab_common.version import __version__; print(__version__)").Trim()
           $got = (& "$d\Physics Campus (console).exe" --version | Select-Object -Last 1).Trim()
           if ($got -ne $expected) { throw "built version '$got' is not '$expected'" }
-          foreach ($p in "Particle Lab", "Optics Lab") {
+          foreach ($p in "Particle Lab", "Optics Lab", "Statistical Physics Lab") {
             & "$d\$p (console).exe" --selftest
             if ($LASTEXITCODE -ne 0) { throw "selftest of $p failed with exit code $LASTEXITCODE" }
           }
@@ -48,6 +49,7 @@ jobs:
           }
       - name: Install silently and test the installed program
         shell: pwsh
+        timeout-minutes: 20
         run: |
           $setup = (Get-ChildItem dist_installer\*.exe | Select-Object -First 1).FullName
           $target = Join-Path $env:RUNNER_TEMP "campus"
@@ -56,6 +58,8 @@ jobs:
           $out = & (Join-Path $target "Particle Lab (console).exe") --selftest
           if ($LASTEXITCODE -ne 0) { throw "selftest of the installed Particle Lab failed" }
           if (-not ($out | Select-String -SimpleMatch "ok: energy drift of a crystal hit")) { throw "the installed program did not run the crystal hit" }
+          & (Join-Path $target "Statistical Physics Lab (console).exe") --selftest
+          if ($LASTEXITCODE -ne 0) { throw "selftest of the installed Statistical Physics Lab failed" }
           & (Join-Path $target "Physics Campus (console).exe") --guitest
           if ($LASTEXITCODE -ne 0) { throw "window test of the installed program failed" }
           "installed: OK"

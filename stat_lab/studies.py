@@ -585,6 +585,150 @@ def _analyse_body(spec, rows, lang):
     return lines, [("analysis_stefan_boltzmann.svg", chart)]
 
 
+# ------------------------------------------------------------------------------------------------- heat capacity
+FIELDS_SOLID = {"mat": "Cu", "theta": "343", "gamma": "0.695", "T": "20"}
+FIELDS_HFIT = {"file": "", "atoms": "1", "metal": "yes", "tfit": "12"}
+FIELDS_SCHOTTKY = {"gap": "10", "g0": "1", "g1": "1", "T": "4"}
+
+
+def _measure_solid(f, seed, stopped):
+    from stat_lab import heat as H
+    th, g, T = float(f["theta"]), float(f["gamma"]), float(f["T"])
+    te = H.einstein_match(th)
+    return {"c": (float(H.total(T, th, g)), 0.0), "cd": (float(H.total(T, th, 0.0)), 0.0),
+            "ce": (float(H.total(T, te, 0.0, model="einstein")), 0.0)}
+
+
+def _exact_solid(f, key):
+    """The limits: the T³ law plus γT at low T, Dulong–Petit 3R plus γT at high T."""
+    from stat_lab import heat as H
+    g = {**FIELDS_SOLID, **f}
+    th, gam, T = float(g["theta"]), float(g["gamma"]), float(g["T"])
+    if key == "cd":
+        return H.DEBYE_LOW * H.R * (T / th) ** 3 if T < th / 20 else (3 * H.R if T > 3 * th else None)
+    return None
+
+
+def _analyse_solid(spec, rows, lang):
+    from stat_lab import heat as H
+    tr = lang == "tr"
+    if (spec.get("sweep") or {}).get("field") != "T":
+        return [], []
+    fields = {**FIELDS_SOLID, **{k: str(v) for k, v in spec.get("fields", {}).items()}}
+    th = float(fields["theta"])
+    se = (spec.get("series") or {}).get("field")
+    lines, ln = [], []
+    for j, g in enumerate(sorted({r["series"] for r in rows}, key=lambda v: (v is None, v))):
+        sub = sorted((r for r in rows if r["series"] == g and r["x"] > 0), key=lambda r: r["x"])
+        t_ = float(_series_value(spec, fields, "theta", g, None)) if se == "theta" else th
+        name = f"{se} = {_num_str(g)}: " if se else ""
+        low = [r for r in sub if r["x"] <= t_ / 50]
+        if len(low) >= 3:
+            k, e = power_fit([(r["x"], r["cd"], 0.0) for r in low])
+            beta = float(np.mean([r["cd"] / r["x"] ** 3 for r in low]))
+            th_fit = H.theta_from_beta(beta)
+            lines.append((f"{name}T ≤ θ_D/50'de log C ile log T'nin eğimi = {k:.5f} ± {e:.1e} (Debye 3); β'dan θ_D = {th_fit:.3f} K (girilen {t_:g} K)" if tr else
+                          f"{name}slope of log C against log T at T ≤ θ_D/50 = {k:.5f} ± {e:.1e} (Debye 3); θ_D from β = {th_fit:.3f} K (entered {t_:g} K)"))
+        else:
+            lines.append((f"{name}T³ eğimi için T ≤ θ_D/50'de en az 3 nokta gerekir." if tr else f"{name}the T³ slope needs at least 3 points at T ≤ θ_D/50."))
+        hot = [r for r in sub if r["x"] >= 2 * t_]
+        if hot:
+            r = hot[-1]
+            lines.append((f"{name}T = {r['x']:g} K'de C_Debye/3R = {r['cd'] / (3 * H.R):.5f}; 1 − (θ_D/T)²/20 = {1 - (t_ / r['x']) ** 2 / 20:.5f}" if tr else
+                          f"{name}at T = {r['x']:g} K C_Debye/3R = {r['cd'] / (3 * H.R):.5f}; 1 − (θ_D/T)²/20 = {1 - (t_ / r['x']) ** 2 / 20:.5f}"))
+        if sub:
+            col = COLOURS[j % len(COLOURS)]
+            lx = [math.log(r["x"]) for r in sub if r["cd"] > 0]
+            ln.append((name.rstrip(": ") or "Debye", lx, [math.log(r["cd"]) for r in sub if r["cd"] > 0], None, col, False))
+    return lines, ([("analysis_loglog.svg", svg_chart("ln C", "ln T", "ln C", ln))] if ln else [])
+
+
+def _hfit_data(f):
+    from stat_lab import heat as H
+    path = str(f.get("file", "")).strip()
+    return H.read_data(path) if path else H.example_data()
+
+
+def _measure_hfit(f, seed, stopped):
+    from stat_lab import heat as H
+    T, C, s = _hfit_data(f)
+    lo = H.low_fit(T, C, s, tmax=float(f["tfit"]), atoms=int(float(f["atoms"])))
+    return {"gamma": (lo["gamma"], lo["gamma_err"]), "theta": (lo["theta"], lo["theta_err"]), "chi2": (lo["chi2"], 0.0), "n": (float(lo["n"]), 0.0)}
+
+
+def _exact_hfit(f, key):
+    """For the example data the true values are known (θ_D = 343 K, γ = 0.695); for a file there is none."""
+    if str({**FIELDS_HFIT, **f}.get("file", "")).strip():
+        return None
+    return {"theta": 343.0, "gamma": 0.695}.get(key)
+
+
+def _analyse_hfit(spec, rows, lang):
+    tr = lang == "tr"
+    if (spec.get("sweep") or {}).get("field") != "tfit":
+        return [], []
+    sub = sorted((r for r in rows if r["theta_err"] > 0), key=lambda r: r["x"])
+    if not sub:
+        return [], []
+    # a range is consistent with the line while χ²/dof stays within 2σ of 1 for its degrees of freedom (σ = √(2/dof))
+    ok = [r for r in sub if r["n"] > 2 and r["chi2"] <= 1 + 2 * math.sqrt(2 / (r["n"] - 2))]
+    lines = []
+    if ok:
+        b = ok[-1]
+        lines.append((f"χ²/sd'nin 1'den 2σ içinde kaldığı en geniş aralık: {b['x']:g} K'e kadar ({b['n']:.0f} nokta): θ_D = {b['theta']:.2f} ± "
+                      f"{b['theta_err']:.2f} K, γ = {b['gamma']:.4f} ± {b['gamma_err']:.4f}" if tr else
+                      f"the widest range where χ²/dof stays within 2σ of 1: up to {b['x']:g} K ({b['n']:.0f} points): θ_D = {b['theta']:.2f} ± "
+                      f"{b['theta_err']:.2f} K, γ = {b['gamma']:.4f} ± {b['gamma_err']:.4f}"))
+    bad = [r for r in sub if r not in ok and (not ok or r["x"] > ok[-1]["x"])]
+    if bad:
+        lines.append((f"{bad[0]['x']:g} K ve üstünde χ²/sd = {bad[0]['chi2']:.2f}: T⁵ terimi doğruyu büker; θ_D'nin kaymaya χ²'den önce başlayıp başlamadığına grafikte bakın" if tr else
+                      f"from {bad[0]['x']:g} K up χ²/dof = {bad[0]['chi2']:.2f}: the T⁵ term bends the line; look in the chart whether θ_D starts to drift before χ² shows it"))
+    x = [r["x"] for r in sub]
+    chart = svg_chart("θ_D", "T_max (K)", "θ_D (K)", [("θ_D", x, [r["theta"] for r in sub], [r["theta_err"] for r in sub], COLOURS[0], False)])
+    return lines, [("analysis_fit_range.svg", chart)]
+
+
+def _measure_schottky(f, seed, stopped):
+    from stat_lab import heat as H
+    gap, g0, g1, T = float(f["gap"]), int(float(f["g0"])), int(float(f["g1"])), float(f["T"])
+    return {"c": (float(H.schottky(T, gap, g0, g1)), 0.0), "s": (float(H.schottky_entropy(T, gap, g0, g1)), 0.0),
+            "up": (float(H.schottky_energy(T, gap, g0, g1)) / gap, 0.0)}
+
+
+def _analyse_schottky(spec, rows, lang):
+    from stat_lab import heat as H
+    tr = lang == "tr"
+    if (spec.get("sweep") or {}).get("field") != "T":
+        return [], []
+    fields = {**FIELDS_SCHOTTKY, **{k: str(v) for k, v in spec.get("fields", {}).items()}}
+    se = (spec.get("series") or {}).get("field")
+    lines = []
+    for g in sorted({r["series"] for r in rows}, key=lambda v: (v is None, v)):
+        sub = sorted((r for r in rows if r["series"] == g), key=lambda r: r["x"])
+        if len(sub) < 3:
+            continue
+        gap = float(_series_value(spec, fields, "gap", g, None) if se == "gap" else fields["gap"])
+        g0 = int(float(_series_value(spec, fields, "g0", g, None) if se == "g0" else fields["g0"]))
+        g1 = int(float(_series_value(spec, fields, "g1", g, None) if se == "g1" else fields["g1"]))
+        k = int(np.argmax([r["c"] for r in sub]))
+        if 0 < k < len(sub) - 1:                                 # a parabola through the largest point and its neighbours
+            (x0, y0), (x1, y1), (x2, y2) = ((sub[i]["x"], sub[i]["c"]) for i in (k - 1, k, k + 1))
+            den = (x0 - x1) * (x0 - x2) * (x1 - x2)
+            a = (x2 * (y1 - y0) + x1 * (y0 - y2) + x0 * (y2 - y1)) / den
+            b = (x2 * x2 * (y0 - y1) + x1 * x1 * (y2 - y0) + x0 * x0 * (y1 - y2)) / den
+            tp_grid = -b / (2 * a)
+        else:
+            tp_grid = sub[k]["x"]
+        tp, cp = H.schottky_peak(gap, g0, g1)
+        name = f"{se} = {_num_str(g)}: " if se else ""
+        lines.append((f"{name}taramadaki tepe (üç noktadan parabol) T = {tp_grid:.4g} K; kesin {tp:.4g} K, C/Nk = {cp:.4f}" if tr else
+                      f"{name}peak in the sweep (parabola through three points) T = {tp_grid:.4g} K; exact {tp:.4g} K, C/Nk = {cp:.4f}"))
+        cold, hot, rise = H.schottky_entropy_limits(g0, g1)
+        lines.append((f"{name}en yüksek T'de S/Nk = {sub[-1]['s']:.5f}; sınır ln(g₀ + g₁) = {hot:.5f} (soğukta ln g₀ = {cold:.5f}, artış ln(1 + g₁/g₀) = {rise:.5f})" if tr else
+                      f"{name}S/Nk at the highest T = {sub[-1]['s']:.5f}; limit ln(g₀ + g₁) = {hot:.5f} (cold ln g₀ = {cold:.5f}, rise ln(1 + g₁/g₀) = {rise:.5f})"))
+    return lines, []
+
+
 STUDIES = {
     ("ising", "lattice"): Study(
         quantities=(("e", ("Enerji/spin ⟨e⟩", "Energy per spin ⟨e⟩"), "J"), ("m", ("Mıknatıslanma/spin ⟨|m|⟩", "Magnetisation per spin ⟨|m|⟩"), ""),
@@ -689,6 +833,46 @@ STUDIES = {
         exact=_exact_body, analyse=_analyse_body, numeric=("TK",),
         labels={"TK": ("T (K)", "T (K)")},
         defaults={"field": "TK", "start": 1000, "stop": 10000, "step": 1000, "series": None, "values": "", "repeats": 1, "fields": {}}),
+    ("heat", "solid"): Study(
+        quantities=(("c", ("Isı sığası C, Debye + γT", "Heat capacity C, Debye + γT"), "J mol⁻¹ K⁻¹"), ("cd", ("Örgü, Debye", "Lattice, Debye"), "J mol⁻¹ K⁻¹"),
+                    ("ce", ("Örgü, Einstein", "Lattice, Einstein"), "J mol⁻¹ K⁻¹")),
+        measure=_measure_solid,
+        method=("Mol atom başına ısı sığası: Debye modeli 9R(T/θ_D)³ ∫₀^(θ_D/T) x⁴eˣ/(eˣ−1)² dx (SciPy quad), Einstein modeli θ_E = √(3/5) θ_D ile "
+                "3R x²eˣ/(eˣ−1)², metalde γT. Karşılaştırılan sınırlar: T ≤ θ_D/20'de (12π⁴/5) R (T/θ_D)³, T ≥ 3θ_D'de 3R. Hesap belirlenimcidir.",
+                "Heat capacity per mole of atoms: the Debye model 9R(T/θ_D)³ ∫₀^(θ_D/T) x⁴eˣ/(eˣ−1)² dx (SciPy quad), the Einstein model with "
+                "θ_E = √(3/5) θ_D, 3R x²eˣ/(eˣ−1)², in a metal γT. Limits compared: (12π⁴/5) R (T/θ_D)³ at T ≤ θ_D/20, 3R at T ≥ 3θ_D. The "
+                "calculation is deterministic."),
+        sources=("P. Debye, Ann. Phys. 39, 789 (1912)", "A. Einstein, Ann. Phys. 22, 180 (1907)",
+                 "C. Kittel, Introduction to Solid State Physics, 8th ed. (2005), ch. 5 table 1 and ch. 6 table 2"),
+        exact=_exact_solid, analyse=_analyse_solid, numeric=("T", "theta", "gamma"),
+        labels={"T": ("T (K)", "T (K)"), "theta": ("θ_D", "θ_D"), "gamma": ("γ", "γ")},
+        defaults={"field": "T", "start": 1, "stop": 700, "step": 1, "series": None, "values": "", "repeats": 1, "fields": {}}),
+    ("heat", "fit"): Study(
+        quantities=(("gamma", ("γ, düşük T uydurması", "γ, low-T fit"), "mJ mol⁻¹ K⁻²"), ("theta", ("θ_D, düşük T uydurması", "θ_D, low-T fit"), "K"),
+                    ("chi2", ("χ²/sd", "χ²/dof"), ""), ("n", ("nokta sayısı", "number of points"), "")),
+        measure=_measure_hfit,
+        method=("Kullanıcının (T, C, hata) dosyası ya da programın örnek verisi (θ_D = 343 K, γ = 0,695 mJ mol⁻¹ K⁻², %1 gürültü, tohum 1; ölçüm "
+                "değil). Düşük T sınırının altındaki noktalara C/T = γ + βT² doğrusu ağırlıklı en küçük kareler ile; θ_D = (12π⁴R·atom/5β)^(1/3); "
+                "hatalar kovaryanstan, χ²/sd > 1 ise √(χ²/sd) ile büyütülür.",
+                "The user's (T, C, error) file or the program's example data (θ_D = 343 K, γ = 0.695 mJ mol⁻¹ K⁻², 1 % noise, seed 1; not a "
+                "measurement). The line C/T = γ + βT² through the points below the low-T limit by weighted least squares; θ_D = "
+                "(12π⁴R·atoms/5β)^(1/3); errors from the covariance, widened by √(χ²/dof) when that exceeds 1."),
+        sources=("N.W. Ashcroft, N.D. Mermin, Solid State Physics (1976), ch. 2 and 23", "C. Kittel, Introduction to Solid State Physics, 8th ed. (2005), ch. 5 and 6"),
+        exact=_exact_hfit, analyse=_analyse_hfit, numeric=("tfit", "atoms"),
+        labels={"tfit": ("düşük T sınırı (K)", "low-T limit (K)"), "atoms": ("atom", "atoms")},
+        defaults={"field": "tfit", "start": 6, "stop": 40, "step": 2, "series": None, "values": "", "repeats": 1, "fields": {}}),
+    ("heat", "schottky"): Study(
+        quantities=(("c", ("C/Nk", "C/Nk"), ""), ("s", ("S/Nk", "S/Nk"), ""), ("up", ("Üst düzeyin nüfusu", "Population of the upper level"), "")),
+        measure=_measure_schottky,
+        method=("İki düzey, aralık Δ, katlılıklar g₀ ve g₁: Z = g₀ + g₁e^(−Δ/kT), C, S ve nüfuslar kapalı biçimde; tepe sayısal en büyükle "
+                "(Brent). Hesap belirlenimcidir.",
+                "Two levels, spacing Δ, degeneracies g₀ and g₁: Z = g₀ + g₁e^(−Δ/kT), C, S and the populations in closed form; the peak by "
+                "numerical maximisation (Brent). The calculation is deterministic."),
+        sources=("W. Schottky, Phys. Z. 23, 448 (1922)", "E.S.R. Gopal, Specific Heats at Low Temperatures (1966)"),
+        exact=None, analyse=_analyse_schottky, numeric=("T", "gap", "g0", "g1"),
+        labels={"T": ("T (K)", "T (K)"), "gap": ("Δ/k (K)", "Δ/k (K)"), "g0": ("g₀", "g₀"), "g1": ("g₁", "g₁")},
+        defaults={"field": "T", "start": 0.5, "stop": 30, "step": 0.5, "series": "g1", "values": "1, 2, 3", "repeats": 1, "fields": {}}),
 }
 DEFAULT_FIELDS = {("ising", "lattice"): FIELDS_LATTICE, ("walk", "walk"): FIELDS_WALK, ("walk", "return"): FIELDS_RETURN,
-                  ("walk", "diffusion"): FIELDS_DIFF, ("qstat", "gas"): FIELDS_GAS, ("qstat", "trap"): FIELDS_TRAP, ("qstat", "blackbody"): FIELDS_BODY}
+                  ("walk", "diffusion"): FIELDS_DIFF, ("qstat", "gas"): FIELDS_GAS, ("qstat", "trap"): FIELDS_TRAP, ("qstat", "blackbody"): FIELDS_BODY,
+                  ("heat", "solid"): FIELDS_SOLID, ("heat", "fit"): FIELDS_HFIT, ("heat", "schottky"): FIELDS_SCHOTTKY}

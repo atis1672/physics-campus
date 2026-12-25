@@ -502,6 +502,60 @@ This file is written from the program's list of experiments (`python tools/make_
 
 **Research (level 3, doctorate):** In research mode sweep the temperature from 300 to 30 000 K and give the Stefan–Boltzmann exponent (4) and σ with their errors from the slope of log M against log T. Fit a spectrum you measured or a published one (for example the cosmic microwave background from COBE/FIRAS) with the Planck curve, find its temperature and compare it with 2.72548 ± 0.00057 K. Sources: M. Planck, Ann. Phys. 4, 553 (1901); D.J. Fixsen, Astrophys. J. 707, 916 (2009); CODATA 2018.
 
+#### 8. Why do solids hold so little heat when cold? Debye's T³ law
+
+**Goal:** Work out the heat capacity of copper with the Debye and Einstein models and see the T³ law and the share of the electrons at low temperature.
+
+**Settings:** Heat capacity: solid; copper, θ_D = 343 K, γ = 0.695 mJ mol⁻¹ K⁻², T = 20 K.
+
+**Your prediction (before the experiment):** At 20 K, what fraction of the Dulong–Petit value 3R is the heat capacity of copper: half, a tenth, or less?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Raise the temperature to 300 K, then lower it to 2 K. How close does C come to 3R? At 2 K, do the lattice or the electrons dominate?
+
+**Going deeper (level 2, master's):** In the Debye model take the density of states g(ω) ∝ ω² up to ω_D and derive C = 9Nk (T/θ_D)³ ∫ x⁴eˣ/(eˣ−1)² dx; for T ≪ θ_D find the T³ law with ∫₀^∞ = 4π⁴/15, for T ≫ θ_D C → 3Nk[1 − (θ_D/T)²/20]. Explain why C of the Einstein model falls exponentially at low T. Systematic error: show how the choice θ_E = √(3/5) θ_D makes the two models agree at high T.
+
+**Research (level 3, doctorate):** In research mode sweep the temperature from θ_D/200 to 2θ_D and give the exponent (3) from the slope of log C against log T at low T, and θ_D from β. Load a published heat-capacity data set of an element as a file (for example for copper from NIST or Kittel's sources), fit Debye + γT and compare θ_D with the tabulated value. Sources: P. Debye, Ann. Phys. 39, 789 (1912); C. Kittel, Introduction to Solid State Physics (2005), ch. 5 and 6.
+
+#### 9. θ_D and γ from a measurement: fitting and systematic error
+
+**Goal:** Find the Debye temperature and the electronic coefficient with their errors from a heat-capacity measurement, and see how the fitting range changes the result.
+
+**Settings:** Heat capacity: fit to a measurement; no file (the program's example data, seed 1), 1 atom, metal, low-T limit 12 K.
+
+**Your prediction (before the experiment):** If you add higher temperatures to the low-T fit, does the error of θ_D shrink? Does the result come closer to the true value?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Set the low-T limit to 40 K. What happens to γ, θ_D and χ²/dof? Why?
+
+**Going deeper (level 2, master's):** Write the weighted least-squares solution of the line C/T = γ + βT² and its covariance; derive the error of θ_D as σ_θ = θ σ_β/(3β). Sweep the low-T limit from 8 to 40 K and plot θ_D and χ²/dof; choose the range where statistical and systematic errors balance. Discuss why the errors are not widened when χ²/dof < 1.
+
+**Research (level 3, doctorate):** Load your own or a published low-temperature heat-capacity data set (T, C, error) as a file; in research mode sweep the low-T limit and give how γ and θ_D depend on the range, with their errors, and justify the best range. For a metal compare the result with the free-electron γ and compute the effective mass ratio. Source: N.W. Ashcroft, N.D. Mermin, Solid State Physics (1976), ch. 2 and 23.
+
+#### 10. Two levels: the Schottky peak
+
+**Goal:** See why the heat capacity of a two-level system has a peak and where the entropy goes.
+
+**Settings:** Heat capacity: two levels; Δ/k = 10 K, g₀ = g₁ = 1, T = 4 K.
+
+**Your prediction (before the experiment):** As you warm a two-level system, does its heat capacity keep growing, or does it peak and fall?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Set the degeneracy of the upper level to g₁ = 2. Where does the peak move, what happens to its height, where does the entropy go?
+
+**Going deeper (level 2, master's):** Derive E, C and S from Z = g₀ + g₁e^(−Δ/kT); for g₀ = g₁ show that the peak follows from x tanh(x/2) = 2 with x = Δ/kT and find x ≈ 2.40. Show that ∫ C/T dT = k ln(1 + g₁/g₀). Systematic error: how would you separate the Schottky part of a measurement from the lattice and electron parts?
+
+**Research (level 3, doctorate):** In research mode sweep the temperature and find where the peak is and how high, for g₁ = 1, 2, 3, and compare with the analytic condition. Discuss the Schottky peak in the low-temperature heat capacity of a paramagnetic salt or a glass with published data. Sources: W. Schottky, Phys. Z. 23, 448 (1922); E.S.R. Gopal, Specific Heats at Low Temperatures (1966).
+
 ## Instructor note
 
 The settings and expected results of each student: Experiment → Instructor: answer key (with the class code and a range of numbers).
@@ -727,3 +781,27 @@ The settings and expected results of each student: Experiment → Instructor: an
 **Answer (level 1):** The peak moves to 965.9 nm, into the infrared; red dominates the visible range and the colour turns orange: most of the lamp's light is heat. The total exitance falls by (5772/3000)⁴ ≈ 13.7.
 
 **Where the model departs from reality:** An ideal black body; the Sun's spectrum has absorption lines and its surface is not at one temperature; the atmosphere changes the spectrum too. The colour picture is limited by the colour range of the screen.
+
+#### 8. Why do solids hold so little heat when cold? Debye's T³ law
+
+**What you will see:** At 20 K C = 0.3853 J mol⁻¹ K⁻¹, only 1.5 % of 3R; the T³ law gives the same 0.3853. The electrons add 0.0139. The Einstein model gives 0.0075: fifty times smaller, because it has no low-frequency vibrations.
+
+**Answer (level 1):** At 300 K C is 93.8 % of 3R (Dulong–Petit). At 2 K the lattice gives βT³ = 0.000385 and the electrons γT = 0.00139 J mol⁻¹ K⁻¹: below 3.8 K the electrons dominate. This is why γ of a metal is read from the intercept of C/T plotted against T².
+
+**Where the model departs from reality:** The Debye model replaces the whole phonon spectrum by one θ_D; in real copper θ_D changes by a few per cent with temperature, and the measured C_p at high temperature is larger than C_v.
+
+#### 9. θ_D and γ from a measurement: fitting and systematic error
+
+**What you will see:** With 11 points up to 12 K γ = 0.698 ± 0.007, θ_D = 342.9 ± 0.6 K; the whole curve θ_D = 343.2 ± 0.3 K. The example's true values are 343 K and 0.695: both within their errors. The deviations scatter within ±2σ.
+
+**Answer (level 1):** χ²/dof rises to 1.88 and γ moves to 0.707: up to 40 K the Debye curve is no longer the line γ + βT², the T⁵ term bends it. More points shrink the statistical error but bring a systematic one where the model does not hold.
+
+**Where the model departs from reality:** The example data are made by the program, not measured; a real measurement also has nuclear Schottky contributions, impurities and calorimeter systematics.
+
+#### 10. Two levels: the Schottky peak
+
+**What you will see:** The peak is at T = 4.168 K (0.417 of Δ/k), C/Nk = 0.439. At 4 K 0.076 of the particles are in the upper level. As it warms the two levels fill equally and the entropy goes to ln 2 = 0.693.
+
+**Answer (level 1):** The peak moves down to 3.767 K and up to 0.762; the entropy goes to ln 3 = 1.099. When hot the particles share three states equally. The heat capacity falls to zero when hot: once a limited number of states is full, no more energy is taken up.
+
+**Where the model departs from reality:** The levels are independent; in real paramagnetic salts and defects the interaction between them and the crystal field broaden the peak.

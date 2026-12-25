@@ -9,6 +9,7 @@ def run_physics_check(log=print) -> None:
     import numpy as np
 
     from stat_lab import ising as I
+    from stat_lab import heat as H
     from stat_lab import qstat as Q
     from stat_lab import walk as W
     ex = I.enumerate_lattice(4, [2.0])[0]
@@ -26,6 +27,9 @@ def run_physics_check(log=print) -> None:
         ("Bose gas: C/Nk just above T_c (1.925671)", Q.gas("be", 1.0 + 1e-7)["c"], 1.925671, 1e-4),
         ("trap: canonical N0/N for N = 1000, T = 0.5 T_c (Borrmann-Franke)", Q.trap_canonical(1000, 0.5)["n0"], 0.8138547, 1e-6),
         ("black body: numerical exitance against sigma T^4 at 5772 K", Q.exitance_numeric(5772.0) / (Q.SIGMA * 5772.0 ** 4), 1.0, 1e-9),
+        ("heat capacity: Debye C against the T^3 law at T = theta/100", float(H.debye(3.43, 343.0)), H.DEBYE_LOW * 1e-6, 1e-9),
+        ("heat capacity: Schottky peak at 0.416778 of the gap", H.schottky_peak(1.0)[0], 0.416778, 1e-5),
+        ("heat capacity: low-T fit finds theta_D = 343 K in the example data", H.low_fit(*H.example_data(), tmax=12)["theta"], 343.0, 1.8),
         ("diffusion: Crank-Nicolson against the exact solution (L2)", W.profile_error(W.diffuse(10, 1, "reflecting", "peak", 201, 1.0, 0.01, frames=1), 10, 1, "reflecting", "peak"), 0.0, 1e-3),
     ]
     for name, got, want, tol in rows:
@@ -44,7 +48,7 @@ def run_window_check(log=print) -> None:
     app = App(root)
     for s in ("örgü başlat", "tam sayım başlat", "zincir başlat", "lattice L 24 wolff start", "scan start", "rastgele yürüyüş başlat",
               "return dimension 2 start", "difüzyon yansıtan basamak başlat", "kuantum gazı bose başlat", "trap atoms 300 start",
-              "kara cisim başlat"):
+              "kara cisim başlat", "ısı sığası bakır başlat", "fit to a measurement start", "schottky başlat"):
         if not app.command(s):
             raise RuntimeError(f"not understood: {s}")
         end = time.time() + 60

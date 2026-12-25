@@ -502,6 +502,60 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Araştırma (3. düzey, doktora):** Araştırma modunda sıcaklığı 300'den 30 000 K'e tarayıp log M'ye karşı log T eğiminden Stefan–Boltzmann üssünü (4) ve σ'yı hatalarıyla verin. Kendi ölçtüğünüz ya da yayımlanmış bir tayfı (örneğin COBE/FIRAS kozmik mikrodalga arka planı) Planck eğrisine uydurup sıcaklığı bulun ve 2,72548 ± 0,00057 K ile karşılaştırın. Kaynak: M. Planck, Ann. Phys. 4, 553 (1901); D.J. Fixsen, Astrophys. J. 707, 916 (2009); CODATA 2018.
 
+#### 8. Soğukta katılar neden ısı tutmaz? Debye'nin T³ yasası
+
+**Amaç:** Bakırın ısı sığasını Debye ve Einstein modelleriyle hesaplamak, düşük sıcaklıkta T³ yasasını ve elektronların payını görmek.
+
+**Ayarlar:** Isı sığası: katı; bakır, θ_D = 343 K, γ = 0.695 mJ mol⁻¹ K⁻², T = 20 K.
+
+**Tahmininiz (deneyden önce):** 20 K'de bakırın ısı sığası Dulong–Petit değeri 3R'nin yaklaşık yüzde kaçıdır: yarısı mı, onda biri mi, daha mı az?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** Sıcaklığı 300 K'e çıkarın, sonra 2 K'e indirin. C 3R'ye ne kadar yaklaşır? 2 K'de örgü mü, elektronlar mı ağır basar?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Debye modelinde durum yoğunluğunu g(ω) ∝ ω² olarak ω_D'ye kadar alıp C = 9Nk (T/θ_D)³ ∫ x⁴eˣ/(eˣ−1)² dx'i türetin; T ≪ θ_D'de ∫₀^∞ = 4π⁴/15 ile T³ yasasını, T ≫ θ_D'de C → 3Nk[1 − (θ_D/T)²/20]'yi bulun. Einstein modelinde C'nin düşük T'de neden üstel düştüğünü açıklayın. Sistematik hata: θ_E = √(3/5) θ_D seçiminin yüksek T'de iki modeli nasıl eşitlediğini gösterin.
+
+**Araştırma (3. düzey, doktora):** Araştırma modunda sıcaklığı θ_D/200'den 2θ_D'ye tarayıp düşük T'de log C ile log T'nin eğiminden üssü (3) ve β'dan θ_D'yi verin. Bir elementin yayımlanmış ısı sığası verisini dosya olarak yükleyip (örneğin bakır için NIST ya da Kittel'in kaynakları) Debye + γT ile uydurun ve θ_D'yi tablo değeriyle karşılaştırın. Kaynak: P. Debye, Ann. Phys. 39, 789 (1912); C. Kittel, Introduction to Solid State Physics (2005), bölüm 5 ve 6.
+
+#### 9. Ölçümden θ_D ve γ: uydurma ve sistematik hata
+
+**Amaç:** Bir ısı sığası ölçümünden Debye sıcaklığını ve elektronik katsayıyı hatalarıyla bulmak; uydurma aralığının sonucu nasıl değiştirdiğini görmek.
+
+**Ayarlar:** Isı sığası: ölçüme uydurma; dosya boş (programın örnek verisi, tohum 1), 1 atom, metal, düşük T sınırı 12 K.
+
+**Tahmininiz (deneyden önce):** Düşük T uydurmasına daha yüksek sıcaklıkları da katarsanız θ_D'nin hatası küçülür mü? Sonuç doğruya yaklaşır mı?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** Düşük T sınırını 40 K yapın. γ, θ_D ve χ²/sd ne olur? Neden?
+
+**Derinleştirme (2. düzey, yüksek lisans):** C/T = γ + βT² doğrusunun ağırlıklı en küçük kareler çözümünü ve kovaryansını yazın; θ_D'nin hatasını σ_θ = θ σ_β/(3β) olarak türetin. Düşük T sınırını 8'den 40 K'e tarayıp θ_D ve χ²/sd'nin değişimini çizin; istatistik ve sistematik hatanın dengelendiği aralığı seçin. χ²/sd < 1 iken hataların neden büyütülmediğini tartışın.
+
+**Araştırma (3. düzey, doktora):** Kendi ölçtüğünüz ya da yayımlanmış bir düşük sıcaklık ısı sığası verisini (T, C, hata) dosya olarak yükleyin; araştırma modunda düşük T sınırını tarayıp γ ve θ_D'nin aralığa bağlılığını hatalarıyla verin ve en iyi aralığı gerekçelendirin. Sonucu metal için serbest elektron γ'sıyla karşılaştırıp etkin kütle oranını hesaplayın. Kaynak: N.W. Ashcroft, N.D. Mermin, Solid State Physics (1976), bölüm 2 ve 23.
+
+#### 10. İki düzey: Schottky tepesi
+
+**Amaç:** İki enerji düzeyli bir sistemin ısı sığasının neden bir tepe yaptığını ve entropinin nereye gittiğini görmek.
+
+**Ayarlar:** Isı sığası: iki düzey; Δ/k = 10 K, g₀ = g₁ = 1, T = 4 K.
+
+**Tahmininiz (deneyden önce):** İki düzeyli bir sistemi ısıttıkça ısı sığası sürekli artar mı, bir tepe yapıp azalır mı?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** Üst düzeyin katlılığını g₁ = 2 yapın. Tepe nereye kayar, yüksekliği ne olur, entropi nereye gider?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Z = g₀ + g₁e^(−Δ/kT) ile E, C ve S'yi türetin; g₀ = g₁ için tepenin x = Δ/kT'de x tanh(x/2) = 2 koşulundan geldiğini gösterin ve x ≈ 2,40 bulun. ∫ C/T dT = k ln(1 + g₁/g₀) olduğunu gösterin. Sistematik hata: bir ölçümde Schottky katkısını örgü ve elektron katkısından nasıl ayırırsınız?
+
+**Araştırma (3. düzey, doktora):** Araştırma modunda sıcaklığı tarayıp tepenin yerini ve yüksekliğini g₁ = 1, 2, 3 için hatasız hesapla bulun ve analitik koşulla karşılaştırın. Bir paramanyetik tuzun ya da bir camın düşük sıcaklık ısı sığasında Schottky tepesini yayımlanmış bir veriyle tartışın. Kaynak: W. Schottky, Phys. Z. 23, 448 (1922); E.S.R. Gopal, Specific Heats at Low Temperatures (1966).
+
 ## Eğitmen notu
 
 Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğitmen: cevap anahtarı (sınıf kodu ve numara aralığı ile).
@@ -727,3 +781,27 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğit
 **Cevap (1. düzey):** Tepe 965,9 nm'ye, kızılötesine kayar; görünür bölgede kırmızı ağır basar ve renk turuncuya döner: lambanın ışığının çoğu ısıdır. Toplam ışınım (5772/3000)⁴ ≈ 13,7 kat azalır.
 
 **Modelin sınırı:** İdeal kara cisim; Güneş'in tayfında soğurma çizgileri vardır ve yüzey tek sıcaklıkta değildir; atmosfer de tayfı değiştirir. Rengin resmi ekranın renk aralığıyla sınırlıdır.
+
+#### 8. Soğukta katılar neden ısı tutmaz? Debye'nin T³ yasası
+
+**Ne göreceksiniz:** 20 K'de C = 0,3853 J mol⁻¹ K⁻¹, 3R'nin yalnız %1,5'i; T³ yasası 0,3853 ile aynısını verir. Elektronlar 0,0139 katar. Einstein modeli 0,0075 verir: 50 kat küçük, çünkü düşük frekanslı titreşimler onda yoktur.
+
+**Cevap (1. düzey):** 300 K'de C, 3R'nin %93,8'idir (Dulong–Petit). 2 K'de örgü βT³ = 0,000385, elektronlar γT = 0,00139 J mol⁻¹ K⁻¹ verir: 3,8 K'in altında elektronlar ağır basar. Bu yüzden metallerde γ, C/T'nin T² ile çiziminin kesiminden ölçülür.
+
+**Modelin sınırı:** Debye modeli tek bir θ_D ile bütün fonon tayfını yaklaştırır; gerçek bakırda θ_D sıcaklıkla birkaç yüzde değişir, yüksek sıcaklıkta ölçülen C_p, C_v'den büyüktür.
+
+#### 9. Ölçümden θ_D ve γ: uydurma ve sistematik hata
+
+**Ne göreceksiniz:** 12 K'e kadar 11 noktayla γ = 0,698 ± 0,007, θ_D = 342,9 ± 0,6 K; bütün eğri θ_D = 343,2 ± 0,3 K. Örneğin doğru değerleri 343 K ve 0,695: ikisi de hataları içinde. Sapmalar ±2σ içinde dağılır.
+
+**Cevap (1. düzey):** χ²/sd 1,88'e çıkar, γ 0,707'ye kayar: 40 K'e kadar Debye eğrisi artık γ + βT² doğrusu değildir, T⁵ terimi doğruyu büker. Daha çok nokta istatistik hatayı küçültür ama modelin geçmediği yerde sistematik hata getirir.
+
+**Modelin sınırı:** Örnek veri programın yaptığı, ölçüm değil; gerçek ölçümde ayrıca çekirdek Schottky katkısı, safsızlık ve kalorimetre sistematiği olur.
+
+#### 10. İki düzey: Schottky tepesi
+
+**Ne göreceksiniz:** Tepe T = 4,168 K'de (Δ/k'nin 0,417'si), C/Nk = 0,439. 4 K'de parçacıkların 0,076'sı üst düzeyde. Isındıkça iki düzey eşit dolar ve entropi ln 2 = 0,693'e gider.
+
+**Cevap (1. düzey):** Tepe 3,767 K'e iner ve 0,762'ye yükselir; entropi ln 3 = 1,099'a gider. Sıcakta parçacıklar üç duruma eşit dağılır. Isı sığası sıcakta sıfıra düşer: sınırlı sayıda durum dolunca enerji artık soğurulmaz.
+
+**Modelin sınırı:** Düzeyler birbirinden bağımsız; gerçek paramanyetik tuzlarda ve kusurlarda düzeyler arası etkileşme ve kristal alanı tepeyi genişletir.

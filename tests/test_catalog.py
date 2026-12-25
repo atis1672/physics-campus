@@ -185,10 +185,18 @@ for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"),
         root.update()
         low = w.use_button.master
         need = sum(b.winfo_reqwidth() + 12 for b in low.winfo_children())
-        check(f"{lab} {lang} 125 %: the buttons of the catalogue fit its window", need <= w.win.winfo_width(), (need, w.win.winfo_width()))
+        check(f"{lab} {lang} 125 %: the buttons of the catalogue fit its window, with a tenth to spare", need <= 0.9 * w.win.winfo_width(), (need, w.win.winfo_width()))
         top = w.search.master
         need = sum(b.winfo_reqwidth() + 12 for b in top.winfo_children())
-        check(f"{lab} {lang} 125 %: search, group and count fit", need <= w.win.winfo_width(), (need, w.win.winfo_width()))
+        check(f"{lab} {lang} 125 %: search, group and count fit, with a tenth of the window to spare (fonts differ between systems)",
+              need <= 0.9 * w.win.winfo_width(), (need, w.win.winfo_width()))
+        import tkinter.font as tkfont
+        from tkinter import ttk
+        longest = max(tkfont.nametofont("TkDefaultFont").measure(g) for g in w.group.cget("values"))
+        extra = ttk.Style(w.win).lookup(w.group.cget("style"), "postoffset")
+        extra = int(str(extra).split()[2]) if extra else 0
+        check(f"{lab} {lang} 125 %: the group list opens wide enough for the longest group name", w.group.winfo_width() + extra >= longest,
+              (w.group.winfo_width(), extra, longest))
         check(f"{lab} {lang}: dark catalogue", root.winfo_rgb(w.win.cget("bg")) == root.winfo_rgb(app.pal["bg"]))
         app.close()
 

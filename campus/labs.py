@@ -42,10 +42,10 @@ LABS: tuple = (
     Lab("stat", "stat_lab", "launch_stat_lab.py", "Statistical Physics Lab", "stat-lab",
         ("İstatistiksel Fizik ve Termodinamik Laboratuvarı", "Statistical Physics and Thermodynamics Laboratory"),
         ("Ising modeli: Monte Carlo, Onsager ve Yang'ın kesin çözümleri, 4×4 örgüde tam sayım, 1B zincir. Rastgele yürüyüş ve difüzyon: ⟨r²⟩, Pólya, difüzyon denklemi. "
-         "Kuantum dağılımları: Fermi ve Bose gazı, tuzakta Bose–Einstein yoğuşması, kara cisim.",
+         "Kuantum dağılımları: Fermi ve Bose gazı, tuzakta Bose–Einstein yoğuşması, kara cisim. Isı sığası: Debye, Einstein, ölçüme uydurma, Schottky.",
          "Ising model: Monte Carlo, Onsager's and Yang's exact solutions, every state of a 4×4 lattice, the 1D chain. Random walk and diffusion: ⟨r²⟩, Pólya, the diffusion equation. "
-         "Quantum distributions: Fermi and Bose gases, Bose–Einstein condensation in a trap, the black body."),
-        ("ising", "walk", "qstat"), "#8FC46A"),
+         "Quantum distributions: Fermi and Bose gases, Bose–Einstein condensation in a trap, the black body. Heat capacity: Debye, Einstein, fitting a measurement, Schottky."),
+        ("ising", "walk", "qstat", "heat"), "#8FC46A"),
 )
 
 
