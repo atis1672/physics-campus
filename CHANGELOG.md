@@ -2,6 +2,19 @@
 
 ## 1.1.0 (hazırlanıyor / in preparation)
 
+- **Kapanan pencerelerin zamanlayıcıları (pls-18):** Bir pencere ya da sayfa kapandığında, ona bağlı bekleyen zamanlayıcılar
+  Tk'de kalıyordu. tkinter geri çağrıların adını nesnenin kimlik numarası ile fonksiyonun adından yapar; boşalan numara yeni bir
+  geri çağrıya (ör. yeni bir lambda) verilince eski zamanlayıcı onu çağırabiliyordu: yanlış bağımsız değişkenle ya da hiç
+  çalışmaması gereken bir komut olarak. Dil ve tema değişikliği bütün pencereyi yeniden kurduğundan bu programda da olabilirdi;
+  GitHub'ın Windows testi pls-16'da buna takıldı. Artık her zamanlayıcı, bağlı olduğu öğe yok edildiği anda iptal edilir.
+  Test: `tests/test_timers.py` (eski kodda adın yeniden verilmesini bilerek kurar ve her seferinde hata verir). /
+  *Timers of closed windows (pls-18): when a window or a page was destroyed, its pending timers stayed in Tk. tkinter names a
+  callback after the object's id and the function's name; when the freed id went to a new callback (e.g. a new lambda), the old
+  timer could call it, with the wrong arguments or as a command that should never run. A language or theme switch rebuilds the
+  whole window, so this could happen in the program too; GitHub's Windows test failed on it in pls-16. Every timer is now
+  cancelled the moment its widget is destroyed. Test: `tests/test_timers.py` (it reuses the name on purpose and fails on the old
+  code every time).*
+
 - **Lisans metinleri kurulum paketinde (pls-17):** Windows kurulum programı NumPy, SciPy ve Pillow'u içeriyordu ama SciPy'ın
   (OpenBLAS, LAPACK ve GCC çalışma kitaplığıyla), Pillow'un ve Windows Python'unun (Tcl/Tk ile) lisans metinlerini içermiyordu;
   BSD ve MIT-CMU kodla birlikte bu metnin de verilmesini ister. Artık kurulu programın `_internal/licenses` klasöründe her paket
