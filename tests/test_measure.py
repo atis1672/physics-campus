@@ -28,6 +28,7 @@ from lab_common.guided import changed, expected, personal  # noqa: E402
 from lab_common.student import Student, StudentError, parse_numbers  # noqa: E402
 from lab_common.texts import COMMON  # noqa: E402
 from optics_lab.guided import GUIDED as OPTICS  # noqa: E402
+from stat_lab.guided import GUIDED as STAT  # noqa: E402
 from particle_lab.guided import GUIDED as PARTICLE  # noqa: E402
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -114,7 +115,7 @@ check("every refusal has a text in both languages", all(k in COMMON for k in ("m
 import ast  # noqa: E402
 import collections  # noqa: E402
 _dups = []
-for _p in [ROOT / "lab_common" / "texts.py", *sorted((ROOT / "particle_lab").glob("texts*.py")), ROOT / "optics_lab" / "texts.py"]:
+for _p in [ROOT / "lab_common" / "texts.py", *sorted((ROOT / "particle_lab").glob("texts*.py")), ROOT / "optics_lab" / "texts.py", ROOT / "stat_lab" / "texts.py"]:
     for _n in ast.walk(ast.parse(_p.read_text(encoding="utf-8"))):
         if isinstance(_n, ast.Dict):
             _keys = [k.value for k in _n.keys if isinstance(k, ast.Constant)]
@@ -194,7 +195,7 @@ for bad, key in (("5-3", "st_bad_range"), ("1-600", "st_too_many"), ("", "st_no_
         check(f"numbers: {bad!r} refused ({key})", exc.key == key, exc.key)
 
 class_ = [Student.make("FIZ501-2027", str(i)) for i in range(1, 41)]
-for lab, guided in (("particle", PARTICLE), ("optics", OPTICS)):
+for lab, guided in (("particle", PARTICLE), ("optics", OPTICS), ("stat", STAT)):
     for g in guided:
         check(f"{lab}/{g.key}: a prediction to write first, in Turkish and English", g.predict[0].strip() and g.predict[1].strip() and g.predict[0] != g.predict[1]
               and "?" in g.predict[0] and "?" in g.predict[1])
@@ -230,6 +231,12 @@ for st in class_[:8]:
     f, _s = personal(g, st)
     want = 1.22 * float(f["lam"]) * 1e-9 * float(f["z"]) / (float(f["size"]) * 1e-3) * 1e3
     check(f"airy/{st.number}: 1.22 λ z / D ({f['lam']} nm, {f['size']} mm, {f['z']} m)", close(expected(g, f)[0][1], want, 1e-3))
+g = next(x for x in STAT if x.key == "order")
+for st in class_[:8]:
+    f, _s = personal(g, st)
+    T = float(f["T"])
+    want = (1 - math.sinh(2 / T) ** -4) ** 0.125
+    check(f"order/{st.number}: Yang's magnetisation (1 − sinh⁻⁴(2/T))^(1/8) at T = {f['T']}", close(expected(g, f)[0][1], want, 1e-9))
 g = next(x for x in PARTICLE if x.key == "fodo")
 from particle_lab import accelerator as A  # noqa: E402
 for st in class_[:6]:
@@ -298,7 +305,7 @@ def settle(app, root, limit=120.0):
 
 
 errors = []
-for lab, mod, guided in (("particle", "particle_lab.gui", PARTICLE), ("optics", "optics_lab.gui", OPTICS)):
+for lab, mod, guided in (("particle", "particle_lab.gui", PARTICLE), ("optics", "optics_lab.gui", OPTICS), ("stat", "stat_lab.gui", STAT)):
     root = tk.Tk()
     root.report_callback_exception = lambda *e: errors.append(repr(e[1]))
     App = __import__(mod, fromlist=["App"]).App

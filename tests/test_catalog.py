@@ -40,8 +40,9 @@ from particle_lab import crystal as X  # noqa: E402
 from particle_lab import matter as PM  # noqa: E402
 from particle_lab import nuclear as N  # noqa: E402
 from particle_lab.particles import P  # noqa: E402
+from stat_lab import ising as SI  # noqa: E402
 
-for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui")):
+for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"), ("stat", "stat_lab.gui")):
     App = __import__(mod, fromlist=["App"]).App
     root = tk.Tk()
     errors = []
@@ -74,6 +75,14 @@ for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"))
         check("particle: the metals of the Crystal hit tab, with E_d and mass", all(f"metal:{k}" in by and f"{X.ED_DPA[k]} eV" in C.details(by[f"metal:{k}"], "tr") for k in X.METALS))
         check("particle: no material entry claims a source it does not have (particles have no stated range)", all(by[f"part:{k}"].valid is None for k in P))
         tries = [by["mat:pb"], by["part:alpha"], by["nuc:Co-60"], by["metal:Au"]]
+    elif lab == "stat":
+        sq = by["ising:square"]
+        check("stat: the square lattice with T_c, Onsager's and Yang's papers, its range", f"{SI.TC:.6f}" in C.details(sq, "tr") and "Onsager" in sq.source
+              and "Yang" in sq.source and "H = 0" in C.details(sq, "tr"), C.details(sq, "tr"))
+        check("stat: the 4x4 values are the program's count, marked as calculated", "65 536" in C.details(by["ising:4x4"], "tr")
+              and all(calc for _, _, calc in by["ising:4x4"].rows[1:]))
+        check("stat: the chain with Kramers and Wannier", "Kramers" in by["ising:chain"].source)
+        tries = [sq, by["ising:4x4"], by["ising:chain"]]
     else:
         for k, m in OM.MATERIALS.items():
             e = by[f"mat:{k}"]
@@ -94,10 +103,10 @@ for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"))
     check(f"{lab}: the catalogue shows every entry at first", len(w.tree.get_children()) == len(es))
     p = app.pal
     check(f"{lab}: the catalogue in the colours of the theme", root.winfo_rgb(w.win.cget("bg")) == root.winfo_rgb(p["bg"]) and root.winfo_rgb(w.info.cget("bg")) == root.winfo_rgb(p["surface"]))
-    w.query.set("U-238" if lab == "particle" else "KTP")
+    w.query.set({"particle": "U-238", "optics": "KTP", "stat": "Onsager"}[lab])
     root.update()
     got = [w._by[i].name for i in w.tree.get_children()]
-    check(f"{lab}: search", got and (("U-238" in got) if lab == "particle" else any("KTP" in g for g in got)), got[:5])
+    check(f"{lab}: search", got and (("U-238" in got) if lab == "particle" else any("KTP" in g for g in got) if lab == "optics" else len(got) == 1), got[:5])
     if lab == "particle":
         w.query.set("U-")
         root.update()
@@ -163,7 +172,7 @@ for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"))
 # ---------------------------------------------------------------- 125 %: the buttons of the catalogue fit, dark theme
 from lab_common.settings import write_settings  # noqa: E402
 write_settings(theme="dark")
-for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui")):
+for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"), ("stat", "stat_lab.gui")):
     App = __import__(mod, fromlist=["App"]).App
     for lang in ("tr", "en"):
         os.environ["PHYSICS_CAMPUS_LANG"] = lang
