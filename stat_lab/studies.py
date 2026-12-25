@@ -729,6 +729,99 @@ def _analyse_schottky(spec, rows, lang):
     return lines, []
 
 
+# ------------------------------------------------------------------------------------------------- ideal gas
+FIELDS_DISKS = {"n": "200", "eta": "0.2", "per": "50", "init": "equal"}
+FIELDS_CYCLE = {"cyc": "otto", "gas": "di", "tc": "300", "th": "1500", "ratio": "8"}
+
+
+def _measure_disks(f, seed, stopped):
+    from stat_lab import ideal as I
+    n, eta, per = int(float(f["n"])), float(f["eta"]), float(f["per"])
+    r = I.disks(n, eta, per_disk=per, start="maxwell" if f.get("init") == "maxwell" else "equal", seed=seed, stopped=stopped)
+    half = r["speeds"][len(r["speeds"]) // 2:]
+    k = I.kurtosis_ratio(half)
+    return {"zw": r["z_wall"], "zv": r["z_vir"], "kurt": (float(k.mean()), float(k.std(ddof=1) / math.sqrt(len(k))) if len(k) > 1 else 0.0),
+            "nu": (r["nu"] / r["nu_enskog"], 0.0)}
+
+
+def _exact_disks(f, key):
+    """Henderson's equation of state for the pressures (an approximation within about 1 %), 2 for the Maxwell kurtosis, 1 for the
+    ratio to the Enskog collision rate."""
+    from stat_lab import ideal as I
+    g = {**FIELDS_DISKS, **f}
+    if key in ("zw", "zv"):
+        return float(I.z_henderson(float(g["eta"])))
+    return {"kurt": 2.0, "nu": 1.0}.get(key)
+
+
+def _analyse_disks(spec, rows, lang):
+    from stat_lab import ideal as I
+    tr = lang == "tr"
+    if (spec.get("sweep") or {}).get("field") != "eta":
+        return [], []
+    sub = sorted(rows, key=lambda r: r["x"])
+    if not sub:
+        return [], []
+    lines = []
+    worst = max(sub, key=lambda r: abs(r["zv"] - float(I.z_henderson(r["x"]))) / max(r["zv_err"], 1e-12))
+    dev = [(r["x"], (r["zv"] - float(I.z_henderson(r["x"]))) / float(I.z_henderson(r["x"]))) for r in sub]
+    lines.append((f"virial Z ile Henderson arasındaki en büyük göreli fark {max(abs(d) for _x, d in dev):.2%} (η = {max(dev, key=lambda d: abs(d[1]))[0]:g}); "
+                  f"en büyük sapma {abs(worst['zv'] - float(I.z_henderson(worst['x']))) / max(worst['zv_err'], 1e-12):.1f}σ (η = {worst['x']:g})" if tr else
+                  f"largest relative difference between the virial Z and Henderson {max(abs(d) for _x, d in dev):.2%} (η = {max(dev, key=lambda d: abs(d[1]))[0]:g}); "
+                  f"largest deviation {abs(worst['zv'] - float(I.z_henderson(worst['x']))) / max(worst['zv_err'], 1e-12):.1f}σ (η = {worst['x']:g})"))
+    far = [r for r in sub if abs(float(I.z_virial(r["x"])) - float(I.z_henderson(r["x"]))) > 2 * max(r["zv_err"], 1e-12)]
+    if far:
+        lines.append((f"η ≥ {far[0]['x']:g}: η³'e kadar virial serisi Henderson'dan ölçüm hatasının iki katından çok ayrılıyor; seri orada yetmiyor" if tr else
+                      f"η ≥ {far[0]['x']:g}: the virial series to η³ departs from Henderson by more than twice the error of the measurement; the series is not enough there"))
+    x = [r["x"] for r in sub]
+    e = np.linspace(0, max(x) * 1.05, 100)
+    chart = svg_chart("Z", "η", "Z = PA/NkT", [("virial", x, [r["zv"] for r in sub], [r["zv_err"] for r in sub], COLOURS[0], False),
+                                               ("Henderson", list(e), list(I.z_henderson(e)), None, COLOURS[1], True),
+                                               ("η³", list(e), list(I.z_virial(e)), None, COLOURS[2], True)])
+    return lines, [("analysis_equation_of_state.svg", chart)]
+
+
+def _measure_cycle(f, seed, stopped):
+    from stat_lab import ideal as I
+    o = I.cycle(f["cyc"] if f["cyc"] in I.CYCLES else "otto", "mono" if f["gas"] == "mono" else "di", float(f["tc"]), float(f["th"]), float(f["ratio"]))
+    return {"eff": (o["eff"], 0.0), "W": (o["W"], 0.0), "Q": (o["Q_in"], 0.0), "carnot": (o["carnot"], 0.0)}
+
+
+def _exact_cycle(f, key):
+    """The closed formula of the efficiency of each cycle (Stirling without a regenerator)."""
+    from stat_lab import ideal as I
+    g = {**FIELDS_CYCLE, **f}
+    if key != "eff":
+        return None
+    try:
+        return I.cycle(g["cyc"], "mono" if g["gas"] == "mono" else "di", float(g["tc"]), float(g["th"]), float(g["ratio"]))["eff_exact"]
+    except ValueError:
+        return None
+
+
+def _analyse_cycle(spec, rows, lang):
+    from stat_lab import ideal as I
+    tr = lang == "tr"
+    if not rows:
+        return [], []
+    fields = {**FIELDS_CYCLE, **{k: str(v) for k, v in spec.get("fields", {}).items()}}
+    diffs = []
+    for r in rows:
+        try:
+            f = {**fields, (spec.get("sweep") or {}).get("field", "ratio"): str(r["x"])}
+            diffs.append(abs(r["eff"] - I.cycle(f["cyc"], "mono" if f["gas"] == "mono" else "di", float(f["tc"]), float(f["th"]), float(f["ratio"]))["eff_exact"]))
+        except ValueError:
+            continue
+    lines = []
+    if diffs:
+        lines.append((f"integrallerden bulunan verim ile kapalı formül arasındaki en büyük fark {max(diffs):.1e}" if tr else
+                      f"largest difference between the efficiency from the integrals and the closed formula {max(diffs):.1e}"))
+    best = max(rows, key=lambda r: r["eff"])
+    lines.append((f"en yüksek verim {best['eff']:.5f} ({(spec.get('sweep') or {}).get('field', 'ratio')} = {best['x']:g}); Carnot sınırı {best['carnot']:.5f}" if tr else
+                  f"highest efficiency {best['eff']:.5f} ({(spec.get('sweep') or {}).get('field', 'ratio')} = {best['x']:g}); Carnot limit {best['carnot']:.5f}"))
+    return lines, []
+
+
 STUDIES = {
     ("ising", "lattice"): Study(
         quantities=(("e", ("Enerji/spin ⟨e⟩", "Energy per spin ⟨e⟩"), "J"), ("m", ("Mıknatıslanma/spin ⟨|m|⟩", "Magnetisation per spin ⟨|m|⟩"), ""),
@@ -872,7 +965,38 @@ STUDIES = {
         exact=None, analyse=_analyse_schottky, numeric=("T", "gap", "g0", "g1"),
         labels={"T": ("T (K)", "T (K)"), "gap": ("Δ/k (K)", "Δ/k (K)"), "g0": ("g₀", "g₀"), "g1": ("g₁", "g₁")},
         defaults={"field": "T", "start": 0.5, "stop": 30, "step": 0.5, "series": "g1", "values": "1, 2, 3", "repeats": 1, "fields": {}}),
+    ("ideal", "disks"): Study(
+        quantities=(("zw", ("Z, duvardan", "Z, from the walls"), ""), ("zv", ("Z, çarpışmalardan (virial)", "Z, from the collisions (virial)"), ""),
+                    ("kurt", ("⟨v⁴⟩/⟨v²⟩², ikinci yarı", "⟨v⁴⟩/⟨v²⟩², second half"), ""), ("nu", ("Çarpışma sıklığı / Enskog", "Collision rate / Enskog"), "")),
+        measure=_measure_disks,
+        method=("Birim kutuda N sert disk, sert duvarlar; olaya dayalı kesin moleküler dinamik (her olay bir çarpışma, zaman adımı yok; "
+                "B.J. Alder ve T.E. Wainwright 1959). kT = ⟨mv²/2⟩ = 1. Basınç ikinci yarıdan: duvarlara verilen momentumdan ve çarpışmaların "
+                "virialinden, PA = NkT + (1/2t) Σ σ|Δp|; hata 10 bloktan. Karşılaştırma: Henderson'ın hal denklemi (yaklaşık, %1) ve η³'e kadar "
+                "virial serisi.",
+                "N hard disks in the unit box with hard walls; exact event-driven molecular dynamics (each event a collision, no time step; "
+                "B.J. Alder and T.E. Wainwright 1959). kT = ⟨mv²/2⟩ = 1. Pressure over the second half: from the momentum given to the walls "
+                "and from the virial of the collisions, PA = NkT + (1/2t) Σ σ|Δp|; error from 10 blocks. Compared with Henderson's equation of "
+                "state (an approximation, 1 %) and the virial series to η³."),
+        sources=("B.J. Alder, T.E. Wainwright, J. Chem. Phys. 31, 459 (1959)", "D. Henderson, Mol. Phys. 30, 971 (1975)",
+                 "N. Clisby, B.M. McCoy, J. Stat. Phys. 122, 15 (2006)"),
+        exact=_exact_disks, analyse=_analyse_disks, numeric=("eta", "n", "per"),
+        labels={"eta": ("η", "η"), "n": ("N", "N"), "per": ("disk başına çarpışma", "collisions per disk")},
+        defaults={"field": "eta", "start": 0.05, "stop": 0.4, "step": 0.05, "series": None, "values": "", "repeats": 2, "fields": {}}),
+    ("ideal", "cycle"): Study(
+        quantities=(("eff", ("Verim, integrallerden", "Efficiency, from the integrals"), ""), ("W", ("Net iş", "Net work"), "J"),
+                    ("Q", ("Alınan ısı", "Heat taken in"), "J"), ("carnot", ("Carnot sınırı", "Carnot limit"), "")),
+        measure=_measure_cycle,
+        method=("1 mol ideal gaz, sabit ısı sığası; her bacakta W = ∫P dV Simpson kuralıyla, Q = ΔU + W; verim W/Q_giren, kapalı formülle "
+                "karşılaştırılır (Stirling rejeneratörsüz). Hesap belirlenimcidir.",
+                "1 mol of ideal gas, constant heat capacity; on each leg W = ∫P dV by Simpson's rule, Q = ΔU + W; efficiency W/Q_in, compared "
+                "with the closed formula (Stirling without a regenerator). The calculation is deterministic."),
+        sources=("H.B. Callen, Thermodynamics and an Introduction to Thermostatistics, 2nd ed. (1985), ch. 4",
+                 "Y.A. Çengel, M.A. Boles, Thermodynamics: An Engineering Approach, 8th ed. (2015), ch. 9"),
+        exact=_exact_cycle, analyse=_analyse_cycle, numeric=("ratio", "tc", "th"),
+        labels={"ratio": ("hacim oranı", "volume ratio"), "tc": ("soğuk T (K)", "cold T (K)"), "th": ("sıcak T (K)", "hot T (K)")},
+        defaults={"field": "ratio", "start": 4, "stop": 20, "step": 1, "series": None, "values": "", "repeats": 1, "fields": {}}),
 }
 DEFAULT_FIELDS = {("ising", "lattice"): FIELDS_LATTICE, ("walk", "walk"): FIELDS_WALK, ("walk", "return"): FIELDS_RETURN,
                   ("walk", "diffusion"): FIELDS_DIFF, ("qstat", "gas"): FIELDS_GAS, ("qstat", "trap"): FIELDS_TRAP, ("qstat", "blackbody"): FIELDS_BODY,
-                  ("heat", "solid"): FIELDS_SOLID, ("heat", "fit"): FIELDS_HFIT, ("heat", "schottky"): FIELDS_SCHOTTKY}
+                  ("heat", "solid"): FIELDS_SOLID, ("heat", "fit"): FIELDS_HFIT, ("heat", "schottky"): FIELDS_SCHOTTKY,
+                  ("ideal", "disks"): FIELDS_DISKS, ("ideal", "cycle"): FIELDS_CYCLE}

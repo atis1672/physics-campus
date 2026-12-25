@@ -87,6 +87,22 @@ DEEPER = {
         "Derive E, C and S from Z = g₀ + g₁e^(−Δ/kT); for g₀ = g₁ show that the peak follows from x tanh(x/2) = 2 with x = Δ/kT and find "
         "x ≈ 2.40. Show that ∫ C/T dT = k ln(1 + g₁/g₀). Systematic error: how would you separate the Schottky part of a measurement from "
         "the lattice and electron parts?"),
+    "eos": (
+        "İki diskin çarpışma koşulunu (|r + vt| = σ) çözüp çarpışma zamanını türetin; esnek çarpışmada yalnız bağlantı doğrultusundaki hız "
+        "bileşeninin değiştiğini gösterin. Virial teoreminden PA = NkT + (1/2t) Σ σ|Δp| bağıntısını yazın. Z − 1 = 2η g(σ) ile temas "
+        "olasılığı g(σ)'yı ölçülen Z'den bulun ve Enskog çarpışma sıklığıyla karşılaştırın. Sistematik hata: duvarların ve sonlu N'nin "
+        "Z'ye etkisini N = 50, 100, 200, 400 ile tarayıp 1/N'ye karşı çizin.",
+        "Solve the condition for two disks to touch (|r + vt| = σ) and derive the collision time; show that in an elastic collision only the "
+        "velocity component along the line of centres changes. Write PA = NkT + (1/2t) Σ σ|Δp| from the virial theorem. Find the contact "
+        "value g(σ) from the measured Z with Z − 1 = 2η g(σ) and compare with the Enskog collision rate. Systematic error: sweep N = 50, 100, "
+        "200, 400 and plot the effect of the walls and finite N on Z against 1/N."),
+    "otto": (
+        "Adyabatik süreç için TV^(γ−1) = sabit bağıntısını birinci yasadan türetin; Otto verimini 1 − r^(1−γ) ve Diesel verimini kesme oranı "
+        "r_c ile türetin. Aynı sıkıştırma oranında hangisinin verimi büyüktür, neden? T–S çiziminde çevrimin alanının net işe eşit olduğunu "
+        "gösterin. Sayısal integralin hatasını nokta sayısını değiştirerek tahmin edin.",
+        "Derive TV^(γ−1) = constant for an adiabatic process from the first law; derive the Otto efficiency 1 − r^(1−γ) and the Diesel "
+        "efficiency with the cut-off ratio r_c. At the same compression ratio which is more efficient, and why? Show that the area of the "
+        "cycle in the T–S diagram equals the net work. Estimate the error of the numerical integral by changing the number of points."),
 }
 
 RESEARCH = {
@@ -175,4 +191,20 @@ RESEARCH = {
         "In research mode sweep the temperature and find where the peak is and how high, for g₁ = 1, 2, 3, and compare with the analytic "
         "condition. Discuss the Schottky peak in the low-temperature heat capacity of a paramagnetic salt or a glass with published data. "
         "Sources: W. Schottky, Phys. Z. 23, 448 (1922); E.S.R. Gopal, Specific Heats at Low Temperatures (1966)."),
+    "eos": (
+        "Araştırma modunda η'yı 0,05'ten 0,5'e tarayıp her noktada birkaç tohumla Z'yi hatasıyla bulun; Henderson ve virial serisiyle "
+        "karşılaştırın ve sapmanın η ile nasıl büyüdüğünü verin. η ≈ 0,7 yakınındaki sıvı–katı geçişini yayımlanmış simülasyonla tartışın. "
+        "Kaynaklar: B.J. Alder, T.E. Wainwright, Phys. Rev. 127, 359 (1962); D. Henderson, Mol. Phys. 30, 971 (1975); E.P. Bernard, W. Krauth, "
+        "Phys. Rev. Lett. 107, 155704 (2011).",
+        "In research mode sweep η from 0.05 to 0.5 and find Z with its error at each point from a few seeds; compare with Henderson and the "
+        "virial series and give how the difference grows with η. Discuss the liquid–solid transition near η ≈ 0.7 with a published simulation. "
+        "Sources: B.J. Alder, T.E. Wainwright, Phys. Rev. 127, 359 (1962); D. Henderson, Mol. Phys. 30, 971 (1975); E.P. Bernard, W. Krauth, "
+        "Phys. Rev. Lett. 107, 155704 (2011)."),
+    "otto": (
+        "Araştırma modunda hacim oranını 4'ten 20'ye tarayıp Otto ve Diesel verimlerini aynı sıcaklıklarla karşılaştırın; gerçek bir motorun "
+        "yayımlanmış verimini (fren ısıl verimi) ideal çevrimle karşılaştırıp farkın nedenlerini sıralayın. Kaynak: J.B. Heywood, Internal "
+        "Combustion Engine Fundamentals, 2nd ed. (2018), bölüm 5.",
+        "In research mode sweep the volume ratio from 4 to 20 and compare the Otto and Diesel efficiencies at the same temperatures; compare a "
+        "real engine's published efficiency (brake thermal efficiency) with the ideal cycle and list the reasons for the difference. Source: "
+        "J.B. Heywood, Internal Combustion Engine Fundamentals, 2nd ed. (2018), ch. 5."),
 }

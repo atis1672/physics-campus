@@ -2,6 +2,22 @@
 
 ## 1.1.0 (hazırlanıyor / in preparation)
 
+- **İstatistiksel Fizik laboratuvarı, beşinci sekme: İdeal gaz (pls-24):** İki deney: sert disk gazı (birim kutuda olaya dayalı
+  kesin moleküler dinamik, zaman adımı yok; Z = PA/NkT duvardan ve çarpışmaların virialinden hatasıyla, Henderson hal denklemi ve
+  virial serisiyle karşılaştırma; Enskog çarpışma sıklığı; başta eşit hızların Maxwell dağılımına durulması) ve ısı makinesi
+  çevrimi (Carnot, Otto, Diesel, Stirling; her bacakta W = ∫P dV sayısal, Q = ΔU + W, verim kapalı formülle; P–V ve T–S çizimleri;
+  ΔS ve Clausius toplamı). İkisi de araştırma modunda (η taramasında hal denklemi, hacim oranı taramasında verim). İki rehberli
+  deney üç düzeyiyle, katalogda virial katsayıları ve verim formülleri. Bu sekmeyle istatistik laboratuvarının planlanan beş
+  sekmesi tamamlandı. Test: `tests/test_ideal.py`. /
+  *Statistical Physics lab, fifth tab: Ideal gas (pls-24): two experiments: a hard-disk gas (exact event-driven molecular dynamics
+  in the unit box, no time step; Z = PA/NkT from the walls and from the virial of the collisions with its error, compared with
+  Henderson's equation of state and the virial series; the Enskog collision rate; equal starting speeds relaxing to the Maxwell
+  distribution) and a heat-engine cycle (Carnot, Otto, Diesel, Stirling; W = ∫P dV numerically on each leg, Q = ΔU + W, the
+  efficiency against the closed formula; P–V and T–S diagrams; ΔS and the Clausius sum). Both in research mode (the equation of
+  state in a sweep of η, the efficiency in a sweep of the volume ratio). Two guided experiments with their three levels, the virial
+  coefficients and the efficiency formulas in the catalogue. With this tab the five planned tabs of the statistical lab are done.
+  Test: `tests/test_ideal.py`.*
+
 - **İstatistiksel Fizik laboratuvarı, dördüncü sekme: Isı sığası (pls-23):** Üç deney: katı (Debye ve Einstein modelleri,
   metalde elektronik γT, birkaç elementin θ_D ve γ değerleri Kittel'den; C(T), C/T ve T², log–log çizimde T³ ve T yasaları);
   ölçüme uydurma (kullanıcının T, C, hata dosyası ya da programın örnek verisi; düşük T doğrusu C/T = γ + βT² ve bütün eğriye

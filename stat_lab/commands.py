@@ -1,6 +1,6 @@
 """Commands of the Statistical Physics and Thermodynamics Laboratory, typed or spoken, in Turkish or English:
 "Ising başlat", "sıcaklık 2,3", "tarama", "Wolff", "alan 0,1", "L 64", "rastgele yürüyüş", "boyut 3", "adım 1000",
-"başlangıca dönüş", "difüzyon", "yansıtan"."""
+"başlangıca dönüş", "difüzyon", "yansıtan", "sert diskler", "otto çevrimi", "hacim oranı 10"."""
 from __future__ import annotations
 
 from lab_common.words import ACTIONS, fold, match, numbers
@@ -10,10 +10,15 @@ NAMED = {"sicaklik": "T", "sicakligi": "T", "temperature": "T", "temp": "T", "t"
          "kenar": "L", "side": "L", "size": "L", "l": "L", "tarama sayisi": "sweeps", "sweeps": "sweeps",
          "boyut": "dim", "dimension": "dim", "adim": "steps", "adim sayisi": "steps", "steps": "steps", "yuruyucu": "walkers",
          "walkers": "walkers", "points": "points", "zaman": "tend", "time": "tend", "atom": "N", "atoms": "N", "kelvin": "TK", "theta": "theta", "θ": "theta", "debye sicakligi": "theta",
-         "debye temperature": "theta", "gamma": "gamma", "aralik": "gap", "gap": "gap"}
-SETTINGS = ("page", "kind", "algo", "T", "H", "L", "sweeps", "dim", "step", "steps", "walkers", "bc", "start", "points", "tend", "qs", "N", "TK", "mat", "theta", "gamma", "gap")
+         "debye temperature": "theta", "gamma": "gamma", "aralik": "gap", "gap": "gap",
+         "disk": "n", "disks": "n", "disk sayisi": "n", "alan kesri": "eta", "area fraction": "eta", "eta": "eta", "η": "eta",
+         "carpisma": "per", "collisions": "per", "sicak": "th", "hot": "th", "soguk": "tc", "cold": "tc",
+         "hacim orani": "ratio", "volume ratio": "ratio", "sikistirma orani": "ratio", "compression ratio": "ratio", "oran": "ratio", "ratio": "ratio"}
+SETTINGS = ("page", "kind", "algo", "T", "H", "L", "sweeps", "dim", "step", "steps", "walkers", "bc", "start", "points", "tend", "qs", "N", "TK", "mat", "theta", "gamma", "gap",
+            "n", "eta", "per", "init", "cyc", "gas", "tc", "th", "ratio")
 PAGE_OF = {"lattice": "ising", "scan": "ising", "exact": "ising", "chain": "ising", "walk": "walk", "return": "walk", "diffusion": "walk",
-           "gas": "qstat", "trap": "qstat", "blackbody": "qstat", "solid": "heat", "fit": "heat", "schottky": "heat"}
+           "gas": "qstat", "trap": "qstat", "blackbody": "qstat", "solid": "heat", "fit": "heat", "schottky": "heat",
+           "disks": "ideal", "cycle": "ideal"}
 WORDS = [
     ("ising", "page", "ising"), ("mikinatis", "page", "ising"), ("miknatis", "page", "ising"), ("magnet", "page", "ising"),
     ("sicaklik taramasi", "kind", "scan"), ("temperature scan", "kind", "scan"), ("tarama", "kind", "scan"), ("scan", "kind", "scan"),
@@ -49,13 +54,21 @@ WORDS = [
     ("aluminyum", "mat", "Al"), ("aluminium", "mat", "Al"), ("aluminum", "mat", "Al"), ("kursun", "mat", "Pb"), ("lead", "mat", "Pb"),
     ("sodyum", "mat", "Na"), ("sodium", "mat", "Na"), ("demir", "mat", "Fe"), ("iron", "mat", "Fe"), ("silisyum", "mat", "Si"),
     ("silicon", "mat", "Si"), ("elmas", "mat", "C (elmas/diamond)"), ("diamond", "mat", "C (elmas/diamond)"),
+    ("ideal gaz", "page", "ideal"), ("ideal gas", "page", "ideal"), ("sert disk", "kind", "disks"), ("hard disk", "kind", "disks"),
+    ("sert diskler", "kind", "disks"), ("hard disks", "kind", "disks"), ("molekuler dinamik", "kind", "disks"), ("molecular dynamics", "kind", "disks"),
+    ("disk gazi", "kind", "disks"), ("disk gas", "kind", "disks"),
+    ("isi makinesi", "kind", "cycle"), ("heat engine", "kind", "cycle"), ("cevrim", "kind", "cycle"), ("cycle", "kind", "cycle"),
+    ("carnot", "cyc", "carnot"), ("otto", "cyc", "otto"), ("diesel", "cyc", "diesel"), ("dizel", "cyc", "diesel"), ("stirling", "cyc", "stirling"),
+    ("tek atomlu", "gas", "mono"), ("monatomic", "gas", "mono"), ("diatomik", "gas", "di"), ("diatomic", "gas", "di"), ("hava", "gas", "di"), ("air", "gas", "di"),
+    ("esit hiz", "init", "equal"), ("equal speeds", "init", "equal"), ("maxwell hizlari", "init", "maxwell"), ("maxwell speeds", "init", "maxwell"),
 ] + ACTIONS
 WORDS.sort(key=lambda w: -len(w[0]))
 SHORT = {"dur", "run", "fit"}
 
 
 def parse(text: str) -> list[tuple]:
-    toks = numbers(fold(text.replace(":", " ").replace("=", " ")).split())
+    low = text.lower().replace("iki-atomlu", "diatomik").replace("iki atomlu", "diatomik")   # "iki" would be read as the number 2
+    toks = numbers(fold(low.replace(":", " ").replace("=", " ")).split())
     found: dict[str, object] = {}
     actions: list[tuple] = []
     rest, i = [], 0
@@ -73,7 +86,12 @@ def parse(text: str) -> list[tuple]:
         rest.append(w)
         i += 1
     match(rest, WORDS, {}, SHORT, SETTINGS, found, actions)
-    for k in ("L", "sweeps", "steps", "walkers", "points", "N"):
+    if "kind" not in found:                                  # a cycle or a disk setting alone chooses its experiment
+        if "cyc" in found or "ratio" in found or "gas" in found:
+            found["kind"] = "cycle"
+        elif "eta" in found or "init" in found:
+            found["kind"] = "disks"
+    for k in ("L", "sweeps", "steps", "walkers", "points", "N", "n"):
         if k in found:
             found[k] = int(round(found[k]))
     if "dim" in found:
@@ -92,6 +110,8 @@ def vocabulary(lang: str) -> list[str]:
           "rastgele yürüyüş", "başlangıca dönüş", "difüzyon", "boyut", "adım", "yürüyücü", "yansıtan", "soğuran", "basamak", "tepe", "gauss",
           "kuantum gazı", "fermi", "bose", "klasik", "tuzak", "yoğuşma", "kara cisim", "atom", "kelvin",
           "ısı sığası", "debye", "einstein", "uydurma", "schottky", "iki düzey", "bakır", "alüminyum", "kurşun",
+          "ideal gaz", "sert diskler", "alan kesri", "çarpışma", "çevrim", "carnot", "otto", "diesel", "stirling", "hacim oranı", "sıcak", "soğuk",
+          "tek atomlu", "iki atomlu",
           "resim kaydet", "veri kaydet", "animasyon kaydet", "sıfır", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz", "on",
           "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan", "yüz", "bin", "buçuk", "nokta", "virgül"]
     en = ["start", "run", "stop", "replay", "zoom in", "zoom out", "fit", "slower", "faster", "help", "ising", "magnet", "scan", "temperature scan",
@@ -99,6 +119,8 @@ def vocabulary(lang: str) -> list[str]:
           "random walk", "return", "diffusion", "dimension", "steps", "walkers", "reflecting", "absorbing", "step start", "peak", "gaussian",
           "quantum gas", "fermi", "bose", "classical", "trap", "condensate", "black body", "atoms", "kelvin",
           "heat capacity", "debye", "einstein", "fit", "schottky", "two levels", "copper", "aluminium", "lead",
+          "ideal gas", "hard disks", "area fraction", "collisions", "cycle", "carnot", "otto", "diesel", "stirling", "volume ratio", "hot", "cold",
+          "monatomic", "diatomic",
           "save picture", "save data", "save animation", "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
           "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "hundred", "thousand", "point"]
     return tr if lang == "tr" else en

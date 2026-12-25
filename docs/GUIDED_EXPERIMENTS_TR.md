@@ -556,6 +556,42 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Araştırma (3. düzey, doktora):** Araştırma modunda sıcaklığı tarayıp tepenin yerini ve yüksekliğini g₁ = 1, 2, 3 için hatasız hesapla bulun ve analitik koşulla karşılaştırın. Bir paramanyetik tuzun ya da bir camın düşük sıcaklık ısı sığasında Schottky tepesini yayımlanmış bir veriyle tartışın. Kaynak: W. Schottky, Phys. Z. 23, 448 (1922); E.S.R. Gopal, Specific Heats at Low Temperatures (1966).
 
+#### 11. Sert diskler: basınç ve Maxwell dağılımı
+
+**Amaç:** Disklerin kendi alanının basıncı ideal gaz yasasından nasıl ayırdığını ve hızların Maxwell dağılımına nasıl durulduğunu görmek.
+
+**Ayarlar:** İdeal gaz: sert disk gazı; N = 200, η = 0.2, disk başına 100 çarpışma, hızlar başta eşit.
+
+**Tahmininiz (deneyden önce):** Disklerin alanı toplam alanın beşte biri olunca basınç ideal gaz yasasının verdiğinden büyük mü, küçük mü olur? Ne kadar?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** η = 0,4 yapın. Z ne kadar büyür? Henderson ve virial serisinden hangisine yakın?
+
+**Derinleştirme (2. düzey, yüksek lisans):** İki diskin çarpışma koşulunu (|r + vt| = σ) çözüp çarpışma zamanını türetin; esnek çarpışmada yalnız bağlantı doğrultusundaki hız bileşeninin değiştiğini gösterin. Virial teoreminden PA = NkT + (1/2t) Σ σ|Δp| bağıntısını yazın. Z − 1 = 2η g(σ) ile temas olasılığı g(σ)'yı ölçülen Z'den bulun ve Enskog çarpışma sıklığıyla karşılaştırın. Sistematik hata: duvarların ve sonlu N'nin Z'ye etkisini N = 50, 100, 200, 400 ile tarayıp 1/N'ye karşı çizin.
+
+**Araştırma (3. düzey, doktora):** Araştırma modunda η'yı 0,05'ten 0,5'e tarayıp her noktada birkaç tohumla Z'yi hatasıyla bulun; Henderson ve virial serisiyle karşılaştırın ve sapmanın η ile nasıl büyüdüğünü verin. η ≈ 0,7 yakınındaki sıvı–katı geçişini yayımlanmış simülasyonla tartışın. Kaynaklar: B.J. Alder, T.E. Wainwright, Phys. Rev. 127, 359 (1962); D. Henderson, Mol. Phys. 30, 971 (1975); E.P. Bernard, W. Krauth, Phys. Rev. Lett. 107, 155704 (2011).
+
+#### 12. Otto çevrimi: verim ve sıkıştırma oranı
+
+**Amaç:** Benzinli motorun ideal çevriminin veriminin yalnız sıkıştırma oranına bağlı olduğunu ve Carnot sınırının altında kaldığını görmek.
+
+**Ayarlar:** İdeal gaz: ısı makinesi çevrimi; Otto, iki atomlu gaz, T = 300 ve 1500 K, hacim oranı 8.
+
+**Tahmininiz (deneyden önce):** Sıkıştırma oranı 8 olan bir Otto çevrimi 300 ile 1500 K arasındaki Carnot veriminin ne kadarına ulaşır?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** Hacim oranını 10 yapın; sonra gazı tek atomlu yapın. Verim nasıl değişir? Sıcak T'yi değiştirmek verimi değiştirir mi?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Adyabatik süreç için TV^(γ−1) = sabit bağıntısını birinci yasadan türetin; Otto verimini 1 − r^(1−γ) ve Diesel verimini kesme oranı r_c ile türetin. Aynı sıkıştırma oranında hangisinin verimi büyüktür, neden? T–S çiziminde çevrimin alanının net işe eşit olduğunu gösterin. Sayısal integralin hatasını nokta sayısını değiştirerek tahmin edin.
+
+**Araştırma (3. düzey, doktora):** Araştırma modunda hacim oranını 4'ten 20'ye tarayıp Otto ve Diesel verimlerini aynı sıcaklıklarla karşılaştırın; gerçek bir motorun yayımlanmış verimini (fren ısıl verimi) ideal çevrimle karşılaştırıp farkın nedenlerini sıralayın. Kaynak: J.B. Heywood, Internal Combustion Engine Fundamentals, 2nd ed. (2018), bölüm 5.
+
 ## Eğitmen notu
 
 Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğitmen: cevap anahtarı (sınıf kodu ve numara aralığı ile).
@@ -805,3 +841,19 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğit
 **Cevap (1. düzey):** Tepe 3,767 K'e iner ve 0,762'ye yükselir; entropi ln 3 = 1,099'a gider. Sıcakta parçacıklar üç duruma eşit dağılır. Isı sığası sıcakta sıfıra düşer: sınırlı sayıda durum dolunca enerji artık soğurulmaz.
 
 **Modelin sınırı:** Düzeyler birbirinden bağımsız; gerçek paramanyetik tuzlarda ve kusurlarda düzeyler arası etkileşme ve kristal alanı tepeyi genişletir.
+
+#### 11. Sert diskler: basınç ve Maxwell dağılımı
+
+**Ne göreceksiniz:** Z = PA/NkT yaklaşık 1,57'dir (ideal gazda 1): diskler alanın bir kısmını kapladığı için daha sık çarpışırlar. Henderson'ın hal denklemi 1,570, virial serisi 1,559 verir. Başta eşit olan hızlar disk başına birkaç çarpışmada Maxwell dağılımına gelir: ⟨v⁴⟩/⟨v²⟩² 1'den 2'ye çıkar.
+
+**Cevap (1. düzey):** Z yaklaşık 2,8'e çıkar; Henderson 2,83, η³'e kadar virial serisi 2,57 verir. Yoğunlukta serinin kesilmesi yetmez: yüksek terimler önem kazanır. Küçük kutuda duvar ve sonlu boyut etkisi de yüzde birkaçı bulur.
+
+**Modelin sınırı:** Diskler iki boyutludur ve birbirini çekmez; gerçek gazda moleküller üç boyutludur ve uzaktan çekişir (van der Waals), bu yüzden basınç düşük sıcaklıkta ideal gazınkinden küçük de olabilir.
+
+#### 12. Otto çevrimi: verim ve sıkıştırma oranı
+
+**Ne göreceksiniz:** Verim 0,5647: integrallerden bulunan değer 1 − r^(1−γ) formülüyle aynıdır. Sıkıştırma gazı 689 K'e ısıtır. Carnot sınırı 0,80'dir; Otto çevrimi ısıyı sabit sıcaklıkta almadığı için bu sınıra ulaşamaz.
+
+**Cevap (1. düzey):** Oran 10'da verim 0,602 olur; tek atomlu gazda (γ = 5/3) oran 8'de 0,750. Sıcak T verimi değiştirmez, yalnız işi değiştirir: Otto veriminde sıcaklık yoktur.
+
+**Modelin sınırı:** Çevrim tersinir ve sürtünmesizdir, gaz ideal ve ısı sığası sabittir; gerçek benzinli motorda yanma, ısı kaybı ve vuruntu sınırı yüzünden verim yaklaşık 0,25–0,35'tir.

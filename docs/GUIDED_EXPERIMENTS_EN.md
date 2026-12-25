@@ -556,6 +556,42 @@ This file is written from the program's list of experiments (`python tools/make_
 
 **Research (level 3, doctorate):** In research mode sweep the temperature and find where the peak is and how high, for g₁ = 1, 2, 3, and compare with the analytic condition. Discuss the Schottky peak in the low-temperature heat capacity of a paramagnetic salt or a glass with published data. Sources: W. Schottky, Phys. Z. 23, 448 (1922); E.S.R. Gopal, Specific Heats at Low Temperatures (1966).
 
+#### 11. Hard disks: pressure and the Maxwell distribution
+
+**Goal:** See how the disks' own area makes the pressure depart from the ideal gas law, and how the speeds relax to the Maxwell distribution.
+
+**Settings:** Ideal gas: hard-disk gas; N = 200, η = 0.2, 100 collisions per disk, speeds equal at the start.
+
+**Your prediction (before the experiment):** When the disks cover a fifth of the area, is the pressure larger or smaller than the ideal gas law gives? By how much?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Set η = 0.4. How much does Z grow? Is it closer to Henderson or to the virial series?
+
+**Going deeper (level 2, master's):** Solve the condition for two disks to touch (|r + vt| = σ) and derive the collision time; show that in an elastic collision only the velocity component along the line of centres changes. Write PA = NkT + (1/2t) Σ σ|Δp| from the virial theorem. Find the contact value g(σ) from the measured Z with Z − 1 = 2η g(σ) and compare with the Enskog collision rate. Systematic error: sweep N = 50, 100, 200, 400 and plot the effect of the walls and finite N on Z against 1/N.
+
+**Research (level 3, doctorate):** In research mode sweep η from 0.05 to 0.5 and find Z with its error at each point from a few seeds; compare with Henderson and the virial series and give how the difference grows with η. Discuss the liquid–solid transition near η ≈ 0.7 with a published simulation. Sources: B.J. Alder, T.E. Wainwright, Phys. Rev. 127, 359 (1962); D. Henderson, Mol. Phys. 30, 971 (1975); E.P. Bernard, W. Krauth, Phys. Rev. Lett. 107, 155704 (2011).
+
+#### 12. Otto cycle: efficiency and compression ratio
+
+**Goal:** See that the efficiency of the ideal cycle of a petrol engine depends only on the compression ratio and stays below the Carnot limit.
+
+**Settings:** Ideal gas: heat-engine cycle; Otto, diatomic gas, T = 300 and 1500 K, volume ratio 8.
+
+**Your prediction (before the experiment):** How much of the Carnot efficiency between 300 and 1500 K does an Otto cycle with a compression ratio of 8 reach?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Set the volume ratio to 10; then make the gas monatomic. How does the efficiency change? Does changing the hot T change it?
+
+**Going deeper (level 2, master's):** Derive TV^(γ−1) = constant for an adiabatic process from the first law; derive the Otto efficiency 1 − r^(1−γ) and the Diesel efficiency with the cut-off ratio r_c. At the same compression ratio which is more efficient, and why? Show that the area of the cycle in the T–S diagram equals the net work. Estimate the error of the numerical integral by changing the number of points.
+
+**Research (level 3, doctorate):** In research mode sweep the volume ratio from 4 to 20 and compare the Otto and Diesel efficiencies at the same temperatures; compare a real engine's published efficiency (brake thermal efficiency) with the ideal cycle and list the reasons for the difference. Source: J.B. Heywood, Internal Combustion Engine Fundamentals, 2nd ed. (2018), ch. 5.
+
 ## Instructor note
 
 The settings and expected results of each student: Experiment → Instructor: answer key (with the class code and a range of numbers).
@@ -805,3 +841,19 @@ The settings and expected results of each student: Experiment → Instructor: an
 **Answer (level 1):** The peak moves down to 3.767 K and up to 0.762; the entropy goes to ln 3 = 1.099. When hot the particles share three states equally. The heat capacity falls to zero when hot: once a limited number of states is full, no more energy is taken up.
 
 **Where the model departs from reality:** The levels are independent; in real paramagnetic salts and defects the interaction between them and the crystal field broaden the peak.
+
+#### 11. Hard disks: pressure and the Maxwell distribution
+
+**What you will see:** Z = PA/NkT is about 1.57 (1 for an ideal gas): the disks cover part of the area and so collide more often. Henderson's equation of state gives 1.570, the virial series 1.559. The speeds, all equal at the start, reach the Maxwell distribution within a few collisions per disk: ⟨v⁴⟩/⟨v²⟩² goes from 1 to 2.
+
+**Answer (level 1):** Z rises to about 2.8; Henderson gives 2.83, the virial series to η³ 2.57. At this density the cut series is not enough: the higher terms matter. In the small box wall and finite-size effects also reach a few per cent.
+
+**Where the model departs from reality:** The disks are two-dimensional and do not attract each other; in a real gas the molecules are three-dimensional and attract each other at a distance (van der Waals), so the pressure can also be below that of an ideal gas at low temperature.
+
+#### 12. Otto cycle: efficiency and compression ratio
+
+**What you will see:** Efficiency 0.5647: the value from the integrals equals the formula 1 − r^(1−γ). Compression heats the gas to 689 K. The Carnot limit is 0.80; the Otto cycle does not take in its heat at a constant temperature, so it cannot reach that limit.
+
+**Answer (level 1):** At ratio 10 the efficiency becomes 0.602; with a monatomic gas (γ = 5/3) at ratio 8 it is 0.750. The hot T does not change the efficiency, only the work: the Otto efficiency has no temperature in it.
+
+**Where the model departs from reality:** The cycle is reversible and frictionless, the gas ideal with a constant heat capacity; in a real petrol engine combustion, heat losses and the knock limit bring the efficiency to about 0.25–0.35.

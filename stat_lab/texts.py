@@ -277,6 +277,49 @@ T = {
     "cap_solid": ("katı, θ_D = {th:g} K", "solid, θ_D = {th:g} K"), "cap_T": ("T = {T:.3g} K", "T = {T:.3g} K"), "cap_fit": ("uydurma", "fit"),
     "cap_theta_fit": ("θ_D = {th:.1f} K", "θ_D = {th:.1f} K"), "cap_schottky": ("iki düzey, Δ = {d:g} K", "two levels, Δ = {d:g} K"),
     "cap_up": ("üstte {f:.3f}", "{f:.3f} above"),
+    # ---- tab 5: ideal gas
+    "ideal": ("İdeal gaz", "Ideal gas"),
+    "ideal_d": ("Sert disklerden oluşan gaz (olaya dayalı kesin moleküler dinamik: basınç, hal denklemi, Maxwell dağılımı) ve ideal gaz çevrimleri.",
+                "A gas of hard disks (exact event-driven molecular dynamics: pressure, equation of state, the Maxwell distribution) and ideal-gas cycles."),
+    "k_disks": ("Sert disk gazı", "Hard-disk gas"), "k_cycle": ("Isı makinesi çevrimi", "Heat-engine cycle"),
+    "g_n": ("Disk sayısı N", "Number of disks N"), "g_eta": ("Alan kesri η", "Area fraction η"), "g_per": ("Disk başına çarpışma", "Collisions per disk"),
+    "g_init": ("Başlangıç hızları", "Starting speeds"), "g_equal": ("hepsi eşit", "all equal"), "g_maxwell": ("Maxwell", "Maxwell"),
+    "g_cyc": ("Çevrim", "Cycle"), "g_gas": ("Gaz", "Gas"), "g_mono": ("tek atomlu (γ = 5/3)", "monatomic (γ = 5/3)"), "g_di": ("iki atomlu (γ = 7/5)", "diatomic (γ = 7/5)"),
+    "g_tc": ("Soğuk T (K)", "Cold T (K)"), "g_th": ("Sıcak T (K)", "Hot T (K)"), "g_ratio": ("Hacim oranı V_max/V_min", "Volume ratio V_max/V_min"),
+    "cy_carnot": ("Carnot", "Carnot"), "cy_otto": ("Otto", "Otto"), "cy_diesel": ("Diesel", "Diesel"), "cy_stirling": ("Stirling", "Stirling"),
+    "leg_isotherm": ("eşsıcaklık", "isotherm"), "leg_adiabat": ("adyabatik", "adiabat"), "leg_isochore": ("sabit hacim", "isochore"), "leg_isobar": ("sabit basınç", "isobar"),
+    "g_long": ("Çok uzun: N × disk başına çarpışma en çok {n} olabilir.", "Too long: N × collisions per disk can be at most {n}."),
+    "g_dense": ("Bu kadar yoğun gaz ızgaraya yerleştirilemiyor: η'yı düşürün ya da N'yi değiştirin.", "A gas this dense cannot be placed on the starting grid: lower η or change N."),
+    "g_err_t": ("Sıcak T soğuk T'den büyük olmalı.", "The hot T must be above the cold T."),
+    "g_err_carnot": ("Bu sıcaklıklarda Carnot çevrimi için hacim oranı {a:.4g}'ten büyük olmalı (iki adyabat tek başına bu oranı ister).",
+                     "For a Carnot cycle at these temperatures the volume ratio must be above {a:.4g} (the two adiabats alone take that much)."),
+    "g_err_hot": ("Sıcak T, sıkıştırmadan sonraki sıcaklıktan ({t2:.4g} K) büyük olmalı.", "The hot T must be above the temperature after compression ({t2:.4g} K)."),
+    "g_err_cutoff": ("Bu hacim oranında sıcak T çok yüksek: sabit basınçta ısıtma V_max'ı aşar.", "The hot T is too high for this volume ratio: heating at constant pressure would pass V_max."),
+    "i_note_disks": ("Hesap: sert diskler, olaya dayalı kesin moleküler dinamik (zaman adımı yok); basınç duvardan ve çarpışmalardan (virial), ikinci yarının 10 bloğundan. Gösterim: diskler hıza göre renkli.", "Calculation: hard disks, exact event-driven molecular dynamics (no time step); pressure from the walls and from the collisions (virial), over 10 blocks of the second half. Picture: disks coloured by speed."),
+    "i_disks_run": ("N = {n}, η = {e:g}, σ = {s:.4g}; {c} çarpışma, {w} duvar vuruşu", "N = {n}, η = {e:g}, σ = {s:.4g}; {c} collisions, {w} wall hits"),
+    "i_disks_z": ("Z = PA/NkT: duvar {zw:.3f} ± {dzw:.3f}, virial {zv:.3f} ± {dzv:.3f}; Henderson {zh:.3f}, virial serisi {zs:.3f}", "Z = PA/NkT: walls {zw:.3f} ± {dzw:.3f}, virial {zv:.3f} ± {dzv:.3f}; Henderson {zh:.3f}, virial series {zs:.3f}"),
+    "i_disks_nu": ("Disk başına çarpışma sıklığı {nu:.4g}; Enskog {ne:.4g}", "Collision rate per disk {nu:.4g}; Enskog {ne:.4g}"),
+    "i_disks_kurt": ("⟨v⁴⟩/⟨v²⟩²: başta {k0:.2f}, ikinci yarıda {k:.3f} (Maxwell 2)", "⟨v⁴⟩/⟨v²⟩²: {k0:.2f} at the start, {k:.3f} in the second half (Maxwell 2)"),
+    "i_note_cycle": ("Hesap: 1 mol ideal gaz; her bacakta W = ∫P dV sayısal (Simpson), Q = ΔU + W, verim W/Q_giren, kapalı formülle karşılaştırılır. "
+                     "Gösterim: piston, gazın rengi sıcaklıkla.",
+                     "Calculation: 1 mol of ideal gas; on each leg W = ∫P dV numerically (Simpson), Q = ΔU + W, efficiency W/Q_in, compared with the "
+                     "closed formula. Picture: the piston, the gas coloured by temperature."),
+    "i_cyc_states": ("Durumlar {s}", "States {s}"),
+    "i_cyc_work": ("W = {w:.5g} J, Q_giren = {q:.5g} J; verim {e:.6f} (formül {x:.6f}); Carnot sınırı {c:.4f}",
+                   "W = {w:.5g} J, Q_in = {q:.5g} J; efficiency {e:.6f} (formula {x:.6f}); Carnot limit {c:.4f}"),
+    "i_cyc_regen": ("İdeal rejeneratörle (sabit hacim ısıları makinenin içinde kalır) verim {e:.6f}; Carnot {c:.6f}",
+                    "With an ideal regenerator (the heat of the isochores stays inside the engine) {e:.6f}; Carnot {c:.6f}"),
+    "i_cyc_entropy": ("Çevrim boyunca ΔS = {s:.2e} J/K; Σ∫dQ/T = {c:.2e} J/K (tersinir: 0)", "Around the cycle ΔS = {s:.2e} J/K; Σ∫dQ/T = {c:.2e} J/K (reversible: 0)"),
+    "p_speed": ("Hız dağılımı (ikinci yarı)", "Speed distribution (second half)"), "p_kurt4": ("Maxwell dağılımına yaklaşma", "Approach to Maxwell"),
+    "p_eos": ("Hal denklemi", "Equation of state"), "p_pv": ("P–V çizimi", "P–V diagram"), "p_ts": ("T–S çizimi", "T–S diagram"),
+    "p_eff": ("Verim ve hacim oranı", "Efficiency against volume ratio"),
+    "l_md": ("moleküler dinamik", "molecular dynamics"), "l_maxwell": ("Maxwell (2B)", "Maxwell (2D)"), "l_mb2": ("Maxwell: 2", "Maxwell: 2"),
+    "l_equal": ("eşit hızlar: 1", "equal speeds: 1"), "l_henderson": ("Henderson", "Henderson"), "l_virial": ("virial serisi", "virial series"),
+    "l_idealgas": ("ideal gaz", "ideal gas"), "l_zwall": ("duvar", "walls"), "l_zvir": ("virial", "virial"), "l_now": ("şimdi", "now"),
+    "l_carnot_bound": ("Carnot sınırı", "Carnot limit"), "l_this_cycle": ("bu çevrim", "this cycle"),
+    "q_coll_ax": ("disk başına çarpışma", "collisions per disk"), "q_ratio_ax": ("hacim oranı", "volume ratio"),
+    "cap_disks": ("{n} disk, η = {e:g}", "{n} disks, η = {e:g}"), "cap_coll": ("disk başına {c:.1f} çarpışma", "{c:.1f} collisions per disk"),
+    "cap_state": ("T = {T:.0f} K, V = {V:.3g} L", "T = {T:.0f} K, V = {V:.3g} L"),
     "cap_chain": ("1B zincir, T = {t:.4g}, H = {h:.3g}", "1D chain, T = {t:.4g}, H = {h:.3g}"),
 }
 
@@ -289,6 +332,7 @@ HELP = ("""KOMUTLAR (yazın ya da 🎤 / Ctrl+Boşluk ile söyleyin)
   başlangıca dönüş (Pólya)     difüzyon            yansıtan, soğuran, basamak, tepe
   kuantum gazı, fermi, bose    tuzak, atom 1000    kara cisim, kelvin 3000
   ısı sığası, debye, bakır      veri, uydurma       schottky, iki düzey
+  sert diskler, alan kesri 0,3  çevrim, otto, diesel carnot, stirling, hacim oranı 10
   durdur, tekrar, yavaş, hızlı, yakınlaş, uzaklaş, sığdır
   resim kaydet, animasyon kaydet, veri kaydet, rapor kaydet, yeni deney
 
@@ -311,6 +355,10 @@ NE GERÇEK, NE YALINLAŞTIRILMIŞ?
 • Isı sığası: Debye modeli tek bir θ_D ile bütün fonon tayfını yaklaştırır; gerçek katılarda θ_D sıcaklıkla değişir ve
   yüksek sıcaklıkta ısıl genleşme ve anharmoniklik C'yi 3R'nin üstüne çıkarabilir (C_p ile C_v farkı). Al ve Pb'nin γ'sı normal
   hâl içindir; T_c altında (Al 1,14 K, Pb 7,19 K) süperiletken hâlde elektronların katkısı γT değildir.
+• Sert diskler: iki boyutlu, çekim yok, yalnız esnek çarpışma; gerçek gazda moleküller birbirini uzaktan çeker (van der Waals)
+  ve üç boyutludur. Kutu küçüktür ve duvarlıdır; yüksek yoğunlukta sonlu boyut ve duvar etkileri yüzde birkaçı bulur.
+• Çevrimler: tersinir, sürtünmesiz, 1 mol ideal gaz, sabit ısı sığası; gerçek motorda yanma, ısı kaybı ve hızlı süreçler verimi
+  düşürür.
 • Kara cisim: ideal soğurucu; gerçek yüzeylerin yayınırlığı 1'den küçüktür ve dalgaboyuna bağlıdır. Renk resmi yaklaşıktır.
 """, """COMMANDS (type them, or say them with 🎤 / Ctrl+Space)
 
@@ -321,6 +369,7 @@ NE GERÇEK, NE YALINLAŞTIRILMIŞ?
   return to the origin (Pólya) diffusion           reflecting, absorbing, step start, peak
   quantum gas, fermi, bose     trap, atoms 1000    black body, kelvin 3000
   heat capacity, debye, copper data, fit           schottky, two levels
+  hard disks, area fraction 0.3  cycle, otto, diesel carnot, stirling, volume ratio 10
   stop, replay, slower, faster, zoom in, zoom out, fit
   save picture, save animation, save data, save report, new experiment
 
@@ -345,6 +394,11 @@ WHAT IS REAL AND WHAT IS SIMPLIFIED?
 • Heat capacity: the Debye model replaces the whole phonon spectrum by one θ_D; in real solids θ_D changes with temperature,
   and at high temperature thermal expansion and anharmonicity can lift C above 3R (the difference between C_p and C_v). The γ of
   Al and Pb is for the normal state; below T_c (Al 1.14 K, Pb 7.19 K) the electrons of the superconductor do not give γT.
+• Hard disks: two-dimensional, no attraction, only elastic collisions; molecules of a real gas attract each other at a distance
+  (van der Waals) and move in three dimensions. The box is small and has walls; at high density finite-size and wall effects
+  reach a few per cent.
+• Cycles: reversible, no friction, 1 mol of ideal gas, constant heat capacity; in a real engine combustion, heat losses and fast
+  processes lower the efficiency.
 • Black body: a perfect absorber; real surfaces have an emissivity below 1 that depends on the wavelength. The colour picture
   is approximate.
 """)

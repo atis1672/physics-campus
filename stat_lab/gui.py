@@ -1,5 +1,5 @@
 """Statistical Physics and Thermodynamics Laboratory window, on the window that the laboratories share (lab_common.shell).
-Tabs: the Ising model, random walk and diffusion, quantum distributions, heat capacity; the ideal gas follows."""
+Tabs: the Ising model, random walk and diffusion, quantum distributions, heat capacity, the ideal gas."""
 from __future__ import annotations
 
 from lab_common import shell
@@ -8,6 +8,7 @@ from stat_lab.pages.ising import IsingPage
 from stat_lab.pages.walk import WalkPage
 from stat_lab.pages.qstat import QstatPage
 from stat_lab.pages.heat import HeatPage
+from stat_lab.pages.ideal import IdealPage
 from stat_lab.texts import HELP, text
 
 
@@ -18,7 +19,7 @@ class App(shell.LabApp):
     from stat_lab.guided import GUIDED
     from stat_lab import catalog as CATALOG
     from stat_lab.studies import STUDIES
-    PAGES = {"ising": IsingPage, "walk": WalkPage, "qstat": QstatPage, "heat": HeatPage}
+    PAGES = {"ising": IsingPage, "walk": WalkPage, "qstat": QstatPage, "heat": HeatPage, "ideal": IdealPage}
     # what each tab reads its numbers from (STAT_LAB.md); shown in File → Export → Report
     SOURCES = {
         "ising": ("L. Onsager, *Phys. Rev.* 65, 117 (1944): T_c, energy and heat capacity of the square lattice",
@@ -38,6 +39,10 @@ class App(shell.LabApp):
         "heat": ("P. Debye, *Ann. Phys.* 39, 789 (1912); A. Einstein, *Ann. Phys.* 22, 180 (1907)",
                  "C. Kittel, *Introduction to Solid State Physics*, 8th ed. (2005), ch. 5 table 1 (θ_D) and ch. 6 table 2 (γ)",
                  "N.W. Ashcroft, N.D. Mermin, *Solid State Physics* (1976), ch. 23; W. Schottky, *Phys. Z.* 23, 448 (1922)"),
+        "ideal": ("B.J. Alder, T.E. Wainwright, *J. Chem. Phys.* 31, 459 (1959); D.C. Rapaport, *The Art of Molecular Dynamics Simulation*, 2nd ed. (2004), ch. 14: event-driven dynamics",
+                  "D. Henderson, *Mol. Phys.* 30, 971 (1975): equation of state of hard disks; N. Clisby, B.M. McCoy, *J. Stat. Phys.* 122, 15 (2006): virial coefficients",
+                  "S. Chapman, T.G. Cowling, *The Mathematical Theory of Non-Uniform Gases*, 3rd ed. (1970), ch. 16: Enskog collision rate",
+                  "H.B. Callen, *Thermodynamics and an Introduction to Thermostatistics*, 2nd ed. (1985), ch. 4; Y.A. Çengel, M.A. Boles, *Thermodynamics*, 8th ed. (2015), ch. 9: the cycles"),
     }
 
     def text(self, key, **kw):
@@ -57,6 +62,8 @@ class App(shell.LabApp):
             return "qstat"
         if any(k in d for k in ("mat", "theta", "gamma", "gap", "tfit", "atoms")):
             return "heat"
+        if any(k in d for k in ("n", "eta", "per", "init", "cyc", "gas", "tc", "th", "ratio")):
+            return "ideal"
         return None
 
 

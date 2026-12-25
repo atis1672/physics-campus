@@ -12,6 +12,10 @@ def run_physics_check(log=print) -> None:
     from stat_lab import heat as H
     from stat_lab import qstat as Q
     from stat_lab import walk as W
+    from stat_lab import ideal as G
+
+    def _disks_z():
+        return G.disks(200, 0.2, per_disk=100, seed=4)["z_vir"][0]
     ex = I.enumerate_lattice(4, [2.0])[0]
     mc = I.run(4, 2.0, 20000, seed=7)[0].results()
     rows = [
@@ -30,6 +34,9 @@ def run_physics_check(log=print) -> None:
         ("heat capacity: Debye C against the T^3 law at T = theta/100", float(H.debye(3.43, 343.0)), H.DEBYE_LOW * 1e-6, 1e-9),
         ("heat capacity: Schottky peak at 0.416778 of the gap", H.schottky_peak(1.0)[0], 0.416778, 1e-5),
         ("heat capacity: low-T fit finds theta_D = 343 K in the example data", H.low_fit(*H.example_data(), tmax=12)["theta"], 343.0, 1.8),
+        ("hard disks: Z from the collisions against Henderson at area fraction 0.2 (statistical)", _disks_z(), float(G.z_henderson(0.2)), 0.08),
+        ("Otto cycle: efficiency from the integrals against 1 - 8^(-0.4)", G.cycle("otto", "di", 300, 1500, 8)["eff"], float(G.otto_efficiency(8, 1.4)), 1e-7),
+        ("Carnot cycle: efficiency from the integrals against 1 - Tc/Th", G.cycle("carnot", "mono", 300, 1200, 30)["eff"], 0.75, 1e-7),
         ("diffusion: Crank-Nicolson against the exact solution (L2)", W.profile_error(W.diffuse(10, 1, "reflecting", "peak", 201, 1.0, 0.01, frames=1), 10, 1, "reflecting", "peak"), 0.0, 1e-3),
     ]
     for name, got, want, tol in rows:
@@ -48,7 +55,8 @@ def run_window_check(log=print) -> None:
     app = App(root)
     for s in ("örgü başlat", "tam sayım başlat", "zincir başlat", "lattice L 24 wolff start", "scan start", "rastgele yürüyüş başlat",
               "return dimension 2 start", "difüzyon yansıtan basamak başlat", "kuantum gazı bose başlat", "trap atoms 300 start",
-              "kara cisim başlat", "ısı sığası bakır başlat", "fit to a measurement start", "schottky başlat"):
+              "kara cisim başlat", "ısı sığası bakır başlat", "fit to a measurement start", "schottky başlat",
+              "sert diskler disk 100 başlat", "otto cycle start"):
         if not app.command(s):
             raise RuntimeError(f"not understood: {s}")
         end = time.time() + 60

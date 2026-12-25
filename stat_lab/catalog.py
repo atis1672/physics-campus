@@ -14,6 +14,7 @@ G_ISING = ("Ising modeli: kesin sonuçlar", "Ising model: exact results")
 G_WALK = ("Rastgele yürüyüş ve difüzyon: kesin sonuçlar", "Random walk and diffusion: exact results")
 G_QSTAT = ("Kuantum dağılımları: kesin sonuçlar", "Quantum distributions: exact results")
 G_HEAT = ("Isı sığası: kesin sonuçlar", "Heat capacity: exact results")
+G_IDEAL = ("İdeal gaz ve sert diskler", "Ideal gas and hard disks")
 
 
 def entries(text, lang) -> list:
@@ -94,4 +95,20 @@ def entries(text, lang) -> list:
     out.append(Entry("heat:schottky", G_HEAT, "Schottky", f"{tp:.4f} Δ/k", rows,
                      "W. Schottky, Phys. Z. 23, 448 (1922); E.S.R. Gopal, Specific Heats at Low Temperatures (1966)",
                      ("bağımsız iki düzey", "independent two levels"), ("heat", "schottky", {"gap": "10"})))
+    from stat_lab import ideal as G
+    rows = [(("İkinci ve üçüncü virial katsayısı: Z = 1 + 2η + 4(4/3 − √3/π)η²", "Second and third virial coefficients: Z = 1 + 2η + 4(4/3 − √3/π)η²"),
+             f"{G.VIRIAL[2]:.5f}", True),
+            (("Dördüncü katsayı (sayısal, Clisby ve McCoy)", "Fourth coefficient (numerical, Clisby and McCoy)"), f"{G.VIRIAL[3]:.5f}", False),
+            (("Henderson: Z = (1 + η²/8)/(1 − η)², η = 0,2", "Henderson: Z = (1 + η²/8)/(1 − η)², η = 0.2"), f"{float(G.z_henderson(0.2)):.5f} (yaklaşık / approximate)", False),
+            (("2B Maxwell: ⟨v⁴⟩/⟨v²⟩²", "2D Maxwell: ⟨v⁴⟩/⟨v²⟩²"), "2", True)]
+    out.append(Entry("ideal:disks", G_IDEAL, "Sert disk", f"{G.VIRIAL[2]:.4f}", rows,
+                     "D. Henderson, Mol. Phys. 30, 971 (1975); N. Clisby, B.M. McCoy, J. Stat. Phys. 122, 15 (2006); B.J. Alder, T.E. Wainwright, J. Chem. Phys. 31, 459 (1959)",
+                     ("iki boyut, çekim yok, sonsuz sistem", "two dimensions, no attraction, infinite system"), ("ideal", "disks", {"eta": "0.2"})))
+    rows = [(("Carnot: 1 − T_c/T_h (300 K, 1500 K)", "Carnot: 1 − T_c/T_h (300 K, 1500 K)"), "0.80000", True),
+            (("Otto: 1 − r^(1−γ), r = 8, γ = 7/5", "Otto: 1 − r^(1−γ), r = 8, γ = 7/5"), f"{float(G.otto_efficiency(8, 1.4)):.6f}", True),
+            (("Diesel: 1 − r^(1−γ)(r_c^γ − 1)/(γ(r_c − 1))", "Diesel: 1 − r^(1−γ)(r_c^γ − 1)/(γ(r_c − 1))"), "r = 8, r_c = 2.176: " + f"{float(G.diesel_efficiency(8, 1500 / (300 * 8 ** 0.4), 1.4)):.6f}", True),
+            (("Stirling, ideal rejeneratörle", "Stirling with an ideal regenerator"), "= Carnot", True)]
+    out.append(Entry("ideal:cycles", G_IDEAL, "Carnot, Otto", "0.5647", rows,
+                     "H.B. Callen, Thermodynamics, 2nd ed. (1985), ch. 4; Y.A. Çengel, M.A. Boles, Thermodynamics, 8th ed. (2015), ch. 9",
+                     ("tersinir, 1 mol ideal gaz, sabit ısı sığası", "reversible, 1 mol of ideal gas, constant heat capacity"), ("ideal", "cycle", {"cyc": "otto"})))
     return out

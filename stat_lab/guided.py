@@ -3,6 +3,8 @@ texts are checked against the program by check() in tests/test_guided.py."""
 from __future__ import annotations
 
 import math
+
+import numpy as np
 from dataclasses import replace
 
 from lab_common.guided import Guided
@@ -119,6 +121,31 @@ def _schottky():
             ("entropy when hot, ln 2", math.log(2), 0.6931, 1e-4),
             ("peak with g1 = 2: temperature (K) and height", tp2, 3.767, 1e-3),
             ("height with g1 = 2", cp2, 0.7618, 1e-3)]
+
+
+def _eos():
+    from stat_lab import ideal as I
+    r = I.disks(200, 0.2, per_disk=100, start="equal", seed=1)
+    half = r["speeds"][len(r["speeds"]) // 2:].ravel()
+    return [("hard disks, area fraction 0.2: Henderson Z", float(I.z_henderson(0.2)), 1.5703, 1e-4),
+            ("virial series to eta^3", float(I.z_virial(0.2)), 1.5592, 1e-4),
+            ("molecular dynamics, 200 disks, seed 1: Z from the collisions (statistical)", r["z_vir"][0], 1.5703, 0.03),
+            ("Z from the walls (statistical)", r["z_wall"][0], 1.5703, 0.06),
+            ("<v^4>/<v^2>^2 over the second half (2D Maxwell: 2)", float(np.mean(half ** 4) / np.mean(half ** 2) ** 2), 2.0, 0.08),
+            ("collisions per disk and unit time against Enskog", r["nu"] / r["nu_enskog"], 1.0, 0.08),
+            ("Henderson Z at area fraction 0.4", float(I.z_henderson(0.4)), 2.8333, 1e-4)]
+
+
+def _otto():
+    from stat_lab import ideal as I
+    o = I.cycle("otto", "di", 300, 1500, 8)
+    return [("Otto, diatomic, ratio 8: efficiency from the integrals", o["eff"], 0.564725, 1e-5),
+            ("formula 1 - r^(1-gamma)", float(I.otto_efficiency(8, 1.4)), 0.564725, 1e-5),
+            ("temperature after compression (K)", o["states"][1][2], 689.2, 1e-3),
+            ("net work (J)", o["W"], 9517, 1e-3),
+            ("ratio 10: efficiency", float(I.otto_efficiency(10, 1.4)), 0.601893, 1e-5),
+            ("monatomic, ratio 8: efficiency", float(I.otto_efficiency(8, 5 / 3)), 0.75, 1e-6),
+            ("Carnot limit 300-1500 K", o["carnot"], 0.8, 1e-9)]
 
 
 _GUIDED = (
@@ -343,6 +370,49 @@ _GUIDED = (
             "The levels are independent; in real paramagnetic salts and defects the interaction between them and the crystal field broaden "
             "the peak."),
            check=_schottky),
+    Guided("eos", "ideal", "disks", {"n": "200", "eta": "0.2", "per": "100", "init": "equal"},
+           ("Sert diskler: basınç ve Maxwell dağılımı", "Hard disks: pressure and the Maxwell distribution"),
+           ("Disklerin kendi alanının basıncı ideal gaz yasasından nasıl ayırdığını ve hızların Maxwell dağılımına nasıl durulduğunu görmek.",
+            "See how the disks' own area makes the pressure depart from the ideal gas law, and how the speeds relax to the Maxwell distribution."),
+           ("İdeal gaz: sert disk gazı; N = 200, η = 0.2, disk başına 100 çarpışma, hızlar başta eşit.",
+            "Ideal gas: hard-disk gas; N = 200, η = 0.2, 100 collisions per disk, speeds equal at the start."),
+           ("Z = PA/NkT yaklaşık 1,57'dir (ideal gazda 1): diskler alanın bir kısmını kapladığı için daha sık çarpışırlar. Henderson'ın hal denklemi "
+            "1,570, virial serisi 1,559 verir. Başta eşit olan hızlar disk başına birkaç çarpışmada Maxwell dağılımına gelir: ⟨v⁴⟩/⟨v²⟩² 1'den 2'ye çıkar.",
+            "Z = PA/NkT is about 1.57 (1 for an ideal gas): the disks cover part of the area and so collide more often. Henderson's equation of state "
+            "gives 1.570, the virial series 1.559. The speeds, all equal at the start, reach the Maxwell distribution within a few collisions per "
+            "disk: ⟨v⁴⟩/⟨v²⟩² goes from 1 to 2."),
+           ("η = 0,4 yapın. Z ne kadar büyür? Henderson ve virial serisinden hangisine yakın?",
+            "Set η = 0.4. How much does Z grow? Is it closer to Henderson or to the virial series?"),
+           ("Z yaklaşık 2,8'e çıkar; Henderson 2,83, η³'e kadar virial serisi 2,57 verir. Yoğunlukta serinin kesilmesi yetmez: yüksek terimler "
+            "önem kazanır. Küçük kutuda duvar ve sonlu boyut etkisi de yüzde birkaçı bulur.",
+            "Z rises to about 2.8; Henderson gives 2.83, the virial series to η³ 2.57. At this density the cut series is not enough: the higher "
+            "terms matter. In the small box wall and finite-size effects also reach a few per cent."),
+           ("Diskler iki boyutludur ve birbirini çekmez; gerçek gazda moleküller üç boyutludur ve uzaktan çekişir (van der Waals), bu yüzden "
+            "basınç düşük sıcaklıkta ideal gazınkinden küçük de olabilir.",
+            "The disks are two-dimensional and do not attract each other; in a real gas the molecules are three-dimensional and attract each other "
+            "at a distance (van der Waals), so the pressure can also be below that of an ideal gas at low temperature."),
+           check=_eos),
+    Guided("otto", "ideal", "cycle", {"cyc": "otto", "gas": "di", "tc": "300", "th": "1500", "ratio": "8"},
+           ("Otto çevrimi: verim ve sıkıştırma oranı", "Otto cycle: efficiency and compression ratio"),
+           ("Benzinli motorun ideal çevriminin veriminin yalnız sıkıştırma oranına bağlı olduğunu ve Carnot sınırının altında kaldığını görmek.",
+            "See that the efficiency of the ideal cycle of a petrol engine depends only on the compression ratio and stays below the Carnot limit."),
+           ("İdeal gaz: ısı makinesi çevrimi; Otto, iki atomlu gaz, T = 300 ve 1500 K, hacim oranı 8.",
+            "Ideal gas: heat-engine cycle; Otto, diatomic gas, T = 300 and 1500 K, volume ratio 8."),
+           ("Verim 0,5647: integrallerden bulunan değer 1 − r^(1−γ) formülüyle aynıdır. Sıkıştırma gazı 689 K'e ısıtır. Carnot sınırı 0,80'dir; "
+            "Otto çevrimi ısıyı sabit sıcaklıkta almadığı için bu sınıra ulaşamaz.",
+            "Efficiency 0.5647: the value from the integrals equals the formula 1 − r^(1−γ). Compression heats the gas to 689 K. The Carnot limit is "
+            "0.80; the Otto cycle does not take in its heat at a constant temperature, so it cannot reach that limit."),
+           ("Hacim oranını 10 yapın; sonra gazı tek atomlu yapın. Verim nasıl değişir? Sıcak T'yi değiştirmek verimi değiştirir mi?",
+            "Set the volume ratio to 10; then make the gas monatomic. How does the efficiency change? Does changing the hot T change it?"),
+           ("Oran 10'da verim 0,602 olur; tek atomlu gazda (γ = 5/3) oran 8'de 0,750. Sıcak T verimi değiştirmez, yalnız işi değiştirir: "
+            "Otto veriminde sıcaklık yoktur.",
+            "At ratio 10 the efficiency becomes 0.602; with a monatomic gas (γ = 5/3) at ratio 8 it is 0.750. The hot T does not change the "
+            "efficiency, only the work: the Otto efficiency has no temperature in it."),
+           ("Çevrim tersinir ve sürtünmesizdir, gaz ideal ve ısı sığası sabittir; gerçek benzinli motorda yanma, ısı kaybı ve vuruntu sınırı "
+            "yüzünden verim yaklaşık 0,25–0,35'tir.",
+            "The cycle is reversible and frictionless, the gas ideal with a constant heat capacity; in a real petrol engine combustion, heat "
+            "losses and the knock limit bring the efficiency to about 0.25–0.35."),
+           check=_otto),
 )
 
 PREDICT = {
@@ -369,6 +439,10 @@ PREDICT = {
              "If you add higher temperatures to the low-T fit, does the error of θ_D shrink? Does the result come closer to the true value?"),
     "schottky": ("İki düzeyli bir sistemi ısıttıkça ısı sığası sürekli artar mı, bir tepe yapıp azalır mı?",
                  "As you warm a two-level system, does its heat capacity keep growing, or does it peak and fall?"),
+    "eos": ("Disklerin alanı toplam alanın beşte biri olunca basınç ideal gaz yasasının verdiğinden büyük mü, küçük mü olur? Ne kadar?",
+            "When the disks cover a fifth of the area, is the pressure larger or smaller than the ideal gas law gives? By how much?"),
+    "otto": ("Sıkıştırma oranı 8 olan bir Otto çevrimi 300 ile 1500 K arasındaki Carnot veriminin ne kadarına ulaşır?",
+             "How much of the Carnot efficiency between 300 and 1500 K does an Otto cycle with a compression ratio of 8 reach?"),
 }
 
 
@@ -494,10 +568,32 @@ def _a_schottky(f):
             (("Sıcakta entropi ln(1 + g₁)", "Entropy when hot ln(1 + g₁)"), math.log(1 + g1), "")]
 
 
+def _v_eos(rng):
+    return {"eta": _pick(rng, ("0.1", "0.15", "0.2", "0.25", "0.3"))}
+
+
+def _a_eos(f):
+    from stat_lab import ideal as I
+    e = float(f["eta"])
+    return [(("Henderson Z", "Henderson Z"), float(I.z_henderson(e)), ""), (("Virial serisi Z (η³'e kadar)", "Virial series Z (to η³)"), float(I.z_virial(e)), ""),
+            (("Enskog çarpışma sıklığı (N = 200)", "Enskog collision rate (N = 200)"), float(I.collision_rate(e, 200)), "")]
+
+
+def _v_otto(rng):
+    return {"ratio": _pick(rng, ("6", "7", "8", "9", "10", "12"))}
+
+
+def _a_otto(f):
+    from stat_lab import ideal as I
+    r = float(f["ratio"])
+    return [(("Verim 1 − r^(1−γ)", "Efficiency 1 − r^(1−γ)"), float(I.otto_efficiency(r, 1.4)), ""),
+            (("Sıkıştırmadan sonra T", "T after compression"), 300 * r ** 0.4, "K")]
+
+
 VARIANT = {"order": _v_order, "exact4": _v_exact4, "msd": _v_msd, "polya": _v_polya, "fermi": _v_fermi, "bec": _v_bec, "planck": _v_planck,
-           "debye": _v_debye, "cfit": _v_cfit, "schottky": _v_schottky}
+           "debye": _v_debye, "cfit": _v_cfit, "schottky": _v_schottky, "eos": _v_eos, "otto": _v_otto}
 ANSWERS = {"order": _a_order, "exact4": _a_exact4, "msd": _a_msd, "polya": _a_polya, "fermi": _a_fermi, "bec": _a_bec, "planck": _a_planck,
-           "debye": _a_debye, "cfit": _a_cfit, "schottky": _a_schottky}
+           "debye": _a_debye, "cfit": _a_cfit, "schottky": _a_schottky, "eos": _a_eos, "otto": _a_otto}
 
 GUIDED = tuple(replace(g, predict=PREDICT[g.key], variant=VARIANT.get(g.key), answers=ANSWERS.get(g.key), deeper=DEEPER[g.key], research=RESEARCH[g.key])
                for g in _GUIDED)
