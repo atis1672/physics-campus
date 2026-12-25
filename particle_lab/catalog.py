@@ -13,6 +13,7 @@ G_MAT = ("Maddeler", "Materials")
 G_PART = ("Parçacıklar", "Particles")
 G_NUC = ("Çekirdekler", "Nuclides")
 G_METAL = ("Metaller", "Metals")
+G_ACC = ("Hızlandırıcılar", "Accelerators")
 
 MAT_SRC = ("Particle Data Group, Atomic and Nuclear Properties of Materials; density effect: R.M. Sternheimer, M.J. Berger, S.M. Seltzer, "
            "At. Data Nucl. Data Tables 30, 261 (1984); photon attenuation: NIST SRD 126 (Hubbell, Seltzer), its parts from Kissel, Hubbell et al. (1975) and EPDL97")
@@ -84,4 +85,30 @@ def entries(text, lang) -> list:
                          "Surf. Sci. 366, 394 (1996), parameters as tabulated in ASE 3.30.0 (not read from the paper itself)",
                          ("yüzey merkezli kübik (fcc) metal, EMT'nin kurulduğu yapı", "face-centred cubic (fcc) metal, the structure EMT was made for"),
                          ("crystal", None, {"metal": k})))
+    from particle_lab import linac as LI
+    rows = [(("Enerji", "Energy"), "15–40 MeV", False), (("Elektron tabancası", "Electron gun"), "250 keV", False),
+            (("Kovuklar", "Cavities"), ("2 kriyomodülde 4 adet 9 hücreli TESLA, 1300 MHz, 1,8 K", "4 nine-cell TESLA in 2 cryomodules, 1300 MHz, 1.8 K"), False),
+            (("En yüksek alan (CW)", "Highest field (CW)"), "10 MV/m", False),
+            (("Ortalama akım", "Average current"), ("en çok 1 mA (site), 1,5 mA (IPAC2019)", "at most 1 mA (website), 1.5 mA (IPAC2019)"), False),
+            (("Demet yükü", "Bunch charge"), ("en çok 77 pC (site), 120 pC (IPAC2019)", "at most 77 pC (website), 120 pC (IPAC2019)"), False),
+            (("Demet tekrarı", "Bunch repetition"), ("26–13000 kHz (site), 0,001–104 MHz (IPAC2019)", "26–13000 kHz (website), 0.001–104 MHz (IPAC2019)"), False),
+            (("Demet boyu", "Bunch length"), "0.4–6 ps", False), (("Enerji yayılımı (rms)", "Energy spread (rms)"), "< 100 keV", False),
+            (("Emitans x, y; boyuna", "Emittance x, y; longitudinal"), "< 15, < 12 mm mrad; < 85 keV ps", False),
+            (("Kızılötesi FEL", "Infrared FEL"), "5–350 µm", False)]
+    out.append(Entry("acc:tarla", G_ACC, "TARLA (Ankara)", "15–40 MeV", rows,
+                     "tarla-fel.org (Elektron Hızlandırıcısı, Demet Hatları); A. Aksoy et al., IPAC2019, TUPMP048",
+                     ("yayımlanan tasarım değerleri; iki kaynak ayrıldığında ikisi de verilir", "published design values; where the two sources differ both are given"),
+                     ("linac", "rf", {"w_inj": "0.25", "n_cav": "4", "e_acc": "10"})))
+    rows = [(("Frekans", "Frequency"), "1300 MHz", False), (("Kip", "Mode"), ("duran dalga TM010 π", "standing wave TM010 π"), False),
+            (("Hücre", "Cells"), "9", False), (("Etkin boy", "Active length"), f"{LI.ACTIVE:.4f} m (9 λ/2)", True), (("R/Q", "R/Q"), f"{LI.R_OVER_Q:g} Ω", False),
+            (("E_tepe/E_acc", "E_peak/E_acc"), "2.0", False), (("Eksende alanın genliği (bu programda)", "Amplitude on the axis (this program)"), "E₀ = 2 E_acc", True)]
+    out.append(Entry("acc:tesla", G_ACC, ("TESLA kovuğu", "TESLA cavity")[0 if lang == "tr" else 1], "1300 MHz, 9", rows,
+                     "B. Aune et al., Phys. Rev. ST Accel. Beams 3, 092001 (2000), table 2", None, ("linac", "rf", {})))
+    for name, (per, n_per, (k0, k1)) in LI.UNDULATORS.items():
+        rows = [(("Periyot", "Period"), f"{per:g} mm", False), (("Periyot sayısı", "Periods"), str(n_per), False), (("K aralığı", "Range of K"), f"{k0:g}–{k1:g}", False),
+                (("15–40 MeV'de dalgaboyu", "Wavelength at 15–40 MeV"), f"{1e6 * float(LI.fel_wavelength(40, per, k0)):.3g}–{1e6 * float(LI.fel_wavelength(15, per, k1)):.3g} µm", True)]
+        out.append(Entry(f"acc:{name.lower()}", G_ACC, f"{name} (TARLA)", f"λu = {per:g} mm", rows,
+                         "H. Tugay, S. Özkorucuklu, SDU Journal of Science (E-Journal) 9, 95 (2014)",
+                         ("K tepe değeri olarak okundu (makalenin 2,5–250 µm aralığıyla uyumlu)", "K read as the peak value (consistent with the paper's 2.5–250 µm range)"),
+                         ("linac", "irfel", {"und": name, "period": f"{per:g}", "periods": str(n_per)})))
     return out

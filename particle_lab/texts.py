@@ -5,13 +5,14 @@ from lab_common.texts import COMMON
 from particle_lab import texts_decay as _D
 from particle_lab import texts_design as _DZ
 from particle_lab import texts_light as _L
+from particle_lab import texts_linac as _LA
 from particle_lab import texts_neutrino as _NU
 from particle_lab import texts_nuclear as _N
 from particle_lab import texts_readout as _R
 from particle_lab import texts_scatter as _S
 
 T = {
-    **COMMON, **_N.T, **_L.T, **_R.T, **_D.T, **_NU.T, **_S.T, **_DZ.T,
+    **COMMON, **_N.T, **_L.T, **_R.T, **_D.T, **_NU.T, **_S.T, **_DZ.T, **_LA.T,
     "g_nuclear": ("Çekirdek", "Nuclei"), "g_matter": ("Madde", "Matter"), "g_accel": ("Hızlandırıcı", "Accelerators"),
     "title": ("Nükleer ve Parçacık Fiziği Laboratuvarı", "Nuclear and Particle Physics Laboratory"),
     "safety_dose": ("Doz ya da zırh hesabı değildir (bunun için Geant4, FLUKA).", "No dose or shielding calculation (for that: Geant4, FLUKA)."),
@@ -95,6 +96,7 @@ HELP = ("""KOMUTLAR (yazın ya da 🎤 / Ctrl+Boşluk ile söyleyin)
   demir 20 cm        manyetik alan 2 tesla        2000 parçacık
   Higgs çarpışması başlat        J/psi        lambda        kaon
   hızlandırıcı başlat
+  linak başlat        şikan        kızılötesi FEL 25 MeV        TARLA
 @L  bakıra 110 yönünde 40 eV çalıştır        eşik
   durdur, tekrar, yavaş, hızlan, yakınlaş, uzaklaş, sola dön, sağa dön, sığdır
   resim kaydet, animasyon kaydet, veri kaydet, rapor kaydet, yeni deney, ses aç, ses kapat
@@ -108,6 +110,9 @@ NE GERÇEK, NE YALINLAŞTIRILMIŞ?
 • Çarpışma ve bozunum: enerji-momentum, kütle dağılımı ve manyetik alandaki sarmallar kesindir; olay oranları temsilidir.
 • Hızlandırıcı: ince mercekli FODO halkası; dağılım, kromatiklik ve sekstupoller, RF kovası, hızlandırma, sinkrotron
   ışıması ve sönümlemesi izlenen demete uygulanır. Uzay yükü, iz alanları ve mıknatıs hataları yoktur.
+• Linak: ideal π kipli TESLA kovukları (alan irislerde sıfır, tek uzay harmoniği); kuplör, iz alanı, uzay yükü ve ilk
+  kovuktan önce demetleyici yok; şikanda CSR yok; FEL'de kazanç hesaplanmaz. TARLA ön ayarı yayımlanan değerlerdir;
+  şikan ölçüleri örnektir.
 @K• Kristale çarpma: EMT potansiyeli, çok yakın atomlarda ZBL itmesi. Elektronlara giden enerji yoktur; eşik değeri
   kabaca 10 eV içinde güvenilirdir.
 • Saat gerçek laboratuvar zamanını gösterir; oynatma hızı ise boş aralıklarda kendiliğinden artar.
@@ -118,6 +123,7 @@ NE GERÇEK, NE YALINLAŞTIRILMIŞ?
   iron 20 cm        2 tesla        2000 particles
   Higgs collision start        J/psi        lambda        kaon
   accelerator start
+  linac start        chicane        infrared FEL 25 MeV        TARLA
 @L  copper 110 40 eV run        threshold
   stop, replay, slower, faster, zoom in, zoom out, turn left, turn right, fit
   save picture, save animation, save data, save report, new experiment, sound on, sound off
@@ -131,6 +137,9 @@ WHAT IS REAL AND WHAT IS SIMPLIFIED?
 • Collisions and decays: energy-momentum, mass distribution and helices in the field are exact; the rates are illustrative.
 • Accelerator: a FODO ring of thin lenses; dispersion, chromaticity and sextupoles, the RF bucket, acceleration,
   synchrotron radiation and damping act on the tracked beam. No space charge, no wake fields, no magnet errors.
+• Linac: ideal π-mode TESLA cavities (field zero at the irises, one space harmonic); no couplers, wake fields, space
+  charge or buncher before the first cavity; no CSR in the chicane; no FEL gain. The TARLA preset uses published
+  values; the chicane sizes are an example.
 @K• Crystal hit: EMT potential with ZBL repulsion for atoms pressed together. Energy lost to electrons is left out; a
   threshold is good to roughly 10 eV.
 • The clock shows real laboratory time; the playback speeds up by itself where nothing happens.

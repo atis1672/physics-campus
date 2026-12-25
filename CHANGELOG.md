@@ -2,6 +2,28 @@
 
 ## 1.1.0 (hazırlanıyor / in preparation)
 
+- **Nükleer ve Parçacık Fiziği laboratuvarı, yeni sekme: Linak (pls-25):** Hızlandırıcı grubunda. Üç deney: RF kovukları (TESLA
+  tipi 9 hücreli 1,3 GHz süperiletken kovuklarda her elektron duran dalga alanında izlenir; yavaş elektronun faz kayması, her
+  kovuğun tepeye ayarlanması, enerji yayılımı ve hız demetlemesi; duran elektronlar sayılır), demet sıkıştırma (şikanda her
+  elektronun yolu dipollerin kesin geometrisinden; R56, T566, cıvıltı, tepe akımı, doğrusal formülle karşılaştırma) ve kızılötesi
+  FEL dalgaboyu (TARLA'nın U25 ve U90 ondülatörleri). TARLA ön ayarı yalnız yayımlanan değerlerle, kaynaklarıyla; site ile
+  IPAC2019 ayrıldığında ikisi de verilir. Üç deney de araştırma modunda; parçacık laboratuvarı böylece araştırma modunu ilk kez
+  sunuyor. Rehberli deney üç düzeyiyle; katalogda TARLA, TESLA kovuğu, U25 ve U90. Test: `tests/test_linac.py`. /
+  *Nuclear and Particle Physics lab, new tab: Linac (pls-25):* in the Accelerators group. Three experiments: RF cavities (every
+  electron tracked through the standing-wave field of TESLA-type nine-cell 1.3 GHz superconducting cavities; phase slip of slow
+  electrons, each cavity set to its crest, energy spread and velocity bunching; stopped electrons counted), bunch compression
+  (the path of every electron in a chicane from the exact geometry of the dipoles; R56, T566, chirp, peak current, compared with
+  the linear formula) and the infrared FEL wavelength (TARLA's U25 and U90 undulators). The TARLA preset uses published values
+  only, with their sources; where the website and IPAC2019 differ both are given. All three in research mode, the first research
+  mode of the particle lab. A guided experiment with its three levels; TARLA, the TESLA cavity, U25 and U90 in the catalogue.
+  Test: `tests/test_linac.py`.*
+- **İdeal gaz sekmesinde Z'deki alan açıkça yazıldı (pls-25):** Z = PA/NkT'deki A, disk merkezlerinin ulaşabildiği alandır,
+  (1 − σ)²; tüm kutuyla hesaplanan Z başka çıkar (N = 100, η = 0,3'te yaklaşık %12). Sekmenin varsayımlarına, STAT_LAB.md'ye ve
+  rehberli deneye eklendi. `tests/test_ideal.py` reddedilen bir girdide artık 60 s beklemiyor. /
+  *Ideal gas tab: the area in Z is stated (pls-25): the A in Z = PA/NkT is the area the centres of the disks can reach, (1 − σ)²;
+  Z worked out with the whole box differs (about 12 % at N = 100, η = 0.3). Added to the tab's assumptions, STAT_LAB.md and the
+  guided experiment. `tests/test_ideal.py` no longer waits 60 s after an input that is refused.*
+
 - **İstatistiksel Fizik laboratuvarı, beşinci sekme: İdeal gaz (pls-24):** İki deney: sert disk gazı (birim kutuda olaya dayalı
   kesin moleküler dinamik, zaman adımı yok; Z = PA/NkT duvardan ve çarpışmaların virialinden hatasıyla, Henderson hal denklemi ve
   virial serisiyle karşılaştırma; Enskog çarpışma sıklığı; başta eşit hızların Maxwell dağılımına durulması) ve ısı makinesi

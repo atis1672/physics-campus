@@ -357,6 +357,8 @@ NE GERÇEK, NE YALINLAŞTIRILMIŞ?
   hâl içindir; T_c altında (Al 1,14 K, Pb 7,19 K) süperiletken hâlde elektronların katkısı γT değildir.
 • Sert diskler: iki boyutlu, çekim yok, yalnız esnek çarpışma; gerçek gazda moleküller birbirini uzaktan çeker (van der Waals)
   ve üç boyutludur. Kutu küçüktür ve duvarlıdır; yüksek yoğunlukta sonlu boyut ve duvar etkileri yüzde birkaçı bulur.
+  Z = PA/NkT'deki A, disk merkezlerinin ulaşabildiği alandır, (1 − σ)²; tüm kutuyla hesaplanan Z başka çıkar (N = 100,
+  η = 0,3'te yaklaşık %12). Bu seçim duvar ve virial basıncını birbirine eşit yapar.
 • Çevrimler: tersinir, sürtünmesiz, 1 mol ideal gaz, sabit ısı sığası; gerçek motorda yanma, ısı kaybı ve hızlı süreçler verimi
   düşürür.
 • Kara cisim: ideal soğurucu; gerçek yüzeylerin yayınırlığı 1'den küçüktür ve dalgaboyuna bağlıdır. Renk resmi yaklaşıktır.
@@ -397,6 +399,8 @@ WHAT IS REAL AND WHAT IS SIMPLIFIED?
 • Hard disks: two-dimensional, no attraction, only elastic collisions; molecules of a real gas attract each other at a distance
   (van der Waals) and move in three dimensions. The box is small and has walls; at high density finite-size and wall effects
   reach a few per cent.
+  The A in Z = PA/NkT is the area the centres of the disks can reach, (1 − σ)²; Z worked out with the whole box comes out
+  different (about 12 % at N = 100, η = 0.3). This choice makes the wall and the virial pressure agree.
 • Cycles: reversible, no friction, 1 mol of ideal gas, constant heat capacity; in a real engine combustion, heat losses and fast
   processes lower the efficiency.
 • Black body: a perfect absorber; real surfaces have an emissivity below 1 that depends on the wavelength. The colour picture

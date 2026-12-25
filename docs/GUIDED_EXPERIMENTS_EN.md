@@ -246,6 +246,24 @@ This file is written from the program's list of experiments (`python tools/make_
 
 **Research (level 3, doctorate):** Read the momentum and impact parameter resolutions in the detector papers of CMS and ATLAS (CMS Collaboration, JINST 3 (2008) S08004; ATLAS Collaboration, JINST 3 (2008) S08003); rebuild TURNA with their field, radius and material and compare. Discuss which of the differences (end caps, service material, field, point resolution) causes what. In the calorimeter experiment compare the leakage of the hadron shower model with the ATLAS Tile measurement (arXiv:1604.01415).
 
+#### 14. Linac: cavity phase and energy gain
+
+**Goal:** Work out the energy out of a superconducting linac from the number of cavities, the field and the phase; see why slow electrons gain most at another phase.
+
+**Settings:** Experiment: RF cavities; in 30 MeV, 4 cavities, 10 MV/m, phase 0, σt 2 ps, σE 10 keV, 1000 macroparticles (TARLA's 4 cavities and field).
+
+**Your prediction (before the experiment):** Does the electron gain the same energy in every cavity? Does a slow 250 keV electron gain most at the same phase as one at the speed of light?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Set the phase to −30°: what is the gain? Then go back to phase 0 and set the energy in to 0.25 MeV (TARLA's electron gun). At how many degrees is the gain largest in the first cavity?
+
+**Going deeper (level 2, master's):** Derive the gain: for an electron with β = 1, ∫E₀ sin(kz) sin(kz + φ) dz = E_acc·L·cos φ, k = π/d, z irisden ölçülür. With ⟨cos(φ + ωt)⟩ = cos φ·e^(−σφ²/2) for a Gaussian bunch find how the energy spread depends on φ, and compare with the program's spread in the Measurement table while changing the phase from −40° to +20°. Then change the energy in between 0.25 and 30 MeV and plot the crest shift of the first cavity against β. Systematic error: the number of macroparticles; estimate the statistical error of the spread with σ/√(2N).
+
+**Research (level 3, doctorate):** Enter the values of a published superconducting linac (TARLA: 4 TESLA cavities, at most 10 MV/m, 250 keV gun, 15–40 MeV; A. Aksoy et al., IPAC2019, TUPMP048, and tarla-fel.org) and compare the highest energy out with the published 40 MeV; discuss the difference with the cavities really running at different fields and with the bunchers. In research mode sweep the phase, and compare the phase and value of the smallest energy spread with the published rms limit of 100 keV; name your sources.
+
 ### Optics and Laser Laboratory
 
 #### 1. Resonator: at which lengths is it stable?
@@ -702,6 +720,14 @@ The settings and expected results of each student: Experiment → Instructor: an
 
 **Where the model departs from reality:** The tracker is barrel layers only (no end caps), thin and uniform, up to η = 1.6. Multiple scattering is Gaussian (PDG θ₀); no energy loss, no field non-uniformity; no misalignment and no lost hits. TURNA is not a real detector.
 
+#### 14. Linac: cavity phase and energy gain
+
+**What you will see:** Out 71.51 MeV: the gain N·E·L·cos φ = 4 × 10 × 1.038 = 41.51 MeV. In the chart of the gain in one cavity the two curves lie on top of each other: at 30 MeV the electron moves at nearly the speed of light (β = 0.99986). Energy spread about 13 keV: ±2 ps of the bunch is ±0.9° of phase.
+
+**Answer (level 1):** At −30° 35.95 MeV = 41.51 × cos 30°; the spread rises to about 340 keV, because away from the crest the gain depends on time (bunch compression uses this chirp). At 0.25 MeV the gain is largest at −36.3°: the electron with β = 0.74 falls behind the wave, so it must enter the cavity early, and it gains less (10.22 MeV) than an electron at the speed of light (10.38 MeV). The program sets each cavity to this crest; the energy out is 41.60 MeV. In the later cavities the electron is fast and the slip is small.
+
+**Where the model departs from reality:** The field is an ideal π mode E₀ sin(πz/d) sin(ωt + φ), E₀ = 2E_acc: zero at the irises, largest at the cell centres; one pure space harmonic, no field in the beam pipes beyond the end cells; no end-cell tuning, couplers, higher modes, wake fields or space charge (not even at 250 keV); no space between the cavities, no transverse motion. No buncher before the first cavity (TARLA's normal-conducting bunchers after the gun are left out here).
+
 ### Optics and Laser Laboratory
 
 #### 1. Resonator: at which lengths is it stable?
@@ -848,7 +874,7 @@ The settings and expected results of each student: Experiment → Instructor: an
 
 **Answer (level 1):** Z rises to about 2.8; Henderson gives 2.83, the virial series to η³ 2.57. At this density the cut series is not enough: the higher terms matter. In the small box wall and finite-size effects also reach a few per cent.
 
-**Where the model departs from reality:** The disks are two-dimensional and do not attract each other; in a real gas the molecules are three-dimensional and attract each other at a distance (van der Waals), so the pressure can also be below that of an ideal gas at low temperature.
+**Where the model departs from reality:** The disks are two-dimensional and do not attract each other; in a real gas the molecules are three-dimensional and attract each other at a distance (van der Waals), so the pressure can also be below that of an ideal gas at low temperature. The A in Z is the area the centres of the disks can reach, (1 − σ)²; Z worked out with the whole box differs by a few to ten per cent (about 12 % at N = 100, η = 0.3).
 
 #### 12. Otto cycle: efficiency and compression ratio
 

@@ -47,6 +47,15 @@ DEEPER = {
         "each lens); show from |cos μ| ≤ 1 that stability needs f ≥ L/4. Derive β_max = L(1 + sin(μ/2))/sin μ and compare with the program's β "
         "graph. Work out the tune of the ring from Q = N·μ/2π and explain why a tune near an integer or a half integer is dangerous (resonance). "
         "Systematic error: how far does a 1 % error in the focal length move the tune?"),
+    "linac": (
+        "Kazancı türetin: β = 1 elektron için ∫E₀ sin(kz) sin(kz + φ) dz = E_acc·L·cos φ, k = π/d, z irisden ölçülür. Gauss demette ⟨cos(φ + ωt)⟩ = cos φ·e^(−σφ²/2) ile enerji "
+        "yayılımının φ'ye bağlılığını bulun ve fazı −40°'den +20°'ye değiştirerek programın yayılımıyla Ölçüm tablosunda karşılaştırın. Sonra giriş "
+        "enerjisini 0,25 ile 30 MeV arasında değiştirip birinci kovuğun tepe kaymasını β'ya karşı çizin. Sistematik hata: makroparçacık sayısı; σ/√(2N) "
+        "ile yayılımın istatistik hatasını tahmin edin.",
+        "Derive the gain: for an electron with β = 1, ∫E₀ sin(kz) sin(kz + φ) dz = E_acc·L·cos φ, k = π/d, z irisden ölçülür. With ⟨cos(φ + ωt)⟩ = cos φ·e^(−σφ²/2) for a "
+        "Gaussian bunch find how the energy spread depends on φ, and compare with the program's spread in the Measurement table while changing the "
+        "phase from −40° to +20°. Then change the energy in between 0.25 and 30 MeV and plot the crest shift of the first cavity against β. Systematic "
+        "error: the number of macroparticles; estimate the statistical error of the spread with σ/√(2N)."),
     "undulator": (
         "Ondülatör denklemini türetin: λ₁ = λ_u/(2γ²)·(1 + K²/2 + γ²θ²). K = 0,934·B[T]·λ_u[cm] ile K = 1,8'in kaç tesla demek olduğunu bulun. "
         "Elektron enerjisini ve K'yı değiştirip birinci harmoniğin enerjisini Ölçüm tablosuna yazın; E₁·(1 + K²/2)'nin γ²'ye karşı orijinden doğru "
@@ -164,6 +173,15 @@ RESEARCH = {
         "Set up the arc cell of a real ring: the LHC Design Report Vol. 1 (CERN-2004-003) gives a cell length of about 106.9 m and a phase advance of "
         "about 90° per cell. Choose the focal length that gives this phase advance; read β_max from the program's β graph and compare it with the "
         "thin-lens formula and with the report's roughly 180 m. Write the cause of the difference (thick lenses, dipoles, layout)."),
+    "linac": (
+        "Yayımlanmış bir süperiletken linakın değerlerini girin (TARLA: 4 TESLA kovuğu, en çok 10 MV/m, 250 keV tabanca, 15–40 MeV; A. Aksoy ve "
+        "ark., IPAC2019, TUPMP048 ve tarla-fel.org) ve en yüksek çıkış enerjisini yayımlanan 40 MeV ile karşılaştırın; farkı kovukların gerçekte "
+        "farklı alanlarda çalışmasıyla ve sonraki demetleyicilerle tartışın. Araştırma modunda fazı tarayıp en küçük enerji yayılımının fazını ve "
+        "değerini yayımlanan rms 100 keV sınırıyla karşılaştırın; kaynakları belirtin.",
+        "Enter the values of a published superconducting linac (TARLA: 4 TESLA cavities, at most 10 MV/m, 250 keV gun, 15–40 MeV; A. Aksoy et al., "
+        "IPAC2019, TUPMP048, and tarla-fel.org) and compare the highest energy out with the published 40 MeV; discuss the difference with the "
+        "cavities really running at different fields and with the bunchers. In research mode sweep the phase, and compare the phase and value of the "
+        "smallest energy spread with the published rms limit of 100 keV; name your sources."),
     "undulator": (
         "Gerçek bir ondülatör hattının yayımlanmış değerlerini (elektron enerjisi, periyot, K aralığı; tesisin veri sayfası) programa girin, birinci "
         "harmoniğin ayar aralığını hesaplayın ve hattın yayımlanmış foton enerjisi aralığıyla karşılaştırın. Aynı değerlerle SPECTRA'da (Tanaka ve "

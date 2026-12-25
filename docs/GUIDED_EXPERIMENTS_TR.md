@@ -246,6 +246,24 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Araştırma (3. düzey, doktora):** CMS ve ATLAS'ın dedektör makalelerindeki (CMS Collaboration, JINST 3 (2008) S08004; ATLAS Collaboration, JINST 3 (2008) S08003) momentum ve çarpma parametresi çözünürlüklerini okuyun; TURNA'yı onların alanı, yarıçapı ve malzemesiyle yeniden kurup sonuçları karşılaştırın. Farkların (uç kapaklar, servis malzemesi, alan, nokta çözünürlüğü) hangisinden geldiğini tartışın. Kalorimetre sekmesinde hadron sağanağı modelinin sızmasını ATLAS Tile ölçümüyle (arXiv:1604.01415) karşılaştırın.
 
+#### 14. Linak: kovuk fazı ve enerji kazancı
+
+**Amaç:** Süperiletken bir linakın çıkış enerjisini kovuk sayısı, alan ve fazdan hesaplamak; yavaş elektronların neden başka bir fazda en çok kazandığını görmek.
+
+**Ayarlar:** Deney: RF kovukları; giriş 30 MeV, 4 kovuk, 10 MV/m, faz 0, σt 2 ps, σE 10 keV, 1000 makroparçacık (TARLA'nın 4 kovuğu ve alanı).
+
+**Tahmininiz (deneyden önce):** Elektron her kovukta aynı enerjiyi mi kazanır? 250 keV'lik yavaş bir elektron en çok kazancı, ışık hızındaki elektronla aynı fazda mı alır?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** Fazı −30° yapın: kazanç ne olur? Sonra fazı 0'a getirip giriş enerjisini 0,25 MeV yapın (TARLA'nın elektron tabancası). Birinci kovukta en çok kazanç kaç derecede?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Kazancı türetin: β = 1 elektron için ∫E₀ sin(kz) sin(kz + φ) dz = E_acc·L·cos φ, k = π/d, z irisden ölçülür. Gauss demette ⟨cos(φ + ωt)⟩ = cos φ·e^(−σφ²/2) ile enerji yayılımının φ'ye bağlılığını bulun ve fazı −40°'den +20°'ye değiştirerek programın yayılımıyla Ölçüm tablosunda karşılaştırın. Sonra giriş enerjisini 0,25 ile 30 MeV arasında değiştirip birinci kovuğun tepe kaymasını β'ya karşı çizin. Sistematik hata: makroparçacık sayısı; σ/√(2N) ile yayılımın istatistik hatasını tahmin edin.
+
+**Araştırma (3. düzey, doktora):** Yayımlanmış bir süperiletken linakın değerlerini girin (TARLA: 4 TESLA kovuğu, en çok 10 MV/m, 250 keV tabanca, 15–40 MeV; A. Aksoy ve ark., IPAC2019, TUPMP048 ve tarla-fel.org) ve en yüksek çıkış enerjisini yayımlanan 40 MeV ile karşılaştırın; farkı kovukların gerçekte farklı alanlarda çalışmasıyla ve sonraki demetleyicilerle tartışın. Araştırma modunda fazı tarayıp en küçük enerji yayılımının fazını ve değerini yayımlanan rms 100 keV sınırıyla karşılaştırın; kaynakları belirtin.
+
 ### Optik ve Lazer Laboratuvarı
 
 #### 1. Rezonatör: hangi uzunlukta kararlı?
@@ -702,6 +720,14 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğit
 
 **Modelin sınırı:** İzleyici yalnız namlu katmanlarıdır (uç kapaklar yoktur), katmanlar ince ve tekdüzedir, η = 1,6'ya kadar. Çoklu saçılma Gauss'tur (PDG θ₀), enerji kaybı ve alan düzensizliği yoktur; hizalama hataları ve hiç isabet kaybı yoktur. TURNA gerçek bir dedektör değildir.
 
+#### 14. Linak: kovuk fazı ve enerji kazancı
+
+**Ne göreceksiniz:** Çıkış 71,51 MeV: kazanç N·E·L·cos φ = 4 × 10 × 1,038 = 41,51 MeV. Bir kovukta kazanç grafiğinde iki eğri üst üste: 30 MeV'de elektron neredeyse ışık hızında (β = 0,99986). Enerji yayılımı yaklaşık 13 keV: demetin ±2 ps'si fazda ±0,9°.
+
+**Cevap (1. düzey):** −30°'de 35,95 MeV = 41,51 × cos 30°; yayılım yaklaşık 340 keV'e çıkar, çünkü tepeden uzakta kazanç zamana bağlıdır (demet sıkıştırmada bu cıvıltı kullanılır). 0,25 MeV'de en çok kazanç −36,3°'de: β = 0,74 olan elektron dalganın gerisinde kalır, bu yüzden kovuğa erken girmelidir; kazancı (10,22 MeV) ışık hızındaki elektronunkinden (10,38 MeV) azdır. Program her kovuğu bu tepeye ayarlar; çıkış 41,60 MeV olur. Sonraki kovuklarda elektron artık hızlıdır ve kayma küçülür.
+
+**Modelin sınırı:** Alan ideal π kipi E₀ sin(πz/d) sin(ωt + φ), E₀ = 2E_acc: irislerde sıfır, hücre ortalarında en büyük; tek uzay harmoniği, uç hücrelerin ötesinde demet borusunda alan yok; uç hücre ayarı, kuplör, yüksek kipler, iz alanları ve uzay yükü (250 keV'de de) yoktur; kovuklar arasında boşluk ve enine hareket yoktur. İlk kovuktan önce demetleyici yoktur (TARLA'da tabancadan sonraki normal iletken demetleyiciler burada yok sayılır).
+
 ### Optik ve Lazer Laboratuvarı
 
 #### 1. Rezonatör: hangi uzunlukta kararlı?
@@ -848,7 +874,7 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğit
 
 **Cevap (1. düzey):** Z yaklaşık 2,8'e çıkar; Henderson 2,83, η³'e kadar virial serisi 2,57 verir. Yoğunlukta serinin kesilmesi yetmez: yüksek terimler önem kazanır. Küçük kutuda duvar ve sonlu boyut etkisi de yüzde birkaçı bulur.
 
-**Modelin sınırı:** Diskler iki boyutludur ve birbirini çekmez; gerçek gazda moleküller üç boyutludur ve uzaktan çekişir (van der Waals), bu yüzden basınç düşük sıcaklıkta ideal gazınkinden küçük de olabilir.
+**Modelin sınırı:** Diskler iki boyutludur ve birbirini çekmez; gerçek gazda moleküller üç boyutludur ve uzaktan çekişir (van der Waals), bu yüzden basınç düşük sıcaklıkta ideal gazınkinden küçük de olabilir. Z'deki A, disk merkezlerinin ulaşabildiği alandır, (1 − σ)²; tüm kutuyla hesaplanan Z birkaç yüzde ile on yüzde arası farklı çıkar (N = 100, η = 0,3'te yaklaşık %12).
 
 #### 12. Otto çevrimi: verim ve sıkıştırma oranı
 

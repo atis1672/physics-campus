@@ -1,0 +1,68 @@
+"""Texts of the linac page, Turkish and English."""
+from __future__ import annotations
+
+T = {
+    "linac": ("Linak", "Linac"),
+    "linac_d": ("Süperiletken elektron linakı: kovukta hızlanma, demet sıkıştırma, kızılötesi FEL.", "Superconducting electron linac: acceleration in the cavities, bunch compression, infrared FEL."),
+    "la_kind": ("Deney", "Experiment"), "k_rf": ("RF kovukları: hızlanma ve faz", "RF cavities: acceleration and phase"), "k_chicane": ("Demet sıkıştırma (şikan)", "Bunch compression (chicane)"),
+    "k_irfel": ("Kızılötesi FEL dalgaboyu", "Infrared FEL wavelength"),
+    "la_tarla": ("TARLA değerleri", "TARLA values"),
+    # fields
+    "la_w_inj": ("Giriş (MeV)", "In (MeV)"), "la_cav3": ("Kovuk, MV/m, φ°", "Cav., MV/m, φ°"),
+    "la_bunch2": ("σt ps, σE keV", "σt ps, σE keV"), "la_count": ("Makroparçacık", "Macroparticles"),
+    "la_energy3": ("E, ΔE MeV; φ°", "E, ΔE MeV; φ°"), "la_q": ("Yük (pC)", "Charge (pC)"), "la_geom4": ("θ°; Lb, d1, d2 m", "θ°; Lb, d1, d2 m"),
+"la_e": ("Elektron (MeV)", "Electron MeV"), "la_und": ("Ondülatör", "Undulator"), "la_own": ("kendi değerlerim", "my own values"),
+    "la_und2": ("Periyot mm, K", "Period mm, K"), "la_periods": ("Periyot sayısı", "Periods"),
+    # graphs
+    "la_p_phase": ("Bir kovukta kazanç", "Gain in one cavity"), "la_p_along": ("Linak boyunca enerji", "Energy along the linac"), "la_p_long": ("Çıkışta boyuna faz uzayı", "Longitudinal phase space out"),
+    "la_p_zd": ("Faz uzayı: önce, sonra", "Phase space: before, after"), "la_p_cur": ("Akım profili", "Current profile"), "la_p_scan": ("Boy ve R56", "Length and R56"),
+    "la_p_band": ("Dalgaboyu aralığı", "Wavelength range"), "la_p_k": ("K ile ayar", "Tuning with K"), "la_p_line": ("Tek elektronun tayfı", "Spectrum of one electron"),
+    "la_x_phase": ("faz (°)", "phase (°)"), "la_x_cav": ("z (m)", "z (m)"),
+    # legend
+    "la_l_slow": ("bu giriş enerjisi", "this energy in"), "la_l_fast": ("β = 1", "β = 1"), "la_l_ref": ("referans elektron", "reference electron"), "la_l_bunch": ("demet", "bunch"),
+    "la_l_before": ("önce", "before"), "la_l_after": ("sonra", "after"), "la_l_exact": ("izleme (tam yol)", "tracking (exact path)"), "la_l_lin": ("doğrusal formül", "linear formula"),
+    "la_l_now": ("bu ayar", "this setting"), "la_l_cell": ("kovuk hücreleri", "cavity cells"), "la_l_dip": ("dipoller", "dipoles"), "la_l_light": ("ışık", "light"),
+    # what is calculated, what is a picture
+    "la_note_rf": ("Hesap: her elektron kovuk alanında RK4 ile izlenir; β = 1 formülü yanında. Gösterim: kovuklar ve demet.",
+                   "Calculation: every electron tracked through the cavity field (RK4); the β = 1 formula beside it. Picture: cavities and bunch."),
+    "la_note_ch": ("Hesap: her elektronun yolu dipollerin tam geometrisinden; CSR ve uzay yükü yok. Gösterim: ölçeksiz.",
+                   "Calculation: each electron's path from the exact dipole geometry; no CSR or space charge. Picture: not to scale."),
+    "la_note_fel": ("Hesap: ondülatör rezonans formülü. Gösterim: mıknatıslar ve salınım.", "Calculation: the undulator resonance formula. Picture: magnets and wiggle."),
+    # RF cavities
+    "la_rf_out": ("Çıkış {w:.4g} MeV (β = 1: {g:.4g})", "Out {w:.4g} MeV (β = 1: {g:.4g})"),
+    "la_rf_out_tarla": ("Çıkış {w:.4g} MeV (β = 1: {g:.4g}); TARLA ≤ 40", "Out {w:.4g} MeV (β = 1: {g:.4g}); TARLA ≤ 40"),
+    "la_rf_spread": ("ΔE rms {s:.3g} keV (β = 1: {r:.3g})", "ΔE rms {s:.3g} keV (β = 1: {r:.3g})"),
+    "la_rf_len": ("σt {a:.3g} → {b:.3g} ps", "σt {a:.3g} → {b:.3g} ps"),
+    "la_rf_slip": ("Tepe kayması {p:+.1f}° (β {b:.3f})", "Crest moved {p:+.1f}° (β {b:.3f})"),
+    "la_rf_power": ("1 mA: kovuk başına {p:.3g} kW", "1 mA: {p:.3g} kW per cavity"),
+    "la_rf_lost": ("{n} elektron kovukta durdu (sayılmadı)", "{n} electrons stopped in a cavity (left out)"),
+    "la_rf_alllost": ("Bu fazda bütün elektronlar kovukta duruyor", "Every electron stops in a cavity at this phase"),
+    "la_rf_reflost": ("Referans elektron bu fazda kovukta duruyor", "The reference electron stops in a cavity at this phase"),
+    "la_cap_rf": ("Demet kovuklarda hızlanıyor: {w:.4g} MeV, β = {b:.6f}", "The bunch speeds up in the cavities: {w:.4g} MeV, β = {b:.6f}"),
+    "la_cap_rf2": ("Renk: referansa göre enerji (kırmızı: fazla)", "Colour: energy from the reference (red: more)"),
+    # chicane
+    "la_ch_r56": ("R56 {r:.4g} mm (küçük açı {s:.4g})", "R56 {r:.4g} mm (small angle {s:.4g})"),
+    "la_ch_t566": ("T566 {t:.4g} mm", "T566 {t:.4g} mm"),
+    "la_ch_chirp": ("Cıvıltı h {h:.3g} 1/m; tam R56 {f:.3g} mm", "Chirp h {h:.3g} 1/m; full R56 {f:.3g} mm"),
+    "la_ch_len": ("σt {a:.3g} → {b:.3g} ps (doğrusal {c:.3g})", "σt {a:.3g} → {b:.3g} ps (linear {c:.3g})"),
+    "la_ch_peak": ("Tepe akımı {a:.3g} → {b:.3g} A", "Peak current {a:.3g} → {b:.3g} A"),
+    "la_ch_over": ("Tam sıkıştırma geçildi: demet döndü", "Past full compression: the bunch turned over"),
+    "la_ch_wrong": ("Cıvıltı ters: şikan demeti uzatır", "Chirp of the wrong sign: the bunch grows"),
+    "la_ch_example": ("Şikan ölçüleri örnek, TARLA'nınki değil", "Chicane sizes: an example, not TARLA's"),
+    "la_ch_bad": ("Büküm açısı 0,1° ile 30° arasında olmalı", "The bend angle must be between 0.1° and 30°"),
+    "la_cap_ch": ("Şikan: yüksek enerjili elektron kısa yoldan gider", "Chicane: electrons with more energy take the shorter path"),
+    "la_cap_ch2": ("Yol farkları ölçekli değil; büyütüldü", "Path differences are not to scale; enlarged"),
+    # infrared FEL
+    "la_fel_lam": ("λ = {l:.4g} µm ({e:.3g} meV, {f:.3g} THz)", "λ = {l:.4g} µm ({e:.3g} meV, {f:.3g} THz)"),
+    "la_fel_gamma": ("γ = {g:.5g}; alan B = {b:.3g} T", "γ = {g:.5g}; field B = {b:.3g} T"),
+    "la_fel_wiggle": ("Salınım genliği {a:.3g} µm", "Wiggle amplitude {a:.3g} µm"),
+    "la_fel_width": ("Çizgi genişliği %{w:.2g} (1/N)", "Line width {w:.2g} % (1/N)"),
+    "la_fel_range": ("{u} bu enerjide: {a:.3g}–{b:.3g} µm", "{u} at this energy: {a:.3g}–{b:.3g} µm"),
+    "la_fel_krange": ("K, {u} aralığı dışında ({a:g}–{b:g})", "K outside the range of {u} ({a:g}–{b:g})"),
+    "la_fel_in": ("TARLA aralığında (5–350 µm)", "Inside TARLA's range (5–350 µm)"),
+    "la_fel_out": ("TARLA aralığı dışında (5–350 µm)", "Outside TARLA's range (5–350 µm)"),
+    "la_fel_note": ("Kazanç ve doyum hesaplanmıyor", "Gain and saturation are not calculated"),
+    "la_cap_fel": ("Elektron her periyotta bir dalgaboyu geride kalır", "The electron falls one wavelength behind in each period"),
+    "la_cap_fel2": ("λ = {l:.4g} µm", "λ = {l:.4g} µm"),
+    "la_tarla_set": ("TARLA'nın yayımlanan değerleri yazıldı", "TARLA's published values were filled in"),
+}

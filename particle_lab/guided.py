@@ -172,6 +172,18 @@ def _dune():
             ("first maximum at 295 km (GeV); T2K's off-axis beam peaks at 0.6 GeV", NU.K * no.dm31 * 295 / (math.pi / 2), 0.6, 0.01)]
 
 
+def _linac():
+    from particle_lab import linac as L
+    import math
+    r = L.linac(30.0, 4, 10.0, 0.0, 2.0, 10.0, n=400, seed=2026)
+    s = L.linac(30.0, 4, 10.0, -30.0, 2.0, 10.0, n=400, seed=2026)
+    low = L.linac(0.25, 4, 10.0, 0.0, 2.0, 10.0, n=50, seed=2026)
+    return [("energy out after 4 cavities at 10 MV/m on the crest, from 30 MeV (MeV); 30 + 4·10·1.0378", float(r["ref_w"][-1]), 30 + 4 * 10 * L.ACTIVE, 0.001),
+            ("gain at -30 degrees (MeV); 41.51·cos 30°", float(s["ref_w"][-1]) - 30, 4 * 10 * L.ACTIVE * math.cos(math.radians(30)), 0.001),
+            ("crest of cavity 1 for 250 keV electrons (degrees), text -36.3", math.degrees(L.crest_phase(0.25, 10.0)[0]), -36.3, 0.003),
+            ("energy out from 250 keV (MeV), text 41.60", float(low["ref_w"][-1]), 41.60, 0.001)]
+
+
 def _turna():
     from particle_lab import design as D
     L = D.turna()
@@ -486,6 +498,33 @@ _GUIDED = (
             "The tracker is barrel layers only (no end caps), thin and uniform, up to η = 1.6. Multiple scattering is Gaussian (PDG θ₀); no energy loss, "
             "no field non-uniformity; no misalignment and no lost hits. TURNA is not a real detector."),
            check=_turna),
+    Guided("linac", "linac", "rf", {"w_inj": "30", "n_cav": "4", "e_acc": "10", "phase": "0", "sigma_ps": "2", "spread_kev": "10", "count": "1000"},
+           ("Linak: kovuk fazı ve enerji kazancı", "Linac: cavity phase and energy gain"),
+           ("Süperiletken bir linakın çıkış enerjisini kovuk sayısı, alan ve fazdan hesaplamak; yavaş elektronların neden başka bir fazda en çok kazandığını görmek.",
+            "Work out the energy out of a superconducting linac from the number of cavities, the field and the phase; see why slow electrons gain most at another phase."),
+           ("Deney: RF kovukları; giriş 30 MeV, 4 kovuk, 10 MV/m, faz 0, σt 2 ps, σE 10 keV, 1000 makroparçacık (TARLA'nın 4 kovuğu ve alanı).",
+            "Experiment: RF cavities; in 30 MeV, 4 cavities, 10 MV/m, phase 0, σt 2 ps, σE 10 keV, 1000 macroparticles (TARLA's 4 cavities and field)."),
+           ("Çıkış 71,51 MeV: kazanç N·E·L·cos φ = 4 × 10 × 1,038 = 41,51 MeV. Bir kovukta kazanç grafiğinde iki eğri üst üste: 30 MeV'de elektron "
+            "neredeyse ışık hızında (β = 0,99986). Enerji yayılımı yaklaşık 13 keV: demetin ±2 ps'si fazda ±0,9°.",
+            "Out 71.51 MeV: the gain N·E·L·cos φ = 4 × 10 × 1.038 = 41.51 MeV. In the chart of the gain in one cavity the two curves lie on top of "
+            "each other: at 30 MeV the electron moves at nearly the speed of light (β = 0.99986). Energy spread about 13 keV: ±2 ps of the bunch is ±0.9° of phase."),
+           ("Fazı −30° yapın: kazanç ne olur? Sonra fazı 0'a getirip giriş enerjisini 0,25 MeV yapın (TARLA'nın elektron tabancası). Birinci kovukta en "
+            "çok kazanç kaç derecede?",
+            "Set the phase to −30°: what is the gain? Then go back to phase 0 and set the energy in to 0.25 MeV (TARLA's electron gun). At how many "
+            "degrees is the gain largest in the first cavity?"),
+           ("−30°'de 35,95 MeV = 41,51 × cos 30°; yayılım yaklaşık 340 keV'e çıkar, çünkü tepeden uzakta kazanç zamana bağlıdır (demet sıkıştırmada bu "
+            "cıvıltı kullanılır). 0,25 MeV'de en çok kazanç −36,3°'de: β = 0,74 olan elektron dalganın gerisinde kalır, bu yüzden kovuğa erken girmelidir; kazancı (10,22 MeV) ışık hızındaki elektronunkinden (10,38 MeV) azdır. "
+            "Program her kovuğu bu tepeye ayarlar; çıkış 41,60 MeV olur. Sonraki kovuklarda elektron artık hızlıdır ve kayma küçülür.",
+            "At −30° 35.95 MeV = 41.51 × cos 30°; the spread rises to about 340 keV, because away from the crest the gain depends on time (bunch "
+            "compression uses this chirp). At 0.25 MeV the gain is largest at −36.3°: the electron with β = 0.74 falls behind the wave, so it must enter "
+            "the cavity early, and it gains less (10.22 MeV) than an electron at the speed of light (10.38 MeV). The program sets each cavity to this crest; the energy out is 41.60 MeV. In the later cavities the electron is fast and the slip is small."),
+           ("Alan ideal π kipi E₀ sin(πz/d) sin(ωt + φ), E₀ = 2E_acc: irislerde sıfır, hücre ortalarında en büyük; tek uzay harmoniği, uç hücrelerin ötesinde "
+            "demet borusunda alan yok; uç hücre ayarı, kuplör, yüksek kipler, iz alanları ve uzay yükü (250 keV'de de) yoktur; kovuklar arasında boşluk ve "
+            "enine hareket yoktur. İlk kovuktan önce demetleyici yoktur (TARLA'da tabancadan sonraki normal iletken demetleyiciler burada yok sayılır).",
+            "The field is an ideal π mode E₀ sin(πz/d) sin(ωt + φ), E₀ = 2E_acc: zero at the irises, largest at the cell centres; one pure space harmonic, "
+            "no field in the beam pipes beyond the end cells; no end-cell tuning, couplers, higher modes, wake fields or space charge (not even at 250 keV); "
+            "no space between the cavities, no transverse motion. No buncher before the first cavity (TARLA's normal-conducting bunchers after the gun are left out here)."),
+           seed=2026, check=_linac),
 )
 
 
@@ -503,6 +542,8 @@ PREDICT = {
             "At the same momentum, do a pion, a kaon and a proton cover 1.1 m in the same time? Which arrives last, and does the difference grow or shrink with momentum?"),
     "fodo": ("Mercekler güçlendikçe (odak uzaklığı küçüldükçe) halka hep daha mı kararlı olur, yoksa bir sınır var mı?",
              "As the lenses get stronger (shorter focal length), does the ring always get more stable, or is there a limit?"),
+    "linac": ("Elektron her kovukta aynı enerjiyi mi kazanır? 250 keV'lik yavaş bir elektron en çok kazancı, ışık hızındaki elektronla aynı fazda mı alır?",
+              "Does the electron gain the same energy in every cavity? Does a slow 250 keV electron gain most at the same phase as one at the speed of light?"),
     "undulator": ("K büyüyünce ışığın foton enerjisi artar mı, azalır mı? Elektron enerjisi artınca ne olur?",
                   "When K grows, does the photon energy of the light go up or down? What happens when the electron energy grows?"),
     "knock": ("Bir elektron kendisinden on binlerce kat ağır bir bakır atomuna en çok kaç eV aktarabilir: 1 eV mi, 10 eV mi, 100 eV mi?",
@@ -598,6 +639,19 @@ def _a_undulator(f):
     e = float(f["e_gev"])
     return [(("birinci harmonik", "first harmonic"), L.Undulator(e_gev=e, period=float(f["period"]) * 1e-3, k=float(f["k"])).energy(1), "keV"),
             (("K = 1,0 iken birinci harmonik", "first harmonic at K = 1.0"), L.Undulator(e_gev=e, period=float(f["period"]) * 1e-3, k=1.0).energy(1), "keV")]
+
+
+def _v_linac(rng):
+    return {"e_acc": _pick(rng, ("8", "9", "10", "11", "12"))}
+
+
+def _a_linac(f):
+    from particle_lab import linac as L
+    import math
+    e, n = float(f["e_acc"]), int(float(f["n_cav"]))
+    return [(("30 MeV'den çıkış, tepede", "energy out from 30 MeV, on the crest"), 30 + L.gain_relativistic(n, e, 0.0), "MeV"),
+            (("−30°'de kazanç", "gain at −30°"), L.gain_relativistic(n, e, -30.0), "MeV"),
+            (("0,25 MeV'de 1. kovuğun tepesi", "crest of cavity 1 at 0.25 MeV"), math.degrees(L.crest_phase(0.25, e)[0]), "°")]
 
 
 def _v_knock(rng):
@@ -699,9 +753,9 @@ def _a_turna(f):
             (("100 GeV/c'de σ(pT)/pT", "σ(pT)/pT at 100 GeV/c"), 100 * D.track_fit(L, 100.0, 0.0, b)[0], "%")]
 
 
-VARIANT = {"rutherford": _v_rutherford, "bragg": _v_bragg, "zpeak": _v_zpeak, "fodo": _v_fodo, "undulator": _v_undulator, "knock": _v_knock, "kurie": _v_kurie, "gspec": _v_gspec,
+VARIANT = {"rutherford": _v_rutherford, "bragg": _v_bragg, "zpeak": _v_zpeak, "fodo": _v_fodo, "undulator": _v_undulator, "linac": _v_linac, "knock": _v_knock, "kurie": _v_kurie, "gspec": _v_gspec,
            "weisskopf": _v_weisskopf, "dune": _v_dune, "carbon": _v_carbon, "turna": _v_turna}
-ANSWERS = {"rutherford": _a_rutherford, "bragg": _a_bragg, "zpeak": _a_zpeak, "tof": _a_tof, "fodo": _a_fodo, "undulator": _a_undulator, "knock": _a_knock, "kurie": _a_kurie, "gspec": _a_gspec,
+ANSWERS = {"rutherford": _a_rutherford, "bragg": _a_bragg, "zpeak": _a_zpeak, "tof": _a_tof, "fodo": _a_fodo, "undulator": _a_undulator, "linac": _a_linac, "knock": _a_knock, "kurie": _a_kurie, "gspec": _a_gspec,
            "weisskopf": _a_weisskopf, "dune": _a_dune, "carbon": _a_carbon, "turna": _a_turna}
 
 GUIDED = tuple(replace(g, predict=PREDICT[g.key], variant=VARIANT.get(g.key), answers=ANSWERS.get(g.key), deeper=DEEPER[g.key], research=RESEARCH[g.key])

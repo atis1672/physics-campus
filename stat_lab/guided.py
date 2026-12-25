@@ -388,9 +388,11 @@ _GUIDED = (
             "Z rises to about 2.8; Henderson gives 2.83, the virial series to η³ 2.57. At this density the cut series is not enough: the higher "
             "terms matter. In the small box wall and finite-size effects also reach a few per cent."),
            ("Diskler iki boyutludur ve birbirini çekmez; gerçek gazda moleküller üç boyutludur ve uzaktan çekişir (van der Waals), bu yüzden "
-            "basınç düşük sıcaklıkta ideal gazınkinden küçük de olabilir.",
+            "basınç düşük sıcaklıkta ideal gazınkinden küçük de olabilir. Z'deki A, disk merkezlerinin ulaşabildiği alandır, (1 − σ)²; tüm kutuyla "
+            "hesaplanan Z birkaç yüzde ile on yüzde arası farklı çıkar (N = 100, η = 0,3'te yaklaşık %12).",
             "The disks are two-dimensional and do not attract each other; in a real gas the molecules are three-dimensional and attract each other "
-            "at a distance (van der Waals), so the pressure can also be below that of an ideal gas at low temperature."),
+            "at a distance (van der Waals), so the pressure can also be below that of an ideal gas at low temperature. The A in Z is the area "
+            "the centres of the disks can reach, (1 − σ)²; Z worked out with the whole box differs by a few to ten per cent (about 12 % at N = 100, η = 0.3)."),
            check=_eos),
     Guided("otto", "ideal", "cycle", {"cyc": "otto", "gas": "di", "tc": "300", "th": "1500", "ratio": "8"},
            ("Otto çevrimi: verim ve sıkıştırma oranı", "Otto cycle: efficiency and compression ratio"),

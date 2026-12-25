@@ -17,6 +17,10 @@ COUNT = ("parcacik", "particle", "tane", "adet", "olay", "event")
 
 # (first letters of a word or phrase, action, value); longer phrases are tried first
 WORDS = [
+    ("linak", "page", "linac"), ("linac", "page", "linac"), ("lineer hizlandirici", "page", "linac"), ("linear accelerator", "page", "linac"), ("tarla", "page", "linac"),
+    ("rf kovuk", "kind", "rf"), ("kovuk", "kind", "rf"), ("rf cavit", "kind", "rf"), ("cavity", "kind", "rf"), ("cavities", "kind", "rf"),
+    ("demet sikistir", "kind", "chicane"), ("bunch compress", "kind", "chicane"), ("sikan", "kind", "chicane"), ("chicane", "kind", "chicane"),
+    ("kizilotesi", "kind", "irfel"), ("infrared", "kind", "irfel"), ("u25", "kind", "irfel"), ("u90", "kind", "irfel"),
     ("isik kaynak", "page", "light"), ("light source", "page", "light"), ("sinkrotron isi", "kind", "bend"), ("synchrotron radiation", "kind", "bend"), ("synchrotron light", "kind", "bend"), ("dipol", "kind", "bend"), ("bending magnet", "kind", "bend"),
     ("ondulator", "kind", "undulator"), ("undulator", "kind", "undulator"), ("cok bukumlu", "kind", "mba"), ("multi bend", "kind", "mba"), ("achromat", "kind", "mba"), ("akromat", "kind", "mba"), ("mba", "kind", "mba"), ("depolama halka", "kind", "mba"), ("storage ring", "kind", "mba"),
     ("serbest elektron lazer", "kind", "fel"), ("free electron laser", "kind", "fel"), ("fel", "kind", "fel"), ("plazma", "kind", "plasma"), ("plasma", "kind", "plasma"), ("wakefield", "kind", "plasma"), ("iz alani", "kind", "plasma"),
@@ -58,7 +62,7 @@ WORDS = [
 ] + ACTIONS
 WORDS.sort(key=lambda w: -len(w[0]))
 EXACT = {"air": ("material", "air"), "havaya": ("material", "air"), "su": ("material", "water"), "suya": ("material", "water"), "suda": ("material", "water"), "suyun": ("material", "water"), "z": ("process", "z_mumu")}
-SHORT = {"dur", "run", "fit", "fire", "ring", "atom", "lead", "hava", "dus", "send", "fel", "mba", "nova", "juno"}       # must be a whole word (or an ending listed in ENDINGS)
+SHORT = {"dur", "run", "fit", "fire", "ring", "atom", "lead", "hava", "dus", "send", "fel", "mba", "nova", "juno", "u25", "u90"}       # must be a whole word (or an ending listed in ENDINGS)
 # element names people say; any symbol works too ("Th 232", "U-238")
 ELEMENTS = {"hidrojen": "H", "hydrogen": "H", "doteryum": "d", "deuterium": "d", "trityum": "t", "tritium": "t", "helyum": "He", "helium": "He", "lityum": "Li", "lithium": "Li", "berilyum": "Be", "beryllium": "Be",
             "karbon": "C", "carbon": "C", "azot": "N", "nitrogen": "N", "oksijen": "O", "oxygen": "O", "kalsiyum": "Ca", "calcium": "Ca", "demir": "Fe", "iron": "Fe", "kobalt": "Co", "cobalt": "Co", "nikel": "Ni",

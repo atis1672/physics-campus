@@ -216,9 +216,10 @@ if window:
                 root.update()
                 time.sleep(0.01)
 
-        def wait_done(s=60):
+        def wait_done(s=60, refused=False):
+            """Until the run is ready; for an input the tab refuses (refused=True) only until nothing is running, since ready never comes."""
             end = time.time() + s
-            while time.time() < end and not (app.page.ready and app.worker is None) and not (app.failed or errors):
+            while time.time() < end and not (app.page.ready and app.worker is None) and not (app.failed or errors) and not (refused and app.worker is None):
                 root.update()
                 time.sleep(0.01)
             pump(0.3)
@@ -257,13 +258,13 @@ if window:
         check(f"{lang}: the Carnot cycle runs with it, efficiency 0.8", not errors and app.failed is None and abs(pg.res["eff"] - 0.8) < 1e-9, (errors, app.failed))
         pg.put("ratio", "3")
         app.start()
-        wait_done()
+        wait_done(refused=True)
         check(f"{lang}: too small a ratio for Carnot gives a sentence, not an error", not errors and app.failed is None and "55.9" in app.status.cget("text"),
               app.status.cget("text"))
         pg.set_kind("disks")
         pg.put("eta", "0.9")
         app.start()
-        wait_done()
+        wait_done(refused=True)
         check(f"{lang}: an area fraction out of range gives a sentence, not an error", not errors and app.failed is None, (errors, app.failed))
         app.command("otto çevrimi hacim oranı 10 başlat" if lang == "tr" else "otto cycle volume ratio 10 start")
         wait_done()

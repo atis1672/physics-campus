@@ -22,6 +22,7 @@ from particle_lab import readout as RO
 from particle_lab import transport as TR
 from particle_lab.gui_decay import DecayPage
 from particle_lab.gui_light import LightPage
+from particle_lab.gui_linac import LinacPage
 from particle_lab.gui_design import DesignPage
 from particle_lab.gui_neutrino import NeutrinoPage
 from particle_lab.gui_nuclear import NuclearPage
@@ -952,10 +953,11 @@ class App(shell.LabApp):
     NAME, FILES, HELP, commands = "Particle Lab", "particle_lab_", HELP, commands
     from particle_lab.guided import GUIDED
     from particle_lab import catalog as CATALOG
+    from particle_lab.studies import STUDIES
     KEY, USES_SEED = "particle", True
     PAGES = {"nuclear": NuclearPage, "decay": DecayPage, "scatter": ScatterPage, "neutrino": NeutrinoPage, "matter": MatterPage, "crystal": CrystalPage, "events": EventsPage,
-             "design": DesignPage, "ring": RingPage, "light": LightPage}
-    GROUPS = (("g_nuclear", ("nuclear", "decay", "scatter", "neutrino")), ("g_matter", ("matter", "crystal")), ("g_accel", ("events", "design", "ring", "light")))
+             "design": DesignPage, "ring": RingPage, "linac": LinacPage, "light": LightPage}
+    GROUPS = (("g_nuclear", ("nuclear", "decay", "scatter", "neutrino")), ("g_matter", ("matter", "crystal")), ("g_accel", ("events", "design", "ring", "linac", "light")))
     # what each tab reads its numbers from (PARTICLE_LAB.md, Data and methods); shown in File → Export → Report
     SOURCES = {
         "nuclear": ("F.G. Kondev et al., NUBASE2020, *Chin. Phys. C* 45, 030001 (2021), CC BY 3.0: masses, half-lives, decay modes",
@@ -989,6 +991,13 @@ class App(shell.LabApp):
                    "measured with the ATLAS Tile calorimeter (comparison)",
                    "TURNA itself (layers, radii, point resolutions, resolution terms of the calorimeters) is a design of this program, not a real detector"),
         "ring": ("Particle Data Group, *Review of Particle Physics*: masses, lifetimes and widths of the particles",),
+        "linac": ("B. Aune et al., *Phys. Rev. ST Accel. Beams* 3, 092001 (2000), table 2: the TESLA nine-cell cavity (1300 MHz, π mode, active length 1.038 m, R/Q 518 Ω)",
+                  "TARLA (Ankara University): tarla-fel.org, pages Elektron Hızlandırıcısı and Demet Hatları; A. Aksoy et al., IPAC2019, TUPMP048: energy, gun, cavities, "
+                  "gradient, current, bunch charge and length, emittance, FEL range (where the two disagree, both are given)",
+                  "H. Tugay, S. Özkorucuklu, *SDU Journal of Science (E-Journal)* 9, 95 (2014): the U25 and U90 undulators of TARLA",
+                  "Chicane: path length of every electron from the exact geometry of four rectangular dipoles; the small-angle formula R56 ≈ 2θ²(d1 + 2Lb/3) "
+                  "and the linear compression formula are shown beside it for comparison; K.-J. Kim in *X-Ray Data Booklet*: undulator resonance and K = 0.934 B[T] λu[cm]",
+                  "The chicane sizes and the energy spread at injection are examples of this program, not TARLA's"),
         "light": ("K.-J. Kim in *X-Ray Data Booklet*: undulator radiation; T. Tanaka, H. Kitamura, *J. Synchrotron Rad.* 16, 380 (2009): energy spread",
                   "P. Elleaume et al., *Nucl. Instrum. Methods A* 455, 503 (2000): undulator gap",
                   "A. Wolski, *Low-emittance storage rings*, arXiv:1507.02213; Z. Huang, K.-J. Kim, *Phys. Rev. ST Accel. Beams* 10, 034801 (2007) with M. Xie's fit",
@@ -1022,12 +1031,12 @@ class App(shell.LabApp):
         if "kind" in d:
             k = d["kind"]
             return ("decay" if k in DecayPage.kinds else "neutrino" if k in NeutrinoPage.kinds else "scatter" if k in ScatterPage.kinds
-                    else "design" if k in DesignPage.kinds else "light")
+                    else "design" if k in DesignPage.kinds else "linac" if k in LinacPage.kinds else "light")
         if "process" in d:
             return "events"
         if "metal" in d or "direction" in d or "threshold" in d:
             return "crystal"
-        if "preset" in d or "material" in d or "thickness" in d or "beam" in d and self.page.key not in ("matter", "ring", "light", "crystal"):
+        if "preset" in d or "material" in d or "thickness" in d or "beam" in d and self.page.key not in ("matter", "ring", "light", "linac", "crystal"):
             return "matter"
         return None
 
