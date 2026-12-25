@@ -22,7 +22,7 @@ jobs:
       - name: Packages (pinned)
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -r requirements.txt -r requirements-crystal.txt
+          python -m pip install -r requirements.txt
       - name: Display (Linux)
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y xvfb fonts-dejavu-core
@@ -34,22 +34,3 @@ jobs:
         run: python tests/run_all.py
       - name: Self-tests of every laboratory
         run: python launch_campus.py --selftest
-
-  without-ase:
-    name: without the optional ase
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - run: python -m pip install -r requirements.txt
-      - run: sudo apt-get update && sudo apt-get install -y xvfb fonts-dejavu-core
-      - run: xvfb-run -a python tests/test_no_ase.py
-      - run: xvfb-run -a python tests/test_optics_lab.py
-      - run: xvfb-run -a python tests/test_experiment_file.py
-      - run: xvfb-run -a python tests/test_guided.py
-      - run: xvfb-run -a python tests/test_file_menu.py
-      - run: xvfb-run -a python tests/test_catalog.py
-      - run: xvfb-run -a python tests/test_readout.py

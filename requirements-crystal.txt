@@ -1,3 +1,0 @@
-# Optional: the crystal page of the Particle Lab (EMT through ase's own functions, so ase is pinned exactly).
-ase==3.30.0
-matplotlib==3.11.2

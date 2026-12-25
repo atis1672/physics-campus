@@ -4,7 +4,7 @@ rem Needs Python 3.12 with Tk and Inno Setup 6 (iscc.exe on PATH or in its defau
 setlocal
 cd /d "%~dp0\.."
 python -m pip install --upgrade pip || exit /b 1
-python -m pip install -r requirements.txt -r requirements-crystal.txt -r packaging\requirements-build.txt || exit /b 1
+python -m pip install -r requirements.txt -r packaging\requirements-build.txt || exit /b 1
 for /f %%v in ('python -c "from lab_common.version import __version__; print(__version__)"') do set VER=%%v
 echo Building Physics Campus %VER% ...
 python -m PyInstaller --noconfirm --clean packaging\physics_campus.spec || exit /b 1

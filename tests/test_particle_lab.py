@@ -12,11 +12,6 @@ os.environ["PHYSICS_CAMPUS_SETTINGS_DIR"] = tempfile.mkdtemp()
 os.environ["PHYSICS_CAMPUS_LANG"] = "tr"
 import numpy as np
 
-from particle_lab import crystal as _crystal
-
-if _crystal.ase_missing():                     # the crystal page and its checks need the optional ase (tests/test_no_ase.py runs without it)
-    print(f"FAIL this test needs ase: pip install {_crystal.ASE_PIN}")
-    sys.exit(1)
 from particle_lab import accelerator as A
 from particle_lab import crystal as X
 from particle_lab import events as V
@@ -237,26 +232,28 @@ for d, held in ((0.9, True), (1.1, False)):
     check(f"moving bucket: a particle at {d} of its height is {'held' if held else 'lost'}", (far < np.pi) == held, far)
 
 # ---- crystal ----------------------------------------------------------------------------------------------------
-from ase import Atoms
-from ase.build import bulk
-from ase.calculators.emt import EMT
+sys.path.insert(0, str(ROOT / "tools"))
+from emt_reference import EMT_REF, ours  # noqa: E402
 
-for m in ("Cu", "Pt"):
-    a = bulk(m, cubic=True).repeat(4)
-    a.rattle(0.08, seed=1)
-    a.calc = EMT()
-    e, f = X.Repulsive(m)(a)
-    check(f"{m}: energy and forces equal ASE's EMT", abs(e - a.get_potential_energy()) < 1e-8 and np.abs(f - a.get_forces()).max() < 1e-8)
+for m in X.METALS:                      # reference numbers from ASE 3.30.0, made with tools/emt_reference.py (see there)
+    e, f5, f2, a0 = ours(m)
+    re_, rf5, rf2, ra0 = EMT_REF[m]
+    check(f"EMT {m}: energy, a force, all forces and the lattice constant as ASE 3.30.0",
+          abs(e - re_) < 1e-6 and np.abs(f5 - rf5).max() < 1e-6 and abs(f2 - rf2) < 1e-5 * rf2 and abs(a0 - ra0) < 1e-5, (e - re_, f5 - rf5, f2 - rf2, a0 - ra0))
+from particle_lab import emt as EMT_  # noqa: E402
+
+check("EMT: the parameters are those of the paper as tabulated in ASE 3.30.0 (Cu)", EMT_.PARAMS["Cu"] == (-3.51, 2.67, 2.476, 1.652, 2.740, 1.906))
 pot = X.Repulsive("Cu")
+box = np.array([20.0] * 3)
 
 
 def pair(d):
     pot._ref = None
-    return pot(Atoms("Cu2", positions=[[5, 5, 5], [5, 5, 5 + d]], cell=[20] * 3, pbc=True))[0]
+    return pot(np.array([[5, 5, 5], [5, 5, 5 + d]], float), box)[0]
 
 
 pot._ref = None
-apart = pot(Atoms("Cu2", positions=[[2, 5, 5], [5, 5, 14]], cell=[20] * 3, pbc=True))[0]
+apart = pot(np.array([[2, 5, 5], [5, 5, 14]], float), box)[0]
 near("two copper atoms 0.8 Å apart feel ZBL, eV", pair(0.8) - apart, float(X.zbl(0.8, 29, 29)[0]), rel=1e-4)
 r = X.run_hit(X.Hit(size=4, energy_ev=10, time_fs=250))
 check("a 10 eV hit leaves no defect and keeps the energy", r.pairs == 0 and r.drift_ev < 0.1, (r.pairs, r.drift_ev))

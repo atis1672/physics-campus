@@ -16,7 +16,6 @@ keywords = ["physics education", "particle physics", "accelerator physics", "opt
 classifiers = ["Programming Language :: Python :: 3", "Topic :: Education", "Topic :: Scientific/Engineering :: Physics", "Operating System :: OS Independent"]
 
 [project.optional-dependencies]
-crystal = ["ase==3.30.0", "matplotlib==3.11.2"]
 voice = ["vosk==0.3.45", "sounddevice==0.5.6", "faster-whisper==1.2.1"]
 
 [project.urls]

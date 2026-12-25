@@ -78,10 +78,10 @@ def entries(text, lang) -> list:
     for k in X.METALS:
         rows = [(("Atom kütlesi", "Atomic mass"), f"{X.MASS[k]:g} u", False),
                 (("Yer değiştirme eşik enerjisi (dpa için)", "Displacement threshold (for dpa)"), f"{X.ED_DPA[k]} eV", False),
-                (("Kuvvetler", "Forces"), ("EMT (ASE parametreleri) + ZBL itmesi", "EMT (parameters of ASE) + ZBL repulsion"), False)]
+                (("Kuvvetler", "Forces"), ("EMT + ZBL itmesi", "EMT + ZBL repulsion"), False)]
         out.append(Entry(f"metal:{k}", G_METAL, k, f"E_d = {X.ED_DPA[k]} eV", rows,
-                         "atomic mass: standard atomic weights as in ase.data; E_d: ASTM E521 (average over directions); EMT: K.W. Jacobsen et al., "
-                         "Surf. Sci. 366, 394 (1996), parameters of ase.calculators.emt",
+                         "atomic mass: standard atomic weights (CIAAW); E_d: ASTM E521 (average over directions); EMT: K.W. Jacobsen et al., "
+                         "Surf. Sci. 366, 394 (1996), parameters as tabulated in ASE 3.30.0 (not read from the paper itself)",
                          ("yüzey merkezli kübik (fcc) metal, EMT'nin kurulduğu yapı", "face-centred cubic (fcc) metal, the structure EMT was made for"),
                          ("crystal", None, {"metal": k})))
     return out

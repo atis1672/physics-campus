@@ -13,8 +13,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-if getattr(sys, "frozen", False):                    # the installed program: the optional ase is a folder of its own
-    sys.path.insert(0, str(Path(getattr(sys, "_MEIPASS", ROOT)) / "extras"))
 
 
 def _each_lab(flag: str) -> int:

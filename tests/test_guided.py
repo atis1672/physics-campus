@@ -58,10 +58,7 @@ for lab, guided in (("particle", PARTICLE), ("optics", OPTICS)):
 
 from particle_lab import crystal as X  # noqa: E402
 
-if not X.ase_missing():
-    from ase.data import atomic_masses, atomic_numbers
-    check("crystal: its own atomic weights are those of ase", all(abs(X.MASS[m] - float(atomic_masses[atomic_numbers[m]])) < 1e-3 for m in X.METALS))
-check("crystal: the knock-on energy needs no ase", set(X.MASS) == set(X.METALS))
+check("crystal: an atomic weight for every metal", set(X.MASS) == set(X.METALS))
 
 out = subprocess.run([sys.executable, str(ROOT / "tools" / "make_worksheets.py"), "--check"], cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8",
                      errors="replace")
@@ -152,8 +149,8 @@ for lab, mod, guided, cls_pages in (("particle", "particle_lab.gui", PARTICLE, N
                   and got == g.fields and msg == COMMON["gd_done"][i].format(t=g.title[i]), (pg.key, form, {k: (v, g.fields[k]) for k, v in got.items() if v != g.fields[k]}, msg))
             if g.seed is not None and app.USES_SEED and pg.uses_seed():
                 check(f"{lab}/{g.key}: with its seed, fixed", app.seed_var.get() == str(g.seed) and not app.seed_auto.get())
-            if g.page == "crystal":                           # its simulation needs ase and minutes; the guided part is the line under the form
-                check(f"{lab}/{g.key}: the line under the form gives 68 eV, with or without ase", "68" in pg.note.cget("text"), pg.note.cget("text"))
+            if g.page == "crystal":                           # its simulation takes minutes; the guided part is the line under the form
+                check(f"{lab}/{g.key}: the line under the form gives 68 eV", "68" in pg.note.cget("text"), pg.note.cget("text"))
                 continue
             app.start()
             settle(app, root)

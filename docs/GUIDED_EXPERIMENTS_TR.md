@@ -124,7 +124,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Amaç:** Hızlı bir elektronun bakır atomuna verebileceği en büyük enerjiyi bulmak ve yer değiştirme eşiğiyle karşılaştırmak.
 
-**Ayarlar:** Metal Cu; parçacık elektron, enerji 1 MeV. Kristal benzetimi için isteğe bağlı ase kütüphanesi gerekir; bu hesap onsuz da görünür.
+**Ayarlar:** Metal Cu; parçacık elektron, enerji 1 MeV. Bu hesap benzetimi başlatmadan, formun altında görünür.
 
 **Tahmininiz (deneyden önce):** Bir elektron kendisinden on binlerce kat ağır bir bakır atomuna en çok kaç eV aktarabilir: 1 eV mi, 10 eV mi, 100 eV mi?
 
@@ -136,7 +136,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Derinleştirme (2. düzey, yüksek lisans):** Göreli iki cisim çarpışmasından en büyük enerji aktarımını türetin: T_max = 2E(E + 2mc²)/(Mc²), M ≫ m. Bakırın eşiği 19 eV (<100>) ile 30 eV (yön ortalaması) arasında değişince gereken en düşük elektron enerjisinin nasıl değiştiğini hesaplayın. Aynı hesabı nikel ve altın için yapıp atom kütlesiyle nasıl ölçeklendiğini gösterin. Sistematik hata: eşik yöne ve sıcaklığa bağlıdır; en düşük enerjiyi bir aralık olarak verin.
 
-**Araştırma (3. düzey, doktora):** Bakırda elektron mikroskobunda ölçülmüş eşik yüzeyini okuyun (King, Merkle ve Meshii, Phys. Rev. B 23, 6319, 1981). Yayımlanmış eşiklerden en düşük elektron enerjilerini hesaplayın ve makalenin hızlandırma gerilimleriyle karşılaştırın. ase kuruluysa programın kristal benzetimini farklı yönlerde ve enerjilerde çalıştırıp atomun yerinden çıktığı en düşük aktarımı bulun, yayımlanmış değerle karşılaştırın ve EMT potansiyelinin sınırını tartışın.
+**Araştırma (3. düzey, doktora):** Bakırda elektron mikroskobunda ölçülmüş eşik yüzeyini okuyun (King, Merkle ve Meshii, Phys. Rev. B 23, 6319, 1981). Yayımlanmış eşiklerden en düşük elektron enerjilerini hesaplayın ve makalenin hızlandırma gerilimleriyle karşılaştırın. Programın kristal benzetimini farklı yönlerde ve enerjilerde çalıştırıp atomun yerinden çıktığı en düşük aktarımı bulun, yayımlanmış değerle karşılaştırın ve EMT potansiyelinin sınırını tartışın.
 
 #### 8. Beta spektrumu: P-32'nin uç noktası ve log ft
 

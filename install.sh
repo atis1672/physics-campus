@@ -9,8 +9,6 @@ PY="${PYTHON:-python3}"
 [ -x "$ENV/bin/python" ] || "$PY" -m venv "$ENV"
 "$ENV/bin/python" -m pip install --upgrade pip >/dev/null
 "$ENV/bin/python" -m pip install -r "$HERE/requirements.txt"
-read -r -p "Install ase for the crystal page? [y/N] " a
-case "$a" in [yYeE]*) "$ENV/bin/python" -m pip install -r "$HERE/requirements-crystal.txt" ;; esac
 read -r -p "Install the voice command packages? [y/N] " a
 case "$a" in [yYeE]*) "$ENV/bin/python" -m pip install -r "$HERE/requirements-voice.txt" ;; esac
 chmod +x "$HERE"/*.sh "$HERE"/*.command 2>/dev/null || true

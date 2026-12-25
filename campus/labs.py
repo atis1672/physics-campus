@@ -35,7 +35,7 @@ LABS: tuple = (
          "Nuclei, beta and gamma decay, particles through matter, collisions, a FODO accelerator, light sources and a hit on a crystal."),
         ("nuclear", "decay", "matter", "events", "ring", "light", "crystal"), "#F28468"),
     Lab("optics", "optics_lab", "launch_optics_lab.py", "Optics Lab", "optics-laser-lab",
-        ("Optik ve Lazer Laboratuvarı", "Optics & Laser Lab"),
+        ("Optik ve Lazer Laboratuvarı", "Optics and Laser Laboratory"),
         ("Gauss demetleri, polarizasyon, kırınım ve girişim, ince filmler, lazer, ikinci harmonik ve fotonik.",
          "Gaussian beams, polarisation, diffraction and interference, thin films, lasers, second harmonic and photonics."),
         ("beam", "polar", "waves", "film", "laser", "shg", "photon"), "#4DAFE8"),

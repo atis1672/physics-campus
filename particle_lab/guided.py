@@ -252,8 +252,8 @@ _GUIDED = (
            ("Kristale çarpma: elektron bir atomu yerinden oynatabilir mi?", "Crystal hit: can an electron move an atom?"),
            ("Hızlı bir elektronun bakır atomuna verebileceği en büyük enerjiyi bulmak ve yer değiştirme eşiğiyle karşılaştırmak.",
             "Find the largest energy that a fast electron can give a copper atom, and compare it with the displacement threshold."),
-           ("Metal Cu; parçacık elektron, enerji 1 MeV. Kristal benzetimi için isteğe bağlı ase kütüphanesi gerekir; bu hesap onsuz da görünür.",
-            "Metal Cu; particle electron, energy 1 MeV. The crystal simulation needs the optional ase library; this calculation shows without it."),
+           ("Metal Cu; parçacık elektron, enerji 1 MeV. Bu hesap benzetimi başlatmadan, formun altında görünür.",
+            "Metal Cu; particle electron, energy 1 MeV. This calculation shows under the form without starting the simulation."),
            ("Form altındaki satır: 1 MeV elektron bu atoma en çok 68 eV verebilir (Tmax = 2E(E + 2mc²) / Mc²). Bu, bakırın en düşük yer değiştirme "
             "eşiğinin (yaklaşık 19 eV, <100> yönünde) üstünde.",
             "The line under the form: a 1 MeV electron can give this atom at most 68 eV (Tmax = 2E(E + 2mc²) / Mc²). That is above copper's lowest "

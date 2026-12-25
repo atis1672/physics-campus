@@ -1,6 +1,6 @@
-# Optik ve Lazer Laboratuvarı / Optics & Laser Lab
+# Optik ve Lazer Laboratuvarı / Optics and Laser Laboratory
 
-*Türkçe:* Physics Campus başlangıç ekranındaki **Optik ve Lazer Laboratuvarı** kartı ya da `Optics_Lab.bat` (Linux/macOS: `./Optics_Lab.sh`). / *English:* the **Optics & Laser Lab** card on the Physics Campus start screen, or `Optics_Lab.bat` (Linux/macOS: `./Optics_Lab.sh`).
+*Türkçe:* Physics Campus başlangıç ekranındaki **Optik ve Lazer Laboratuvarı** kartı ya da `Optics_Lab.bat` (Linux/macOS: `./Optics_Lab.sh`). / *English:* the **Optics and Laser Laboratory** card on the Physics Campus start screen, or `Optics_Lab.bat` (Linux/macOS: `./Optics_Lab.sh`).
 
 ## Türkçe
 

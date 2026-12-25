@@ -146,12 +146,12 @@ RESEARCH = {
         "spread, finite number of periods)."),
     "knock": (
         "Bakırda elektron mikroskobunda ölçülmüş eşik yüzeyini okuyun (King, Merkle ve Meshii, Phys. Rev. B 23, 6319, 1981). Yayımlanmış eşiklerden "
-        "en düşük elektron enerjilerini hesaplayın ve makalenin hızlandırma gerilimleriyle karşılaştırın. ase kuruluysa programın kristal benzetimini "
+        "en düşük elektron enerjilerini hesaplayın ve makalenin hızlandırma gerilimleriyle karşılaştırın. Programın kristal benzetimini "
         "farklı yönlerde ve enerjilerde çalıştırıp atomun yerinden çıktığı en düşük aktarımı bulun, yayımlanmış değerle karşılaştırın ve EMT "
         "potansiyelinin sınırını tartışın.",
         "Read the threshold surface of copper measured in an electron microscope (King, Merkle and Meshii, Phys. Rev. B 23, 6319, 1981). Work out the "
-        "least electron energies from the published thresholds and compare them with the accelerating voltages of the paper. If ase is installed, "
-        "run the program's crystal simulation in different directions and at different energies, find the least transfer that moves the atom, "
+        "least electron energies from the published thresholds and compare them with the accelerating voltages of the paper. Run "
+        "the program's crystal simulation in different directions and at different energies, find the least transfer that moves the atom, "
         "compare it with the published value and discuss the limits of the EMT potential."),
     "kurie": (
         "Kendi ölçtüğünüz ya da yayımlanmış bir beta spektrumunu (enerji ve sayım, CSV) Kendi spektrumun türüne yükleyin; Z, A ve şekli seçip Kurie "

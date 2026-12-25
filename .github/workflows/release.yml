@@ -46,23 +46,19 @@ jobs:
             "$h  $($_.Name)" | Out-File -Encoding ascii "$($_.FullName).sha256"
             "{0}: {1:N0} MB" -f $_.Name, ($_.Length / 1MB)
           }
-      - name: Install silently, with and without the crystal page, and test the installed program
+      - name: Install silently and test the installed program
         shell: pwsh
         run: |
           $setup = (Get-ChildItem dist_installer\*.exe | Select-Object -First 1).FullName
-          foreach ($case in @(@{ dir = "full"; args = @() }, @{ dir = "nocrystal"; args = @("/COMPONENTS=main") })) {
-            $target = Join-Path $env:RUNNER_TEMP ("campus_" + $case.dir)
-            $p = Start-Process -FilePath $setup -ArgumentList (@("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-", "/DIR=$target") + $case.args) -Wait -PassThru
-            if ($p.ExitCode -ne 0) { throw "silent install ($($case.dir)) failed with exit code $($p.ExitCode)" }
-            $out = & (Join-Path $target "Particle Lab (console).exe") --selftest
-            if ($LASTEXITCODE -ne 0) { throw "selftest of the installed Particle Lab ($($case.dir)) failed" }
-            $skipped = [bool]($out | Select-String -SimpleMatch "skipped: crystal")
-            if ($case.dir -eq "full" -and $skipped) { throw "the full installation has no crystal page" }
-            if ($case.dir -eq "nocrystal" -and -not $skipped) { throw "the installation without the crystal page still has ase" }
-            & (Join-Path $target "Physics Campus (console).exe") --guitest
-            if ($LASTEXITCODE -ne 0) { throw "window test of the installed program ($($case.dir)) failed" }
-            "installed ($($case.dir)): OK"
-          }
+          $target = Join-Path $env:RUNNER_TEMP "campus"
+          $p = Start-Process -FilePath $setup -ArgumentList @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-", "/DIR=$target") -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "silent install failed with exit code $($p.ExitCode)" }
+          $out = & (Join-Path $target "Particle Lab (console).exe") --selftest
+          if ($LASTEXITCODE -ne 0) { throw "selftest of the installed Particle Lab failed" }
+          if (-not ($out | Select-String -SimpleMatch "ok: energy drift of a crystal hit")) { throw "the installed program did not run the crystal hit" }
+          & (Join-Path $target "Physics Campus (console).exe") --guitest
+          if ($LASTEXITCODE -ne 0) { throw "window test of the installed program failed" }
+          "installed: OK"
       - name: Upload installer
         uses: actions/upload-artifact@v7
         with:

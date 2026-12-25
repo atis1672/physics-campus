@@ -14,7 +14,7 @@ from optics_lab.guided import GUIDED as OPTICS  # noqa: E402
 from particle_lab.guided import GUIDED as PARTICLE  # noqa: E402
 
 LABS = {"tr": [("Nükleer ve Parçacık Fiziği Laboratuvarı", PARTICLE), ("Optik ve Lazer Laboratuvarı", OPTICS)],
-        "en": [("Nuclear and Particle Physics Laboratory", PARTICLE), ("Optics & Laser Lab", OPTICS)]}
+        "en": [("Nuclear and Particle Physics Laboratory", PARTICLE), ("Optics and Laser Laboratory", OPTICS)]}
 FILES = {"tr": ROOT / "docs" / "GUIDED_EXPERIMENTS_TR.md", "en": ROOT / "docs" / "GUIDED_EXPERIMENTS_EN.md"}
 
 

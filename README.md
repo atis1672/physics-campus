@@ -68,14 +68,14 @@ FLUKA kullanın), lazer güvenlik sınıfı, izin verilen maruziyet ya da güven
 ### Kurulum (Windows)
 
 **Kurulum dosyasıyla (önerilen):** GitHub'daki Releases sayfasından `Physics_Campus_Setup_<sürüm>.exe` dosyasını indirip
-açın. Python gerekmez, yönetici hakkı istemez. Kristal sayfası (ase) kurulumda bir onay kutusudur. Bu sürümde sesli
+açın. Python gerekmez, yönetici hakkı istemez. Bütün sayfalar, Kristal sayfası da, onunla gelir. Bu sürümde sesli
 komut yoktur; sesli komut için aşağıdaki kaynak kurulumunu kullanın.
 
 **Kaynaktan** (repo klasöründen, örneğin `C:\Users\<ad>\physics-campus`):
 
 1. Python 3.10 ya da yenisi kurulu olmalı (python.org, "tcl/tk" seçili).
 2. Önce **bir kez** `Install.bat` dosyasına çift tıklayın: programın kendi Python ortamını `%LOCALAPPDATA%\PhysicsCampus\env`
-   altına kurar. Kristal sayfası için `ase` ve sesli komut paketleri isteğe bağlıdır; kurulum sorar.
+   altına kurar. Sesli komut paketleri isteğe bağlıdır; kurulum sorar.
    `Physics_Campus.bat` bu kurulum olmadan açılmaz; kurulum yoksa Install.bat'ı şimdi çalıştırmayı önerir.
 3. Sonra `Physics_Campus.bat` ile açın. Laboratuvarlar doğrudan `Particle_Lab.bat` ve `Optics_Lab.bat` ile de açılır.
 
@@ -99,7 +99,7 @@ laboratory; a click opens that laboratory in its own window. Experiments run liv
 | Laboratory | Pages |
 |---|---|
 | **Nuclear and Particle Physics Laboratory** | Nucleus (valley of stability from NUBASE2020, decay chains, fusion, fission, Rutherford, shell model), beta and gamma decay (Kurie plot, log ft, your own spectrum, Weisskopf rates, NaI and HPGe gamma spectra), particles through matter, collisions and decays, FODO accelerator, light sources (undulator, MBA ring, free-electron laser, plasma accelerator), a hit on a crystal |
-| **Optics & Laser Lab** | Gaussian beams and resonators, polarisation and electro-optics, diffraction and interference, thin films, laser dynamics, second harmonic, photonics (fibre, ring resonator, photodiode, photonic crystal) |
+| **Optics and Laser Laboratory** | Gaussian beams and resonators, polarisation and electro-optics, diffraction and interference, thin films, laser dynamics, second harmonic, photonics (fibre, ring resonator, photodiode, photonic crystal) |
 
 **Guided experiments:** at least one prepared experiment per tab (goal, settings, what you will see, question, answer, limits of
 the model); the **Experiment** menu at the top of the window → Guided experiment; the worksheets also open there. Student sheet and instructor note:
@@ -133,9 +133,9 @@ for a paper, a thesis or homework. The **Help** menu has the commands (F1), the 
 
 **Catalogue** (in the menu row, Ctrl+K): the data the program uses, searchable in one window: materials, particles, every
 nuclide of NUBASE2020 and the metals in the Nuclear and Particle Physics Laboratory; optical materials, crystals, metals, laser media, the SMF-28
-fibre and TGG in the Optics Lab. Each entry shows its value, its source and its valid range; a source or range that neither
+fibre and TGG in the Optics and Laser Laboratory. Each entry shows its value, its source and its valid range; a source or range that neither
 the program nor its reference gives is written as "not given". **Use in experiment** sets the tab up with the entry. In
-the Optics Lab you can add your own n, k file; a copy is kept in the settings folder and used by name on the Thin film tab.
+the Optics and Laser Laboratory you can add your own n, k file; a copy is kept in the settings folder and used by name on the Thin film tab.
 
 **Event reading** (Collisions and decays tab): press **Hold and read the event** or click a track. A window shows what the
 detector measured for every particle, with its uncertainty: charge, pT and p, β from the time of flight, the mass from p and β
@@ -151,14 +151,14 @@ class, permissible exposure or safe distance; do not choose goggles with it.
 ### Installation (Windows)
 
 **With the installer (recommended):** download `Physics_Campus_Setup_<version>.exe` from the Releases page on GitHub and
-run it. No Python and no administrator rights are needed. The crystal page (ase) is a box in the installer. This build has
+run it. No Python and no administrator rights are needed. Every page, the crystal page too, comes with it. This build has
 no voice commands; for those use the installation from the source below.
 
 **From the source** (in the folder of the repository, for example `C:\Users\<name>\physics-campus`):
 
 1. Python 3.10 or newer (python.org, with "tcl/tk").
 2. Double-click `Install.bat` **once** first: it installs the program's own Python environment under
-   `%LOCALAPPDATA%\PhysicsCampus\env`. `ase` (crystal page) and the voice packages are optional; it asks.
+   `%LOCALAPPDATA%\PhysicsCampus\env`. The voice packages are optional; it asks.
    `Physics_Campus.bat` does not start without it; if it is missing it offers to run Install.bat now.
 3. Then start with `Physics_Campus.bat`. The laboratories also start directly with `Particle_Lab.bat` and `Optics_Lab.bat`.
 

@@ -2,6 +2,22 @@
 
 ## 1.1.0 (hazırlanıyor / in preparation)
 
+- **Kristal sayfası artık ase istemez (pls-14):** Etkin ortam kuramının (EMT) enerjisi ve kuvvetleri, fcc kristali, Maxwell-Boltzmann
+  hızları ve birimler programın kendi kodudur (`particle_lab/emt.py`, yalnız NumPy ve SciPy). Parametreler Jacobsen, Stoltze ve
+  Nørskov'un (Surf. Sci. 366, 394, 1996) parametreleridir, ASE 3.30.0'daki tablodan alındı; makalenin kendisinden okunmadı.
+  Yedi metalin hepsinde enerji, kuvvet ve örgü sabiti ASE 3.30.0'la 1e-7 içinde aynıdır; karşılaştırma sayıları testte saklıdır
+  (`tools/emt_reference.py`), test ase kurulu olmadan çalışır. Kayıtlı kristal deneyleri açılır ve aynı tohumla aynı sonucu verir
+  (sayı yuvarlaması kadar fark). `requirements-crystal.txt`, kurulumdaki kristal sorusu ve onay kutusu, ase ve matplotlib
+  kaldırıldı; yeni kurulum eski sürümün ase klasörünü siler. İngilizce adı "Optics and Laser Laboratory" oldu (Türkçe ad aynı). /
+  *The crystal page no longer needs ase (pls-14): the energy and forces of effective medium theory (EMT), the fcc crystal,
+  Maxwell-Boltzmann velocities and the units are the program's own code (`particle_lab/emt.py`, NumPy and SciPy only). The
+  parameters are those of Jacobsen, Stoltze and Nørskov (Surf. Sci. 366, 394, 1996), as tabulated in ASE 3.30.0; they were not
+  read from the paper itself. For all seven metals energy, forces and lattice constant agree with ASE 3.30.0 within 1e-7; the
+  comparison numbers are kept in the test (`tools/emt_reference.py`), which runs without ase. Saved crystal experiments open
+  and give the same result with the same seed (up to rounding). `requirements-crystal.txt`, the crystal question and box of
+  the installers, ase and matplotlib are gone; the new installer removes the ase folder of an older version. The English
+  name of the second laboratory is now "Optics and Laser Laboratory" (the Turkish name stays).*
+
 - **Yeni ad (pls-13):** Birinci laboratuvar başlangıç kartında, pencere başlığında, README'de ve föylerde artık
   "Nükleer ve Parçacık Fiziği Laboratuvarı" adını taşır (eski adı Parçacık ve Hızlandırıcı Laboratuvarı). Paket, başlatıcı,
   program (`Particle Lab.exe`), simge ve deney dosyası adları aynı kalır; v1.0.0 kurulumları ve kayıtlı deneyler çalışır. /

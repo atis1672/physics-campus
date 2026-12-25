@@ -198,9 +198,7 @@ def crystal():
 
 RANDOM = [("matter", matter), ("events", events), ("ring", ring), ("nuclear chain", nuclear("chain", lambda p: p.hist)),
           ("nuclear reaction", nuclear("reaction", lambda p: p.parts)), ("nuclear fission", nuclear("fission", lambda p: (p.sums, p.yield_, p.axis))),
-          ("nuclear rutherford", nuclear("rutherford", lambda p: (p.r_a, p.tab)))]
-if not X.ase_missing():
-    RANDOM.append(("crystal (seed of the hit)", crystal))
+          ("nuclear rutherford", nuclear("rutherford", lambda p: (p.r_a, p.tab))), ("crystal (seed of the hit)", crystal)]
 for name, run in RANDOM:
     app.seed_auto.set(False)
     app.seed_var.set("12345")
@@ -219,10 +217,9 @@ for name, run in RANDOM:
     check(f"seed: {name}: the shown seed repeats that run", again == n)
     check(f"seed: {name}: no error", app.failed is None and not errors, (app.failed, errors))
 
-if not X.ase_missing():
-    hit = X.Hit("Cu", 4, 30.0, "random", 50.0, 60.0, 9)
-    r1, r2 = X.run_hit(hit), X.run_hit(hit)
-    check("seed: crystal: the same seed gives the same hit (direction, heat, atoms at the end)", np.array_equal(r1.positions, r2.positions) if hasattr(r1, "positions") else snap(r1) == snap(r2))
+hit = X.Hit("Cu", 4, 30.0, "random", 50.0, 60.0, 9)
+r1, r2 = X.run_hit(hit), X.run_hit(hit)
+check("seed: crystal: the same seed gives the same hit (direction, heat, atoms at the end)", np.array_equal(r1.positions, r2.positions) if hasattr(r1, "positions") else snap(r1) == snap(r2))
 
 app.seed_auto.set(False)
 app.seed_var.set("abc")

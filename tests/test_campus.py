@@ -119,14 +119,14 @@ check("launch_campus.py --version", subprocess.run([sys.executable, str(ROOT / "
 check("LICENSE: MIT, Copyright (c) 2026 Serdar Önen and no one else", lic.startswith("MIT License") and "Copyright (c) 2026 Serdar Önen\n" in lic and lic.count("Copyright") == 1)
 check("CITATION.cff: Physics Campus by Serdar Önen and Emre Genc", "title: \"Physics Campus\"" in cff and "Onen" in cff and "Genc" in cff and "license: MIT" in cff)
 check("no .zenodo.json (Zenodo would ignore CITATION.cff)", not (ROOT / ".zenodo.json").exists())
-need = ["NUBASE2020", "CC BY 3.0", "NIST", "Particle Data Group", "ASE", "LGPL", "Schott", "Malitson", "Kato", "Zelmon", "Kirby", "Corning SMF-28", "MPB", "Outfit"]
+need = ["NUBASE2020", "CC BY 3.0", "NIST", "Particle Data Group", "ASE 3.30.0", "not read from the paper itself", "Schott", "Malitson", "Kato", "Zelmon", "Kirby", "Corning SMF-28", "MPB", "Outfit"]
 check("THIRD_PARTY_LICENSES: data sources of both laboratories and the libraries", all(n in third for n in need), [n for n in need if n not in third])
 check("README in Turkish and English, with the limits of use", "Türkçe" in readme and "English" in readme and "doz" in readme and "dose" in readme and "lazer güvenlik" in readme)
-for name in ("requirements.txt", "requirements-crystal.txt", "requirements-voice.txt"):
+for name in ("requirements.txt", "requirements-voice.txt"):
     lines = [ln.strip() for ln in read(name).splitlines() if ln.strip() and not ln.startswith("#")]
     check(f"{name}: every package pinned with ==", lines and all(re.fullmatch(r"[A-Za-z0-9_.\-]+==[0-9][\w.]*", ln) for ln in lines), lines)
-check("ase only in the optional crystal list", "ase==" in read("requirements-crystal.txt") and "ase" not in read("requirements.txt").lower())
-check("pyproject: extras crystal and voice", re.search(r"crystal\s*=\s*\[", pyproject) and re.search(r"voice\s*=\s*\[", pyproject))
+check("no ase: no crystal list, nothing in requirements.txt", not (ROOT / "requirements-crystal.txt").exists() and "ase" not in read("requirements.txt").lower())
+check("pyproject: only the voice extra", not re.search(r"crystal\s*=\s*\[", pyproject) and re.search(r"voice\s*=\s*\[", pyproject) and "ase==" not in pyproject)
 check("Windows install and start files", all((ROOT / n).exists() for n in ("Install.bat", "Physics_Campus.bat", "install.sh", "Physics_Campus.sh")))
 check("Windows batch files keep CRLF in git, shell scripts LF", "*.bat text eol=crlf" in read(".gitattributes") and "*.sh text eol=lf" in read(".gitattributes"))
 

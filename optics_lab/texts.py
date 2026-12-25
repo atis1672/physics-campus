@@ -6,7 +6,7 @@ from lab_common.texts import COMMON
 T = {
     **COMMON,
     "safety_laser": ("Lazer sınıfı ve güvenli uzaklık hesaplanmaz; gözlük seçimi için kullanmayın.", "No laser class or safe distance is calculated; do not use it to choose goggles."),
-    "title": ("Optik ve Lazer Laboratuvarı", "Optics & Laser Lab"),
+    "title": ("Optik ve Lazer Laboratuvarı", "Optics and Laser Laboratory"),
     "cmd_hint": ("örnek: çift yarık başlat · 532 nm · KTP", "example: double slit start · 532 nm · KTP"),
     "beam": ("Işın", "Beam"), "polar": ("Polarizasyon", "Polarisation"), "waves": ("Kırınım ve girişim", "Diffraction"), "film": ("İnce film", "Thin film"), "laser": ("Lazer", "Laser"), "shg": ("İkinci harmonik", "Second harmonic"), "photon": ("Fotonik", "Photonics"),
     "beam_d": ("Gauss demeti ve rezonatörler.", "Gaussian beams and resonators."), "polar_d": ("Polarize ışık ve elektro-optik aygıtlar.", "Polarised light and electro-optic devices."),

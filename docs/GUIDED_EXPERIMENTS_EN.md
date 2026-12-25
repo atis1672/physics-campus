@@ -124,7 +124,7 @@ This file is written from the program's list of experiments (`python tools/make_
 
 **Goal:** Find the largest energy that a fast electron can give a copper atom, and compare it with the displacement threshold.
 
-**Settings:** Metal Cu; particle electron, energy 1 MeV. The crystal simulation needs the optional ase library; this calculation shows without it.
+**Settings:** Metal Cu; particle electron, energy 1 MeV. This calculation shows under the form without starting the simulation.
 
 **Your prediction (before the experiment):** How many eV at most can an electron give a copper atom tens of thousands of times heavier: 1 eV, 10 eV or 100 eV?
 
@@ -136,7 +136,7 @@ This file is written from the program's list of experiments (`python tools/make_
 
 **Going deeper (level 2, master's):** Derive the largest energy transfer in a relativistic two-body collision: T_max = 2E(E + 2mc²)/(Mc²), M ≫ m. Work out how the least electron energy needed changes when the threshold of copper goes from 19 eV (<100>) to 30 eV (average over directions). Do the same for nickel and gold and show how it scales with the atomic mass. Systematic error: the threshold depends on direction and temperature; give the least energy as a range.
 
-**Research (level 3, doctorate):** Read the threshold surface of copper measured in an electron microscope (King, Merkle and Meshii, Phys. Rev. B 23, 6319, 1981). Work out the least electron energies from the published thresholds and compare them with the accelerating voltages of the paper. If ase is installed, run the program's crystal simulation in different directions and at different energies, find the least transfer that moves the atom, compare it with the published value and discuss the limits of the EMT potential.
+**Research (level 3, doctorate):** Read the threshold surface of copper measured in an electron microscope (King, Merkle and Meshii, Phys. Rev. B 23, 6319, 1981). Work out the least electron energies from the published thresholds and compare them with the accelerating voltages of the paper. Run the program's crystal simulation in different directions and at different energies, find the least transfer that moves the atom, compare it with the published value and discuss the limits of the EMT potential.
 
 #### 8. Beta spectrum: the end point and log ft of P-32
 
@@ -192,7 +192,7 @@ This file is written from the program's list of experiments (`python tools/make_
 
 **Research (level 3, doctorate):** Load a NaI or HPGe spectrum you measured (or a published one) into the Own gamma spectrum kind; calibrate the energy with the lines of Cs-137 and Co-60, fit the peaks, plot FWHM against energy and work out the full-energy efficiency curve. Work out the relative efficiency of the HPGe for 1332 keV at 25 cm with the definition of IEEE Std 325-1996 and compare it with the manufacturer's value; discuss the difference from the program's bare-crystal model (dead layer, can, core hole). Sources: G.F. Knoll, Radiation Detection and Measurement, 4th edition (2010); G. Gilmore, Practical Gamma-ray Spectrometry, 2nd edition (2008).
 
-### Optics & Laser Lab
+### Optics and Laser Laboratory
 
 #### 1. Resonator: at which lengths is it stable?
 
@@ -406,7 +406,7 @@ The settings and expected results of each student: Experiment → Instructor: an
 
 **Where the model departs from reality:** The crystal is bare: no can, reflector, dead layer or core hole of a coaxial HPGe; no shield and no backscatter peak. Electrons leave their energy where they are made (no escape, no bremsstrahlung). Typical data-sheet values are chosen for the resolution. The efficiencies are therefore higher than those of a real detector (3″×3″ NaI, 25 cm, 1332 keV: model 1.38·10⁻³, IEEE 325 value 1.2·10⁻³, ratio 1.15).
 
-### Optics & Laser Lab
+### Optics and Laser Laboratory
 
 #### 1. Resonator: at which lengths is it stable?
 

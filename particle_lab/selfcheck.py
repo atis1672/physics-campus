@@ -25,11 +25,8 @@ def run_physics_check(log=print) -> None:
     r = events.Run(events.PROCESSES["z_mumu"], seed=1)
     r.more(8000)
     rows.append(("Z mass from the fit, GeV", r.fit()["mass"], 91.19, 0.2))
-    if crystal.ase_missing():
-        log("skipped: crystal hit (ase is not installed; it is optional)")
-    else:
-        h = crystal.run_hit(crystal.Hit(size=4, energy_ev=5.0, time_fs=60))
-        rows.append(("energy drift of a crystal hit, eV", h.drift_ev, 0.0, 0.2))
+    h = crystal.run_hit(crystal.Hit(size=4, energy_ev=5.0, time_fs=60))
+    rows.append(("energy drift of a crystal hit, eV", h.drift_ev, 0.0, 0.2))
     for name, got, want, tol in rows:
         log(f"{'ok' if abs(got - want) <= tol else 'WRONG'}: {name}: {got:.6g} (expected {want:g})")
         if abs(got - want) > tol:

@@ -12,16 +12,14 @@ data are reformatted, numbers unchanged. The full list of methods and sources of
 | SciPy | BSD-3-Clause | everything |
 | Pillow | MIT-CMU (HPND) | 3D picture, saved images |
 | Tcl/Tk (tkinter, comes with Python) | Tcl/Tk licence (BSD-style) | the windows |
-| ASE (optional, `requirements-crystal.txt`) | LGPL-2.1-or-later | crystal page of the Particle Lab only; used unchanged as a separate package, EMT parameters read from it at run time |
-| Matplotlib (optional, with ASE) | Matplotlib licence (PSF-based) | needed by ASE |
 | vosk (optional, `requirements-voice.txt`) | Apache-2.0 | voice commands |
 | sounddevice (optional) | MIT (ships PortAudio, MIT) | voice commands |
 | faster-whisper, CTranslate2 (optional) | MIT | voice commands |
 
 **Windows installer** (`Physics_Campus_Setup_*.exe`). It carries, as unchanged files: Python (PSF License), Tcl/Tk,
 NumPy and SciPy (with the OpenBLAS (BSD-3-Clause) and GCC runtime libraries (GPL-3.0 with the GCC Runtime Library
-Exception) of their wheels), Pillow, and, if the crystal box is ticked, ASE as a folder of its own (`_internal\extras\ase`)
-that can be replaced or removed, as the LGPL asks. Matplotlib and the voice packages are not in it. It is built with
+Exception) of their wheels) and Pillow. ASE, Matplotlib and the voice packages are not in it (installers before 1.1.0
+carried ASE; the new one removes that folder). It is built with
 PyInstaller (GPL-2.0-or-later with its bootloader exception, which allows any licence for the built program) and
 Inno Setup (Inno Setup licence); neither is part of the program.
 
@@ -36,8 +34,13 @@ Voice-command models are not bundled; the one chosen in Settings is downloaded b
   S.M. Seltzer, X-Ray Mass Attenuation Coefficients), proton ranges of NIST PSTAR, and material constants of the
   Particle Data Group (Review of Particle Physics).
 - Published machine values used for comparison: MAX IV, LCLS, BELLA, Sirius, ESRF-EBS, APS-U (references in `PARTICLE_LAB.md`).
+- `particle_lab/emt.py` (crystal page) is our own code for effective medium theory. Its seven parameter sets (Al, Ni, Cu,
+  Pd, Ag, Pt, Au) are the parameters of K.W. Jacobsen, P. Stoltze, J.K. Nørskov, *Surf. Sci.* 366, 394 (1996), as
+  tabulated in ASE 3.30.0 (`ase.calculators.emt`; ASE is LGPL-2.1-or-later); they were not read from the paper itself.
+  Only these published numbers were taken, no code. Lattice constants: C. Kittel, *Introduction to Solid State Physics*,
+  8th ed.; atomic weights: CIAAW; units: CODATA 2014. Since 1.1.0 ASE is neither needed nor installed.
 
-## Data in the Optics & Laser Lab
+## Data in the Optics and Laser Laboratory
 
 - Refractive index formulas: BK7 (Schott data sheet); SiO₂ (I.H. Malitson, *J. Opt. Soc. Am.* 55, 1205 (1965));
   MgF₂ (M.J. Dodge, *Appl. Opt.* 23, 1980 (1984)); Al₂O₃ (I.H. Malitson, M.J. Dodge (1972)); TiO₂ rutile

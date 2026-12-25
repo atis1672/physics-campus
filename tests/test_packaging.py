@@ -1,7 +1,7 @@
 """The Windows build and the release, checked without building: the PyInstaller spec, the Inno Setup script, the build
 script and the release workflow agree with each other and with campus/labs.py; check_bundle finds what a broken build
 lacks; tools/release.py writes the version and date only when asked and the workflow refuses a tag without them; the
-installed program (sys.frozen) finds the optional ase in extras/ and says that it has no voice commands.
+installed program (sys.frozen) says that it has no voice commands. Since 1.1.0 nothing is optional in the build: no ase.
 The real build runs on GitHub (release.yml, windows-latest)."""
 import ast
 import os
@@ -43,7 +43,7 @@ except SyntaxError as exc:
     check("spec: is Python", False, exc)
 check("spec: one program per laboratory from campus/labs.py, plus the start screen", "for lab in LABS" in spec and '"launch_campus.py", "Physics Campus"' in spec)
 check("spec: every program also with a console (for --selftest)", '" (console)"' in spec and "for console in (False, True)" in spec)
-check("spec: ase goes to extras/, not into the programs", 'os.path.join("extras", *parts)' in spec and 'm[0].startswith("ase.")' in spec)
+check("spec: ase is left out and nothing goes to extras/", '"ase"' in spec and "extras" not in spec.split("Build:")[1])
 check("spec: no voice packages and no matplotlib", all(f'"{p}"' in spec for p in ("vosk", "faster_whisper", "ctranslate2", "matplotlib")))
 for lab in LABS:
     check(f"spec: icon of {lab.key} exists", (ROOT / "assets" / "icons" / f"{lab.icon}.ico").is_file())
@@ -52,16 +52,15 @@ for name in re.findall(r'"([A-Z_]+\.(?:md|cff))"|"(LICENSE)"', spec):
     n = next(x for x in name if x)
     check(f"spec: {n} exists", (ROOT / n).is_file())
 for launcher in ["launch_campus.py"] + [lab.launcher for lab in LABS]:
-    check(f"{launcher}: the installed program adds extras/ to the search path", 'getattr(sys, "frozen", False)' in read(launcher) and '"extras"' in read(launcher))
+    check(f"{launcher}: no extras/ folder in the search path any more", '"extras"' not in read(launcher))
 
 # ------------------------------------------------------------------------------------------------------------ installer
 iss = read("packaging/windows/PhysicsCampus.iss")
 check("installer: for the current user, no administrator rights", "PrivilegesRequired=lowest" in iss)
 check("installer: file name carries the version", "OutputBaseFilename=Physics_Campus_Setup_{#MyAppVersion}" in iss)
 check("installer: Turkish and English", 'Name: "turkish"' in iss and 'Name: "english"' in iss)
-check("installer: the crystal page is a component of its own, on by default", re.search(r'Name: "crystal";.*Types: full', iss)
-      and 'Excludes: "\\_internal\\extras\\*"' in iss and 'DestDir: "{app}\\_internal\\extras"; Components: crystal' in iss)
-check("installer: an older ase is removed before installing", 'Type: filesandordirs; Name: "{app}\\_internal\\extras"' in iss)
+check("installer: one part, no crystal component", "[Components]" not in iss and "crystal" not in iss.lower())
+check("installer: the ase folder of an older version is removed before installing", 'Type: filesandordirs; Name: "{app}\\_internal\\extras"' in iss)
 for lab in LABS:
     check(f"installer: Start menu entry for {lab.exe}", f'Filename: "{{app}}\\{lab.exe}.exe"' in iss)
 check("installer: Start menu entry for the worksheets", "GUIDED_EXPERIMENTS_{code:GuideLang}.md" in iss)
@@ -84,7 +83,7 @@ except ImportError:
     check("release workflow: two jobs (text)", "windows-installer:" in wf and "needs: windows-installer" in wf)
 check("release workflow: builds on every push to main and on v* tags", "branches: [main]" in wf and 'tags: ["v*"]' in wf)
 check("release workflow: tests the built programs", all(s in wf for s in ("--version", "--selftest", "--guitest", "Particle Lab", "Optics Lab")))
-check("release workflow: installs with and without the crystal page and checks which has ase", "/COMPONENTS=main" in wf and "skipped: crystal" in wf)
+check("release workflow: installs and checks that the installed program runs the crystal hit", "/COMPONENTS" not in wf and "ok: energy drift of a crystal hit" in wf)
 check("release workflow: refuses a tag that is not the version or not ready", 'test "v$VER" = "${GITHUB_REF_NAME}"' in wf and "tools/release.py --check" in wf)
 check("release workflow: checksum in the release text", "Get-FileHash" in wf and "SHA-256" in wf)
 
@@ -104,10 +103,10 @@ for rel in CB.DATA:
 check("check_bundle: a complete folder passes", CB.problems(fake, True) == [], CB.problems(fake, True))
 (fake / "Optics Lab (console).exe").unlink()
 (fake / "_internal" / "matplotlib").mkdir()
-(fake / "_internal" / "extras" / "ase" / "test").mkdir()
+(fake / "_internal" / "extras" / "ase").mkdir(parents=True)
 bad = CB.problems(fake, True)
-check("check_bundle: finds a missing program, a package that should not be there and ase's tests",
-      any("Optics Lab (console)" in b for b in bad) and any("matplotlib" in b for b in bad) and any("tests" in b for b in bad), bad)
+check("check_bundle: finds a missing program, a package that should not be there and an extras folder",
+      any("Optics Lab (console)" in b for b in bad) and any("matplotlib" in b for b in bad) and any("extras" in b for b in bad), bad)
 
 # ------------------------------------------------------------------------------------------------------------ release
 sys.path.insert(0, str(ROOT / "tools"))

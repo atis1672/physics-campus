@@ -1,7 +1,7 @@
 """Check a built Physics Campus folder before it is packed:  python packaging/check_bundle.py dist/PhysicsCampus
 
-Every program twice (with and without console), the data files the windows read, the optional ase as a folder of its
-own (so that the installer can leave it out), and none of the large packages that this build is meant to be without."""
+Every program twice (with and without console), the data files the windows read, and none of the large packages that this
+build is meant to be without (ase and matplotlib among them: every page computes with numpy and scipy alone)."""
 import sys
 from pathlib import Path
 
@@ -12,8 +12,7 @@ from campus.labs import LABS  # noqa: E402
 
 PROGRAMS = ["Physics Campus"] + [lab.exe for lab in LABS]
 DATA = ["LICENSE", "THIRD_PARTY_LICENSES.md", "README.md", "CITATION.cff", "PARTICLE_LAB.md", "OPTICS_LAB.md",
-        "docs/GUIDED_EXPERIMENTS_TR.md", "docs/GUIDED_EXPERIMENTS_EN.md", "extras/ase/__init__.py", "extras/ase/data/__init__.py",
-        "extras/ase/calculators/emt.py"] + [f"assets/icons/{lab.icon}-icon-256.png" for lab in LABS] + ["assets/icons/physics-campus-icon-256.png"]
+        "docs/GUIDED_EXPERIMENTS_TR.md", "docs/GUIDED_EXPERIMENTS_EN.md"] + [f"assets/icons/{lab.icon}-icon-256.png" for lab in LABS] + ["assets/icons/physics-campus-icon-256.png"]
 NOT = ["matplotlib", "torch", "vosk", "faster_whisper", "ctranslate2", "onnxruntime", "ase"]
 
 
@@ -30,9 +29,9 @@ def problems(folder: Path, windows: bool) -> list[str]:
             out.append(f"missing file: _internal/{rel}")
     for pkg in NOT:
         if (inside / pkg).exists():
-            out.append(f"should not be bundled outside extras: _internal/{pkg}")
-    if (inside / "extras" / "ase" / "test").exists() or (inside / "extras" / "ase" / "gui").exists():
-        out.append("ase's tests or its own window are bundled")
+            out.append(f"should not be bundled: _internal/{pkg}")
+    if (inside / "extras").exists():
+        out.append("an extras folder is bundled (it held ase before 1.1.0)")
     return out
 
 
@@ -47,6 +46,6 @@ if __name__ == "__main__":
     bad = problems(folder, sys.platform.startswith("win"))
     for line in bad:
         print("FAIL " + line)
-    print(f"{folder}: {size_mb(folder):.0f} MB, ase {size_mb(folder / '_internal' / 'extras'):.1f} MB")
+    print(f"{folder}: {size_mb(folder):.0f} MB")
     print("bundle OK" if not bad else f"{len(bad)} problems")
     sys.exit(1 if bad else 0)

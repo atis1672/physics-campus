@@ -327,7 +327,7 @@ for lab, mod, guided in (("particle", "particle_lab.gui", PARTICLE), ("optics", 
                 ok = ok and app.seed_var.get() == str(seed) and not app.seed_auto.get()
             if st.number in ("1", "2") or not ok:
                 check(f"{lab}/{g.key}/{st.number}: set up with the student's settings and seed", ok, (msg, {k: (v, want[k]) for k, v in got.items() if v != want[k]}))
-    # a student run starts without an error on every tab but the crystal (that one needs ase and minutes)
+    # a student run starts without an error on every tab but the crystal (that one takes minutes)
     app.student = class_[2]
     for g in guided:
         if g.page == "crystal":

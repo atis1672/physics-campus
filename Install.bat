@@ -21,10 +21,6 @@ if not defined PY (
 if not exist "%ENV%\Scripts\python.exe" %PY% -m venv "%ENV%" || (echo venv olusturulamadi / could not create the environment & pause & exit /b 1)
 "%ENV%\Scripts\python.exe" -m pip install --upgrade pip >nul
 "%ENV%\Scripts\python.exe" -m pip install -r requirements.txt || (echo Kurulum basarisiz / installation failed & pause & exit /b 1)
-choice /c EH /m "Kristal sayfasi icin ase kurulsun mu? / Install ase for the crystal page? (E=evet/yes, H=hayir/no)"
-if errorlevel 2 goto voice
-"%ENV%\Scripts\python.exe" -m pip install -r requirements-crystal.txt
-:voice
 choice /c EH /m "Sesli komut paketleri kurulsun mu? / Install the voice command packages? (E/H)"
 if errorlevel 2 goto done
 "%ENV%\Scripts\python.exe" -m pip install -r requirements-voice.txt

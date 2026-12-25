@@ -759,32 +759,23 @@ class CrystalPage(Page):
         self.knock()
 
     def knock(self):
-        """The largest energy the beam can give an atom (needs no ase), and without ase how to install it."""
+        """The largest energy the beam can give an atom."""
         e = dict(commands.parse(self.get("beam_mev"))).get("energy")
-        line = self.t("knock", e=e, p=self.t("b_" + self.get("beam")), v=fmt_energy(X.knock_on(self.get("beam"), e, self.get("metal")))) if e else ""
-        if X.ase_missing():
-            self.note.configure(text=(line + "\n\n" if line else "") + self.t("no_ase", p=X.ASE_PIN), fg=self.app.pal["err"])
-        elif e:
+        if e:
+            line = self.t("knock", e=e, p=self.t("b_" + self.get("beam")), v=fmt_energy(X.knock_on(self.get("beam"), e, self.get("metal"))))
             self.note.configure(text=line, fg=self.app.pal["muted"])
 
     def read(self):
-        if X.ase_missing():
-            raise ValueError(self.t("no_ase", p=X.ASE_PIN))
         n = self.num
         return X.Hit(self.get("metal"), n("size", "size", X.MIN_CELLS, 14, True), n("energy_ev", "energy_ev", 0.1, 5000), self.get("direction"), n("temperature", "temperature", 0, 1000),
                      1000 * n("time_ps", "time_ps", 0.05, 20), self.app.take_seed())
 
     def lattice(self):
-        from ase.data import atomic_numbers, reference_states
-        return float(reference_states[atomic_numbers[self.get("metal")]]["a"])
+        return X.emt.LATTICE[self.get("metal")]
 
     def scene(self):
         v = self.app.view
         v.clear()
-        if X.ase_missing():
-            self.info([self.t("no_ase", p=X.ASE_PIN)])
-            v.draw()
-            return
         try:
             ln = self.lattice() * (self.frames and self.size or self.num("size", "size", 1, 100))
         except ValueError:
@@ -921,10 +912,9 @@ class CrystalPage(Page):
                 lines.append(t("c_wrap"))
         if h.energy_ev / (4 * h.size ** 3) > 0.15:
             lines.append(t("c_hot"))
-        from ase.data import atomic_masses, atomic_numbers
-        z = atomic_numbers[h.metal]
+        z = X.emt.Z[h.metal]
         ed = X.ED_DPA[h.metal]
-        lines.append(t("c_nrt", n=X.nrt_defects(h.energy_ev, ed, z, float(atomic_masses[z]))["pairs"], d=ed))
+        lines.append(t("c_nrt", n=X.nrt_defects(h.energy_ev, ed, z, X.MASS[h.metal])["pairs"], d=ed))
         self.info(lines)
 
     def replay(self):
@@ -990,7 +980,8 @@ class App(shell.LabApp):
                   "W. Lu et al., *Phys. Rev. ST Accel. Beams* 10, 061301 (2007): plasma wake",
                   "Machines for comparison: MAX IV (P.F. Tavares et al., *J. Synchrotron Rad.* 21, 862 (2014)), Sirius, ESRF, ESRF-EBS, APS-U, LCLS, BELLA "
                   "(references in PARTICLE_LAB.md)"),
-        "crystal": ("K.W. Jacobsen, P. Stoltze, J.K. Nørskov, *Surf. Sci.* 366, 394 (1996): EMT, parameters as in ASE (ase.calculators.emt)",
+        "crystal": ("K.W. Jacobsen, P. Stoltze, J.K. Nørskov, *Surf. Sci.* 366, 394 (1996): EMT; its parameters as tabulated in ASE 3.30.0, "
+                    "not read from the paper itself; own code (particle_lab/emt.py)",
                     "J.F. Ziegler, J.P. Biersack, U. Littmark, *The Stopping and Range of Ions in Solids* (1985): ZBL repulsion",
                     "M.J. Norgett, M.T. Robinson, I.M. Torrens, *Nucl. Eng. Des.* 33, 50 (1975): NRT displacements"),
     }
