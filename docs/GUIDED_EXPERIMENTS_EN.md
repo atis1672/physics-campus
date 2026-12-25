@@ -192,6 +192,42 @@ This file is written from the program's list of experiments (`python tools/make_
 
 **Research (level 3, doctorate):** Load a NaI or HPGe spectrum you measured (or a published one) into the Own gamma spectrum kind; calibrate the energy with the lines of Cs-137 and Co-60, fit the peaks, plot FWHM against energy and work out the full-energy efficiency curve. Work out the relative efficiency of the HPGe for 1332 keV at 25 cm with the definition of IEEE Std 325-1996 and compare it with the manufacturer's value; discuss the difference from the program's bare-crystal model (dead layer, can, core hole). Sources: G.F. Knoll, Radiation Detection and Measurement, 4th edition (2010); G. Gilmore, Practical Gamma-ray Spectrometry, 2nd edition (2008).
 
+#### 11. Electron scattering: the size of the carbon nucleus
+
+**Goal:** See how the cross section of 420 MeV electrons scattered by carbon nuclei falls with angle, and where the size of the nucleus puts the diffraction minimum.
+
+**Settings:** Kind: Mott scattering and form factor; target C-12, 420 MeV, charge distribution automatic (harmonic oscillator), angles 20°–120°.
+
+**Your prediction (before the experiment):** When 420 MeV electrons scatter off carbon, does the cross section only fall smoothly with angle, or does it dip somewhere? What happens for a larger nucleus?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Set the target to Ca-40, then to Pb-208 (same energy). To which angle does the minimum move, and why?
+
+**Going deeper (level 2, master's):** Derive that in the first Born approximation the form factor is the Fourier transform of the charge density; work out F(q) = 3(sin x − x cos x)/x³ (x = qR) for a uniform sphere and show that F ≈ 1 − q²⟨r²⟩/6 at small q. Compare the first zero for C-12 in the program's three distributions (sphere, Fermi, oscillator); explain with the surface thickness why they fall at different places for the same rms radius. Systematic error: change the rms radius by ±0.0022 fm (its measured uncertainty) and find how much the angle of the minimum moves.
+
+**Research (level 3, doctorate):** Read Hofstadter's electron scattering measurements (R. Hofstadter, Rev. Mod. Phys. 28, 214 (1956)); compare the cross section of carbon at 420 MeV with the program's on one graph, work out the rms radius from the position of the minimum and compare it with the value of Angeli and Marinova (At. Data Nucl. Data Tables 99, 69 (2013)). For Pb-208 compare the Fermi parameters of de Vries et al. (At. Data Nucl. Data Tables 36, 495 (1987)) with the program's c and a; discuss why the Born approximation is not enough for a heavy nucleus (Coulomb distortion).
+
+#### 12. Neutrino oscillation: the mass ordering at DUNE
+
+**Goal:** Find how many of the muon neutrinos show up as electron neutrinos in a detector 1300 km away; see how matter and the mass ordering change that probability.
+
+**Settings:** Kind: three flavours (NuFIT 6.0); set-up DUNE, initial flavour muon, neutrino, normal ordering, δ = 177°, 1300 km, 2.5 GeV, density 2.848 g/cm³, resolution 0.
+
+**Your prediction (before the experiment):** At 1300 km, what share of the muon neutrinos shows up as electron neutrinos: 1 %, 10 % or 50 %? Does the matter of the Earth change it?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Switch the mass ordering to inverted (δ becomes 285°) and start again. How do the neutrino and antineutrino probabilities change? Why can DUNE measure the ordering?
+
+**Going deeper (level 2, master's):** Derive P = sin²2θ·sin²(1.267·Δm²·L/E) for two flavours from the Schrödinger equation; show that the first maximum is at 1.267·Δm²·L/E = π/2. Write the potential of the electron neutrino in matter as V = √2·G_F·N_e, work out the resonance energy for 2.848 g/cm³ and compare it with the program. Set δ to −90°, 0°, 90° and 180° and put the ν and anti-ν probabilities at 2.5 GeV in a table; discuss at which energies the effects of the ordering and of the CP phase get mixed up. Systematic error: change the density by ±5 % and find how much P(νμ→νe) moves.
+
+**Research (level 3, doctorate):** Read the νe appearance spectrum in DUNE's Technical Design Report (DUNE Collaboration, arXiv:2002.03005); plot the program's P(νμ→νe) for the same ordering and δ and compare the position and height of the maximum. Discuss the difference (beam spectrum, cross section, density profile). With the 1σ ranges of NuFIT 6.0 (JHEP 12 (2024) 216, table 1) vary sin²θ₂₃ and δ and estimate the uncertainty of the probability at 2.5 GeV; compare the results with the published measurements of T2K and NOvA.
+
 ### Optics and Laser Laboratory
 
 #### 1. Resonator: at which lengths is it stable?
@@ -405,6 +441,22 @@ The settings and expected results of each student: Experiment → Instructor: an
 **Answer (level 1):** The peak gets about 33 times narrower (FWHM from 46 keV to 1.4 keV), the efficiency halves (about 5·10⁻³): the germanium crystal is smaller and of lower atomic number. HPGe to separate close lines and to identify an unknown source; NaI for high efficiency, room temperature and a low price.
 
 **Where the model departs from reality:** The crystal is bare: no can, reflector, dead layer or core hole of a coaxial HPGe; no shield and no backscatter peak. Electrons leave their energy where they are made (no escape, no bremsstrahlung). Typical data-sheet values are chosen for the resolution. The efficiencies are therefore higher than those of a real detector (3″×3″ NaI, 25 cm, 1332 keV: model 1.38·10⁻³, IEEE 325 value 1.2·10⁻³, ratio 1.15).
+
+#### 11. Electron scattering: the size of the carbon nucleus
+
+**What you will see:** The cross section falls by ten orders of magnitude from 20° to 120°; it leaves the Mott curve and makes a minimum at about 50° (q = 1.79 fm⁻¹). At 60° σ/σ_Mott = |F|² is about 3·10⁻⁴: the charge the electrons see is not a point but a cloud of 2.47 fm.
+
+**Answer (level 1):** It moves to about 31° for Ca-40 and to 18° for Pb-208. The minimum sits at the first zero of the form factor, and q₀ is inversely proportional to the radius of the nucleus (for a uniform sphere q₀R = 4.49): a large nucleus diffracts at a small angle, as light diffracts narrowly through a wide hole. The radius grows as about R = r₀A^(1/3), r₀ ≈ 1.2 fm.
+
+**Where the model departs from reality:** It is the first Born approximation: the electron waves are not bent in the field of the nucleus. For heavy nuclei the minima fill in and move a little in a real measurement. There are no radiative corrections and no angular resolution of a detector. The charge distribution is a simple model set to the measured rms radius.
+
+#### 12. Neutrino oscillation: the mass ordering at DUNE
+
+**What you will see:** P(νμ→νe) is about 0.072: seven of a hundred muon neutrinos arrive as electron neutrinos; in vacuum it would be 0.049. For antineutrinos 0.029. The first maximum of the Δm²₃₁ term is at 2.66 GeV for this distance; DUNE's beam is chosen for this energy.
+
+**Answer (level 1):** For neutrinos it falls from 0.072 to 0.039, for antineutrinos it rises from 0.029 to 0.058. The electrons of the Earth's crust give electron neutrinos an extra potential: in the normal ordering it raises the neutrino probability, in the inverted one the antineutrino probability. The effect grows with distance and energy; at 1300 km it is large enough to be told apart from the effect of the CP phase.
+
+**Where the model departs from reality:** The density is constant along the way (in reality the crust has layers; the difference is small); there is no energy spread of the beam, no flux, cross sections or detector efficiency: these are probabilities. The parameters are the best values of NuFIT 6.0, their uncertainties are not included; the octant of θ₂₃ and δ are still poorly known.
 
 ### Optics and Laser Laboratory
 

@@ -153,6 +153,7 @@ class EMT:
         r = np.sqrt((v ** 2).sum(1))
         k = r < self.r_list
         i, j, v, r = i[k], j[k], v[k], np.maximum(r[k], 0.021)
+        self.r_min = float(r.min()) if len(r) else float("inf")      # closest pair of this call, Å
         d1, dd1 = self._dens(r)
         d2, dd2 = self._dens2(r)
         s1 = np.bincount(i, d1, n) + np.bincount(j, d1, n)

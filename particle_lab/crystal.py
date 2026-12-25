@@ -99,7 +99,7 @@ class HitResult:
     pairs: int = 0
     replaced: int = 0                      # atoms that ended on another atom's site
     max_pairs: int = 0
-    min_distance: float = 99.0
+    min_distance: float = float("inf")     # closest approach of two atoms during the run, Å
     drift_ev: float = 0.0
 
 
@@ -135,6 +135,7 @@ def run_hit(hit: Hit, on_frame=None, cancelled=None, frame_fs: float = 6.0) -> H
     edge = (np.abs(sites - cell / 2) > cell / 2 - 0.55 * cell[0] / hit.size).any(1)              # one cell thick border in all
     res = HitResult(hit)
     e, f = pot(pos, cell)
+    res.min_distance = pot.r_min
     kin = 0.5 * m * (v ** 2).sum(1)
     e0, taken, t, t_next = e + kin.sum(), 0.0, 0.0, 0.0
     tau, target = 150.0 * emt.FS, 1.5 * emt.KB * hit.temperature
@@ -157,6 +158,7 @@ def run_hit(hit: Hit, on_frame=None, cancelled=None, frame_fs: float = 6.0) -> H
         v += 0.5 * dt * f / m[:, None]
         pos += dt * v
         e, f = pot(pos, cell)
+        res.min_distance = min(res.min_distance, pot.r_min)
         v += 0.5 * dt * f / m[:, None]
         kin = 0.5 * m * (v ** 2).sum(1)
         k_edge = float(kin[edge].mean())

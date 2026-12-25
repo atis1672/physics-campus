@@ -27,6 +27,11 @@ WORDS = [
     ("gama spektrum", "kind", "gspec"), ("gamma spectrum", "kind", "gspec"), ("hpge", "kind", "gspec"), ("germanyum", "kind", "gspec"),
     ("germanium", "kind", "gspec"), ("sintilasyon", "kind", "gspec"), ("scintillat", "kind", "gspec"), ("kendi gama", "kind", "gown"), ("own gamma", "kind", "gown"),
     ("bozunma", "page", "decay"),
+    ("sacilma", "page", "scatter"), ("scattering", "page", "scatter"), ("mott", "kind", "mott"), ("form faktor", "kind", "mott"), ("form factor", "kind", "mott"),
+    ("hofstadter", "kind", "mott"), ("cekirdek boyu", "kind", "sizes"), ("nuclear size", "kind", "sizes"), ("size of nucle", "kind", "sizes"),
+    ("notrino", "page", "neutrino"), ("neutrino", "page", "neutrino"), ("salinim", "page", "neutrino"), ("oscillation", "page", "neutrino"),
+    ("tokai", "nuexp", "t2k"), ("nova", "nuexp", "nova"), ("dune", "nuexp", "dune"), ("juno", "nuexp", "juno"), ("kamland", "nuexp", "kamland"),
+    ("daya bay", "nuexp", "dayabay"),
     ("cekirdek", "page", "nuclear"), ("nucle", "page", "nuclear"), ("nukle", "page", "nuclear"),
     ("nuklid", "topic", "chart"), ("izotop", "topic", "chart"), ("isotope", "topic", "chart"), ("nuclide", "topic", "chart"), ("kararlilik", "topic", "chart"), ("valley", "topic", "chart"),
     ("zincir", "topic", "chain"), ("chain", "topic", "chain"), ("fizyon", "topic", "fission"), ("fisyon", "topic", "fission"), ("fission", "topic", "fission"), ("fuzyon", "topic", "reaction"), ("fusion", "topic", "reaction"),
@@ -50,7 +55,7 @@ WORDS = [
 ] + ACTIONS
 WORDS.sort(key=lambda w: -len(w[0]))
 EXACT = {"air": ("material", "air"), "havaya": ("material", "air"), "su": ("material", "water"), "suya": ("material", "water"), "suda": ("material", "water"), "suyun": ("material", "water"), "z": ("process", "z_mumu")}
-SHORT = {"dur", "run", "fit", "fire", "ring", "atom", "lead", "hava", "dus", "send", "fel", "mba"}       # must be a whole word (or an ending listed in ENDINGS)
+SHORT = {"dur", "run", "fit", "fire", "ring", "atom", "lead", "hava", "dus", "send", "fel", "mba", "nova", "juno"}       # must be a whole word (or an ending listed in ENDINGS)
 # element names people say; any symbol works too ("Th 232", "U-238")
 ELEMENTS = {"hidrojen": "H", "hydrogen": "H", "doteryum": "d", "deuterium": "d", "trityum": "t", "tritium": "t", "helyum": "He", "helium": "He", "lityum": "Li", "lithium": "Li", "berilyum": "Be", "beryllium": "Be",
             "karbon": "C", "carbon": "C", "azot": "N", "nitrogen": "N", "oksijen": "O", "oxygen": "O", "kalsiyum": "Ca", "calcium": "Ca", "demir": "Fe", "iron": "Fe", "kobalt": "Co", "cobalt": "Co", "nikel": "Ni",
@@ -58,7 +63,7 @@ ELEMENTS = {"hidrojen": "H", "hydrogen": "H", "doteryum": "d", "deuterium": "d",
             "xenon": "Xe", "sezyum": "Cs", "cesium": "Cs", "caesium": "Cs", "kursun": "Pb", "lead": "Pb", "bizmut": "Bi", "bismuth": "Bi", "polonyum": "Po", "polonium": "Po", "radon": "Rn", "radyum": "Ra", "radium": "Ra",
             "toryum": "Th", "thorium": "Th", "uranyum": "U", "uranium": "U", "plutonyum": "Pu", "plutonium": "Pu", "amerikyum": "Am", "americium": "Am", "kaliforniyum": "Cf", "californium": "Cf", "potasyum": "K", "potassium": "K",
             "tellur": "Te", "tellurium": "Te", "altin": "Au", "gold": "Au", "bakir": "Cu", "copper": "Cu"}
-SETTINGS = ("page", "kind", "topic", "nuclide", "preset", "process", "beam", "material", "metal", "direction", "energy", "field", "thickness", "count")
+SETTINGS = ("page", "kind", "nuexp", "topic", "nuclide", "preset", "process", "beam", "material", "metal", "direction", "energy", "field", "thickness", "count")
 
 
 def _nuclide(toks: list) -> str | None:

@@ -192,6 +192,42 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Araştırma (3. düzey, doktora):** Kendi ölçtüğünüz (ya da yayımlanmış) bir NaI veya HPGe spektrumunu Kendi gama spektrumun türüne yükleyin; Cs-137 ve Co-60 çizgileriyle enerji kalibrasyonu yapın, tepeleri uydurup FWHM'yi enerjiye karşı çizin ve tam enerji verim eğrisini çıkarın. HPGe'nin bağıl verimini 25 cm'de 1332 keV için IEEE Std 325-1996'nın tanımıyla hesaplayıp üreticinin değeriyle karşılaştırın; programın çıplak kristal modeliyle farkı (ölü katman, kutu, iç boşluk) tartışın. Kaynaklar: G.F. Knoll, Radiation Detection and Measurement, 4. baskı (2010); G. Gilmore, Practical Gamma-ray Spectrometry, 2. baskı (2008).
 
+#### 11. Elektron saçılması: karbon çekirdeğinin boyu
+
+**Amaç:** 420 MeV elektronların karbon çekirdeğinden saçılmasında tesir kesitinin açıyla nasıl düştüğünü ve çekirdeğin boyunun kırınım çukurunu nereye koyduğunu görmek.
+
+**Ayarlar:** Tür: Mott saçılması ve form faktörü; hedef C-12, 420 MeV, yük dağılımı kendiliğinden (harmonik osilatör), açılar 20°–120°.
+
+**Tahmininiz (deneyden önce):** 420 MeV elektronlar karbondan saçılırken tesir kesiti açıyla yalnız düzgünce mi düşer, yoksa bir yerde çukur yapar mı? Çekirdek büyüyünce ne olur?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** Hedefi Ca-40, sonra Pb-208 yapın (enerji aynı). Çukur hangi açıya gider, neden?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Birinci Born yaklaşımında form faktörünün yük yoğunluğunun Fourier dönüşümü olduğunu türetin; düzgün küre için F(q) = 3(sin x − x cos x)/x³ (x = qR) bağıntısını çıkarın ve küçük q'da F ≈ 1 − q²⟨r²⟩/6 olduğunu gösterin. Programın üç dağılımında (küre, Fermi, osilatör) C-12 için ilk sıfırı karşılaştırın; aynı rms yarıçapla neden farklı yerlere düştüklerini yüzey kalınlığıyla açıklayın. Sistematik hata: rms yarıçapı ±0,0022 fm (ölçüm belirsizliği) değiştirip çukurun açısının ne kadar oynadığını bulun.
+
+**Araştırma (3. düzey, doktora):** Hofstadter'in elektron saçılması ölçümlerini (R. Hofstadter, Rev. Mod. Phys. 28, 214 (1956)) okuyun; 420 MeV'te karbonun tesir kesitini programınkiyle aynı grafikte karşılaştırın, çukurun yerinden rms yarıçapı çıkarın ve Angeli ve Marinova'nın (At. Data Nucl. Data Tables 99, 69 (2013)) değeriyle karşılaştırın. Pb-208 için de Vries ve arkadaşlarının (At. Data Nucl. Data Tables 36, 495 (1987)) Fermi parametrelerini programın c ve a değerleriyle karşılaştırın; Born yaklaşımının ağır çekirdekte neden yetmediğini (Coulomb bozulması) tartışın.
+
+#### 12. Nötrino salınımı: DUNE'da kütle sıralaması
+
+**Amaç:** 1300 km uzaktaki bir dedektörde müon nötrinolarının ne kadarının elektron nötrinosu olarak göründüğünü bulmak; maddenin ve kütle sıralamasının bu olasılığı nasıl değiştirdiğini görmek.
+
+**Ayarlar:** Tür: üç tat (NuFIT 6.0); düzen DUNE, başlangıç tadı müon, nötrino, normal sıralama, δ = 177°, 1300 km, 2.5 GeV, yoğunluk 2.848 g/cm³, çözünürlük 0.
+
+**Tahmininiz (deneyden önce):** 1300 km'de müon nötrinolarının yüzde kaçı elektron nötrinosu olarak görünür: %1 mi, %10 mu, %50 mi? Yerin maddesi bunu değiştirir mi?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** Kütle sıralamasını ters yapın (δ 285° olur) ve yeniden başlatın. Nötrino ve karşı nötrino olasılıkları nasıl değişir? DUNE sıralamayı neden ölçebilir?
+
+**Derinleştirme (2. düzey, yüksek lisans):** İki tat için P = sin²2θ·sin²(1,267·Δm²·L/E) bağıntısını Schrödinger denkleminden türetin; ilk doruğun 1,267·Δm²·L/E = π/2'de olduğunu gösterin. Maddede elektron nötrinosunun potansiyelini V = √2·G_F·N_e olarak yazıp 2,848 g/cm³ için rezonans enerjisini hesaplayın ve programın sonucuyla karşılaştırın. δ'yı −90°, 0°, 90° ve 180° yapıp 2,5 GeV'te ν ve anti-ν olasılıklarını bir tabloya yazın; sıralama ile CP fazının etkilerinin hangi enerjilerde birbirine karıştığını tartışın. Sistematik hata: yoğunluğu ±%5 değiştirip P(νμ→νe)'nin ne kadar oynadığını bulun.
+
+**Araştırma (3. düzey, doktora):** DUNE'un Teknik Tasarım Raporundaki (DUNE Collaboration, arXiv:2002.03005) νe görünme spektrumunu okuyun; programın P(νμ→νe) eğrisini aynı sıralama ve δ değerleri için çizip doruğun yerini ve yüksekliğini karşılaştırın. Farkı (demet spektrumu, tesir kesiti, yoğunluk profili) tartışın. NuFIT 6.0'ın 1σ aralıklarıyla (JHEP 12 (2024) 216, tablo 1) sin²θ₂₃ ve δ'yı değiştirip 2,5 GeV'teki olasılığın belirsizliğini kestirin; sonuçları T2K ve NOvA'nın yayımlanmış ölçümleriyle karşılaştırın.
+
 ### Optik ve Lazer Laboratuvarı
 
 #### 1. Rezonatör: hangi uzunlukta kararlı?
@@ -405,6 +441,22 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğit
 **Cevap (1. düzey):** Tepe yaklaşık 33 kat daralır (FWHM 46 keV'ten 1,4 keV'e), verim yarıya iner (yaklaşık 5·10⁻³): germanyum kristali daha küçük ve atom numarası daha düşük. Birbirine yakın çizgileri ayırmak, bilinmeyen bir kaynağı tanımak için HPGe; yüksek verim, oda sıcaklığı ve düşük fiyat için NaI.
 
 **Modelin sınırı:** Kristal çıplaktır: kutu, yansıtıcı, ölü katman ve koaksiyel HPGe'nin iç boşluğu yoktur; zırh ve geri saçılma tepesi yoktur. Elektronlar enerjisini doğduğu yerde bırakır (kaçış ve frenleme ışıması yok). Çözünürlük için tipik veri sayfası değerleri seçilmiştir. Bu yüzden verimler gerçek dedektörden yüksek çıkar (3″×3″ NaI, 25 cm, 1332 keV: model 1,38·10⁻³, IEEE 325 değeri 1,2·10⁻³, oran 1,15).
+
+#### 11. Elektron saçılması: karbon çekirdeğinin boyu
+
+**Ne göreceksiniz:** Tesir kesiti 20°'den 120°'ye on mertebe düşer; Mott eğrisinden ayrılıp yaklaşık 50°'de bir çukur yapar (q = 1,79 fm⁻¹). 60°'de σ/σ_Mott = |F|² yaklaşık 3·10⁻⁴: elektronların gördüğü yük noktasal değil, 2,47 fm'lik bir buluttur.
+
+**Cevap (1. düzey):** Ca-40'ta yaklaşık 31°'ye, Pb-208'de 18°'ye iner. Çukur form faktörünün ilk sıfırındadır ve q₀ çekirdeğin yarıçapıyla ters orantılıdır (düzgün kürede q₀R = 4,49): büyük çekirdek küçük açıda kırınım yapar, ışığın küçük delikte değil büyük delikte dar kırınması gibi. Yarıçap yaklaşık R = r₀A^(1/3), r₀ ≈ 1,2 fm büyür.
+
+**Modelin sınırı:** Birinci Born yaklaşımıdır: elektron dalgaları çekirdeğin alanında bükülmez. Ağır çekirdeklerde gerçek ölçümde çukurlar dolar ve biraz kayar. Işınımsal düzeltmeler ve dedektörün açı çözünürlüğü yoktur. Yük dağılımı ölçülen rms yarıçapa ayarlı basit bir modeldir.
+
+#### 12. Nötrino salınımı: DUNE'da kütle sıralaması
+
+**Ne göreceksiniz:** P(νμ→νe) yaklaşık 0,072: yüz müon nötrinosundan yedisi elektron nötrinosu olarak gelir; boşlukta bu 0,049 olurdu. Karşı nötrinolarda 0,029. Δm²₃₁ teriminin ilk doruğu bu uzaklıkta 2,66 GeV'te; DUNE'un demeti bu enerjiye göre seçilmiştir.
+
+**Cevap (1. düzey):** Nötrinoda 0,072'den 0,039'a düşer, karşı nötrinoda 0,029'dan 0,058'e çıkar. Yerkabuğunun elektronları elektron nötrinolarına ek bir potansiyel verir: normal sıralamada nötrino olasılığını, ters sıralamada karşı nötrino olasılığını büyütür. Etki uzaklık ve enerjiyle büyür; 1300 km'de CP fazının etkisinden ayrılacak kadar büyüktür.
+
+**Modelin sınırı:** Yoğunluk yol boyunca sabittir (gerçekte kabuk katmanları vardır, fark küçüktür); demetin enerji dağılımı, akı, tesir kesitleri ve dedektör verimi yoktur, bunlar olasılıklardır. Parametreler NuFIT 6.0'ın en iyi değerleridir, belirsizlikleri hesaba girmez; θ₂₃'ün sekizi ve δ hâlâ iyi bilinmez.
 
 ### Optik ve Lazer Laboratuvarı
 

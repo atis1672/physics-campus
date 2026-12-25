@@ -32,6 +32,7 @@ class LabApp:
     USES_SEED = False                         # pages that draw random numbers show the seed (Page.uses_seed)
     GUIDED: tuple = ()                        # lab_common.guided.Guided, at least one per tab
     PAGES: dict = {}                          # key -> class of the page, in the order of the tabs
+    GROUPS: tuple = ()                        # ((text key, (page keys...)), ...): the tab row shows one group at a time
     SOURCES: dict = {}                        # key of a page -> data and method sources it uses (for the report)
     CATALOG = None                            # module with entries(text, lang) -> [lab_common.catalog.Entry] (Catalogue window)
     OWN_MATERIALS = False                     # the catalogue can take the user's own materials
@@ -58,6 +59,7 @@ class LabApp:
         self.worker = None
         self.speed, self._clicked, self.recorder, self._rec = 1.0, 0.0, None, None
         self.failed = None                    # the last unexpected error, for the self-test
+        self.last_in = {}                     # the page last open in each tab group
         self.lang = shared_language()
         self.page = None
         self._after = None
@@ -164,10 +166,19 @@ class LabApp:
         top = tk.Frame(root, bg=p["surface"], highlightbackground=p["line"], highlightthickness=1, padx=10, pady=6)
         top.pack(fill="x", padx=8, pady=(2, 4))
         self.tab_bar = top
-        self.tabs = {}
+        self.tabs, self.group_buttons, self.group = {}, {}, None
+        for g, keys in self.GROUPS:                    # a row of groups, a line, then the tabs of the open group
+            b = tk.Button(top, text=self.t(g), relief="flat", bd=0, padx=8, pady=6, cursor="hand2", font=(theme.FONT, 9),
+                          command=lambda keys=keys: self.show_page(self.last_in.get(keys, keys[0])))
+            b.pack(side="left", padx=(0, 2))
+            self.group_buttons[g] = b
+        if self.GROUPS:
+            self.group_line = tk.Frame(top, bg=p["line"], width=1)
+            self.group_line.pack(side="left", fill="y", padx=(6, 10))
         for k in self.PAGES:
             b = tk.Button(top, text=self.t(k), relief="flat", bd=0, padx=12, pady=6, cursor="hand2", font=(theme.FONT, 10, "bold"), command=lambda k=k: self.show_page(k))
-            b.pack(side="left", padx=(0, 4))
+            if not self.GROUPS:
+                b.pack(side="left", padx=(0, 4))
             self.tabs[k] = b
         self.lang_box = ttk.Combobox(top, values=["TR", "EN"], width=4, state="readonly")
         self.lang_box.set(self.lang.upper())
@@ -256,6 +267,19 @@ class LabApp:
         self.page = self.pages[key]
         self.page.frame.pack(fill="x")
         p = self.pal
+        group = next(((g, keys) for g, keys in self.GROUPS if key in keys), None)
+        if group is not None:
+            self.last_in[group[1]] = key
+            if group[0] != self.group:
+                self.group = group[0]
+                for b in self.tabs.values():
+                    b.pack_forget()
+                for k in group[1]:
+                    self.tabs[k].pack(side="left", padx=(0, 4))
+            for g, b in self.group_buttons.items():
+                on = g == self.group
+                b.configure(bg=p["hover"] if on else p["surface"], fg=p["ink"] if on else p["muted"], font=(theme.FONT, 9, "bold" if on else "normal"),
+                            activebackground=p["hover"], activeforeground=p["ink"])
         for k, b in self.tabs.items():
             on = k == key
             b.configure(bg=p["accent"] if on else p["surface"], fg="#ffffff" if on else p["ink"], activebackground=p["accent_dk"] if on else p["hover"], activeforeground="#ffffff" if on else p["ink"])

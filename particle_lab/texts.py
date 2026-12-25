@@ -4,11 +4,14 @@ from __future__ import annotations
 from lab_common.texts import COMMON
 from particle_lab import texts_decay as _D
 from particle_lab import texts_light as _L
+from particle_lab import texts_neutrino as _NU
 from particle_lab import texts_nuclear as _N
 from particle_lab import texts_readout as _R
+from particle_lab import texts_scatter as _S
 
 T = {
-    **COMMON, **_N.T, **_L.T, **_R.T, **_D.T,
+    **COMMON, **_N.T, **_L.T, **_R.T, **_D.T, **_NU.T, **_S.T,
+    "g_nuclear": ("Çekirdek", "Nuclei"), "g_matter": ("Madde", "Matter"), "g_accel": ("Hızlandırıcı", "Accelerators"),
     "title": ("Nükleer ve Parçacık Fiziği Laboratuvarı", "Nuclear and Particle Physics Laboratory"),
     "safety_dose": ("Doz ya da zırh hesabı değildir (bunun için Geant4, FLUKA).", "No dose or shielding calculation (for that: Geant4, FLUKA)."),
     "matter": ("Maddeden geçiş", "Through matter"), "events": ("Çarpışma ve bozunum", "Collisions and decays"),
@@ -77,6 +80,7 @@ T = {
     "pairs": ("kalan boşluk", "vacancies left"),
     "c_live": ("{t:.0f} fs   boşluk {v}   en hızlı atom {k:.3g} eV", "{t:.0f} fs   vacancies {v}   fastest atom {k:.3g} eV"),
     "c_done": ("Kalan boşluk–ara yer çifti: {p} (en çok {m} oldu)", "Vacancy–interstitial pairs left: {p} (at most {m} on the way)"), "c_repl": ("Başka atomun yerine geçen atom: {r}", "Atoms that took another atom's site: {r}"),
+    "c_close": ("En yakın yaklaşma: {d:.2f} Å (ZBL: 1.7 Å altı)", "Closest approach: {d:.2f} Å (ZBL below 1.7 Å)"),
     "c_drift": ("Enerji korunumu: sapma {d:.2g} eV", "Energy conservation: off by {d:.2g} eV"), "c_wrap": ("Dikkat: çarpışma zinciri kristalin kenarından geri döndü; kristali büyütün.", "Note: the chain of knocks came back through the crystal edge; use a larger crystal."),
     "c_hot": ("Dikkat: bu enerji bu kristal için çok; büyütün.", "Note: this energy is too much for this crystal; use a larger one."),
     "c_thr": ("Bulunan eşik: {e} eV ({m} <{d}>, adım 5 eV, tek deneme)", "Threshold found: {e} eV ({m} <{d}>, step 5 eV, one try each)"), "c_thr_none": ("120 eV'a kadar kalıcı kusur oluşmadı.", "No lasting defect up to 120 eV."), "c_try": ("{e:.0f} eV deneniyor…", "trying {e:.0f} eV…"),

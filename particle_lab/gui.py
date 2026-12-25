@@ -1,4 +1,5 @@
-"""Particle Lab window: six pages (nucleus, matter, events, ring, light sources, crystal), one 3D view, three graphs, a command line and voice.
+"""Particle Lab window: pages in three groups (nucleus, decays, scattering, neutrinos; through matter, crystal; collisions, accelerator,
+light sources), one 3D view, three graphs, a command line and voice.
 
 Calculations run in a thread and report through a queue; only the Tk thread draws."""
 from __future__ import annotations
@@ -21,7 +22,9 @@ from particle_lab import readout as RO
 from particle_lab import transport as TR
 from particle_lab.gui_decay import DecayPage
 from particle_lab.gui_light import LightPage
+from particle_lab.gui_neutrino import NeutrinoPage
 from particle_lab.gui_nuclear import NuclearPage
+from particle_lab.gui_scatter import ScatterPage
 from particle_lab.particles import BEAMS, COLOR, ID, KEYS, MASS, P, beta_gamma
 from particle_lab.texts import HELP, text
 
@@ -780,7 +783,7 @@ class CrystalPage(Page):
             ln = self.lattice() * (self.frames and self.size or self.num("size", "size", 1, 100))
         except ValueError:
             return
-        v.look(-0.5, 0.35, (ln / 2,) * 3, ln * 0.86)
+        v.look(-0.5, 0.35, (ln / 2,) * 3, ln * 0.86, fit_frames=True)
         v.faces = []
         v.frames = [(p, (70, 80, 105), 1, c) for p, c in box_edges((0, 0, 0), (ln,) * 3)]
         v.legend = [((255, 200, 60), self.t("l_hot")), ((80, 170, 255), self.t("l_vac")), ((255, 80, 80), self.t("l_int"))]
@@ -907,7 +910,7 @@ class CrystalPage(Page):
         r, h = self.result, self.hit
         lines = [t("c_atoms", n=4 * h.size ** 3)]
         if r is not None:
-            lines += [t("c_done", p=r.pairs, m=r.max_pairs), t("c_repl", r=r.replaced), t("c_drift", d=r.drift_ev)]
+            lines += [t("c_done", p=r.pairs, m=r.max_pairs), t("c_repl", r=r.replaced), t("c_close", d=r.min_distance), t("c_drift", d=r.drift_ev)]
             if r.replaced >= 2 * h.size:
                 lines.append(t("c_wrap"))
         if h.energy_ev / (4 * h.size ** 3) > 0.15:
@@ -949,7 +952,9 @@ class App(shell.LabApp):
     from particle_lab.guided import GUIDED
     from particle_lab import catalog as CATALOG
     KEY, USES_SEED = "particle", True
-    PAGES = {"nuclear": NuclearPage, "decay": DecayPage, "matter": MatterPage, "events": EventsPage, "ring": RingPage, "light": LightPage, "crystal": CrystalPage}
+    PAGES = {"nuclear": NuclearPage, "decay": DecayPage, "scatter": ScatterPage, "neutrino": NeutrinoPage, "matter": MatterPage, "crystal": CrystalPage, "events": EventsPage,
+             "ring": RingPage, "light": LightPage}
+    GROUPS = (("g_nuclear", ("nuclear", "decay", "scatter", "neutrino")), ("g_matter", ("matter", "crystal")), ("g_accel", ("events", "ring", "light")))
     # what each tab reads its numbers from (PARTICLE_LAB.md, Data and methods); shown in File → Export → Report
     SOURCES = {
         "nuclear": ("F.G. Kondev et al., NUBASE2020, *Chin. Phys. C* 45, 030001 (2021), CC BY 3.0: masses, half-lives, decay modes",
@@ -980,6 +985,14 @@ class App(shell.LabApp):
                   "W. Lu et al., *Phys. Rev. ST Accel. Beams* 10, 061301 (2007): plasma wake",
                   "Machines for comparison: MAX IV (P.F. Tavares et al., *J. Synchrotron Rad.* 21, 862 (2014)), Sirius, ESRF, ESRF-EBS, APS-U, LCLS, BELLA "
                   "(references in PARTICLE_LAB.md)"),
+        "scatter": ("N.F. Mott, *Proc. R. Soc. A* 124, 425 (1929); R. Hofstadter, *Rev. Mod. Phys.* 28, 214 (1956): electron scattering, form factors, surface thickness",
+                    "I. Angeli, K.P. Marinova, *At. Data Nucl. Data Tables* 99, 69 (2013): rms charge radii",
+                    "H. de Vries, C.W. de Jager, C. de Vries, *At. Data Nucl. Data Tables* 36, 495 (1987): Fermi and harmonic-oscillator charge densities; "
+                    "K.S. Krane, *Introductory Nuclear Physics* (1988), ch. 3"),
+        "neutrino": ("I. Esteban et al., NuFIT 6.0, *JHEP* 12 (2024) 216, table 1 (without SK atmospheric data): mixing angles, CP phase, mass splittings",
+                     "Particle Data Group, *Review of Particle Physics*, Neutrino mixing: PMNS parametrisation; L. Wolfenstein, *Phys. Rev. D* 17, 2369 (1978); "
+                     "S.P. Mikheyev, A.Yu. Smirnov, *Sov. J. Nucl. Phys.* 42, 913 (1985): matter effect",
+                     "Baselines and energies: T2K, NOvA, DUNE, JUNO, KamLAND, Daya Bay (references in PARTICLE_LAB.md)"),
         "crystal": ("K.W. Jacobsen, P. Stoltze, J.K. Nørskov, *Surf. Sci.* 366, 394 (1996): EMT; its parameters as tabulated in ASE 3.30.0, "
                     "not read from the paper itself; own code (particle_lab/emt.py)",
                     "J.F. Ziegler, J.P. Biersack, U. Littmark, *The Stopping and Range of Ions in Solids* (1985): ZBL repulsion",
@@ -994,8 +1007,11 @@ class App(shell.LabApp):
             return "decay"
         if "topic" in d or "nuclide" in d:
             return "nuclear"
+        if "nuexp" in d:
+            return "neutrino"
         if "kind" in d:
-            return "decay" if d["kind"] in DecayPage.kinds else "light"
+            k = d["kind"]
+            return "decay" if k in DecayPage.kinds else "neutrino" if k in NeutrinoPage.kinds else "scatter" if k in ScatterPage.kinds else "light"
         if "process" in d:
             return "events"
         if "metal" in d or "direction" in d or "threshold" in d:

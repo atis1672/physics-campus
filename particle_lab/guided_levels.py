@@ -91,7 +91,27 @@ DEEPER = {
         "chapter 10. Explain why the partial γ half-life follows from the level half-life as T½(γ) = T½·(1 + α)/branch. Systematic error: by what factor "
         "does R = 1.4 A^(1/3) fm instead of 1.2 A^(1/3) fm change the E2 estimate? How does an unknown mixing ratio δ of a mixed M1 + E2 transition "
         "affect B?"),
+    "dune": (
+        "İki tat için P = sin²2θ·sin²(1,267·Δm²·L/E) bağıntısını Schrödinger denkleminden türetin; ilk doruğun 1,267·Δm²·L/E = π/2'de olduğunu "
+        "gösterin. Maddede elektron nötrinosunun potansiyelini V = √2·G_F·N_e olarak yazıp 2,848 g/cm³ için rezonans enerjisini hesaplayın ve "
+        "programın sonucuyla karşılaştırın. δ'yı −90°, 0°, 90° ve 180° yapıp 2,5 GeV'te ν ve anti-ν olasılıklarını bir tabloya yazın; sıralama ile CP "
+        "fazının etkilerinin hangi enerjilerde birbirine karıştığını tartışın. Sistematik hata: yoğunluğu ±%5 değiştirip P(νμ→νe)'nin ne kadar "
+        "oynadığını bulun.",
+        "Derive P = sin²2θ·sin²(1.267·Δm²·L/E) for two flavours from the Schrödinger equation; show that the first maximum is at 1.267·Δm²·L/E = π/2. "
+        "Write the potential of the electron neutrino in matter as V = √2·G_F·N_e, work out the resonance energy for 2.848 g/cm³ and compare it with "
+        "the program. Set δ to −90°, 0°, 90° and 180° and put the ν and anti-ν probabilities at 2.5 GeV in a table; discuss at which energies the effects "
+        "of the ordering and of the CP phase get mixed up. Systematic error: change the density by ±5 % and find how much P(νμ→νe) moves."),
+    "carbon": (
+        "Birinci Born yaklaşımında form faktörünün yük yoğunluğunun Fourier dönüşümü olduğunu türetin; düzgün küre için F(q) = 3(sin x − x cos x)/x³ "
+        "(x = qR) bağıntısını çıkarın ve küçük q'da F ≈ 1 − q²⟨r²⟩/6 olduğunu gösterin. Programın üç dağılımında (küre, Fermi, osilatör) C-12 için "
+        "ilk sıfırı karşılaştırın; aynı rms yarıçapla neden farklı yerlere düştüklerini yüzey kalınlığıyla açıklayın. Sistematik hata: rms yarıçapı "
+        "±0,0022 fm (ölçüm belirsizliği) değiştirip çukurun açısının ne kadar oynadığını bulun.",
+        "Derive that in the first Born approximation the form factor is the Fourier transform of the charge density; work out F(q) = 3(sin x − x cos x)/x³ "
+        "(x = qR) for a uniform sphere and show that F ≈ 1 − q²⟨r²⟩/6 at small q. Compare the first zero for C-12 in the program's three distributions "
+        "(sphere, Fermi, oscillator); explain with the surface thickness why they fall at different places for the same rms radius. Systematic error: "
+        "change the rms radius by ±0.0022 fm (its measured uncertainty) and find how much the angle of the minimum moves."),
 }
+
 
 RESEARCH = {
     "rutherford": (
@@ -181,4 +201,22 @@ RESEARCH = {
         "(nndc.bnl.gov); work out B(E2) in Weisskopf units with the program and compare with the compilation of Pritychenko et al. (At. Data Nucl. "
         "Data Tables 107, 1, 2016). Plot B(E2) against the neutron number and show that it is small at closed shells and large in the deformed "
         "region."),
+    "dune": (
+        "DUNE'un Teknik Tasarım Raporundaki (DUNE Collaboration, arXiv:2002.03005) νe görünme spektrumunu okuyun; programın P(νμ→νe) eğrisini "
+        "aynı sıralama ve δ değerleri için çizip doruğun yerini ve yüksekliğini karşılaştırın. Farkı (demet spektrumu, tesir kesiti, yoğunluk profili) "
+        "tartışın. NuFIT 6.0'ın 1σ aralıklarıyla (JHEP 12 (2024) 216, tablo 1) sin²θ₂₃ ve δ'yı değiştirip 2,5 GeV'teki olasılığın belirsizliğini "
+        "kestirin; sonuçları T2K ve NOvA'nın yayımlanmış ölçümleriyle karşılaştırın.",
+        "Read the νe appearance spectrum in DUNE's Technical Design Report (DUNE Collaboration, arXiv:2002.03005); plot the program's P(νμ→νe) for "
+        "the same ordering and δ and compare the position and height of the maximum. Discuss the difference (beam spectrum, cross section, density "
+        "profile). With the 1σ ranges of NuFIT 6.0 (JHEP 12 (2024) 216, table 1) vary sin²θ₂₃ and δ and estimate the uncertainty of the probability "
+        "at 2.5 GeV; compare the results with the published measurements of T2K and NOvA."),
+    "carbon": (
+        "Hofstadter'in elektron saçılması ölçümlerini (R. Hofstadter, Rev. Mod. Phys. 28, 214 (1956)) okuyun; 420 MeV'te karbonun tesir kesitini "
+        "programınkiyle aynı grafikte karşılaştırın, çukurun yerinden rms yarıçapı çıkarın ve Angeli ve Marinova'nın (At. Data Nucl. Data Tables 99, "
+        "69 (2013)) değeriyle karşılaştırın. Pb-208 için de Vries ve arkadaşlarının (At. Data Nucl. Data Tables 36, 495 (1987)) Fermi parametrelerini "
+        "programın c ve a değerleriyle karşılaştırın; Born yaklaşımının ağır çekirdekte neden yetmediğini (Coulomb bozulması) tartışın.",
+        "Read Hofstadter's electron scattering measurements (R. Hofstadter, Rev. Mod. Phys. 28, 214 (1956)); compare the cross section of carbon at "
+        "420 MeV with the program's on one graph, work out the rms radius from the position of the minimum and compare it with the value of Angeli "
+        "and Marinova (At. Data Nucl. Data Tables 99, 69 (2013)). For Pb-208 compare the Fermi parameters of de Vries et al. (At. Data Nucl. Data "
+        "Tables 36, 495 (1987)) with the program's c and a; discuss why the Born approximation is not enough for a heavy nucleus (Coulomb distortion)."),
 }

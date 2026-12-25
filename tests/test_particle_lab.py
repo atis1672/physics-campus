@@ -257,6 +257,9 @@ apart = pot(np.array([[2, 5, 5], [5, 5, 14]], float), box)[0]
 near("two copper atoms 0.8 Å apart feel ZBL, eV", pair(0.8) - apart, float(X.zbl(0.8, 29, 29)[0]), rel=1e-4)
 r = X.run_hit(X.Hit(size=4, energy_ev=10, time_fs=250))
 check("a 10 eV hit leaves no defect and keeps the energy", r.pairs == 0 and r.drift_ev < 0.1, (r.pairs, r.drift_ev))
+check("the closest approach of a 10 eV hit is measured: between 1.5 Å and the nearest-neighbour distance of Cu", 1.5 < r.min_distance < 2.55, r.min_distance)
+r = X.run_hit(X.Hit(energy_ev=1000, size=6, time_fs=60, seed=5), frame_fs=60)
+check("a 1 keV hit presses two atoms into the ZBL range", r.min_distance < 1.1, r.min_distance)
 near("NRT: a 10 keV copper atom makes about 100 pairs", X.nrt_defects(10000, 30, 29, 63.546)["pairs"], 100, rel=0.03)
 
 # ---- nuclei -----------------------------------------------------------------------------------------------------

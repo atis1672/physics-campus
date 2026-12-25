@@ -2,6 +2,29 @@
 
 ## 1.1.0 (hazırlanıyor / in preparation)
 
+- **Saçılma ve Nötrino sekmeleri, gruplu sekme satırı (pls-15):** Nükleer ve Parçacık Fiziği Laboratuvarının sekmeleri üç gruba
+  ayrıldı (Çekirdek, Madde, Hızlandırıcı); satır bir grubun sekmelerini gösterir, grup düğmesi o grupta en son açık sekmeye döner.
+  *Saçılma*: elektronların çekirdekten esnek saçılması; Rutherford ve Mott tesir kesiti (geri tepmeyle), birinci Born
+  yaklaşımında form faktörü (düzgün küre, Fermi, harmonik osilatör; hepsi Angeli ve Marinova 2013'ün ölçülen rms yarıçaplarına
+  ayarlı), kırınım çukuru (C-12, 420 MeV: 50°), yedi çekirdekten R = r₀A^(1/3) uydurması (r₀ = 1,238 ± 0,023 fm). *Nötrino*: iki
+  ve üç tat salınımı, sabit yoğunlukta madde etkisi (tam çözüm), CP fazı, iki kütle sıralaması, NuFIT 6.0 parametreleri; T2K,
+  NOvA, DUNE, JUNO, KamLAND ve Daya Bay düzenleri (DUNE, normal sıralama: P(νμ→νe) = 0,072). Rehberli deneyler "Karbon
+  çekirdeğinin boyu" ve "DUNE'da kütle sıralaması" üç düzeyiyle. Kristale çarpma: 3B kutu görünüme sığar; en yakın yaklaşma
+  ölçülür ve sonuçlarda gösterilir (önce hep 99 kalıyordu, hiçbir yerde kullanılmıyordu). Bütün grafiklerde açıklama artık
+  hiçbir eğrinin geçmediği köşeye, böyle köşe yoksa grafiğin üstünde bir şeride yazılır. Testler: `tests/test_scatter.py`,
+  `tests/test_neutrino.py`. /
+  *Scattering and Neutrinos tabs, grouped tab row (pls-15): the tabs of the Nuclear and Particle Physics Laboratory are now in
+  three groups (Nuclei, Matter, Accelerators); the row shows the tabs of one group, and a group button goes back to the tab last
+  open in it. Scattering: elastic scattering of electrons on nuclei; Rutherford and Mott cross sections (with recoil), form
+  factor in the first Born approximation (uniform sphere, Fermi, harmonic oscillator; all set to the measured rms radii of
+  Angeli and Marinova 2013), diffraction minimum (C-12, 420 MeV: 50°), R = r₀A^(1/3) fitted to seven nuclei (r₀ = 1.238 ±
+  0.023 fm). Neutrinos: oscillation of two and three flavours, matter effect at constant density (exact solution), CP phase,
+  both mass orderings, NuFIT 6.0 parameters; set-ups of T2K, NOvA, DUNE, JUNO, KamLAND and Daya Bay (DUNE, normal ordering:
+  P(νμ→νe) = 0.072). Guided experiments "The size of the carbon nucleus" and "The mass ordering at DUNE" with their three
+  levels. Crystal hit: the 3D box fits the view; the closest approach is measured and shown with the results (it used to stay at
+  99 and was used nowhere). In every chart the legend now goes into a corner that no curve crosses, or into a strip above the
+  plot when there is no such corner. Tests: `tests/test_scatter.py`, `tests/test_neutrino.py`.*
+
 - **Kristal sayfası artık ase istemez (pls-14):** Etkin ortam kuramının (EMT) enerjisi ve kuvvetleri, fcc kristali, Maxwell-Boltzmann
   hızları ve birimler programın kendi kodudur (`particle_lab/emt.py`, yalnız NumPy ve SciPy). Parametreler Jacobsen, Stoltze ve
   Nørskov'un (Surf. Sci. 366, 394, 1996) parametreleridir, ASE 3.30.0'daki tablodan alındı; makalenin kendisinden okunmadı.

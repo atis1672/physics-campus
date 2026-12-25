@@ -128,6 +128,50 @@ def _gspec():
             ("HPGe resolution at 1332 keV with the chosen typical values (keV); data sheets about 1.8-2.0", float(G.fwhm(G.HPGE, 1332.492)), 1.85, 0.03)]
 
 
+def _min_angle(name, e):
+    import math
+
+    from particle_lab import scatter as S
+    z, _a, m, rms, _e = S.NUCLEI[name]
+    q0 = S.first_zero("ho" if z <= 8 else "fermi", z, rms)
+    s, th = q0 * S.HBARC / (2 * e), 0.0
+    for _ in range(50):
+        th = 2 * math.asin(min(s / math.sqrt(float(S.recoil(e, th, m * S.AMU))), 1.0))
+    return q0, math.degrees(th)
+
+
+def _carbon():
+    import math
+
+    from particle_lab import scatter as S
+    z, _a, m, rms, _e = S.NUCLEI["C-12"]
+    a, al = S.ho_a(z, rms), (z - 2) / 3
+    pb = S.NUCLEI["Pb-208"]
+    return [("first zero of the C-12 form factor (fm^-1): q a = sqrt(2 (2 + 3 alpha) / alpha) for the oscillator", _min_angle("C-12", 420)[0],
+             math.sqrt(2 * (2 + 3 * al) / al) / a, 1e-3),
+            ("diffraction minimum of C-12 at 420 MeV (deg)", _min_angle("C-12", 420)[1], 50.0, 0.003),
+            ("the same for Ca-40 (deg)", _min_angle("Ca-40", 420)[1], 31.3, 0.003),
+            ("the same for Pb-208 (deg)", _min_angle("Pb-208", 420)[1], 17.9, 0.003),
+            ("|F|^2 of C-12 at 60 deg and 420 MeV", float(S.cross_section("ho", "C-12", 420, math.radians(60)) / S.mott(420, math.radians(60), z, m * S.AMU)), 2.92e-4, 0.01),
+            ("r0 from the seven measured radii (fm); textbook about 1.2", S.r0_fit()[0], 1.238, 0.002),
+            ("nucleon density at the centre of Pb-208 (fm^-3); saturation density of nuclear matter about 0.16", float(S.density("fermi", pb[0], pb[3], 0.0) * pb[1] / pb[0]), 0.16, 0.02)]
+
+
+def _dune():
+    import math
+
+    from particle_lab import neutrino as NU
+    no, io = NU.Mixing.ordering("normal"), NU.Mixing.ordering("inverted")
+    p = lambda m, rho, anti: float(NU.probabilities(m, "mu", 1300, 2.5, rho, anti)[0])  # noqa: E731
+    return [("P(numu -> nue), DUNE 1300 km, 2.5 GeV, normal ordering, matter 2.848 g/cm3", p(no, 2.848, False), 0.0723, 0.005),
+            ("the same in vacuum", p(no, 0.0, False), 0.0488, 0.005),
+            ("antineutrinos, normal ordering, matter", p(no, 2.848, True), 0.0292, 0.005),
+            ("neutrinos, inverted ordering (delta 285 deg), matter", p(io, 2.848, False), 0.0389, 0.005),
+            ("antineutrinos, inverted ordering, matter", p(io, 2.848, True), 0.0578, 0.005),
+            ("first maximum of the dm31 term at 1300 km (GeV): 1.267 dm31 L / E = pi/2", NU.K * no.dm31 * 1300 / (math.pi / 2), 2.657, 0.002),
+            ("first maximum at 295 km (GeV); T2K's off-axis beam peaks at 0.6 GeV", NU.K * no.dm31 * 295 / (math.pi / 2), 0.6, 0.01)]
+
+
 _GUIDED = (
     Guided("rutherford", "nuclear", "rutherford", {"proj": "He-4", "target": "Au-197", "e_lab": "5", "count": "60"},
            ("Rutherford saçılması: alfa ne kadar yaklaşır?", "Rutherford scattering: how close does the alpha come?"),
@@ -347,6 +391,64 @@ _GUIDED = (
             "energy where they are made (no escape, no bremsstrahlung). Typical data-sheet values are chosen for the resolution. The efficiencies are "
             "therefore higher than those of a real detector (3″×3″ NaI, 25 cm, 1332 keV: model 1.38·10⁻³, IEEE 325 value 1.2·10⁻³, ratio 1.15)."),
            seed=2026, check=_gspec),
+    Guided("carbon", "scatter", "mott", {"target": "C-12", "e_mev": "420", "model": "auto", "th_lo": "20", "th_hi": "120"},
+           ("Elektron saçılması: karbon çekirdeğinin boyu", "Electron scattering: the size of the carbon nucleus"),
+           ("420 MeV elektronların karbon çekirdeğinden saçılmasında tesir kesitinin açıyla nasıl düştüğünü ve çekirdeğin boyunun kırınım çukurunu "
+            "nereye koyduğunu görmek.",
+            "See how the cross section of 420 MeV electrons scattered by carbon nuclei falls with angle, and where the size of the nucleus puts the "
+            "diffraction minimum."),
+           ("Tür: Mott saçılması ve form faktörü; hedef C-12, 420 MeV, yük dağılımı kendiliğinden (harmonik osilatör), açılar 20°–120°.",
+            "Kind: Mott scattering and form factor; target C-12, 420 MeV, charge distribution automatic (harmonic oscillator), angles 20°–120°."),
+           ("Tesir kesiti 20°'den 120°'ye on mertebe düşer; Mott eğrisinden ayrılıp yaklaşık 50°'de bir çukur yapar (q = 1,79 fm⁻¹). 60°'de "
+            "σ/σ_Mott = |F|² yaklaşık 3·10⁻⁴: elektronların gördüğü yük noktasal değil, 2,47 fm'lik bir buluttur.",
+            "The cross section falls by ten orders of magnitude from 20° to 120°; it leaves the Mott curve and makes a minimum at about 50° "
+            "(q = 1.79 fm⁻¹). At 60° σ/σ_Mott = |F|² is about 3·10⁻⁴: the charge the electrons see is not a point but a cloud of 2.47 fm."),
+           ("Hedefi Ca-40, sonra Pb-208 yapın (enerji aynı). Çukur hangi açıya gider, neden?",
+            "Set the target to Ca-40, then to Pb-208 (same energy). To which angle does the minimum move, and why?"),
+           ("Ca-40'ta yaklaşık 31°'ye, Pb-208'de 18°'ye iner. Çukur form faktörünün ilk sıfırındadır ve q₀ çekirdeğin yarıçapıyla ters orantılıdır "
+            "(düzgün kürede q₀R = 4,49): büyük çekirdek küçük açıda kırınım yapar, ışığın küçük delikte değil büyük delikte dar kırınması gibi. "
+            "Yarıçap yaklaşık R = r₀A^(1/3), r₀ ≈ 1,2 fm büyür.",
+            "It moves to about 31° for Ca-40 and to 18° for Pb-208. The minimum sits at the first zero of the form factor, and q₀ is inversely "
+            "proportional to the radius of the nucleus (for a uniform sphere q₀R = 4.49): a large nucleus diffracts at a small angle, as light "
+            "diffracts narrowly through a wide hole. The radius grows as about R = r₀A^(1/3), r₀ ≈ 1.2 fm."),
+           ("Birinci Born yaklaşımıdır: elektron dalgaları çekirdeğin alanında bükülmez. Ağır çekirdeklerde gerçek ölçümde çukurlar dolar ve biraz "
+            "kayar. Işınımsal düzeltmeler ve dedektörün açı çözünürlüğü yoktur. Yük dağılımı ölçülen rms yarıçapa ayarlı basit bir modeldir.",
+            "It is the first Born approximation: the electron waves are not bent in the field of the nucleus. For heavy nuclei the minima fill in "
+            "and move a little in a real measurement. There are no radiative corrections and no angular resolution of a detector. The charge "
+            "distribution is a simple model set to the measured rms radius."),
+           check=_carbon),
+    Guided("dune", "neutrino", "three", {"preset": "dune", "initial": "mu", "anti": "nu", "ordering": "normal", "delta": "177", "l_km": "1300", "e_gev": "2.5",
+                                         "rho": "2.848", "width": "0"},
+           ("Nötrino salınımı: DUNE'da kütle sıralaması", "Neutrino oscillation: the mass ordering at DUNE"),
+           ("1300 km uzaktaki bir dedektörde müon nötrinolarının ne kadarının elektron nötrinosu olarak göründüğünü bulmak; maddenin ve kütle "
+            "sıralamasının bu olasılığı nasıl değiştirdiğini görmek.",
+            "Find how many of the muon neutrinos show up as electron neutrinos in a detector 1300 km away; see how matter and the mass ordering change "
+            "that probability."),
+           ("Tür: üç tat (NuFIT 6.0); düzen DUNE, başlangıç tadı müon, nötrino, normal sıralama, δ = 177°, 1300 km, 2.5 GeV, yoğunluk 2.848 g/cm³, "
+            "çözünürlük 0.",
+            "Kind: three flavours (NuFIT 6.0); set-up DUNE, initial flavour muon, neutrino, normal ordering, δ = 177°, 1300 km, 2.5 GeV, density "
+            "2.848 g/cm³, resolution 0."),
+           ("P(νμ→νe) yaklaşık 0,072: yüz müon nötrinosundan yedisi elektron nötrinosu olarak gelir; boşlukta bu 0,049 olurdu. Karşı nötrinolarda "
+            "0,029. Δm²₃₁ teriminin ilk doruğu bu uzaklıkta 2,66 GeV'te; DUNE'un demeti bu enerjiye göre seçilmiştir.",
+            "P(νμ→νe) is about 0.072: seven of a hundred muon neutrinos arrive as electron neutrinos; in vacuum it would be 0.049. For antineutrinos "
+            "0.029. The first maximum of the Δm²₃₁ term is at 2.66 GeV for this distance; DUNE's beam is chosen for this energy."),
+           ("Kütle sıralamasını ters yapın (δ 285° olur) ve yeniden başlatın. Nötrino ve karşı nötrino olasılıkları nasıl değişir? DUNE sıralamayı neden "
+            "ölçebilir?",
+            "Switch the mass ordering to inverted (δ becomes 285°) and start again. How do the neutrino and antineutrino probabilities change? Why can "
+            "DUNE measure the ordering?"),
+           ("Nötrinoda 0,072'den 0,039'a düşer, karşı nötrinoda 0,029'dan 0,058'e çıkar. Yerkabuğunun elektronları elektron nötrinolarına ek bir "
+            "potansiyel verir: normal sıralamada nötrino olasılığını, ters sıralamada karşı nötrino olasılığını büyütür. Etki uzaklık ve enerjiyle "
+            "büyür; 1300 km'de CP fazının etkisinden ayrılacak kadar büyüktür.",
+            "For neutrinos it falls from 0.072 to 0.039, for antineutrinos it rises from 0.029 to 0.058. The electrons of the Earth's crust give electron "
+            "neutrinos an extra potential: in the normal ordering it raises the neutrino probability, in the inverted one the antineutrino probability. "
+            "The effect grows with distance and energy; at 1300 km it is large enough to be told apart from the effect of the CP phase."),
+           ("Yoğunluk yol boyunca sabittir (gerçekte kabuk katmanları vardır, fark küçüktür); demetin enerji dağılımı, akı, tesir kesitleri ve dedektör "
+            "verimi yoktur, bunlar olasılıklardır. Parametreler NuFIT 6.0'ın en iyi değerleridir, belirsizlikleri hesaba girmez; θ₂₃'ün sekizi ve "
+            "δ hâlâ iyi bilinmez.",
+            "The density is constant along the way (in reality the crust has layers; the difference is small); there is no energy spread of the beam, no "
+            "flux, cross sections or detector efficiency: these are probabilities. The parameters are the best values of NuFIT 6.0, their uncertainties "
+            "are not included; the octant of θ₂₃ and δ are still poorly known."),
+           check=_dune),
 )
 
 
@@ -370,6 +472,10 @@ PREDICT = {
               "Do all beta electrons leave with the same energy, or is their energy spread? Is the mean energy above or below half the end-point energy?"),
     "gspec": ("662 keV'lik tepe NaI'de mi HPGe'de mi daha dar olur, kaç kat? Hangisi fotonların daha çoğunu tam enerjiyle sayar?",
               "Is the 662 keV peak narrower in NaI or in HPGe, and by how many times? Which one counts more of the photons at their full energy?"),
+    "carbon": ("420 MeV elektronlar karbondan saçılırken tesir kesiti açıyla yalnız düzgünce mi düşer, yoksa bir yerde çukur yapar mı? Çekirdek büyüyünce ne olur?",
+               "When 420 MeV electrons scatter off carbon, does the cross section only fall smoothly with angle, or does it dip somewhere? What happens for a larger nucleus?"),
+    "dune": ("1300 km'de müon nötrinolarının yüzde kaçı elektron nötrinosu olarak görünür: %1 mi, %10 mu, %50 mi? Yerin maddesi bunu değiştirir mi?",
+             "At 1300 km, what share of the muon neutrinos shows up as electron neutrinos: 1 %, 10 % or 50 %? Does the matter of the Earth change it?"),
     "weisskopf": ("Deforme bir çekirdeğin 2⁺ düzeyinden gelen E2 geçişi, tek bir nükleonun geçişi için hesaplanan süreden daha mı hızlı, daha mı yavaş olur?",
                   "Is the E2 transition from the 2⁺ level of a deformed nucleus faster or slower than the time worked out for the transition of one nucleon?"),
 }
@@ -513,10 +619,38 @@ def _a_weisskopf(f):
             (("B = T½(W) / T½(ölçülen)", "B = T½(W) / T½(measured)"), tw / part, "W.u.")]
 
 
+def _v_carbon(rng):
+    return {"target": _pick(rng, ("C-12", "O-16", "Ca-40", "Ni-58", "Sn-120", "Pb-208")), "e_mev": _pick(rng, ("300", "420", "500", "600"))}
+
+
+def _a_carbon(f):
+    q0, th = _min_angle(f["target"], float(f["e_mev"]))
+    from particle_lab import scatter as S
+    return [(("form faktörünün ilk sıfırı", "first zero of the form factor"), q0, "fm⁻¹"), (("kırınım çukurunun açısı", "angle of the diffraction minimum"), th, "°"),
+            (("eşdeğer küre yarıçapı √(5/3)·r_rms", "equivalent sphere radius √(5/3)·r_rms"), S.sphere_radius(S.NUCLEI[f["target"]][3]), "fm")]
+
+
+def _v_dune(rng):
+    return {"delta": _pick(rng, ("-90", "0", "90", "177", "270")), "e_gev": _pick(rng, ("2", "2.5", "3"))}
+
+
+def _a_dune(f):
+    import math
+
+    from particle_lab import neutrino as NU
+    m = NU.Mixing.ordering("normal")
+    m.delta_deg = float(f["delta"])
+    e = float(f["e_gev"])
+    p = lambda anti: float(NU.probabilities(m, "mu", 1300, e, 2.848, anti)[0])  # noqa: E731
+    return [(("P(νμ→νe), normal sıralama, madde", "P(νμ→νe), normal ordering, matter"), p(False), ""),
+            (("P(anti-νμ→anti-νe), aynı", "P(anti-νμ→anti-νe), the same"), p(True), ""),
+            (("Δm²₃₁ teriminin ilk doruğu, 1300 km", "first maximum of the Δm²₃₁ term, 1300 km"), NU.K * m.dm31 * 1300 / (math.pi / 2), "GeV")]
+
+
 VARIANT = {"rutherford": _v_rutherford, "bragg": _v_bragg, "zpeak": _v_zpeak, "fodo": _v_fodo, "undulator": _v_undulator, "knock": _v_knock, "kurie": _v_kurie, "gspec": _v_gspec,
-           "weisskopf": _v_weisskopf}
+           "weisskopf": _v_weisskopf, "dune": _v_dune, "carbon": _v_carbon}
 ANSWERS = {"rutherford": _a_rutherford, "bragg": _a_bragg, "zpeak": _a_zpeak, "tof": _a_tof, "fodo": _a_fodo, "undulator": _a_undulator, "knock": _a_knock, "kurie": _a_kurie, "gspec": _a_gspec,
-           "weisskopf": _a_weisskopf}
+           "weisskopf": _a_weisskopf, "dune": _a_dune, "carbon": _a_carbon}
 
 GUIDED = tuple(replace(g, predict=PREDICT[g.key], variant=VARIANT.get(g.key), answers=ANSWERS.get(g.key), deeper=DEEPER[g.key], research=RESEARCH[g.key])
                for g in _GUIDED)

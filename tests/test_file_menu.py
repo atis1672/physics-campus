@@ -323,9 +323,15 @@ for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"))
         app.set_language(lang)
         root.update()
         tabs = app.tab_bar
-        tkids = [w for w in tabs.winfo_children() if w.winfo_ismapped()]
-        tneed = sum(w.winfo_reqwidth() + 8 for w in tkids) + 20
-        check(f"{lab} {lang} 125 %: every tab and the language list fit on 1536 x 864", tneed <= 1320 - 2 * (8 + 10 + 1), (tneed, [(w.cget("text") if w.winfo_class() == "Button" else "", w.winfo_reqwidth()) for w in tkids]))
+        for _g, keys in (App.GROUPS or ((None, tuple(App.PAGES)),)):           # with groups: the row of groups and the tabs of each group
+            app.show_page(keys[0])
+            root.update()
+            tkids = [w for w in tabs.winfo_children() if w.winfo_ismapped()]
+            tneed = sum(w.winfo_reqwidth() + 8 for w in tkids) + 20
+            check(f"{lab} {lang} 125 %: every tab{' of ' + _g if _g else ''} and the language list fit on 1536 x 864", tneed <= 1320 - 2 * (8 + 10 + 1),
+                  (tneed, [(w.cget("text") if w.winfo_class() == "Button" else "", w.winfo_reqwidth()) for w in tkids]))
+        if App.GROUPS:
+            check(f"{lab} {lang}: every tab is in exactly one group", sorted(k for _g, ks in App.GROUPS for k in ks) == sorted(App.PAGES))
         mneed = sum(w.winfo_reqwidth() for w in app.menu_bar.winfo_children())
         check(f"{lab} {lang} 125 %: the menu row fits", mneed < 600 and all(w.winfo_height() >= w.winfo_reqheight() for w in app.menu_bar.winfo_children()))
         cut = []

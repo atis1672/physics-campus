@@ -277,6 +277,9 @@ class Plot(tk.Canvas):
         x0, x1, y0, y1 = 46, w - 10, 24 + (13 if s["note"] else 0), h - 30
         if s["note"]:
             self.create_text(8, 26, anchor="w", text=s["note"], fill=p["muted"], font=small)
+        strip = s.get("_strip", 0)                       # rows of legend above the plot, when no corner is free of curves
+        legend_top = y0
+        y0 += strip
         ylab_y = 11                                      # the unit goes under the title when both do not fit on one line
         if s["ylabel"] and self._text_width(s["title"], ("TkDefaultFont", 9, "bold")) + self._text_width(s["ylabel"], small) + 24 > w:
             ylab_y = y0 + 2
@@ -358,17 +361,20 @@ class Plot(tk.Canvas):
                 rows[row].append(span)                # two labels close together (20 and 28) go one under the other
                 marks_drawn.append(self._label(x + (3 if right_side else -3), y0 + 2 + lh // 2 + lh * row, "w" if right_side else "e", text, col, small))
         names = [(q[3], q[4]) for q in s["series"] if q[4]]
-        if names:                                        # the legend goes in the corner that covers the fewest points of the curves
+        self.legend_boxes = []                           # where the legend was drawn (tests check that no curve runs through it)
+        self.curve_pts = np.zeros((0, 2))
+        if names:                                        # the legend goes in a corner that no curve crosses, else in a strip above the plot
             widths = [self._text_width(n, small) for _c, n in names]
-            pts = []
-            for q in s["series"]:
-                xx, yy = np.asarray(q[1], float).ravel(), np.asarray(q[2], float).ravel()
-                n = min(len(xx), len(yy))
-                k = np.isfinite(yy[:n]) & ((yy[:n] > 0) if s["logy"] else True) & ((xx[:n] > 0) if s["logx"] else True)
-                if k.any():
-                    with np.errstate(divide="ignore", invalid="ignore"):
-                        pts.append(np.column_stack([X(xx[:n][k]), Y(yy[:n][k])]))
-            pts = np.concatenate(pts) if pts else np.zeros((0, 2))
+            pts = self._curve_points(s, X, Y, x0, x1, y0, y1)
+            self.curve_pts = pts
+            if strip:
+                rows_, right, top = [], x1 - 4, legend_top
+                for (col, name), wd in reversed(list(zip(names, widths))):
+                    if right - wd < x0 - 30:                 # wrap to the next row of the strip
+                        right, top = x1 - 4, top + lh
+                    self.legend_boxes.append(self._label(right, top + lh // 2, "e", name, col, small))
+                    right -= wd + 12
+                return
             layouts = [False]                            # names one under the other, or (short names) in one row
             if len(names) > 1 and sum(widths) + 12 * len(names) < 0.75 * (x1 - x0):
                 layouts.insert(0, True)
@@ -378,17 +384,52 @@ class Plot(tk.Canvas):
                 tall = (lh + 4) if flat else lh * len(names) + 4
                 for order, (right, top) in enumerate(((x1 - 4, y0 + 2), (x0 + 4 + wide, y0 + 2), (x1 - 4, y1 - tall - 2),
                                                       (x0 + 4 + wide, y1 - tall - 2))):
-                    hit = int(((pts[:, 0] > right - wide) & (pts[:, 0] < right) & (pts[:, 1] > top) & (pts[:, 1] < top + tall)).sum())
+                    hit = int(((pts[:, 0] > right - wide - 3) & (pts[:, 0] < right + 3) & (pts[:, 1] > top - 2) & (pts[:, 1] < top + tall + 2)).sum())
                     hit += 1000 * sum(1 for b in marks_drawn if b and b[0] < right and b[2] > right - wide and b[1] < top + tall and b[3] > top)
                     options.append((hit, order, not flat, flat, right, top))
             _hit, _o, _v, flat, right, top = min(options)    # the fewest points of the curves under it
+            if _hit > 0:                                    # every corner is crossed: a strip above the plot, wide enough for the names
+                need, rows_n, right_ = 0, 1, x1 - 4
+                for wd in reversed(widths):
+                    if right_ - wd < x0 - 30:
+                        rows_n, right_ = rows_n + 1, x1 - 4
+                    right_ -= wd + 12
+                s["_strip"] = rows_n * lh + 2
+                self.redraw()
+                return
             if flat:
                 for (col, name), wd in reversed(list(zip(names, widths))):
-                    self._label(right, top + lh // 2, "e", name, col, small)
+                    self.legend_boxes.append(self._label(right, top + lh // 2, "e", name, col, small))
                     right -= wd + 12
             else:
                 for i, (col, name) in enumerate(names):
-                    self._label(right, top + lh // 2 + lh * i, "e", name, col, small)
+                    self.legend_boxes.append(self._label(right, top + lh // 2 + lh * i, "e", name, col, small))
+
+    @staticmethod
+    def _curve_points(s, X, Y, x0, x1, y0, y1):
+        """Pixels of every curve, lines filled in every 2 px, inside the plot: what a legend must not cover."""
+        out = []
+        with np.errstate(divide="ignore", invalid="ignore"):
+            for q in s["series"]:
+                xx, yy = np.asarray(q[1], float).ravel(), np.asarray(q[2], float).ravel()
+                if q[0] == "bars":
+                    xx = 0.5 * (xx[1:] + xx[:-1]) if len(xx) == len(yy) + 1 else xx
+                n = min(len(xx), len(yy))
+                k = np.isfinite(yy[:n]) & ((yy[:n] > 0) if s["logy"] else True) & ((xx[:n] > 0) if s["logx"] else True)
+                if not k.any():
+                    continue
+                px, py = np.asarray(X(xx[:n][k]), float), np.asarray(Y(yy[:n][k]), float)
+                if q[0] == "line" and len(px) > 1:
+                    seg = np.hypot(np.diff(px), np.diff(py))
+                    m = np.maximum(np.ceil(seg / 2.0), 1).astype(int)
+                    t = np.concatenate([np.arange(c) / c for c in m])
+                    i = np.repeat(np.arange(len(seg)), m)
+                    px = np.concatenate([px[i] + t * np.diff(px)[i], px[-1:]])
+                    py = np.concatenate([py[i] + t * np.diff(py)[i], py[-1:]])
+                out.append(np.column_stack([px, py]))
+        pts = np.concatenate(out) if out else np.zeros((0, 2))
+        keep = (pts[:, 0] >= x0) & (pts[:, 0] <= x1) & (pts[:, 1] >= y0 - 1) & (pts[:, 1] <= y1 + 1)
+        return pts[keep]
 
     def _label(self, x, y, anchor, text, col, font):
         """Text on a small patch of the background, so that a curve under it does not run through the letters."""
