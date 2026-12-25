@@ -16,6 +16,7 @@ WORDS = [
     ("zincir", "kind", "chain"), ("chain", "kind", "chain"), ("aktarim matrisi", "kind", "chain"), ("transfer matrix", "kind", "chain"),
     ("tek sicaklik", "kind", "lattice"), ("one temperature", "kind", "lattice"), ("orgu", "kind", "lattice"), ("lattice", "kind", "lattice"),
     ("wolff", "algo", "wolff"), ("kume", "algo", "wolff"), ("cluster", "algo", "wolff"), ("metropolis", "algo", "metropolis"),
+    ("swendsen", "algo", "sw"), ("swendsen wang", "algo", "sw"),
 ] + ACTIONS
 WORDS.sort(key=lambda w: -len(w[0]))
 SHORT = {"dur", "run", "fit"}

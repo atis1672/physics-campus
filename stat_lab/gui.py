@@ -14,13 +14,14 @@ class App(shell.LabApp):
     KEY, USES_SEED = "stat", True
     from stat_lab.guided import GUIDED
     from stat_lab import catalog as CATALOG
+    from stat_lab.studies import STUDIES
     PAGES = {"ising": IsingPage}
     # what each tab reads its numbers from (STAT_LAB.md); shown in File → Export → Report
     SOURCES = {
         "ising": ("L. Onsager, *Phys. Rev.* 65, 117 (1944): T_c, energy and heat capacity of the square lattice",
                   "C.N. Yang, *Phys. Rev.* 85, 808 (1952): spontaneous magnetisation",
                   "R.J. Baxter, *Exactly Solved Models in Statistical Mechanics* (1982), ch. 7: the formulas as used here",
-                  "N. Metropolis et al., *J. Chem. Phys.* 21, 1087 (1953); U. Wolff, *Phys. Rev. Lett.* 62, 361 (1989): Monte Carlo",
+                  "N. Metropolis et al., *J. Chem. Phys.* 21, 1087 (1953); U. Wolff, *Phys. Rev. Lett.* 62, 361 (1989); R.H. Swendsen, J.-S. Wang, *Phys. Rev. Lett.* 58, 86 (1987): Monte Carlo",
                   "H.A. Kramers, G.H. Wannier, *Phys. Rev.* 60, 252 (1941): transfer matrix of the chain"),
     }
 

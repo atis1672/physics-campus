@@ -16,11 +16,11 @@ T = {
     # fields
     "size_L": ("Örgü kenarı L (spin)", "Lattice side L (spins)"), "temp": ("Sıcaklık T (J/k_B)", "Temperature T (J/k_B)"),
     "field_h": ("Dış alan H (J)", "Outer field H (J)"), "algo": ("Yöntem", "Method"), "a_metropolis": ("Metropolis", "Metropolis"),
-    "a_wolff": ("Wolff kümesi", "Wolff cluster"), "sweeps": ("Ölçülen tarama sayısı", "Measured sweeps"),
+    "a_wolff": ("Wolff kümesi", "Wolff cluster"), "a_sw": ("Swendsen–Wang kümeleri", "Swendsen–Wang clusters"), "sweeps": ("Ölçülen tarama sayısı", "Measured sweeps"),
     "t_from": ("T aralığı (baş, son)", "T range (from, to)"), "t_to": ("T bitiş", "T to"), "t_steps": ("Sıcaklık sayısı", "Number of temperatures"),
     # warnings
-    "i_wolff_field": ("Wolff kümesi burada yalnız H = 0'da çalışır; alan için Metropolis seçin.",
-                      "The Wolff cluster algorithm works here only at H = 0; choose Metropolis for a field."),
+    "i_wolff_field": ("Küme yöntemleri (Wolff, Swendsen–Wang) burada yalnız H = 0'da çalışır; alan için Metropolis seçin.",
+                      "The cluster methods (Wolff, Swendsen–Wang) work here only at H = 0; choose Metropolis for a field."),
     "i_wolff_big": ("Wolff kümesi bu programda L ≤ 96 ile çalışır (saf Python).", "The Wolff cluster algorithm runs with L ≤ 96 in this program (pure Python)."),
     "i_long": ("Bu ayarlarla hesap çok uzun sürer (L² × tarama × sıcaklık sayısı en çok {n:.3g} olabilir).",
                "These settings would take too long (L² × sweeps × temperatures can be at most {n:.3g})."),
@@ -49,17 +49,17 @@ T = {
     "i_tau": ("Özilinti süresi τ: e için {a:.3g}, |m| için {b:.3g} tarama; jackknife blokları {k} tarama.",
               "Autocorrelation time τ: {a:.3g} sweeps for e, {b:.3g} for |m|; jackknife blocks of {k} sweeps."),
     "i_warn_too_short": ("Uyarı: seri, özilinti süresinin 50 katından kısa; c, χ ve U₄ güvenilir değil. Tarama sayısını artırın ya da "
-                         "T_c yakınında Wolff kümesini seçin.",
+                         "T_c yakınında bir küme yöntemi (Wolff ya da Swendsen–Wang) seçin.",
                          "Warning: the series is shorter than 50 autocorrelation times; c, χ and U₄ cannot be trusted. Use more sweeps, "
-                         "or the Wolff cluster method near T_c."),
+                         "or a cluster method (Wolff or Swendsen–Wang) near T_c."),
     "i_warn_block_short": ("Uyarı: bloklar özilinti süresinin 5 katından kısa; c, χ ve U₄'ün hataları olduğundan küçük görünebilir. "
-                           "Tarama sayısını artırın ya da Wolff kümesini seçin.",
+                           "Tarama sayısını artırın ya da bir küme yöntemi (Wolff ya da Swendsen–Wang) seçin.",
                            "Warning: the blocks are shorter than 5 autocorrelation times; the errors of c, χ and U₄ may look smaller "
-                           "than they are. Use more sweeps, or the Wolff cluster method."),
+                           "than they are. Use more sweeps, or a cluster method (Wolff or Swendsen–Wang)."),
     "i_warn_scan": ("Uyarı: {n} sıcaklıkta seri özilinti süresine göre kısa (en uzun τ = {t:.3g} tarama, T = {T:.3f}); oralarda c ve "
-                    "χ güvenilir değil. Tarama sayısını artırın ya da Wolff kümesini seçin.",
+                    "χ güvenilir değil. Tarama sayısını artırın ya da bir küme yöntemi (Wolff ya da Swendsen–Wang) seçin.",
                     "Warning: at {n} temperatures the series is short for its autocorrelation time (longest τ = {t:.3g} sweeps at "
-                    "T = {T:.3f}); c and χ cannot be trusted there. Use more sweeps, or the Wolff cluster method."),
+                    "T = {T:.3f}); c and χ cannot be trusted there. Use more sweeps, or a cluster method (Wolff or Swendsen–Wang)."),
     "i_finite": ("L = {L}: T_c yakınında sonlu örgünün değerleri sonsuz örgüden ayrılır (ilinti uzunluğu örgüyü aşar).",
                  "L = {L}: near T_c the values of a finite lattice differ from the infinite lattice (the correlation length exceeds the lattice)."),
     "i_scan_peak": ("c en büyük T = {t:.3f}; χ en büyük T = {u:.3f}; sonsuz örgüde T_c = {tc:.4f}. Sonlu L tepeyi kaydırır ve yayar.",
@@ -87,7 +87,7 @@ T = {
 HELP = ("""KOMUTLAR (yazın ya da 🎤 / Ctrl+Boşluk ile söyleyin)
 
   Ising başlat                 sıcaklık 2,3        tarama
-  tam sayım                    zincir              Wolff
+  tam sayım                    zincir              Wolff, Swendsen Wang
   alan 0,1                     L 64                Metropolis
   durdur, tekrar, yavaş, hızlı, yakınlaş, uzaklaş, sığdır
   resim kaydet, animasyon kaydet, veri kaydet, rapor kaydet, yeni deney
@@ -100,13 +100,13 @@ NE GERÇEK, NE YALINLAŞTIRILMIŞ?
   komşuluk uzaktır ve örgü kusurludur.
 • Monte Carlo: denge örneklemesi kesindir ama sonlu örgüde ve sonlu sürede; T_c yakınında ilinti uzunluğu örgüyü aşar ve
   ortalamalar yavaş yakınsar. Değerler bütün seriden, hatalar bloklarla jackknife ve özilinti süresinden; seri kısaysa
-  program uyarır (T_c yakınında Wolff kümesi önerilir).
+  program uyarır (T_c yakınında küme yöntemleri önerilir).
 • Kesin sonuçlar: Onsager (enerji, ısı sığası, T_c) ve Yang (mıknatıslanma) sonsuz kare örgü ve H = 0 içindir.
 • 1B zincir: aktarım matrisi kesindir; sonlu sıcaklıkta faz geçişi yoktur.
 """, """COMMANDS (type them, or say them with 🎤 / Ctrl+Space)
 
   Ising start                  temperature 2.3     scan
-  every state                  chain               Wolff
+  every state                  chain               Wolff, Swendsen Wang
   field 0.1                    L 64                Metropolis
   stop, replay, slower, faster, zoom in, zoom out, fit
   save picture, save animation, save data, save report, new experiment
@@ -119,7 +119,7 @@ WHAT IS REAL AND WHAT IS SIMPLIFIED?
   couplings reach further and the lattice has defects.
 • Monte Carlo: the equilibrium sampling is exact, but on a finite lattice and for a finite time; near T_c the correlation
   length exceeds the lattice and averages converge slowly. Values come from the whole series, errors from a jackknife over
-  blocks and the autocorrelation time; the program warns when the series is short (Wolff is recommended near T_c).
+  blocks and the autocorrelation time; the program warns when the series is short (cluster methods are recommended near T_c).
 • Exact results: Onsager (energy, heat capacity, T_c) and Yang (magnetisation) are for the infinite square lattice at H = 0.
 • 1D chain: the transfer matrix is exact; there is no phase transition at a finite temperature.
 """)

@@ -9,9 +9,11 @@ Exact results:
 - 1D chain in a field (transfer matrix): f = -T ln(e^K cosh h + sqrt(e^2K sinh^2 h + e^-2K)), with h = H/T.
 
 Monte Carlo: Metropolis with a checkerboard update (all spins of one colour at once, NumPy; for odd L update classes without
-neighbours, since the checkerboard fails across the periodic edge), and the Wolff cluster algorithm (U. Wolff, Phys. Rev. Lett. 62, 361 (1989)),
-which does not slow down near T_c. Values from the whole series; errors from a jackknife over blocks and, for the means, from
-the measured integrated autocorrelation time, so that correlated samples do not make them look smaller than they are."""
+neighbours, since the checkerboard fails across the periodic edge), and two cluster algorithms that do not slow down near T_c:
+Wolff (U. Wolff, Phys. Rev. Lett. 62, 361 (1989)), in pure Python, and Swendsen–Wang (R.H. Swendsen, J.-S. Wang, Phys. Rev.
+Lett. 58, 86 (1987)), with NumPy and SciPy's connected components. Values from the whole series; errors from a jackknife over
+blocks and, for the means, from the measured integrated autocorrelation time, so that correlated samples do not make them look
+smaller than they are."""
 from __future__ import annotations
 
 import math
@@ -228,6 +230,28 @@ def wolff_step(s, t, rng) -> int:
     return size
 
 
+def swendsen_wang_sweep(s, t, rng) -> int:
+    """One Swendsen–Wang update (R.H. Swendsen, J.-S. Wang, Phys. Rev. Lett. 58, 86 (1987)): a bond between equal neighbours
+    with p = 1 − exp(−2/T), the clusters found with SciPy's connected components, each cluster flipped with probability 1/2.
+    Every spin is touched once, all in NumPy, so it is fast and, like Wolff, does not slow down near T_c. Field must be zero.
+    Returns the number of clusters."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    L = s.shape[0]
+    n = L * L
+    p = 1.0 - math.exp(-2.0 / t)
+    idx = np.arange(n).reshape(L, L)
+    right = (s == np.roll(s, -1, 1)) & (rng.random((L, L)) < p)
+    down = (s == np.roll(s, -1, 0)) & (rng.random((L, L)) < p)
+    a = np.concatenate([idx[right], idx[down]])
+    b = np.concatenate([np.roll(idx, -1, 1)[right], np.roll(idx, -1, 0)[down]])
+    k, label = connected_components(coo_matrix((np.ones(len(a), np.int8), (a, b)), shape=(n, n)), directed=False)
+    flip = rng.random(k) < 0.5
+    f = s.reshape(-1)
+    f[flip[label]] *= -1
+    return int(k)
+
+
 def checkerboard(L):
     """Classes of spins of which no two are neighbours on the periodic L×L lattice. Even L: the two colours of the
     checkerboard. Odd L: the checkerboard puts equal colours side by side across the edge, so the lattice is coloured greedily
@@ -257,8 +281,10 @@ def run(L: int, t: float, sweeps: int, h: float = 0.0, algorithm: str = "metropo
     """Equilibrate (thermal sweeps, default sweeps/5) and measure; for the Wolff algorithm a "sweep" is a fixed number of
     clusters that flip about L*L spins on average (the number set from the clusters grown while equilibrating).
     every(s, k, e, m): called after each measured sweep k with the series so far (for a picture), may be None. Returns the series and the last lattice."""
-    if algorithm == "wolff" and h != 0.0:
-        raise ValueError("the Wolff cluster algorithm here works in zero field")
+    if algorithm in ("wolff", "sw") and h != 0.0:
+        raise ValueError("the cluster algorithms (Wolff, Swendsen–Wang) here work in zero field")
+    if algorithm not in ("metropolis", "wolff", "sw"):
+        raise ValueError(f"unknown algorithm: {algorithm}")
     rng = np.random.default_rng(seed)
     s = start_lattice(L, rng, hot=t > TC) if s is None else s.copy()
     colors = checkerboard(L)
@@ -274,6 +300,8 @@ def run(L: int, t: float, sweeps: int, h: float = 0.0, algorithm: str = "metropo
         if algorithm == "wolff":
             for _ in range(per[0]):
                 sizes.append(wolff_step(s, t, rng))
+        elif algorithm == "sw":
+            swendsen_wang_sweep(s, t, rng)
         else:
             metropolis_sweep(s, t, h, rng, colors)
     for _ in range(thermal):
