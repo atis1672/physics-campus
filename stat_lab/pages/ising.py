@@ -56,13 +56,13 @@ class IsingPage(KindPage):
             self.field("L", "size_L", 48)
             self.field("T", "temp", 2.0)
             self.field("H", "field_h", 0)
-            self.field("algo", "algo", "metropolis", {"metropolis": self.t("a_metropolis"), "wolff": self.t("a_wolff")})
+            self.field("algo", "algo", "metropolis", {"metropolis": self.t("a_metropolis"), "wolff": self.t("a_wolff"), "sw": self.t("a_sw")})
             self.field("sweeps", "sweeps", 1000)
         elif kind == "scan":
             self.field("L", "size_L", 16)
             self.pair("t_from", ("t_lo", 1.5), ("t_hi", 3.5))
             self.field("steps", "t_steps", 17)
-            self.field("algo", "algo", "metropolis", {"metropolis": self.t("a_metropolis"), "wolff": self.t("a_wolff")})
+            self.field("algo", "algo", "metropolis", {"metropolis": self.t("a_metropolis"), "wolff": self.t("a_wolff"), "sw": self.t("a_sw")})
             self.field("sweeps", "sweeps", 1500)
         elif kind == "exact":
             self.field("T", "temp", 2.27)
@@ -102,7 +102,7 @@ class IsingPage(KindPage):
 
     def _algo(self):
         a = self.get("algo")
-        return a if a in ("metropolis", "wolff") else "metropolis"
+        return a if a in ("metropolis", "wolff", "sw") else "metropolis"
 
     def c_lattice(self):
         t = self.t
@@ -111,7 +111,7 @@ class IsingPage(KindPage):
         h = self.num("H", "field_h", -10, 10)
         sweeps = int(self.num("sweeps", "sweeps", 20, 200000, True))
         algo = self._algo()
-        if algo == "wolff" and h != 0:
+        if algo in ("wolff", "sw") and h != 0:
             raise ValueError(t("i_wolff_field"))
         if algo == "wolff" and L > 96:
             raise ValueError(t("i_wolff_big"))
