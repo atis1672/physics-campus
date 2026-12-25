@@ -111,7 +111,7 @@ class MatterPage(Page):
         except ValueError:
             return
         half, ed = s.halfsize, s.edges()
-        v.look(-0.45, 0.28, (s.length / 2, 0, 0), max(s.length / 2, half) * 1.12)
+        v.look(-0.45, 0.28, (s.length / 2, 0, 0), max(s.length / 2, half) * 1.12, fit_frames=True)
         v.frames, v.faces, v.legend = [], [], []
         for i, (m, _t) in enumerate(s.layers):
             col = M.MATERIALS[m].color

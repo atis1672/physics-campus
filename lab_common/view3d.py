@@ -39,6 +39,7 @@ class View3D(tk.Canvas):
         self.glow = True
         self.soft = 1.0                       # strength of the glow (a crowded picture needs less)
         self.spin = False
+        self._fit_frames = self._fit_pending = False
         self._base = self._layer = None
         self._drawn = 0
         self._key = None
@@ -89,15 +90,31 @@ class View3D(tk.Canvas):
 
     def fit(self):
         self.zoom, self.pan = 1.0, [0.0, 0.0]
+        self._fit_pending = self._fit_frames
         self.draw()
 
     def turn_by(self, degrees):
         self.yaw += math.radians(degrees)
         self.draw()
 
-    def look(self, yaw, pitch, center, radius):
+    def look(self, yaw, pitch, center, radius, fit_frames=False):
+        """fit_frames: at the first drawing, move the camera back until the wire frames are all inside the view."""
         self.yaw, self.pitch, self.center, self.radius = yaw, pitch, np.asarray(center, float), float(radius)
         self.zoom, self.pan, self._key = 1.0, [0.0, 0.0], None
+        self._fit_frames = self._fit_pending = fit_frames
+
+    def _fit_to_frames(self, w, h):
+        pts = [np.asarray(p, float).reshape(-1, 3) for p, *_r in self.frames] + [np.asarray(p, float).reshape(-1, 3) for p, *_r in self.faces]
+        if not pts:
+            return
+        pts = np.concatenate(pts)
+        for _ in range(6):                                # perspective changes with the distance, so a few rounds
+            x, y, _d = self.project(pts, w, h)
+            need = max(float(np.max(np.abs(x - w / 2 - self.pan[0]))) / (0.47 * w), float(np.max(np.abs(y - h / 2 - self.pan[1]))) / (0.45 * h))
+            if need <= 1.0:
+                break
+            self.radius *= need * 1.02
+        self._key = None
 
     def project(self, p, w, h):
         """Screen x, y and depth (larger is nearer) of points; x to the right, z up at yaw = pitch = 0."""
@@ -212,6 +229,9 @@ class View3D(tk.Canvas):
         w, h = self.winfo_width(), self.winfo_height()
         if w < 40 or h < 40:
             return
+        if getattr(self, "_fit_pending", False):
+            self._fit_pending = False
+            self._fit_to_frames(w, h)
         self._photo = ImageTk.PhotoImage(self.render(w, h, cached=True), master=self)
         self.itemconfigure(self._item, image=self._photo)
 

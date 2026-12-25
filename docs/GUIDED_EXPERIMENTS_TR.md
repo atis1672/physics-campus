@@ -10,7 +10,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 ## Öğrenci föyü
 
-### Parçacık Laboratuvarı
+### Nükleer ve Parçacık Fiziği Laboratuvarı
 
 #### 1. Rutherford saçılması: alfa ne kadar yaklaşır?
 
@@ -324,7 +324,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğitmen: cevap anahtarı (sınıf kodu ve numara aralığı ile).
 
-### Parçacık Laboratuvarı
+### Nükleer ve Parçacık Fiziği Laboratuvarı
 
 #### 1. Rutherford saçılması: alfa ne kadar yaklaşır?
 

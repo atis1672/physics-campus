@@ -30,7 +30,7 @@ class Lab:
 
 LABS: tuple = (
     Lab("particle", "particle_lab", "launch_particle_lab.py", "Particle Lab", "particle-lab",
-        ("Parçacık ve Hızlandırıcı Laboratuvarı", "Particle & Accelerator Lab"),
+        ("Nükleer ve Parçacık Fiziği Laboratuvarı", "Nuclear and Particle Physics Laboratory"),
         ("Çekirdek, beta ve gama bozunması, maddeden geçiş, çarpışmalar, FODO hızlandırıcısı, ışık kaynakları ve kristale çarpma.",
          "Nuclei, beta and gamma decay, particles through matter, collisions, a FODO accelerator, light sources and a hit on a crystal."),
         ("nuclear", "decay", "matter", "events", "ring", "light", "crystal"), "#F28468"),

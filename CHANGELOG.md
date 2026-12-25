@@ -2,6 +2,14 @@
 
 ## 1.1.0 (hazırlanıyor / in preparation)
 
+- **Yeni ad (pls-13):** Birinci laboratuvar başlangıç kartında, pencere başlığında, README'de ve föylerde artık
+  "Nükleer ve Parçacık Fiziği Laboratuvarı" adını taşır (eski adı Parçacık ve Hızlandırıcı Laboratuvarı). Paket, başlatıcı,
+  program (`Particle Lab.exe`), simge ve deney dosyası adları aynı kalır; v1.0.0 kurulumları ve kayıtlı deneyler çalışır. /
+  *New name (pls-13): the first laboratory is now called "Nuclear and Particle Physics Laboratory" on the start card, in
+  the window title, the README and the worksheets (it was the Particle & Accelerator Lab). Package, launcher, program
+  (`Particle Lab.exe`), icon and experiment file names stay the same, so v1.0.0 installs and saved experiments keep
+  working.*
+
 - **Düzeltme, v1.0.0'ın bilinen hatası (pls-12):** Maddeden geçiş sekmesinde foton zayıflaması kısımlarına ayrılırken
   koherent (Rayleigh) saçılma fotoelektrik soğurmaya sayılıyordu; 1 MeV üstünde de fotoelektrik pay bu yüzden yüksekti.
   Toplam zayıflama (NIST) doğruydu, kısımlar ve Monte Carlo'da bırakılan enerji yanlıştı. Örnek değerler (v1.0.0 → şimdi):

@@ -1,6 +1,6 @@
-# Parçacık Laboratuvarı / Particle Lab
+# Nükleer ve Parçacık Fiziği Laboratuvarı / Nuclear and Particle Physics Laboratory
 
-*Türkçe:* Physics Campus başlangıç ekranındaki **Parçacık ve Hızlandırıcı Laboratuvarı** kartı ya da `Particle_Lab.bat` (Linux/macOS: `./Particle_Lab.sh`). / *English:* the **Particle & Accelerator Lab** card on the Physics Campus start screen, or `Particle_Lab.bat` (Linux/macOS: `./Particle_Lab.sh`).
+*Türkçe:* Physics Campus başlangıç ekranındaki **Nükleer ve Parçacık Fiziği Laboratuvarı** kartı ya da `Particle_Lab.bat` (Linux/macOS: `./Particle_Lab.sh`). / *English:* the **Nuclear and Particle Physics Laboratory** card on the Physics Campus start screen, or `Particle_Lab.bat` (Linux/macOS: `./Particle_Lab.sh`).
 
 ## Türkçe
 
@@ -18,6 +18,7 @@
 - Nötronlar maddeden geçişte izlenmez ve çekirdek tepkimeleri yalındır: **doz, tedavi planı ya da zırh hesabı için kullanmayın** (Geant4, FLUKA, MCNP kullanın).
 - Bozunma: izinli şekilde şekil faktörü 1'dir; sonlu çekirdek boyutu, perdeleme ve radyatif düzeltmeler yoktur (ağır çekirdeklerde log ft'de birkaç yüzde birlik fark). 1. yasak tek olmayan geçişlerin şekli hesaplanmaz. Weisskopf tahmini yalnız büyüklük mertebesidir; iç dönüşüm katsayıları hesaplanmaz, ENSDF'den alınır.
 - Gama spektrumu: kristal çıplaktır (kutu, yansıtıcı, ölü katman, koaksiyel HPGe'nin iç boşluğu, zırh ve geri saçılma tepesi yok); elektronlar enerjisini doğduğu yerde bırakır; Rayleigh saçılması izlenmez (enerji kaybettirmez); çözünürlük tipik veri sayfası değerleridir; Ba-133 ve Am-241'in X-ışınları, açısal bağlılık, ölü zaman ve üst üste binme yoktur. Bu yüzden verimler gerçek dedektörden yüksek çıkar: 3″×3″ NaI, 25 cm, 1332 keV için model 1,38·10⁻³, IEEE 325 değeri 1,2·10⁻³ (oran 1,15).
+- Maddeden geçişte blok sonludur: genişliği kalınlığın 0,7 katıdır (ya da hazır deneyin verdiği değer); yandan çıkan saçılmış parçacıklar kaybolur. Bu yüzden sonuç bloğun genişliğine bağlıdır: 2 cm kurşundan 662 keV fotonlarının yaklaşık %13,5'i 1,4 cm genişliğindeki blokta, yaklaşık %14,4'ü geniş bir levhada arkadan çıkar.
 - Çarpışma sayfasında kinematik kesindir, olay oranları temsilidir.
 - Olay okuma: dedektör tek silindirdir, katmanlar arasında malzeme yoktur, çözünürlükler sabittir (izleyici σ(pT)/pT = 3·10⁻⁴·pT ⊕ %0,8, uçuş süresi 80 ps, EM kalorimetre %5/√E ⊕ %0,7, hadronik %100/√E ⊕ %5); bunlar modelin seçimidir, tipik değerlerdir. Uçuş yolu demet hattından hesaplanır; dE/dx, yeniden yapılandırma hatası ve üst üste binen çarpışma yoktur. Formüller ve kaynaklar raporda (Dosya → Dışa aktar → Rapor).
 - Hızlandırıcı tek parçacık fiziğidir: uzay yükü, iz alanları, mıknatıs hataları ve dipollerin zayıf odaklaması yoktur; ışıma ve kavite turda bir kez, dağılımın sıfır olduğu varsayılan bir yerde uygulanır.
@@ -44,6 +45,7 @@
 - Neutrons are not followed through matter and nuclear reactions are simplified: **do not use it for dose, treatment or shielding decisions** (use Geant4, FLUKA, MCNP).
 - Decays: the allowed shape factor is 1; there is no finite nuclear size, screening or radiative correction (a few hundredths in log ft for heavy nuclei). The shape of first-forbidden non-unique transitions is not calculated. The Weisskopf estimate is an order of magnitude only; internal conversion coefficients are not calculated but taken from ENSDF.
 - Gamma spectrum: the crystal is bare (no can, reflector, dead layer, core hole of a coaxial HPGe, shield or backscatter peak); electrons leave their energy where they are made; Rayleigh scattering is not followed (it takes no energy); the resolutions are typical data-sheet values; the X-rays of Ba-133 and Am-241, angular correlation, dead time and pile-up are left out. The efficiencies therefore come out higher than those of a real detector: for a 3″×3″ NaI at 25 cm and 1332 keV the model gives 1.38·10⁻³, the IEEE 325 value is 1.2·10⁻³ (ratio 1.15).
+- Through matter, the block is finite: it is 0.7 times as wide as it is thick (or as the ready experiment sets it), and scattered particles that leave through the side are lost. The result therefore depends on the width: of 662 keV photons in 2 cm of lead, about 13.5 % come out behind a 1.4 cm wide block and about 14.4 % behind a wide slab.
 - On the collision page the kinematics is exact, the event rates are illustrative.
 - Event reading: the detector is one cylinder with no material between its layers and fixed resolutions (tracker σ(pT)/pT = 3·10⁻⁴·pT ⊕ 0.8 %, time of flight 80 ps, EM calorimeter 5 %/√E ⊕ 0.7 %, hadronic 100 %/√E ⊕ 5 %); these are choices of the model, typical values. The flight path is taken from the beam line; there is no dE/dx, no reconstruction error and no pile-up. Formulas and sources are in the report (File → Export → Report).
 - The accelerator is single-particle physics: no space charge, wake fields, magnet errors or weak focusing of the dipoles; radiation and the cavity act once per turn, at a place assumed to be free of dispersion.

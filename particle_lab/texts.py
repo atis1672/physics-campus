@@ -9,7 +9,7 @@ from particle_lab import texts_readout as _R
 
 T = {
     **COMMON, **_N.T, **_L.T, **_R.T, **_D.T,
-    "title": ("Parçacık Laboratuvarı", "Particle Lab"),
+    "title": ("Nükleer ve Parçacık Fiziği Laboratuvarı", "Nuclear and Particle Physics Laboratory"),
     "safety_dose": ("Doz ya da zırh hesabı değildir (bunun için Geant4, FLUKA).", "No dose or shielding calculation (for that: Geant4, FLUKA)."),
     "matter": ("Maddeden geçiş", "Through matter"), "events": ("Çarpışma ve bozunum", "Collisions and decays"),
     "ring": ("Hızlandırıcı", "Accelerator"), "crystal": ("Kristale çarpma", "Crystal hit"),

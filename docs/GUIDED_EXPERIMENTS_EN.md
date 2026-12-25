@@ -10,7 +10,7 @@ This file is written from the program's list of experiments (`python tools/make_
 
 ## Student sheet
 
-### Particle Lab
+### Nuclear and Particle Physics Laboratory
 
 #### 1. Rutherford scattering: how close does the alpha come?
 
@@ -324,7 +324,7 @@ This file is written from the program's list of experiments (`python tools/make_
 
 The settings and expected results of each student: Experiment → Instructor: answer key (with the class code and a range of numbers).
 
-### Particle Lab
+### Nuclear and Particle Physics Laboratory
 
 #### 1. Rutherford scattering: how close does the alpha come?
 

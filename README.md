@@ -19,7 +19,7 @@ yürür. Sonuçlar yayımlanmış değerlerle otomatik olarak sınanır (`tests/
 
 | Laboratuvar | Sayfalar |
 |---|---|
-| **Parçacık ve Hızlandırıcı Laboratuvarı** | Çekirdek (NUBASE2020 ile kararlılık vadisi, bozunma zincirleri, füzyon, fisyon, Rutherford, kabuk modeli), beta ve gama bozunması (Kurie çizimi, log ft, kendi spektrumunuz, Weisskopf hızları, NaI ve HPGe gama spektrumları), maddeden geçiş, çarpışma ve bozunum, FODO hızlandırıcısı, ışık kaynakları (ondülatör, MBA halkası, serbest elektron lazeri, plazma hızlandırıcı), kristale çarpma |
+| **Nükleer ve Parçacık Fiziği Laboratuvarı** | Çekirdek (NUBASE2020 ile kararlılık vadisi, bozunma zincirleri, füzyon, fisyon, Rutherford, kabuk modeli), beta ve gama bozunması (Kurie çizimi, log ft, kendi spektrumunuz, Weisskopf hızları, NaI ve HPGe gama spektrumları), maddeden geçiş, çarpışma ve bozunum, FODO hızlandırıcısı, ışık kaynakları (ondülatör, MBA halkası, serbest elektron lazeri, plazma hızlandırıcı), kristale çarpma |
 | **Optik ve Lazer Laboratuvarı** | Gauss demetleri ve rezonatörler, polarizasyon ve elektro-optik, kırınım ve girişim, ince filmler, lazer dinamiği, ikinci harmonik, fotonik (fiber, halka rezonatör, fotodiyot, fotonik kristal) |
 
 **Rehberli deneyler:** Her sekmede en az bir hazır deney (amaç, ayarlar, ne görüleceği, soru, cevap, modelin sınırı);
@@ -49,7 +49,7 @@ yeniden üretmek için. **Dosya → Dışa aktar**: resim (PNG), animasyon (GIF)
 sürümü, bütün ayarlar, tohum, sonuçlar, o sekmenin veri kaynakları, sınırı ve atıf metni; makaleye, teze ya da ödeve eklenir.
 **Yardım** menüsünde komutlar (F1), föyler ve atıf metnini panoya kopyalama var.
 
-**Katalog** (menü satırında, Ctrl+K): programın kullandığı veriler tek pencerede aranır: Parçacık Lab'de maddeler,
+**Katalog** (menü satırında, Ctrl+K): programın kullandığı veriler tek pencerede aranır: Nükleer ve Parçacık Fiziği Laboratuvarı'nda maddeler,
 parçacıklar, NUBASE2020'nin bütün çekirdekleri ve metaller; Optik Lab'de optik malzemeler, kristaller, metaller, lazer
 ortamları, SMF-28 fiber ve TGG. Her kaydın değeri, kaynağı ve geçerli aralığı gösterilir; programda ya da kaynağında
 olmayan bir kaynak ya da aralık "belirtilmemiş" diye yazılır. **Deneyde kullan** ilgili sekmeyi o kayıtla kurar. Optik
@@ -98,7 +98,7 @@ laboratory; a click opens that laboratory in its own window. Experiments run liv
 
 | Laboratory | Pages |
 |---|---|
-| **Particle & Accelerator Lab** | Nucleus (valley of stability from NUBASE2020, decay chains, fusion, fission, Rutherford, shell model), beta and gamma decay (Kurie plot, log ft, your own spectrum, Weisskopf rates, NaI and HPGe gamma spectra), particles through matter, collisions and decays, FODO accelerator, light sources (undulator, MBA ring, free-electron laser, plasma accelerator), a hit on a crystal |
+| **Nuclear and Particle Physics Laboratory** | Nucleus (valley of stability from NUBASE2020, decay chains, fusion, fission, Rutherford, shell model), beta and gamma decay (Kurie plot, log ft, your own spectrum, Weisskopf rates, NaI and HPGe gamma spectra), particles through matter, collisions and decays, FODO accelerator, light sources (undulator, MBA ring, free-electron laser, plasma accelerator), a hit on a crystal |
 | **Optics & Laser Lab** | Gaussian beams and resonators, polarisation and electro-optics, diffraction and interference, thin films, laser dynamics, second harmonic, photonics (fibre, ring resonator, photodiode, photonic crystal) |
 
 **Guided experiments:** at least one prepared experiment per tab (goal, settings, what you will see, question, answer, limits of
@@ -132,7 +132,7 @@ program version, every setting, the seed, the results, the data sources and the 
 for a paper, a thesis or homework. The **Help** menu has the commands (F1), the worksheets and a copy of the citation.
 
 **Catalogue** (in the menu row, Ctrl+K): the data the program uses, searchable in one window: materials, particles, every
-nuclide of NUBASE2020 and the metals in the Particle Lab; optical materials, crystals, metals, laser media, the SMF-28
+nuclide of NUBASE2020 and the metals in the Nuclear and Particle Physics Laboratory; optical materials, crystals, metals, laser media, the SMF-28
 fibre and TGG in the Optics Lab. Each entry shows its value, its source and its valid range; a source or range that neither
 the program nor its reference gives is written as "not given". **Use in experiment** sets the tab up with the entry. In
 the Optics Lab you can add your own n, k file; a copy is kept in the settings folder and used by name on the Thin film tab.
