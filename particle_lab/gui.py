@@ -226,9 +226,9 @@ class MatterPage(Page):
         rho = M.MATERIALS[m0].rho
         if s.beam == "gamma":
             e = np.geomspace(0.01, 1e3, 200)
-            pe, co, pa = M.photon_mu(e, m0)
+            pe, co, pa, cohr = M.photon_mu(e, m0)
             pl[1].show(t("p_atten") + f": {t('m_' + m0)}", [("line", e, pe + co + pa, self.app.pal["ink"], t("total")), ("line", e, pe, C2, t("pe")), ("line", e, co, C3, t("compton")),
-                       ("line", e, pa, C4, t("pair"))], "MeV", "cm²/g", True, True, ylim=(1e-3, 1e3), marks=[(s.energy, C1, "")])
+                       ("line", e, pa, C4, t("pair")), ("line", e, cohr, self.app.pal["muted"], t("coherent"))], "MeV", "cm²/g", True, True, ylim=(1e-3, 1e3), marks=[(s.energy, C1, "")])
             tau = sum(float(sum(M.photon_mu(s.energy, m))[0]) * M.MATERIALS[m].rho * d for m, d in s.layers)
             lines += [t("i_narrow", a=100 * np.exp(-tau))]
         else:
@@ -975,6 +975,9 @@ class App(shell.LabApp):
         "matter": ("Particle Data Group, *Atomic and Nuclear Properties of Materials*: material constants",
                    "R.M. Sternheimer, M.J. Berger, S.M. Seltzer, *At. Data Nucl. Data Tables* 30, 261 (1984): density effect",
                    "J.H. Hubbell, S.M. Seltzer, NIST X-Ray Mass Attenuation Coefficients (SRD 126): photon attenuation",
+                   "L. Kissel (photoelectric), J.H. Hubbell et al., *J. Phys. Chem. Ref. Data* 4, 471 (1975) (incoherent), D.E. Cullen, J.H. Hubbell, "
+                   "L. Kissel, EPDL97, UCRL-50400 Vol. 6 Rev. 5 (1997) (coherent), read with xraylib 4.3: the parts of the photon attenuation; "
+                   "L.C. Maximon, *J. Res. NBS* 72B, 79 (1968): pair production near threshold",
                    "NIST PSTAR: proton stopping powers and ranges (comparison)",
                    "J.F. Ziegler, J.P. Biersack, U. Littmark, *The Stopping and Range of Ions in Solids* (1985): slow helium ions"),
         "events": ("Particle Data Group, *Review of Particle Physics*: masses, lifetimes and widths of the particles",

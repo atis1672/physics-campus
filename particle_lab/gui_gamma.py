@@ -105,7 +105,7 @@ def do_gspec(pg):
     for line in G.LINES[src]:
         if line > 2 * G.ME:
             pg.lines_.append(t("dk_s_escape", e=line, s=line - G.ME, d=line - 2 * G.ME))
-            marks.append((line - G.ME, "#94a3b8", t("dk_m_se")))
+            marks.append((line - G.ME, "#94a3b8", f"{line:.0f}−511"))     # single escape of this line
     low = min(G.LINES[src])
     for name, edge, kx, _om, _ks in cr.kx:
         if low > edge and low < 200:
@@ -134,7 +134,7 @@ def do_gspec(pg):
     ee = np.linspace(20, 2900, 200)                  # the last tick (2000) stays inside the plot
     pg.app.plots[2].show(t("dp_fwhm"), [("line", ee, G.fwhm(G.NAI, ee), C2, "NaI"), ("line", ee, G.fwhm(G.HPGE, ee), C1, "HPGe"),
                                         ("points", [q[1]["centroid"] for q in fits], [q[1]["fwhm"] for q in fits], C3, t("dp_meas"), [q[1]["d_fwhm"] for q in fits])],
-                         "E (keV)", "FWHM (keV)", logy=True)
+                         "E (keV)", "FWHM (keV)", logy=True, ylim=(0.3, 3000.0))     # room above the curves for the legend
     x = 0.5 * (edges[1:] + edges[:-1])
     pg.rows = ["E_keV", "counts"], np.column_stack([x, counts]).tolist(), f"{src}, {cr.name[1]}, {d:g} cm, {act:g} Bq, {live:g} s"
     pg.mode = "gspec"

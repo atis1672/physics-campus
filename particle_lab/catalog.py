@@ -15,7 +15,7 @@ G_NUC = ("Çekirdekler", "Nuclides")
 G_METAL = ("Metaller", "Metals")
 
 MAT_SRC = ("Particle Data Group, Atomic and Nuclear Properties of Materials; density effect: R.M. Sternheimer, M.J. Berger, S.M. Seltzer, "
-           "At. Data Nucl. Data Tables 30, 261 (1984); photon attenuation: NIST SRD 126 (Hubbell, Seltzer)")
+           "At. Data Nucl. Data Tables 30, 261 (1984); photon attenuation: NIST SRD 126 (Hubbell, Seltzer), its parts from Kissel, Hubbell et al. (1975) and EPDL97")
 PDG = "Particle Data Group, Review of Particle Physics"
 NUBASE = "F.G. Kondev et al., NUBASE2020, Chin. Phys. C 45, 030001 (2021), CC BY 3.0"
 

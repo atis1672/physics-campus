@@ -287,7 +287,7 @@ def simulate(setup: Setup, n: int, rng=None, keep_tracks: bool = True, max_steps
             here = lay == li
             s = here & isg
             if s.any():
-                sig[0, s], sig[1, s], sig[2, s] = (v * rho[li] for v in M.photon_mu(e[s], mats[li]))
+                sig[0, s], sig[1, s], sig[2, s], sig[3, s] = (v * rho[li] for v in M.photon_mu(e[s], mats[li]))
             s = here & ise
             if s.any():
                 loss[s] = M.electron_loss(e[s], mats[li], knock) * rho[li]
@@ -400,7 +400,13 @@ def simulate(setup: Setup, n: int, rng=None, keep_tracks: bool = True, max_steps
                 e[s] = k1
                 dirs = dirs.copy()
                 dirs[s] = d1
-            s = g[wg >= 2]
+            s = g[wg == 3]
+            if len(s):                                                # coherent scattering: new direction, same energy
+                for li in np.unique(lay[s]):
+                    t = s[lay[s] == li]
+                    dirs = dirs.copy()
+                    dirs[t] = turn(dirs[t], M.coherent_cos(e[t], M.MATERIALS[mats[li]].z, rng), rng.uniform(0, 2 * np.pi, len(t)))
+            s = g[wg == 2]
             if len(s):                                                # pair production
                 avail = e[s] - 2 * ME
                 x = rng.random(len(s))

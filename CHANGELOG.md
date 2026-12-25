@@ -2,6 +2,26 @@
 
 ## 1.1.0 (hazırlanıyor / in preparation)
 
+- **Düzeltme, v1.0.0'ın bilinen hatası (pls-12):** Maddeden geçiş sekmesinde foton zayıflaması kısımlarına ayrılırken
+  koherent (Rayleigh) saçılma fotoelektrik soğurmaya sayılıyordu; 1 MeV üstünde de fotoelektrik pay bu yüzden yüksekti.
+  Toplam zayıflama (NIST) doğruydu, kısımlar ve Monte Carlo'da bırakılan enerji yanlıştı. Örnek değerler (v1.0.0 → şimdi):
+  suda 100 keV fotoelektrik 0,00598 → 0,00276 cm²/g; kurşunda 662 keV 0,0500 → 0,0435 cm²/g; demirde 100 keV 0,234 → 0,204
+  cm²/g; 2 cm kurşundan geçen 662 keV fotonları %11,6 → %13,5, bırakılan enerji %86,2 → %84,1; 10 cm suda 100 keV fotonlarının
+  bıraktığı enerji %24,5 → %21,2. Şimdi fotoelektrik (Kissel), koherent olmayan saçılma (Hubbell 1975) ve koherent saçılma
+  (EPDL97) ayrı tablolardan gelir; çift oluşumu 1,022 MeV üstünde NIST toplamının kalanıdır (eşiğe yakın Maximon 1968).
+  Koherent saçılma Monte Carlo'da fotonun yönünü değiştirir, enerjisini değil. Zayıflama grafiğinde koherent saçılma da
+  çizilir. Kayıtlı deneyler açılır; aynı tohumla foton demetlerinde sonuçlar değişir. /
+  *Fix, a known error of v1.0.0 (pls-12): when the photon attenuation in the Through matter tab was split into its parts,
+  coherent (Rayleigh) scattering was counted as photoelectric absorption, and above 1 MeV the photoelectric share was too
+  high for the same reason. The total attenuation (NIST) was right; the parts and the energy left in the Monte Carlo were
+  not. Example values (v1.0.0 → now): water at 100 keV, photoelectric 0.00598 → 0.00276 cm²/g; lead at 662 keV 0.0500 →
+  0.0435 cm²/g; iron at 100 keV 0.234 → 0.204 cm²/g; 662 keV photons through 2 cm of lead 11.6 % → 13.5 %, energy left
+  86.2 % → 84.1 %; energy left by 100 keV photons in 10 cm of water 24.5 % → 21.2 %. Photoelectric absorption (Kissel),
+  incoherent scattering (Hubbell 1975) and coherent scattering (EPDL97) now come from their own tables; pair production is
+  the rest of the NIST total above 1.022 MeV (Maximon 1968 near threshold). In the Monte Carlo coherent scattering turns
+  the photon and keeps its energy. The attenuation chart also draws coherent scattering. Saved experiments open; with the
+  same seed, photon beams give different results.*
+
 - **NaI ve HPGe gama spektrumları (pls-11):** Bozunma sekmesinde iki yeni tür. Gama spektrumu: Cs-137, Co-60, Na-22,
   Am-241, K-40 ya da Ba-133 kaynağı, NaI(Tl) 3″×3″ ya da HPGe 60×60 mm kristali, uzaklık, etkinlik ve süre; kristalde foton
   Monte Carlo (Kissel fotoelektrik, Hubbell koherent olmayan saçılma ve Maximon çift oluşumu tabloları; toplamları 1,25 MeV'e kadar NIST'le %0,3 içinde; fotoelektrik, Klein-Nishina, çift oluşumu, Ge ve I K X-ışınlarının kaçışı), aynı bozunmanın

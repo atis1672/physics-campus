@@ -53,6 +53,24 @@ for k, dmin, ec in (("water", 1.992, 78.3), ("al", 1.615, 42.7), ("fe", 1.451, 2
 near("1 MeV electron in water, MeV cm2/g (ESTAR)", float(M.electron_loss(1.0, "water")), 1.849, rel=0.01)
 near("lead, 0.6 MeV photons, cm2/g (NIST)", float(sum(M.photon_mu(0.6, "pb"))[0]), 0.1248, rel=0.001)
 near("water, 10 MeV photons, cm2/g (NIST)", float(sum(M.photon_mu(10.0, "water"))[0]), 0.02219, rel=0.001)
+# the parts of the photon coefficient against their tables (xraylib 4.3: Kissel, Hubbell 1975, EPDL97), so that coherent
+# scattering is no longer counted as photoelectric absorption (the error of v1.0.0)
+pe, co, pa, ch = M.photon_mu(0.661657, "pb")
+near("lead, 662 keV: photoelectric (Kissel 0.04337 cm2/g; v1.0.0 gave 0.0500 with coherent in it)", float(pe[0]), 0.04337, rel=0.01)
+near("lead, 662 keV: incoherent (Hubbell 0.06012 cm2/g)", float(co[0]), 0.060115, rel=0.01)
+near("lead, 662 keV: coherent (EPDL97 0.006674 cm2/g)", float(ch[0]), 0.0066737, rel=0.02)
+pe, co, pa, ch = M.photon_mu(0.1, "water")
+near("water, 100 keV: photoelectric (0.002762 cm2/g)", float(pe[0]), 0.0027617, rel=0.005)
+near("water, 100 keV: coherent (0.005348 cm2/g)", float(ch[0]), 0.0053478, rel=0.005)
+for k in M.MKEYS[1:]:
+    te, tm = M._TAB[k]
+    worst = float(np.max(abs(sum(M.photon_mu(te, k)) / tm - 1)))
+    check(f"{k}: photoelectric + Compton + pair + coherent = NIST total at its energies within 0.5 % (worst {100 * worst:.2f} %)", worst < 0.005)
+    check(f"{k}: no pair production below 1.022 MeV, some at 1.5 MeV", float(M.photon_mu(1.02, k)[2][0]) == 0 and float(M.photon_mu(1.5, k)[2][0]) > 0)
+cs = M.coherent_cos(np.full(40000, 0.03), 82, rng)
+cs2 = M.coherent_cos(np.full(40000, 0.6), 82, rng)
+check(f"coherent scattering in lead: forward peaked, narrower at 600 keV than at 30 keV (mean cos {cs.mean():.3f}, {cs2.mean():.4f})",
+      0.3 < cs.mean() < cs2.mean() < 1 and np.all(np.abs(cs) <= 1))
 near("Cherenkov angle of a fast electron in water, degrees", M.cherenkov(1000.0, "e-", "water")[1], 41.4, tol=0.1)
 near("largest energy a 1 MeV electron gives a copper atom, eV", X.knock_on("e-", 1.0, "Cu"), 68.3, rel=0.01)
 near("a neutron can give a proton all its energy", max_transfer("n", 1.0, 938.272), 1.0, rel=0.001)
@@ -67,9 +85,17 @@ T, _ = TR.simulate(TR.Setup([("water", 20.0)], "p", 150.0, nuclear=False), 800, 
 near("simulated proton stop in water, cm (PSTAR projected range 15.77)", float(np.median(T.stops)), 15.77, tol=0.08)
 near("range straggling of 150 MeV protons, cm", float(np.std(T.stops)), 0.17, tol=0.03)
 T, tr = TR.simulate(TR.Setup([("pb", 0.1)], "gamma", 0.1), 20000, rng, keep_tracks=False)
-near("photons of 0.1 MeV through 1 mm lead", T.through / 20000, float(np.exp(-5.549 * 1.135)), tol=0.0012)
+lo, hi = float(np.exp(-5.549 * 1.135)), float(np.exp(-(5.549 - 0.2127) * 1.135))     # all interactions / without coherent
+got = T.through / 20000
+check(f"photons of 0.1 MeV through 1 mm lead: {got:.5f} between exp(-mu rho d) = {lo:.5f} and the same without coherent "
+      f"scattering {hi:.5f} (coherent scattering turns the photon only a little)", lo - 0.0012 < got < hi + 0.0012)
 T, _ = TR.simulate(TR.Setup([("pb", 14.0)], "e-", 5000.0, half=30.0, cut=0.5, knock=2.0), 25, rng, keep_tracks=False)
-near("shower maximum of 5 GeV electrons in lead, radiation lengths", (np.argmax(T.depth) + 0.5) * 14 / TR.NBINS / 0.5612, np.log(5000 / 7.43) - 0.5, tol=1.0)
+# 25 showers have a broad, noisy top, so the maximum comes from the moments of the profile: for dE/dt ~ t^(a-1) exp(-b t)
+# (Longo & Sestili 1975) t_max = (a - 1)/b = mean - variance/mean
+tx = (np.arange(TR.NBINS) + 0.5) * 14 / TR.NBINS / 0.5612
+tm_ = float((T.depth * tx).sum() / T.depth.sum())
+tvar = float((T.depth * (tx - tm_) ** 2).sum() / T.depth.sum())
+near("shower maximum of 5 GeV electrons in lead, radiation lengths", tm_ - tvar / tm_, np.log(5000 / 7.43) - 0.5, tol=1.0)
 T, tr = TR.simulate(TR.Setup([("vacuum", 100.0)], "p", 100.0, field_t=1.0, half=90.0, decays=False), 1, rng)
 c = np.array([0.0, -444.58 / 2.99792458])
 near("100 MeV proton in 1 T: radius of the circle, cm", float(np.std(np.hypot(tr.b[:, 0] - c[0], tr.b[:, 1] - c[1]))), 0.0, tol=0.05)

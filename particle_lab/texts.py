@@ -44,7 +44,7 @@ T = {
     "ps_pions": ("Demirde hadron duşu", "Hadron shower in iron"),
     "p_depth": ("Derinliğe göre bırakılan enerji", "Energy left at each depth"), "p_loss": ("Enerji kaybı", "Energy loss"), "p_atten": ("Foton zayıflaması", "Photon attenuation"),
     "p_layers": ("Çıkan parçacıklar / ikinciller", "Particles leaving / made"), "depth": ("derinlik (cm)", "depth (cm)"), "per": ("MeV/cm, parçacık başına", "MeV/cm per particle"),
-    "total": ("toplam", "total"), "pe": ("fotoelektrik", "photoelectric"), "compton": ("Compton", "Compton"), "pair": ("çift oluşumu", "pair"), "ion": ("iyonlaşma", "ionisation"), "rad": ("ışıma", "radiation"),
+    "total": ("toplam", "total"), "pe": ("fotoelektrik", "photoelectric"), "compton": ("Compton", "Compton"), "pair": ("çift oluşumu", "pair"), "coherent": ("koherent", "coherent"), "ion": ("iyonlaşma", "ionisation"), "rad": ("ışıma", "radiation"),
     "made": ("içeride oluşan", "made inside"), "left": ("arkadan çıkan", "left behind"),
     "i_range": ("Menzil (ortalama kayıptan): {a:.4g} cm", "Range (from the mean loss): {a:.4g} cm"),
     "i_stop": ("Simülasyonda duran: ortalama {m:.4g} cm, saçılma {s:.2g} cm", "Stopped in the simulation: mean {m:.4g} cm, spread {s:.2g} cm"),

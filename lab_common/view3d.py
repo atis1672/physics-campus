@@ -257,6 +257,10 @@ class Plot(tk.Canvas):
         x0, x1, y0, y1 = 46, w - 10, 24 + (13 if s["note"] else 0), h - 30
         if s["note"]:
             self.create_text(8, 26, anchor="w", text=s["note"], fill=p["muted"], font=small)
+        ylab_y = 11                                      # the unit goes under the title when both do not fit on one line
+        if s["ylabel"] and self._text_width(s["title"], ("TkDefaultFont", 9, "bold")) + self._text_width(s["ylabel"], small) + 24 > w:
+            ylab_y = y0 + 2
+            y0 += 13
         fx = np.log10 if s["logx"] else (lambda v: np.asarray(v, float))
         fy = np.log10 if s["logy"] else (lambda v: np.asarray(v, float))
         xs = np.concatenate([np.asarray(q[1], float).ravel() for q in s["series"]] or [np.array([0.0, 1.0])])
@@ -289,7 +293,7 @@ class Plot(tk.Canvas):
             self.create_line(x0, y, x1, y, fill=p["line"])
             self.create_text(x0 - 4, y, anchor="e", text=lab, fill=p["muted"], font=small)
         self.create_text(x1, h - 8, anchor="e", text=s["xlabel"], fill=p["muted"], font=small)
-        self.create_text(x1, 11, anchor="e", text=s["ylabel"], fill=p["muted"], font=small)
+        self.create_text(x1, ylab_y, anchor="e", text=s["ylabel"], fill=p["muted"], font=small)
         with np.errstate(divide="ignore", invalid="ignore"):
             for q in s["series"]:
                 kind, x, y, col = q[0], np.asarray(q[1], float), np.asarray(q[2], float), q[3]
@@ -315,22 +319,65 @@ class Plot(tk.Canvas):
                         if x0 - 2 <= u <= x1 + 2:
                             self.create_oval(u - r, v - r, u + r, v + r, fill=col, outline="")
         rows: list[list] = []                       # (left, right) of the labels already written on each row
+        marks_drawn: list = []                      # their boxes, which the legend keeps clear of
+        try:
+            from tkinter import font as tkfont
+            lh = int(tkfont.Font(root=self, font=small).metrics("linespace")) + 1
+        except Exception:
+            lh = 13
         for v, col, text in sorted(s["marks"], key=lambda m: m[0]):
             if xa <= v <= xb:
                 x = float(X(v))
                 self.create_line(x, y0, x, y1, fill=col, dash=(3, 2))
-                right_side = x < x1 - 60
                 wide = self._text_width(text, small) + 4
+                right_side = x + 3 + wide < x1                # the label goes left of its line where it would run off the plot
                 span = (x + 1, x + 3 + wide) if right_side else (x - 3 - wide, x - 1)
                 row = next((i for i, used in enumerate(rows) if all(span[1] < a or span[0] > b for a, b in used)), len(rows))
                 if row == len(rows):
                     rows.append([])
                 rows[row].append(span)                # two labels close together (20 and 28) go one under the other
-                self.create_text(x + (3 if right_side else -3), y0 + 7 + 12 * row, anchor="w" if right_side else "e", text=text, fill=col, font=small)
+                marks_drawn.append(self._label(x + (3 if right_side else -3), y0 + 2 + lh // 2 + lh * row, "w" if right_side else "e", text, col, small))
         names = [(q[3], q[4]) for q in s["series"] if q[4]]
-        for i, (col, name) in enumerate(names):
-            y = y0 + 8 + 13 * i
-            self.create_text(x1 - 4, y, anchor="e", text=name, fill=col, font=small)
+        if names:                                        # the legend goes in the corner that covers the fewest points of the curves
+            widths = [self._text_width(n, small) for _c, n in names]
+            pts = []
+            for q in s["series"]:
+                xx, yy = np.asarray(q[1], float).ravel(), np.asarray(q[2], float).ravel()
+                n = min(len(xx), len(yy))
+                k = np.isfinite(yy[:n]) & ((yy[:n] > 0) if s["logy"] else True) & ((xx[:n] > 0) if s["logx"] else True)
+                if k.any():
+                    with np.errstate(divide="ignore", invalid="ignore"):
+                        pts.append(np.column_stack([X(xx[:n][k]), Y(yy[:n][k])]))
+            pts = np.concatenate(pts) if pts else np.zeros((0, 2))
+            layouts = [False]                            # names one under the other, or (short names) in one row
+            if len(names) > 1 and sum(widths) + 12 * len(names) < 0.75 * (x1 - x0):
+                layouts.insert(0, True)
+            options = []
+            for flat in layouts:
+                wide = (sum(widths) + 12 * len(names)) if flat else max(widths) + 8
+                tall = (lh + 4) if flat else lh * len(names) + 4
+                for order, (right, top) in enumerate(((x1 - 4, y0 + 2), (x0 + 4 + wide, y0 + 2), (x1 - 4, y1 - tall - 2),
+                                                      (x0 + 4 + wide, y1 - tall - 2))):
+                    hit = int(((pts[:, 0] > right - wide) & (pts[:, 0] < right) & (pts[:, 1] > top) & (pts[:, 1] < top + tall)).sum())
+                    hit += 1000 * sum(1 for b in marks_drawn if b and b[0] < right and b[2] > right - wide and b[1] < top + tall and b[3] > top)
+                    options.append((hit, order, not flat, flat, right, top))
+            _hit, _o, _v, flat, right, top = min(options)    # the fewest points of the curves under it
+            if flat:
+                for (col, name), wd in reversed(list(zip(names, widths))):
+                    self._label(right, top + lh // 2, "e", name, col, small)
+                    right -= wd + 12
+            else:
+                for i, (col, name) in enumerate(names):
+                    self._label(right, top + lh // 2 + lh * i, "e", name, col, small)
+
+    def _label(self, x, y, anchor, text, col, font):
+        """Text on a small patch of the background, so that a curve under it does not run through the letters."""
+        item = self.create_text(x, y, anchor=anchor, text=text, fill=col, font=font)
+        box = self.bbox(item)
+        if box:
+            bg = self.create_rectangle(box[0] - 1, box[1], box[2] + 1, box[3], fill=self.pal["surface"], outline="")
+            self.tag_lower(bg, item)
+        return box
 
     def _text_width(self, text, font) -> int:
         try:
