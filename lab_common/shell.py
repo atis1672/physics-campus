@@ -35,6 +35,7 @@ class LabApp:
     GROUPS: tuple = ()                        # ((text key, (page keys...)), ...): the tab row shows one group at a time
     SOURCES: dict = {}                        # key of a page -> data and method sources it uses (for the report)
     CATALOG = None                            # module with entries(text, lang) -> [lab_common.catalog.Entry] (Catalogue window)
+    STUDIES: dict = {}                        # (page key, experiment) -> lab_common.research.Study: what research mode offers
     OWN_MATERIALS = False                     # the catalogue can take the user's own materials
     RECENT = 8                                # files in File → Recent files
     CLOSE_WAIT = 10.0                         # seconds the window waits, saying so, for a calculation to stop when it is closed
@@ -143,6 +144,8 @@ class LabApp:
             menu.add_command(label=self.t("f_worksheet"), command=self.open_worksheet)
             menu.add_separator()
         menu.add_command(label=self.t("m_menu"), accelerator="Ctrl+M", command=self.open_measure)
+        if self.STUDIES:
+            menu.add_command(label=self.t("rs_menu"), command=self.open_research)
         if self.GUIDED:
             menu.add_separator()
             menu.add_command(label=self.t("st_menu"), command=self.open_student)
@@ -637,6 +640,14 @@ class LabApp:
     def remembered_code(self) -> str:
         got = read_settings().get("class_code", "")
         return got if isinstance(got, str) else ""
+
+    def open_research(self):
+        """Experiment → Research mode: the current experiment over a sweep, with repeats, written out for a paper."""
+        from lab_common.research_window import ResearchWindow
+        if getattr(self, "research", None) is not None and self.research.alive():
+            self.research.close()
+        self.research = ResearchWindow(self)
+        return self.research
 
     def open_student(self):
         """Experiment → Student data: class code and number."""

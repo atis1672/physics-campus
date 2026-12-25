@@ -167,4 +167,26 @@ COMMON = {
     "on": ("Açık", "On"),
     "off": ("Kapalı", "Off"),
     "none": ("yok", "none"),
+    # research mode (lab_common.research, lab_common.research_window)
+    "rs_menu": ("Araştırma modu: tarama ve çıktı…", "Research mode: sweep and output…"),
+    "rs_title": ("Araştırma modu", "Research mode"),
+    "rs_note": ("Pencerenin hesabını bir ayar taraması boyunca tekrarlarla çalıştırır ve makale için yazar: girdi dosyası, "
+                "her tekrar ve birleşmiş sonuçlar (CSV), her büyüklük için SVG grafik ve yöntem metni.",
+                "Runs the window's calculation over a sweep of a setting, with repeats, and writes it out for a paper: the input file, "
+                "every repeat and the joined results (CSV), an SVG chart for each quantity and a methods text."),
+    "rs_experiment": ("Deney: {p} · {e}", "Experiment: {p} · {e}"),
+    "rs_sweep": ("Taranan alan", "Swept field"), "rs_range": ("Baş, son, adım", "From, to, step"),
+    "rs_series": ("Seri (isteğe bağlı)", "Series (optional)"), "rs_values": ("Seri değerleri (virgülle)", "Series values (commas)"),
+    "rs_repeats": ("Tekrar sayısı", "Repeats"), "rs_seed": ("İlk tohum", "First seed"), "rs_folder": ("Çıktı klasörü", "Output folder"),
+    "rs_browse": ("Seç…", "Choose…"), "rs_open": ("Girdi dosyası aç…", "Open input file…"), "rs_save": ("Girdi dosyasını kaydet…", "Save input file…"),
+    "rs_run": ("Çalıştır", "Run"), "rs_stop": ("Durdur", "Stop"), "rs_none": ("yok", "none"),
+    "rs_extra": ("çözümleme için ek nokta {f} = {x}", "extra point for the analysis {f} = {x}"),
+    "rs_points": ("{n} nokta (seri × tarama × tekrar)", "{n} points (series × sweep × repeats)"),
+    "rs_progress": ("Nokta {k}/{n}: {f} = {x}", "Point {k}/{n}: {f} = {x}"),
+    "rs_done": ("Bitti: {n} nokta, {f} klasörüne yazıldı.", "Done: {n} points, written to {f}."),
+    "rs_stopped": ("Durduruldu: {n} nokta yazıldı.", "Stopped: {n} points written."),
+    "rs_no_study": ("Bu deneyin henüz araştırma modu yok.", "This experiment has no research mode yet."),
+    "rs_no_folder": ("Önce bir çıktı klasörü seçin.", "Choose an output folder first."),
+    "rs_bad": ("Girdi: {e}", "Input: {e}"),
+    "rs_other_lab": ("Bu girdi dosyası başka bir laboratuvarın ya da sekmenin: {x}", "This input file belongs to another laboratory or tab: {x}"),
 }
