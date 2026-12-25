@@ -59,6 +59,7 @@ Type: filesandordirs; Name: "{app}\_internal\extras"
 Name: "{autoprograms}\{#MyAppName}\{#MyAppName}"; Filename: "{app}\{#MyAppExe}"
 Name: "{autoprograms}\{#MyAppName}\Particle Lab"; Filename: "{app}\Particle Lab.exe"
 Name: "{autoprograms}\{#MyAppName}\Optics Lab"; Filename: "{app}\Optics Lab.exe"
+Name: "{autoprograms}\{#MyAppName}\Statistical Physics Lab"; Filename: "{app}\Statistical Physics Lab.exe"
 Name: "{autoprograms}\{#MyAppName}\{cm:Guides}"; Filename: "{app}\_internal\docs\GUIDED_EXPERIMENTS_{code:GuideLang}.md"
 Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExe}"; Tasks: desktopicon
 
