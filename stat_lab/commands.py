@@ -1,0 +1,59 @@
+"""Commands of the Statistical Physics and Thermodynamics Laboratory, typed or spoken, in Turkish or English:
+"Ising başlat", "sıcaklık 2,3", "tarama", "Wolff", "alan 0,1", "L 64"."""
+from __future__ import annotations
+
+from lab_common.words import ACTIONS, fold, match, numbers
+
+# a word followed by a number sets a field: "sıcaklık 2,3", "temperature 2.3", "alan 0,1", "L 64"
+NAMED = {"sicaklik": "T", "sicakligi": "T", "temperature": "T", "temp": "T", "t": "T", "alan": "H", "field": "H", "h": "H",
+         "kenar": "L", "side": "L", "boyut": "L", "size": "L", "l": "L", "tarama sayisi": "sweeps", "sweeps": "sweeps"}
+SETTINGS = ("page", "kind", "algo", "T", "H", "L", "sweeps")
+PAGE_OF = {"lattice": "ising", "scan": "ising", "exact": "ising", "chain": "ising"}
+WORDS = [
+    ("ising", "page", "ising"), ("mikinatis", "page", "ising"), ("miknatis", "page", "ising"), ("magnet", "page", "ising"),
+    ("sicaklik taramasi", "kind", "scan"), ("temperature scan", "kind", "scan"), ("tarama", "kind", "scan"), ("scan", "kind", "scan"),
+    ("tam sayim", "kind", "exact"), ("every state", "kind", "exact"), ("enumeration", "kind", "exact"), ("dort dort", "kind", "exact"),
+    ("zincir", "kind", "chain"), ("chain", "kind", "chain"), ("aktarim matrisi", "kind", "chain"), ("transfer matrix", "kind", "chain"),
+    ("tek sicaklik", "kind", "lattice"), ("one temperature", "kind", "lattice"), ("orgu", "kind", "lattice"), ("lattice", "kind", "lattice"),
+    ("wolff", "algo", "wolff"), ("kume", "algo", "wolff"), ("cluster", "algo", "wolff"), ("metropolis", "algo", "metropolis"),
+] + ACTIONS
+WORDS.sort(key=lambda w: -len(w[0]))
+SHORT = {"dur", "run", "fit"}
+
+
+def parse(text: str) -> list[tuple]:
+    toks = numbers(fold(text.replace(":", " ").replace("=", " ")).split())
+    found: dict[str, object] = {}
+    actions: list[tuple] = []
+    rest, i = [], 0
+    while i < len(toks):
+        w = toks[i]
+        two = f"{w} {toks[i + 1]}" if i + 2 < len(toks) and isinstance(toks[i + 1], str) else None
+        if two in NAMED and isinstance(toks[i + 2], float):
+            found[NAMED[two]] = toks[i + 2]
+            i += 3
+            continue
+        if isinstance(w, str) and w in NAMED and i + 1 < len(toks) and isinstance(toks[i + 1], float):
+            found[NAMED[w]] = toks[i + 1]
+            i += 2
+            continue
+        rest.append(w)
+        i += 1
+    match(rest, WORDS, {}, SHORT, SETTINGS, found, actions)
+    for k in ("L", "sweeps"):
+        if k in found:
+            found[k] = int(round(found[k]))
+    return [(k, found[k]) for k in SETTINGS if k in found] + actions
+
+
+def vocabulary(lang: str) -> list[str]:
+    """Words for the speech recogniser."""
+    tr = ["başlat", "çalıştır", "durdur", "tekrar", "yakınlaş", "uzaklaş", "sığdır", "yavaş", "hızlan", "yardım", "ising", "mıknatıs", "tarama",
+          "sıcaklık taraması", "tam sayım", "zincir", "aktarım matrisi", "örgü", "tek sıcaklık", "wolff", "küme", "metropolis", "sıcaklık", "alan",
+          "resim kaydet", "veri kaydet", "animasyon kaydet", "sıfır", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz", "on",
+          "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan", "yüz", "bin", "buçuk", "nokta", "virgül"]
+    en = ["start", "run", "stop", "replay", "zoom in", "zoom out", "fit", "slower", "faster", "help", "ising", "magnet", "scan", "temperature scan",
+          "every state", "chain", "transfer matrix", "lattice", "one temperature", "wolff", "cluster", "metropolis", "temperature", "field",
+          "save picture", "save data", "save animation", "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+          "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "hundred", "thousand", "point"]
+    return tr if lang == "tr" else en
