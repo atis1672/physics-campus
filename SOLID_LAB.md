@@ -10,7 +10,7 @@ Bu sürümde Fononlar ve Elektron bantları sekmeleri ve araştırma modu var. B
 
 | Deney | Ne hesaplanır | Neyle sınandı |
 |---|---|---|
-| **Tek atomlu zincir** | Her k'de dinamik matrisin özdeğerleri; durum yoğunluğu ince k ızgarasından; ısı sığası bu dağınımın Einstein terimlerinin toplamı; ses hızı, grup hızı | 2√(K/M)\|sin(ka/2)\|; g(ν) = (2/π)/√(ν_max² − ν²); düşük T'de 1B Debye (π/3)(T/θ_D), yüksek T'de Dulong–Petit; ses hızı a√(K/M) dağınımın eğiminden |
+| **Tek atomlu zincir** | Her k'de dinamik matrisin özdeğerleri; durum yoğunluğu ince k ızgarasından; ısı sığası bu dağınımın Einstein terimlerinin toplamı; ses hızı, grup hızı | 2√(K/M)\|sin(ka/2)\|; g(ν) = (2/π)/√(ν_max² − ν²); düşük T'de 1B Debye (π²/3)(T/θ_D), yüksek T'de Dulong–Petit; ses hızı a√(K/M) dağınımın eğiminden |
 | **İki atomlu zincir** | 2×2 dinamik matris; iki dal, bölge kenarındaki aralık, k = 0'da optik dal | Kapalı formül; √(2K/M₂), √(2K/M₁), √(2K(1/M₁+1/M₂)); kütleler eşitken aralık kapanır ve dağınım tek atomlu zincirinkinin katlanmışıdır |
 | **Sonlu zincir: kipler** | Duvarlar arasında n kütlenin üç köşegenli matrisinin özdeğerleri ve özvektörleri | 2√(K/M) sin(jπ/(2(n+1))), biçimler sin(jπl/(n+1)); kipler sonsuz zincirin dağınımı üstünde |
 
@@ -32,7 +32,7 @@ Bu sürümde Fononlar ve Elektron bantları sekmeleri ve araştırma modu var. B
 
 | Experiment | What is calculated | Checked against |
 |---|---|---|
-| **Monatomic chain** | Eigenvalues of the dynamical matrix at each k; the density of states from a fine k grid; the heat capacity as the sum of Einstein terms of this dispersion; the speed of sound, the group velocity | 2√(K/M)\|sin(ka/2)\|; g(ν) = (2/π)/√(ν_max² − ν²); 1D Debye (π/3)(T/θ_D) at low T, Dulong–Petit at high T; the speed of sound a√(K/M) from the slope of the dispersion |
+| **Monatomic chain** | Eigenvalues of the dynamical matrix at each k; the density of states from a fine k grid; the heat capacity as the sum of Einstein terms of this dispersion; the speed of sound, the group velocity | 2√(K/M)\|sin(ka/2)\|; g(ν) = (2/π)/√(ν_max² − ν²); 1D Debye (π²/3)(T/θ_D) at low T, Dulong–Petit at high T; the speed of sound a√(K/M) from the slope of the dispersion |
 | **Diatomic chain** | The 2×2 dynamical matrix; both branches, the gap at the zone edge, the optical branch at k = 0 | The closed formula; √(2K/M₂), √(2K/M₁), √(2K(1/M₁+1/M₂)); with equal masses the gap closes and the dispersion is that of the monatomic chain folded |
 | **Finite chain: modes** | Eigenvalues and eigenvectors of the tridiagonal matrix of n masses between walls | 2√(K/M) sin(jπ/(2(n+1))), shapes sin(jπl/(n+1)); the modes lie on the dispersion of the infinite chain |
 

@@ -15,9 +15,10 @@ from particle_lab.guided import GUIDED as PARTICLE  # noqa: E402
 from stat_lab.guided import GUIDED as STAT  # noqa: E402
 from quantum_lab.guided import GUIDED as QUANTUM  # noqa: E402
 from solid_lab.guided import GUIDED as SOLID  # noqa: E402
+from plasma_lab.guided import GUIDED as PLASMA  # noqa: E402
 
-LABS = {"tr": [("Nükleer ve Parçacık Fiziği Laboratuvarı", PARTICLE), ("Optik ve Lazer Laboratuvarı", OPTICS), ("İstatistiksel Fizik ve Termodinamik Laboratuvarı", STAT), ("Kuantum Fiziği Laboratuvarı", QUANTUM), ("Katıhal Fiziği Laboratuvarı", SOLID)],
-        "en": [("Nuclear and Particle Physics Laboratory", PARTICLE), ("Optics and Laser Laboratory", OPTICS), ("Statistical Physics and Thermodynamics Laboratory", STAT), ("Quantum Physics Laboratory", QUANTUM), ("Solid State Physics Laboratory", SOLID)]}
+LABS = {"tr": [("Nükleer ve Parçacık Fiziği Laboratuvarı", PARTICLE), ("Optik ve Lazer Laboratuvarı", OPTICS), ("İstatistiksel Fizik ve Termodinamik Laboratuvarı", STAT), ("Kuantum Fiziği Laboratuvarı", QUANTUM), ("Katıhal Fiziği Laboratuvarı", SOLID), ("Plazma Fiziği Laboratuvarı", PLASMA)],
+        "en": [("Nuclear and Particle Physics Laboratory", PARTICLE), ("Optics and Laser Laboratory", OPTICS), ("Statistical Physics and Thermodynamics Laboratory", STAT), ("Quantum Physics Laboratory", QUANTUM), ("Solid State Physics Laboratory", SOLID), ("Plasma Physics Laboratory", PLASMA)]}
 FILES = {"tr": ROOT / "docs" / "GUIDED_EXPERIMENTS_TR.md", "en": ROOT / "docs" / "GUIDED_EXPERIMENTS_EN.md"}
 
 

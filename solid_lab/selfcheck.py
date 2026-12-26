@@ -28,7 +28,7 @@ def run_physics_check(log=print) -> None:
     ]
     for name, got, want, tol in rows:
         log(f"{'ok' if abs(got - want) <= tol else 'WRONG'}: {name}: {got:.8g} (expected {want:.8g})")
-        if abs(got - want) > tol:
+        if not abs(got - want) <= tol:
             raise RuntimeError(name)
 
 

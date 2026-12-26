@@ -758,6 +758,80 @@ This file is written from the program's list of experiments (`python tools/make_
 
 **Research (level 3, doctorate):** In research mode sweep t and show that v_F is linear in t. Get t from the measured Fermi velocity (for example K.S. Novoselov et al., Nature 438, 197 (2005)) and compare with the value from DFT (A.H. Castro Neto et al., Rev. Mod. Phys. 81, 109 (2009)); discuss how the electron–electron interaction raises v_F.
 
+### Plasma Physics Laboratory
+
+#### 1. An electron in a magnetic field: the cyclotron frequency and the helix
+
+**Goal:** Find the cyclotron frequency of an electron in a uniform field, the radius of its circle and the pitch of its helix; see the error of the numerical method.
+
+**Settings:** Particle orbits: gyration in a uniform field; electron, W = 1000 eV, B = 0.01 T, pitch angle 30°, 64 steps per turn.
+
+**Your prediction (before the experiment):** When the field is doubled, what happens to the cyclotron frequency and the radius of the circle?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Double the field (0.02 T). What happens to the frequency and the radius? What happens to the error with 128 steps per turn?
+
+**Going deeper (level 2, master's):** Derive the relativistic cyclotron frequency ω_c = |q|B/(γm) from the Lorentz force. Show that the Boris method turns the velocity by 2 atan(ω_cΔt/2) in one step and expand the resulting frequency error as (ω_cΔt)²/12; compare with the info box. Settings: change the steps per turn from 16 to 256 in the Measurement table and plot the error falling as N⁻².
+
+**Research (level 3, doctorate):** In research mode sweep B and show that f_c is linear in B. Use a cyclotron-resonance application (for example electron cyclotron resonance heating, the 170 GHz gyrotrons of ITER: T. Omori et al., Fusion Eng. Des. 96–97, 547 (2015)) to work out the field needed, and compare with the value in the source.
+
+#### 2. The magnetic bottle: bouncing and the loss cone
+
+**Goal:** Find the bounce period and the turning point of a proton trapped in a magnetic mirror; see which particles escape.
+
+**Settings:** Particle orbits: magnetic mirror; proton, W = 1000 eV, B₀ = 1 T, L = 0.5 m, R_m = 4, pitch angle 60°.
+
+**Your prediction (before the experiment):** As the pitch angle gets smaller, does the proton stay trapped in the mirror?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Lower the pitch angle to 40°, then to 25°. What happens?
+
+**Going deeper (level 2, master's):** Show that the magnetic moment is an adiabatic invariant and derive the bounce frequency ω_b = v⊥₀/L for B = B₀(1 + z²/L²) from the guiding-centre equation m z'' = −μ ∂B/∂z. Find the loss-cone condition sin²α = B₀/B_max. Systematic error: how do the change of μ and the departure of the bounce period from theory grow with r_L/L?
+
+**Research (level 3, doctorate):** In research mode sweep the pitch angle and show that the boundary between trapped and escaping is sin²α = 1/R_m. Compare the bounce periods of protons in the Earth's radiation belts with published values for a dipole field (for example M. Walt, Introduction to Geomagnetically Trapped Radiation (1994), ch. 4), and discuss where the paraxial bottle falls short.
+
+#### 3. Debye shielding
+
+**Goal:** See how a plasma shields a charged plate; find the Debye length and the shielding charge.
+
+**Settings:** Waves and shielding: Debye shielding; n₀ = 1e16 m⁻³, kT = 2 eV, φ₀ = 10 V.
+
+**Your prediction (before the experiment):** When the density rises a hundredfold, how much does the Debye length change?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Raise the density to 1e18 m⁻³. What happens to λ_D and to the number of electrons in a Debye sphere?
+
+**Going deeper (level 2, master's):** Set up the Poisson–Boltzmann equation for two species and bring it to ψ'' = sinh ψ/λ_D²; with the first integral derive the Gouy–Chapman solution and the Grahame equation. Find the eφ₀/kT at which the linear law is 10 % off. Systematic error: how do the finite length of the box and the grid refinement change the result?
+
+**Research (level 3, doctorate):** In research mode sweep n₀ and show that λ_D ∝ n₀^(−1/2). Take n₀ and kT from a Langmuir probe measurement (for example I.H. Hutchinson, Principles of Plasma Diagnostics, 2nd ed. (2002), ch. 3), work out λ_D, and discuss why the size of the probe compared with λ_D matters.
+
+#### 4. The two-stream instability
+
+**Goal:** See that two electron beams streaming through each other are unstable, and compare the growth rate with linear theory.
+
+**Settings:** Waves and shielding: two-stream instability; kv₀/ω_p = 0.6124, 10000 particles per beam, 64 cells, time 50/ω_p.
+
+**Your prediction (before the experiment):** As the two beams pass through each other, do they stay smooth, or does a disturbance grow?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Set kv₀/ω_p to 0.9. What happens to the growth? What do you expect above 1?
+
+**Going deeper (level 2, master's):** Derive the dispersion relation of two symmetric beams from the cold-fluid equations and find the largest growth rate 1/(2√2) ω_p. Systematic error: how do the number of cells, the time step and the number of particles change the measured γ? Change the cells from 32 to 256 and plot the result; discuss grid heating.
+
+**Research (level 3, doctorate):** In research mode sweep kv₀/ω_p from 0.3 to 0.95 and compare the PIC growth rates with the theoretical curve. Discuss the differences with a published PIC comparison (for example C.K. Birdsall, A.B. Langdon, Plasma Physics via Computer Simulation (1991), §5-10) and compare the field energy at saturation with the trapping estimate.
+
 ## Instructor note
 
 The settings and expected results of each student: Experiment → Instructor: answer key (with the class code and a range of numbers).
@@ -1099,3 +1173,37 @@ The settings and expected results of each student: Experiment → Instructor: an
 **Answer (level 1):** v_F is proportional to t: it becomes 9.708·10⁵ m/s and is closer to the measured value. The interaction between the electrons also adds to the measured v_F; the choice of t therefore depends on which measurement is used.
 
 **Where the model departs from reality:** Nearest-neighbour hopping only; second neighbours break the electron–hole symmetry, one layer and no substrate; in a real sample the substrate and defects can open small gaps at the cones.
+
+### Plasma Physics Laboratory
+
+#### 1. An electron in a magnetic field: the cyclotron frequency and the helix
+
+**What you will see:** The electron turns 279.38 million times a second (f_c = eB/2πγm; slightly below the non-relativistic value, since γ = 1.002). Its circle has the radius v⊥/ω_c = 5.334 mm, and it moves 5.805 cm along the field each turn. With 64 steps per turn the Boris push strays from the helix by a few thousandths of a radius.
+
+**Answer (level 1):** The frequency is proportional to B: 558.76 MHz; the radius to 1/B: 2.667 mm. Doubling the steps cuts the error to a quarter: the Boris method is second order and keeps the energy exactly, which is why plasma codes use it.
+
+**Where the model departs from reality:** The field is given and the particle does not change it; the radiation the electron gives off while turning (cyclotron radiation) and collisions are left out.
+
+#### 2. The magnetic bottle: bouncing and the loss cone
+
+**What you will see:** The proton goes back and forth between the two coils: bounce period 8.288 μs, turning point z = 0.2887 m (the guiding-centre theory gives L cot α). The magnetic moment μ = mv⊥²/2B stays almost constant. The loss cone is 30° from sin²α = 1/R_m; 60° lies outside it, so the proton is trapped.
+
+**Answer (level 1):** At 40° the turning point moves towards the coils, 0.5959 m. 25° is inside the loss cone: the proton passes the coil and escapes. This is why the first mirror machines for fusion leaked: as collisions mix the angles, particles fall into the cone.
+
+**Where the model departs from reality:** The field is an approximation near the axis (paraxial) and ends at the coils; one particle, no collisions and no electric field.
+
+#### 3. Debye shielding
+
+**What you will see:** The potential dies away within a few Debye lengths: λ_D = 74.34 μm (both species shield). A Debye sphere holds about 48 670 electrons, so collective behaviour holds. eφ₀/kT = 5 is large: the finite differences match the exact Gouy–Chapman solution, while the linear law fails near the plate; the shielding charge is Grahame's 2 sinh(5/2) = 12.10, not the linear law's 5.
+
+**Answer (level 1):** λ_D goes as n₀^(−1/2): it shrinks tenfold to 7.434 μm. The number of electrons in the sphere falls to 4867: in dense, cold plasmas this number is small, and once it nears 1 the plasma is no longer ideal.
+
+**Where the model departs from reality:** Both species in Boltzmann equilibrium at one temperature, one dimension and a flat plate; in front of a real probe the ions speed up and a sheath forms (the Bohm criterion), which this model leaves out.
+
+#### 4. The two-stream instability
+
+**What you will see:** A small disturbance grows exponentially: the PIC code measures a growth rate of about 0.352 ω_p, the largest value of the theory is 1/(2√2) = 0.3536 ω_p. Then the beams roll up into vortices in phase space, part of the kinetic energy goes into the field and the growth stops.
+
+**Answer (level 1):** The theory gives 0.2397 ω_p and the PIC code measures about 0.239: slower growth. For kv₀ > ω_p the mode is stable and the disturbance only oscillates. This instability is the basic example of how particle beams lose energy in a plasma and heat it.
+
+**Where the model departs from reality:** One dimension, electrostatic, cold beams and ions at rest; far fewer particles than a real plasma, and the quiet start suppresses the noise.

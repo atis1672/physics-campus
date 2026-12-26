@@ -12,8 +12,9 @@ from lab_common.icon import apply_app_icon, icon_png
 from lab_common.version import __version__
 from lab_common.wrapfit import WrapFitter
 
-CARD_W = 330                                   # width of a card, px at 100 %; the window grows with the number of cards
-WRAP = 290
+CARD_W = 460                                   # width of a card, px at 100 %; the window grows with the number of cards in a row
+WRAP = 420
+COLS = 3 if len(labs.LABS) > 4 else len(labs.LABS)   # more than four laboratories: rows of three, so that names do not break mid-word
 
 
 class StartWindow:
@@ -52,17 +53,18 @@ class StartWindow:
         words.pack(side="left", fill="x", expand=True)
         tk.Label(words, text=self.t("title"), bg=p["bg"], fg=p["ink"], font=(theme.FONT, 18, "bold"), anchor="w").pack(anchor="w")
         self.tagline = tk.Label(words, text=self.t("tagline"), bg=p["bg"], fg=p["muted"], font=(theme.FONT, 9), justify="left", anchor="w",
-                                wraplength=CARD_W * len(labs.LABS) - 120)
+                                wraplength=CARD_W * COLS - 120)
         self.tagline.pack(anchor="w", pady=(2, 0))
         self.settings_btn = ttk.Button(head, text=self.t("settings"), command=self.open_settings)
         self.settings_btn.pack(side="right", anchor="n")
 
         row = tk.Frame(outer, bg=p["bg"])
-        row.pack(fill="both", expand=True, pady=(16, 8))
+        row.pack(fill="both", expand=True, pady=(12, 6))
         self.cards = {}
         for i, lab in enumerate(labs.LABS):
-            row.columnconfigure(i, weight=1, uniform="card")
-            self.cards[lab.key] = self._card(row, lab, i)
+            row.columnconfigure(i % COLS, weight=1, uniform="card")
+            row.rowconfigure(i // COLS, weight=1)
+            self.cards[lab.key] = self._card(row, lab, i % COLS, i // COLS)
 
 
         foot = tk.Frame(outer, bg=p["bg"])
@@ -70,7 +72,7 @@ class StartWindow:
         self.status = tk.Label(foot, text="", bg=p["bg"], fg=p["muted"], font=(theme.FONT, 9), anchor="w")
         self.status.pack(fill="x")
         self.limits = tk.Label(foot, text=self.t("limits"), bg=p["bg"], fg=p["muted"], font=(theme.FONT, 8), justify="left", anchor="w",
-                               wraplength=CARD_W * len(labs.LABS) - 40)
+                               wraplength=CARD_W * COLS - 40)
         self.limits.pack(side="left", fill="x", expand=True)
         tk.Label(foot, text=self.t("version", v=__version__), bg=p["bg"], fg=p["muted"], font=(theme.FONT, 8)).pack(side="right")
         self.fitter.add(outer, lambda w: max(w - self.settings_btn.winfo_reqwidth() - 120, 200), self.tagline)
@@ -86,10 +88,10 @@ class StartWindow:
                 self.images[key] = None
         return self.images[key]
 
-    def _card(self, parent, lab, col):
+    def _card(self, parent, lab, col, line=0):
         p = self.pal
-        card = tk.Frame(parent, bg=p["surface"], highlightbackground=p["line"], highlightthickness=1, padx=16, pady=14, cursor="hand2")
-        card.grid(row=0, column=col, sticky="nsew", padx=(0 if col == 0 else 8, 0))
+        card = tk.Frame(parent, bg=p["surface"], highlightbackground=p["line"], highlightthickness=1, padx=16, pady=10, cursor="hand2")
+        card.grid(row=line, column=col, sticky="nsew", padx=(0 if col == 0 else 8, 0), pady=(0 if line == 0 else 8, 0))
         top = tk.Frame(card, bg=p["surface"])
         top.pack(fill="x")
         img = self._image(lab.icon, 128, 2)
@@ -98,12 +100,12 @@ class StartWindow:
         name = tk.Label(top, text=lab.name[0 if self.lang == "tr" else 1], bg=p["surface"], fg=p["ink"], font=(theme.FONT, 12, "bold"),
                         justify="left", anchor="w", wraplength=WRAP - 76)
         name.pack(side="left", fill="x", expand=True)
-        tk.Frame(card, bg=lab.accent, height=3).pack(fill="x", pady=(10, 8))
+        tk.Frame(card, bg=lab.accent, height=3).pack(fill="x", pady=(8, 6))
         desc = tk.Label(card, text=lab.desc[0 if self.lang == "tr" else 1], bg=p["surface"], fg=p["muted"], font=(theme.FONT, 9),
                         justify="left", anchor="w", wraplength=WRAP)
         desc.pack(fill="x", anchor="w")
         btn = ttk.Button(card, text=self.t("open"), style="Accent.TButton", command=lambda k=lab.key: self.open_lab(k))
-        btn.pack(anchor="e", side="bottom", pady=(12, 0))
+        btn.pack(anchor="e", side="bottom", pady=(6, 0))
         for w in (card, top, icon, name, desc):
             w.bind("<Button-1>", lambda _e, k=lab.key: self.open_lab(k))
         card._parts = {"icon": icon, "name": name, "desc": desc, "button": btn}

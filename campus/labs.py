@@ -1,7 +1,7 @@
 """The laboratories of Physics Campus. A laboratory is a package of its own (particle_lab, optics_lab, ...) with a launcher
 script next to it; adding one means adding its folder, its launcher, its icons and one entry in LABS, nothing in the
-others. Statistical physics and thermodynamics is the third, quantum physics the fourth, solid state physics the fifth;
-plasma physics follows before v1.1.0.
+others. Statistical physics and thermodynamics is the third, quantum physics the fourth, solid state physics the fifth and
+plasma physics the sixth.
 
 Each laboratory starts as a separate program: from source as ``python launch_<key>_lab.py``, in the installed build as
 ``<exe>.exe`` next to the start screen's own program."""
@@ -60,6 +60,13 @@ LABS: tuple = (
          "Phonons: dispersion of the monatomic and the diatomic chain, density of states, heat capacity, modes of a finite chain. "
          "Electron bands: Kronig–Penney, the Dirac cone and Fermi velocity of graphene, end states of a chain with two hoppings."),
         ("phonon", "bands"), "#3FB8AF"),
+    Lab("plasma", "plasma_lab", "launch_plasma_lab.py", "Plasma Physics Lab", "plasma-lab",
+        ("Plazma Fiziği Laboratuvarı", "Plasma Physics Laboratory"),
+        ("Yörüngeler: düzgün alanda dönme, E×B ve ∇B sürüklenmeleri, manyetik ayna (Boris itici, kesin sonuçlarla). "
+         "Dalgalar ve perdeleme: Debye perdelemesi, soğuk mıknatıslı plazmada iki dalga, iki akım kararsızlığı (PIC).",
+         "Particle orbits: gyration in a uniform field, the E×B and grad-B drifts, the magnetic mirror (Boris push, against exact results). "
+         "Waves and shielding: Debye shielding, the two waves of a cold magnetised plasma, the two-stream instability (PIC)."),
+        ("orbit", "waves"), "#B07CFF"),
 )
 
 

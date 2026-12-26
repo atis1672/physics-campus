@@ -758,6 +758,80 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Araştırma (3. düzey, doktora):** Araştırma modunda t'yi tarayıp v_F'nin t ile doğrusal olduğunu gösterin. Ölçülen Fermi hızını (ör. K.S. Novoselov et al., Nature 438, 197 (2005)) kullanarak t'yi çıkarın ve DFT ile verilen değerle (A.H. Castro Neto et al., Rev. Mod. Phys. 81, 109 (2009)) karşılaştırın; elektron–elektron etkileşmesinin v_F'yi artırmasını tartışın.
 
+### Plazma Fiziği Laboratuvarı
+
+#### 1. Mıknatıs alanında elektron: dönme frekansı ve sarmal
+
+**Amaç:** Düzgün alanda elektronun dönme frekansını, çemberin yarıçapını ve sarmalın adımını bulmak; sayısal yöntemin hatasını görmek.
+
+**Ayarlar:** Yörüngeler: düzgün alanda dönme; elektron, W = 1000 eV, B = 0.01 T, eğim açısı 30°, turda 64 adım.
+
+**Tahmininiz (deneyden önce):** Alan iki katına çıkınca dönme frekansı ve çemberin yarıçapı ne olur?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** Alanı iki katına (0.02 T) çıkarın. Frekans ve yarıçap ne olur? Turda adımı 128'e çıkarırsanız hata ne olur?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Lorentz kuvvetinden göreli dönme frekansını ω_c = |q|B/(γm) türetin. Boris yönteminin bir adımda hızı 2 atan(ω_cΔt/2) kadar döndürdüğünü gösterin ve bunun frekans hatasını (ω_cΔt)²/12 olarak açın; bilgi kutusundaki değerle karşılaştırın. Ayarlar: Ölçüm tablosunda adım/tur'u 16'dan 256'ya değiştirip hatanın N⁻² ile düştüğünü çizin.
+
+**Araştırma (3. düzey, doktora):** Araştırma modunda B'yi tarayıp f_c'nin B ile doğrusal olduğunu gösterin. Bir siklotron rezonans ölçümünü (ör. elektron siklotron rezonans ısıtması, ITER için 170 GHz jirotronlar: T. Omori et al., Fusion Eng. Des. 96–97, 547 (2015)) kullanarak gereken alanı hesaplayın ve kaynaktaki değerle karşılaştırın.
+
+#### 2. Manyetik şişe: zıplama ve kayıp konisi
+
+**Amaç:** Manyetik aynada tutulan bir protonun zıplama süresini ve dönüş noktasını bulmak; hangi parçacıkların kaçtığını görmek.
+
+**Ayarlar:** Yörüngeler: manyetik ayna; proton, W = 1000 eV, B₀ = 1 T, L = 0.5 m, R_m = 4, eğim açısı 60°.
+
+**Tahmininiz (deneyden önce):** Eğim açısı küçüldükçe proton aynada tutulmaya devam eder mi?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** Eğim açısını 40°'ye, sonra 25°'ye indirin. Ne olur?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Manyetik momentin adyabatik değişmez olduğunu gösterin ve kılavuz merkez denklemi m z'' = −μ ∂B/∂z'den B = B₀(1 + z²/L²) için zıplama frekansını ω_b = v⊥₀/L olarak türetin. Kayıp konisi koşulunu sin²α = B₀/B_max olarak bulun. Sistematik hata: r_L/L büyüdükçe μ'nün değişimi ve zıplama süresinin kuramdan sapması nasıl büyür?
+
+**Araştırma (3. düzey, doktora):** Araştırma modunda eğim açısını tarayıp tutulan/kaçan sınırının sin²α = 1/R_m olduğunu gösterin. Dünya'nın radyasyon kuşaklarındaki protonların zıplama süresini dipol alan için yayımlanmış değerlerle (ör. M. Walt, Introduction to Geomagnetically Trapped Radiation (1994), ch. 4) karşılaştırın ve paraksiyel şişenin nerede yetersiz kaldığını tartışın.
+
+#### 3. Debye perdelemesi
+
+**Amaç:** Plazmanın yüklü bir plakayı nasıl perdelediğini görmek; Debye uzunluğunu ve perdeleyen yükü bulmak.
+
+**Ayarlar:** Dalgalar ve perdeleme: Debye perdelemesi; n₀ = 1e16 m⁻³, kT = 2 eV, φ₀ = 10 V.
+
+**Tahmininiz (deneyden önce):** Yoğunluk yüz katına çıkınca Debye uzunluğu ne kadar değişir?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** Yoğunluğu 1e18 m⁻³'e çıkarın. λ_D ve Debye küresindeki elektron sayısı ne olur?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Poisson–Boltzmann denklemini iki tür için kurup ψ'' = sinh ψ/λ_D² biçimine getirin; birinci integrali alarak Gouy–Chapman çözümünü ve Grahame bağıntısını türetin. Doğrusal yasanın hangi eφ₀/kT değerinde %10 yanıldığını bulun. Sistematik hata: kutunun sonlu uzunluğu ve ızgaranın sıklaşması sonucu nasıl değiştirir?
+
+**Araştırma (3. düzey, doktora):** Araştırma modunda n₀'ı tarayıp λ_D ∝ n₀^(−1/2) olduğunu gösterin. Bir Langmuir sondası ölçümünden (ör. I.H. Hutchinson, Principles of Plasma Diagnostics, 2nd ed. (2002), ch. 3) n₀ ve kT'yi alıp λ_D'yi hesaplayın; sondanın boyutunun λ_D'ye göre neden önemli olduğunu tartışın.
+
+#### 4. İki akım kararsızlığı
+
+**Amaç:** Zıt yönde akan iki elektron demetinin kararsız olduğunu görmek ve büyüme hızını doğrusal kuramla karşılaştırmak.
+
+**Ayarlar:** Dalgalar ve perdeleme: iki akım kararsızlığı; kv₀/ω_p = 0.6124, demet başına 10000 parçacık, 64 hücre, süre 50/ω_p.
+
+**Tahmininiz (deneyden önce):** İki demet birbirinin içinden geçerken düzgün kalır mı, yoksa bir bozulma büyür mü?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** kv₀/ω_p'yi 0.9 yapın. Büyüme ne olur? 1'in üstünde ne beklersiniz?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Soğuk akışkan denklemlerinden iki simetrik demet için dağınım bağıntısını türetin ve en büyük büyüme hızını 1/(2√2) ω_p olarak bulun. Sistematik hata: hücre sayısı, zaman adımı ve parçacık sayısı ölçülen γ'yı nasıl değiştirir? Hücre sayısını 32'den 256'ya değiştirip sonucu çizin; ızgara ısınmasını tartışın.
+
+**Araştırma (3. düzey, doktora):** Araştırma modunda kv₀/ω_p'yi 0,3'ten 0,95'e tarayıp PIC büyüme hızlarını kuramsal eğriyle karşılaştırın. Yayımlanmış bir PIC karşılaştırmasıyla (ör. C.K. Birdsall, A.B. Langdon, Plasma Physics via Computer Simulation (1991), §5-10) farkları tartışın ve doyumdaki alan enerjisini tuzaklama kestirimiyle karşılaştırın.
+
 ## Eğitmen notu
 
 Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğitmen: cevap anahtarı (sınıf kodu ve numara aralığı ile).
@@ -1099,3 +1173,37 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğit
 **Cevap (1. düzey):** v_F t ile orantılıdır: 9,708·10⁵ m/s olur ve ölçülene daha yakındır. Ölçülen v_F'ye elektronlar arası etkileşme de katkı yapar; t'nin seçimi bu yüzden kullanılan ölçüme bağlıdır.
 
 **Modelin sınırı:** Yalnız en yakın komşu atlaması; ikinci komşular elektron–boşluk simetrisini bozar, tek katman ve alt tabaka yok; gerçek örnekte alt tabaka ve kusurlar K'daki konilere küçük aralıklar açabilir.
+
+### Plazma Fiziği Laboratuvarı
+
+#### 1. Mıknatıs alanında elektron: dönme frekansı ve sarmal
+
+**Ne göreceksiniz:** Elektron saniyede 279,38 milyon tur atar (f_c = eB/2πγm; γ = 1,002 olduğundan göreli olmayan değerden biraz düşük). Çemberin yarıçapı v⊥/ω_c = 5,334 mm, her turda alan boyunca 5,805 cm ilerler. Boris itici turda 64 adımla sarmaldan binde birkaç yarıçap uzaklaşır.
+
+**Cevap (1. düzey):** Frekans B ile orantılıdır: 558,76 MHz; yarıçap 1/B ile: 2,667 mm. Adım sayısı iki katına çıkınca hata dörtte birine iner: Boris yöntemi ikinci mertebedir ve enerjiyi tam korur, bu yüzden plazma kodlarında kullanılır.
+
+**Modelin sınırı:** Alan verilmiştir, parçacık onu değiştirmez; elektronun dönerken yaydığı ışıma (siklotron ışıması) ve çarpışmalar yok sayılmıştır.
+
+#### 2. Manyetik şişe: zıplama ve kayıp konisi
+
+**Ne göreceksiniz:** Proton iki bobin arasında gidip gelir: zıplama süresi 8,288 μs, dönüş noktası z = 0,2887 m (kılavuz merkez kuramı L cot α). Manyetik moment μ = mv⊥²/2B neredeyse sabit kalır. Kayıp konisi sin²α = 1/R_m'den 30°'dir; 60° onun dışında olduğu için proton tutulur.
+
+**Cevap (1. düzey):** 40°'de dönüş noktası bobinlere yaklaşır, 0,5959 m. 25° kayıp konisinin içindedir: proton bobini geçip kaçar. Füzyon için ilk aynalar bu yüzden sızdırır: çarpışmalar açıları karıştırdıkça parçacıklar koniye düşer.
+
+**Modelin sınırı:** Alan eksene yakın bir yaklaşıklıktır (paraksiyel) ve bobinlerde kesilir; tek parçacık, çarpışma ve elektrik alanı yok.
+
+#### 3. Debye perdelemesi
+
+**Ne göreceksiniz:** Potansiyel birkaç Debye uzunluğunda söner: λ_D = 74,34 μm (iki tür birden perdeler). Bir Debye küresinde yaklaşık 48 670 elektron vardır, bu yüzden topluca davranış geçerlidir. eφ₀/kT = 5 büyüktür: sonlu farklar kesin Gouy–Chapman çözümüyle örtüşür, doğrusal yasa ise plaka yakınında yanılır; perdeleyen yük Grahame'in 2 sinh(5/2) = 12,10 değeridir, doğrusal yasanın 5'i değil.
+
+**Cevap (1. düzey):** λ_D, n₀^(−1/2) ile değişir: on kat küçülerek 7,434 μm olur. Küredeki elektron sayısı 4867'ye iner: yoğun ve soğuk plazmalarda bu sayı küçülür, sayı 1'e yaklaşınca plazma artık ideal değildir.
+
+**Modelin sınırı:** İki tür de aynı sıcaklıkta Boltzmann dağılımında, bir boyut ve düz plaka; gerçek bir sondanın önünde iyonlar hızlanır ve bir kılıf oluşur (Bohm koşulu), bu modelde yoktur.
+
+#### 4. İki akım kararsızlığı
+
+**Ne göreceksiniz:** Küçük bir bozulma üstel büyür: PIC'in ölçtüğü büyüme hızı yaklaşık 0,352 ω_p, kuramın en büyük değeri 1/(2√2) = 0,3536 ω_p. Sonra demetler faz uzayında girdaplar oluşturur, kinetik enerjinin bir kısmı alana geçer ve büyüme durur.
+
+**Cevap (1. düzey):** Kuram 0,2397 ω_p verir, PIC yaklaşık 0,239 ölçer: daha yavaş büyür. kv₀ > ω_p olunca kip kararlıdır, bozulma yalnız salınır. Bu kararsızlık parçacık demetlerinin plazmada enerji kaybetmesinin ve dalga ısıtmasının temel örneğidir.
+
+**Modelin sınırı:** Bir boyut, elektrostatik, soğuk demetler ve hareketsiz iyonlar; gerçek bir plazmadan çok daha az parçacık, sessiz başlangıç gürültüyü bastırır.

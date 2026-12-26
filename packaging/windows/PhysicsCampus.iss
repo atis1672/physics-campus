@@ -62,6 +62,7 @@ Name: "{autoprograms}\{#MyAppName}\Optics Lab"; Filename: "{app}\Optics Lab.exe"
 Name: "{autoprograms}\{#MyAppName}\Statistical Physics Lab"; Filename: "{app}\Statistical Physics Lab.exe"
 Name: "{autoprograms}\{#MyAppName}\Quantum Physics Lab"; Filename: "{app}\Quantum Physics Lab.exe"
 Name: "{autoprograms}\{#MyAppName}\Solid State Physics Lab"; Filename: "{app}\Solid State Physics Lab.exe"
+Name: "{autoprograms}\{#MyAppName}\Plasma Physics Lab"; Filename: "{app}\Plasma Physics Lab.exe"
 Name: "{autoprograms}\{#MyAppName}\{cm:Guides}"; Filename: "{app}\_internal\docs\GUIDED_EXPERIMENTS_{code:GuideLang}.md"
 Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExe}"; Tasks: desktopicon
 

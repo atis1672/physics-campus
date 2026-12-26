@@ -2,6 +2,23 @@
 
 ## 1.1.0 (hazırlanıyor / in preparation)
 
+- **Yeni laboratuvar: Plazma Fiziği (pls-28):** Altıncı laboratuvar, kendi kartı, simgesi ve programıyla (`Plasma_Physics_Lab.bat`).
+  İki sekme. Yörüngeler: göreli Boris itici ile düzgün alanda dönme (kesin sarmal ve ikinci mertebe hata), E×B sürüklenmesi (E/B ve
+  kesin trokoid), ∇B sürüklenmesi (birinci mertebe kuram), manyetik ayna (zıplama süresi, dönüş noktası, kayıp konisi, μ'nün
+  korunması). Dalgalar ve perdeleme: Debye perdelemesi sonlu farklar ve Newton ile (Gouy–Chapman, Grahame), soğuk mıknatıslı plazmada
+  iki dalga dielektrik tensörün özdeğerleriyle (Appleton–Hartree), iki akım kararsızlığı bir boyutlu elektrostatik PIC koduyla
+  (doğrusal kuramın büyüme hızı). Araştırma modu yedi deneyde, dört rehberli deney üç düzeyiyle, katalog, öz-sınama. Test:
+  `tests/test_plasma.py`; yöntemler `PLASMA_LAB.md`. `SOLID_LAB.md`'deki 1B Debye düşük sıcaklık katsayısı düzeltildi: (π²/3)T/θ_D
+  (program doğru hesaplıyordu, yalnız belge yanlıştı). /
+  *New laboratory: Plasma Physics (pls-28): the sixth laboratory, with its own card, icon and program (`Plasma_Physics_Lab.bat`).
+  Two tabs. Particle orbits: the relativistic Boris push for gyration in a uniform field (the exact helix and the second-order error),
+  the E×B drift (E/B and the exact trochoid), the grad-B drift (first-order theory), the magnetic mirror (bounce period, turning
+  point, loss cone, μ kept). Waves and shielding: Debye shielding by finite differences and Newton (Gouy–Chapman, Grahame), the two
+  waves of a cold magnetised plasma from the eigenvalues of the dielectric tensor (Appleton–Hartree), the two-stream instability in a
+  one-dimensional electrostatic PIC code (the growth rate of linear theory). Research mode in seven experiments, four guided
+  experiments with their three levels, catalogue, self test. Test: `tests/test_plasma.py`; methods in `PLASMA_LAB.md`. The
+  low-temperature coefficient of 1D Debye in `SOLID_LAB.md` is corrected to (π²/3)T/θ_D (the program computed it right; only the
+  document was wrong).*
 - **Yeni laboratuvar: Katıhal Fiziği (pls-27):** Beşinci laboratuvar, kendi kartı, simgesi ve programıyla
   (`Solid_State_Physics_Lab.bat`). İki sekme. Fononlar: tek ve iki atomlu zincirin dağınımı dinamik matrisin özdeğerlerinden, kapalı
   formüllerle karşılaştırılarak; durum yoğunluğu, ısı sığası (1B Debye ve Dulong–Petit ile), sonlu zincirin kipleri. Elektron bantları:

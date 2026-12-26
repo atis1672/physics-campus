@@ -448,5 +448,25 @@ check("solid: a Particle Lab file is refused with both names", "Particle Lab" in
 app.close()
 check("solid: no error in the window", not errors, errors)
 
+# ------------------------------------------------------------------------------------------------------ the Plasma Physics Lab
+root = tk.Tk()
+root.report_callback_exception = lambda *e: errors.append(repr(e[1]))
+from plasma_lab.gui import App as Plasma  # noqa: E402
+
+app = Plasma(root)
+root.update()
+check("plasma: no seed row (nothing random)", not app.seed_row.winfo_ismapped())
+roundtrip(app, "plasma")
+app.show_page("orbit")
+app.page.set_kind("mirror")
+app.page.put("Rm", "5")
+d = app.experiment()
+check("plasma: its files have no seed and keep the experiment and a field", d["seed"] is None and d["lab"] == "plasma" and d["form"]["value"] == "mirror"
+      and d["fields"]["Rm"] == "5", d)
+m = app.open_experiment(str(TMP / "a.json"))
+check("plasma: a Particle Lab file is refused with both names", "Particle Lab" in m and "Plasma Physics Lab" in m, m)
+app.close()
+check("plasma: no error in the window", not errors, errors)
+
 print(f"\n{sum(results)}/{len(results)} passed")
 sys.exit(0 if all(results) else 1)
