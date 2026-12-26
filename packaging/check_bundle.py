@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bundle_licenses import missing as missing_licences  # noqa: E402
 
 PROGRAMS = ["Physics Campus"] + [lab.exe for lab in LABS]
-DATA = ["LICENSE", "THIRD_PARTY_LICENSES.md", "README.md", "CITATION.cff", "PARTICLE_LAB.md", "OPTICS_LAB.md", "STAT_LAB.md", "QUANTUM_LAB.md", "SOLID_LAB.md", "PLASMA_LAB.md",
+DATA = ["LICENSE", "THIRD_PARTY_LICENSES.md", "README.md", "CITATION.cff", "PARTICLE_LAB.md", "OPTICS_LAB.md", "STAT_LAB.md", "QUANTUM_LAB.md", "SOLID_LAB.md", "PLASMA_LAB.md", "FLUKA_BRIDGE.md",
         "docs/GUIDED_EXPERIMENTS_TR.md", "docs/GUIDED_EXPERIMENTS_EN.md"] + [f"assets/icons/{lab.icon}-icon-256.png" for lab in LABS] + ["assets/icons/physics-campus-icon-256.png"]
 NOT = ["matplotlib", "torch", "vosk", "faster_whisper", "ctranslate2", "onnxruntime", "ase"]
 

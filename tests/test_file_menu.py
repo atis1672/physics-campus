@@ -109,6 +109,10 @@ for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"),
     i = 0 if app.lang == "tr" else 1
     fm = app.file_menu
     want = [COMMON[k][i] for k in ("f_new", "f_open", "f_recent", "f_save", "f_save_as", "f_export", "f_close")]
+    if App.FLUKA:                                  # the optional FLUKA bridge sits after Export (lab_common.fluka_window)
+        from lab_common.fluka_window import TEXTS as FK
+        want.insert(6, FK["fk_menu"][i])
+    check(f"{lab}: the FLUKA bridge only in the Nuclear and Particle Physics lab", App.FLUKA == (lab == "particle"))
     row = app.menu_bar
     check(f"{lab}: File, Experiment and Help in the menu row at the top left, above the tabs",
           [w.cget("text") for w in row.pack_slaves()] == [COMMON[k][i] for k in ("file", "exp", "catalog", "help")] and all(w.winfo_ismapped() for w in row.pack_slaves())

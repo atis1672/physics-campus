@@ -65,6 +65,7 @@ kalorimetre enerjisi, nerede durduğu; uçuş süresi türleri ayıramıyorsa bu
 parçacıkların değişmez kütlesi, eksik enine enerji (W → μν'de enine kütle), olayın ve bütün olayların CSV'si.
 
 Yöntemler, sınamalar ve sınırlar: [`PARTICLE_LAB.md`](PARTICLE_LAB.md), [`OPTICS_LAB.md`](OPTICS_LAB.md), [`STAT_LAB.md`](STAT_LAB.md), [`QUANTUM_LAB.md`](QUANTUM_LAB.md), [`SOLID_LAB.md`](SOLID_LAB.md), [`PLASMA_LAB.md`](PLASMA_LAB.md).
+İsteğe bağlı FLUKA köprüsü (girdi yazma, `_tab.lis` / `_sum.lis` okuma; FLUKA pakette yoktur): [`FLUKA_BRIDGE.md`](FLUKA_BRIDGE.md).
 
 **Kullanım sınırı:** Program öğretim ve gösterim içindir. Işınlama dozu ya da zırh hesabı yapmaz (bunun için Geant4 ya da
 FLUKA kullanın), lazer güvenlik sınıfı, izin verilen maruziyet ya da güvenli uzaklık vermez; gözlük seçimi için kullanmayın.
@@ -152,6 +153,7 @@ tell the types apart it says so. Guess first, then see the answer. Invariant mas
 transverse energy (transverse mass for W → μν), the event and all events as CSV.
 
 Methods, checks and limits: [`PARTICLE_LAB.md`](PARTICLE_LAB.md), [`OPTICS_LAB.md`](OPTICS_LAB.md), [`STAT_LAB.md`](STAT_LAB.md), [`QUANTUM_LAB.md`](QUANTUM_LAB.md), [`SOLID_LAB.md`](SOLID_LAB.md), [`PLASMA_LAB.md`](PLASMA_LAB.md).
+The optional FLUKA bridge (writing an input, reading `_tab.lis` / `_sum.lis`; FLUKA is not in the package): [`FLUKA_BRIDGE.md`](FLUKA_BRIDGE.md).
 
 **Limits of use:** for teaching and demonstration. No dose or shielding work (use Geant4 or FLUKA), no laser safety
 class, permissible exposure or safe distance; do not choose goggles with it.

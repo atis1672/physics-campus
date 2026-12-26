@@ -35,6 +35,7 @@ class LabApp:
     GROUPS: tuple = ()                        # ((text key, (page keys...)), ...): the tab row shows one group at a time
     SOURCES: dict = {}                        # key of a page -> data and method sources it uses (for the report)
     CATALOG = None                            # module with entries(text, lang) -> [lab_common.catalog.Entry] (Catalogue window)
+    FLUKA = False                             # File → FLUKA (optional): write an input from a tab with fluka_setup(), read FLUKA results
     STUDIES: dict = {}                        # (page key, experiment) -> lab_common.research.Study: what research mode offers
     OWN_MATERIALS = False                     # the catalogue can take the user's own materials
     RECENT = 8                                # files in File → Recent files
@@ -133,6 +134,12 @@ class LabApp:
         fm.add_cascade(label=self.t("f_export"), menu=self.export_menu)
         for k, f in (("f_report", self.save_report), ("f_picture", self.save_picture), ("f_animation", self.save_animation), ("f_data", self.save_data)):
             self.export_menu.add_command(label=self.t(k), command=f)
+        if self.FLUKA:                             # the optional bridge to FLUKA (lab_common.fluka): only where a tab can describe its setup
+            from lab_common.fluka_window import tr as fk
+            self.fluka_menu = self._menu(fm)
+            fm.add_cascade(label=fk("fk_menu", self.lang), menu=self.fluka_menu)
+            self.fluka_menu.add_command(label=fk("fk_write", self.lang), command=lambda: self.open_fluka(write=True))
+            self.fluka_menu.add_command(label=fk("fk_read", self.lang), command=lambda: self.open_fluka(read=True))
         fm.add_separator()
         fm.add_command(label=self.t("f_close"), command=self.close)
         self.file_button["menu"] = fm
@@ -640,6 +647,18 @@ class LabApp:
     def remembered_code(self) -> str:
         got = read_settings().get("class_code", "")
         return got if isinstance(got, str) else ""
+
+    def open_fluka(self, write=False, read=False):
+        """File → FLUKA (optional): the bridge window; write or read at once when asked from the menu."""
+        from lab_common.fluka_window import FlukaWindow
+        if getattr(self, "fluka", None) is not None and self.fluka.alive():
+            self.fluka.close()
+        self.fluka = FlukaWindow(self)
+        if write:
+            self.fluka.write()
+        elif read:
+            self.fluka.load()
+        return self.fluka
 
     def open_research(self):
         """Experiment → Research mode: the current experiment over a sweep, with repeats, written out for a paper."""

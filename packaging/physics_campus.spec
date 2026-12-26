@@ -22,7 +22,7 @@ for pkg in ["lab_common", "campus"] + [lab.package for lab in LABS]:
     hidden += collect_submodules(pkg)
 
 datas = []
-for name in ("LICENSE", "THIRD_PARTY_LICENSES.md", "README.md", "CHANGELOG.md", "CITATION.cff", "PARTICLE_LAB.md", "OPTICS_LAB.md", "STAT_LAB.md", "QUANTUM_LAB.md", "SOLID_LAB.md", "PLASMA_LAB.md"):
+for name in ("LICENSE", "THIRD_PARTY_LICENSES.md", "README.md", "CHANGELOG.md", "CITATION.cff", "PARTICLE_LAB.md", "OPTICS_LAB.md", "STAT_LAB.md", "QUANTUM_LAB.md", "SOLID_LAB.md", "PLASMA_LAB.md", "FLUKA_BRIDGE.md"):
     datas.append((os.path.join(ROOT, name), "."))
 datas += [(os.path.join(ROOT, "assets"), "assets"), (os.path.join(ROOT, "docs"), "docs")]
 # the licence text of every package passed on with the program (PyInstaller leaves most of them out): folder "licenses"

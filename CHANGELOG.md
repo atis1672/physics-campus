@@ -2,6 +2,18 @@
 
 ## 1.1.0 (hazırlanıyor / in preparation)
 
+- **İsteğe bağlı FLUKA köprüsü (pls-29):** Nükleer ve Parçacık Fiziği laboratuvarında Dosya → FLUKA (isteğe bağlı). Maddeden geçiş
+  sekmesinin deneyi bir FLUKA girdisine yazılır (serbest biçim, ad tabanlı geometri, FLUKA'nın önceden tanımlı malzemeleri, USRBIN
+  enerji bırakımı ve USRBDX akıları; yazılmayan alan, yayılım ve genişlik dosyada not edilir). FLUKA'nın `_tab.lis` ve `_sum.lis`
+  sonuçları bir pencerede açılır (dedektör, blok, grafik, CSV) ya da komut satırında okunur (`--fluka-read`). FLUKA pakete girmez;
+  okuyucu ders notlarındaki düzene ve gerçek bir `_sum.lis` satırına göre denendi, bütün bir gerçek çıktıyla henüz denenmedi.
+  Test: `tests/test_fluka.py`; belge `FLUKA_BRIDGE.md`. /
+  *Optional FLUKA bridge (pls-29): File → FLUKA (optional) in the Nuclear and Particle Physics lab. The experiment of the Matter tab
+  is written into a FLUKA input (free format, name-based geometry, FLUKA's pre-defined materials, USRBIN energy deposition and
+  USRBDX fluences; a field, spread and width that are not written are noted in the file). FLUKA's `_tab.lis` and `_sum.lis` results
+  open in a window (detector, block, graph, CSV) or on the command line (`--fluka-read`). FLUKA is not in the package; the reader was
+  tried against the layout of the course notes and one real `_sum.lis` line, not yet against a whole real output. Test:
+  `tests/test_fluka.py`; document `FLUKA_BRIDGE.md`.*
 - **Yeni laboratuvar: Plazma Fiziği (pls-28):** Altıncı laboratuvar, kendi kartı, simgesi ve programıyla (`Plasma_Physics_Lab.bat`).
   İki sekme. Yörüngeler: göreli Boris itici ile düzgün alanda dönme (kesin sarmal ve ikinci mertebe hata), E×B sürüklenmesi (E/B ve
   kesin trokoid), ∇B sürüklenmesi (birinci mertebe kuram), manyetik ayna (zıplama süresi, dönüş noktası, kayıp konisi, μ'nün

@@ -1,6 +1,7 @@
 """Particle Lab: nuclei, particles through matter, collisions and decays, an accelerator ring, a hit on a crystal atom.
 
-    python launch_particle_lab.py [--page nuclear|matter|events|ring|crystal] [--selftest | --guitest | --version]"""
+    python launch_particle_lab.py [--page nuclear|matter|events|ring|crystal] [--selftest | --guitest | --version]
+    python launch_particle_lab.py --fluka-read results_tab.lis [--csv out.csv] [--lang tr|en]   (FLUKA results, without the window)"""
 import sys
 from pathlib import Path
 
@@ -32,6 +33,18 @@ if __name__ == "__main__":
     if "--selftest" in argv:
         from particle_lab.selfcheck import run_physics_check
         sys.exit(_check(run_physics_check, "selftest"))
+    if "--fluka-read" in argv:
+        from lab_common import fluka as F
+        i = argv.index("--fluka-read")
+        if i + 1 >= len(argv) or not Path(argv[i + 1]).is_file():
+            print("--fluka-read needs a _tab.lis or _sum.lis file")
+            sys.exit(2)
+        lang = argv[argv.index("--lang") + 1] if "--lang" in argv and argv.index("--lang") + 1 < len(argv) else "en"
+        print(F.summary(argv[i + 1], lang))
+        if "--csv" in argv and argv.index("--csv") + 1 < len(argv):
+            got = F.read_any(Path(argv[i + 1]).read_text(encoding="utf-8", errors="replace"))
+            Path(argv[argv.index("--csv") + 1]).write_text(F.to_csv(got["tab"]), encoding="utf-8", newline="\n")
+        sys.exit(0)
     if "--guitest" in argv:
         from particle_lab.selfcheck import run_window_check
         sys.exit(_check(run_window_check, "guitest"))

@@ -108,6 +108,16 @@ class MatterPage(Page):
             s.cut, s.knock, s.half = base.cut, base.knock, base.half
         return s
 
+    def fluka_setup(self):
+        """File → FLUKA: this experiment as a FLUKA input (lab_common.fluka); the same layers, beam, energy and size across."""
+        from lab_common import experiment as EX
+        from lab_common import fluka as F
+        s = self.read()
+        seed = EX.parse_seed(self.app.seed_var.get()) or 54217
+        return F.setup_from_lab(s.layers, s.beam, s.energy, s.halfsize, primaries=int(self.num("n_total", "n_total", 1, 1e9, True)),
+                                seed=seed % 899_999_999 + 1, field_t=s.field_t, spread=s.spread, width=s.width,
+                                title=f"Physics Campus, Matter tab: {s.beam} {s.energy:g} MeV")
+
     def scene(self):
         v = self.app.view
         v.clear()
@@ -951,6 +961,7 @@ class CrystalPage(Page):
 class App(shell.LabApp):
     ICON = "particle-lab"
     NAME, FILES, HELP, commands = "Particle Lab", "particle_lab_", HELP, commands
+    FLUKA = True
     from particle_lab.guided import GUIDED
     from particle_lab import catalog as CATALOG
     from particle_lab.studies import STUDIES
