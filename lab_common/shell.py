@@ -35,6 +35,7 @@ class LabApp:
     GROUPS: tuple = ()                        # ((text key, (page keys...)), ...): the tab row shows one group at a time
     SOURCES: dict = {}                        # key of a page -> data and method sources it uses (for the report)
     CATALOG = None                            # module with entries(text, lang) -> [lab_common.catalog.Entry] (Catalogue window)
+    THEORY = None                             # module with TOPICS: page key -> (Turkish, English) background texts (Help, F1)
     FLUKA = False                             # File → FLUKA (optional): write an input from a tab with fluka_setup(), read FLUKA results
     STUDIES: dict = {}                        # (page key, experiment) -> lab_common.research.Study: what research mode offers
     OWN_MATERIALS = False                     # the catalogue can take the user's own materials
@@ -165,7 +166,8 @@ class LabApp:
             self.catalog_button.pack(side="left")
         self.help_button = self._menubutton(bar, "help")
         hm = self._menu(self.help_button)
-        hm.add_command(label=self.t("h_commands"), accelerator="F1", command=self.help)
+        hm.add_command(label=self.t("h_theory"), accelerator="F1", command=self.help)
+        hm.add_command(label=self.t("h_commands"), command=lambda: self.help(commands=True))
         if self.GUIDED:
             hm.add_command(label=self.t("f_worksheet"), command=self.open_worksheet)
         hm.add_separator()
@@ -1133,17 +1135,23 @@ class LabApp:
                 w.writerows([[f"{v:.8g}" if isinstance(v, float) else v for v in r] for r in tab[1]])
             self.say(self.t("saved", f=path))
 
-    def help(self):
-        p = self.pal
-        win = tk.Toplevel(self.root, bg=p["bg"])
-        win.title(self.t("help"))
-        win.transient(self.root)
-        box = tk.Text(win, width=112, height=33, bg=p["surface"], fg=p["ink"], relief="flat", padx=12, pady=10, font=("TkFixedFont", 9), wrap="word")
-        box.insert("1.0", self.HELP[0 if self.lang == "tr" else 1])
-        box.configure(state="disabled")
-        box.pack(fill="both", expand=True, padx=8, pady=8)
-        win.bind("<Escape>", lambda _e: win.destroy())
-        return win
+    def help(self, commands=False):
+        """Help (F1): physics and mathematics of the open tab and experiment (lab_common.help_window); commands=True opens the list
+        of commands and limits."""
+        from lab_common.help_window import HelpWindow
+        if getattr(self, "help_win", None) is not None and self.help_win.alive():
+            self.help_win.close()
+        key = section = None
+        if not commands and self.page is not None:
+            key = self.page.key
+            kind = getattr(self.page, "kind", None)
+            topic = getattr(self.page, "topic", None)
+            if kind and getattr(self.page, "kinds", ()):
+                section = self.t(f"k_{kind}")
+            elif isinstance(topic, str) and topic:              # a page of topics (Nucleus): its sections are named after them
+                section = self.t(f"t_{topic}")
+        self.help_win = HelpWindow(self, key, section)
+        return self.help_win.win
 
 
 _CLICK = None

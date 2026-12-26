@@ -965,6 +965,7 @@ class App(shell.LabApp):
     from particle_lab.guided import GUIDED
     from particle_lab import catalog as CATALOG
     from particle_lab.studies import STUDIES
+    from particle_lab import theory as THEORY
     KEY, USES_SEED = "particle", True
     PAGES = {"nuclear": NuclearPage, "decay": DecayPage, "scatter": ScatterPage, "neutrino": NeutrinoPage, "matter": MatterPage, "crystal": CrystalPage, "events": EventsPage,
              "design": DesignPage, "ring": RingPage, "linac": LinacPage, "light": LightPage}

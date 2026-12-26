@@ -15,6 +15,21 @@ table and guided experiments at three levels in every laboratory, research mode 
 tab no longer needs ase. **An error of v1.0.0 is fixed:** photon results in the Matter tab were wrong (pls-12 below); recompute with
 this version any result taken from photon beams in v1.0.0. The "pls-N" label on each line is the number of the patch.*
 
+- **Yardım: fizik ve matematik altyapısı (pls-32):** Altı laboratuvarın her sekmesi ve her deney türü için Yardım → Fizik ve
+  matematik altyapısı (F1): model ve varsayımlar, denklemler (simgeler ve birimleriyle), türetmenin ana adımları, programın sayısal
+  yöntemi ve hatası, geçerlilik sınırı, kaynaklar; Türkçe ve İngilizce, aranabilir. F1 açık sekmenin ve seçili deney türünün
+  bölümünde açılır. Denklemlerin yanındaki sarı ⚠ satırları modelin bilerek konmuş sınırlarıdır. Optikte ikinci harmonik
+  bölümleri her kristal için programın kendi eşleşme açılarını verir. Ayrıca "Programın kullanımı" konusu (Yardım penceresi). Yardım
+  aramasında Tk 8.6'yı çökerten bir durum (🎤 işareti olan metinde büyük-küçük harf duyarsız arama) önlendi. Grafen 3B resminde
+  etiketler bazı açılarda üst üste biniyordu: artık biri bir satır kayar. Plazma "Soğuk plazmada dalgalar" grafiğinde grafik dışına düşen noktalar bazı Python/Tk sürümlerinde pencere hatası veriyordu; artık çizilmeden bırakılır. İngilizce metinlerde kalan Türkçe sözcükleri bir test
+  yakalar. / *Help: physics and mathematics (pls-32): for every tab and kind of experiment of the six laboratories, Help →
+  Physics and mathematics (F1): model and assumptions, equations (with symbols and units), the main steps of the derivation, the
+  program's numerical method and its error, limits of validity, sources; Turkish and English, searchable. F1 opens at the section
+  of the open tab and the chosen kind. Yellow ⚠ lines beside the equations are deliberate limits of the model. In Optics the
+  second-harmonic sections give the program's own phase-matching angles for each crystal. Also a topic "Using the program" (the
+  Help window). A case that crashed Tk 8.6 in the Help search (a case-insensitive search in text holding the 🎤 sign) is avoided.
+  In the graphene 3D picture labels covered each other at some angles: now one moves by a line. In the Plasma "Waves in a cold plasma" graph, points that fall off the graph gave a window error with some Python/Tk versions; they are now left out. A test catches Turkish words left
+  in English texts.*
 - **Grafikler (pls-33):** Katıhal Fiziği: Kronig–Penney resmindeki zamanla değişen |ψ|² bir fizik hatasıydı (Bloch durumu
   durağandır) ve kaldırıldı; |ψ|² durgun, ince çizgi Re ψ e^(−iEt/ħ) ile döner. Grafende iki bant E±(k) fareyle döndürülen 3B
   yüzeydir, Dirac konileri K'de. SSH zincirinde 1. atoma konan elektronun yayılışı kesin hesaplanır: t₁ < t₂'de bir kısmı kenarda

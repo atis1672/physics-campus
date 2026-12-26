@@ -248,8 +248,10 @@ class WavesPage(KindPage):
         k = 12
         inside = (lambda a: np.where((a > -4) & (a < 6), a, np.nan))  # noqa: E731   (cut, do not clamp, what leaves the graph)
         ahc, eic = inside(ah), inside(eig)
+        px_, py_ = np.tile(ws[::k], 2), eic[::k].T.ravel()
+        keep = np.isfinite(py_)                                   # points off the graph are left out (a NaN is no screen place)
         pl[0].show(t("p_n2"), [("line", ws, ahc[:, 0], C3, "Appleton–Hartree"), ("line", ws, ahc[:, 1], C3, ""),
-                               ("points", np.tile(ws[::k], 2), eic[::k].T.ravel(), C1, t("l_eig"))], "ω / ω_p", "n²", ylim=(-4, 6))
+                               ("points", px_[keep], py_[keep], C1, t("l_eig"))], "ω / ω_p", "n²", ylim=(-4, 6))
         ser = []
         for j, col in ((0, C1), (1, C4)):
             ok = ah[:, j] > 0

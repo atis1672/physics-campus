@@ -16,6 +16,7 @@ class App(shell.LabApp):
     from solid_lab.guided import GUIDED
     from solid_lab import catalog as CATALOG
     from solid_lab.studies import STUDIES
+    from solid_lab import theory as THEORY
     PAGES = {"phonon": PhononPage, "bands": BandsPage}
     # what each tab reads its numbers from (SOLID_LAB.md); shown in File → Export → Report
     SOURCES = {

@@ -68,8 +68,8 @@ def graphene_surface(t, a_cc, nr=22, nt=96):
     path = np.concatenate([np.linspace([0, 0], M, 40), np.linspace(M, corner, 30), np.linspace(corner, [0, 0], 50)])
     ep = B.graphene_exact(path, t, a_cc)[:, 1] / (3 * t)
     frames = [(np.column_stack([path / R, zs * ep + 0.012]), (253, 224, 71), 2.5, False)]
-    labels = [((0, 0, zs + 0.07), "Γ  E = +3t"), ((0, 0, -zs - 0.1), "Γ  E = −3t"), ((M[0] / R, 0, zs * float(ep[39]) + 0.07), "M  ±t"),
-              ((ks[0][0], ks[0][1], 0.07), "K  E = 0")]
+    labels = [((0, 0, zs + 0.07), "Γ  E = +3t"), ((0, 0, -zs - 0.1), "Γ  E = −3t"), ((M[0] / R, 0, zs * float(ep[39]) + 0.16), "M  ±t"),
+              ((1.1 * ks[0][0], 1.1 * ks[0][1], 0.02), "K  E = 0")]
     return faces, frames, kpts, labels
 
 

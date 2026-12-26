@@ -51,7 +51,7 @@ Pencerenin üstündeki **Dosya** menüsü: Yeni deney (Ctrl+N), Aç (Ctrl+O), So
 kaydet (Ctrl+Shift+S). Deney dosyası bütün ayarları ve tohumu tutar; öğrenciye aynı deneyi vermek ya da bir sonucu
 yeniden üretmek için. **Dosya → Dışa aktar**: resim (PNG), animasyon (GIF), veri (CSV) ve **rapor** (Markdown): program
 sürümü, bütün ayarlar, tohum, sonuçlar, o sekmenin veri kaynakları, sınırı ve atıf metni; makaleye, teze ya da ödeve eklenir.
-**Yardım** menüsünde komutlar (F1), föyler ve atıf metnini panoya kopyalama var.
+**Yardım** menüsünde her sekmenin fizik ve matematik altyapısı (F1: model, denklemler, türetme, sayısal yöntem ve hata, geçerlilik sınırı, kaynaklar; aranabilir), komutlar, föyler ve atıf metnini panoya kopyalama var.
 
 **Katalog** (menü satırında, Ctrl+K): programın kullandığı veriler tek pencerede aranır: Nükleer ve Parçacık Fiziği Laboratuvarı'nda maddeler,
 parçacıklar, NUBASE2020'nin bütün çekirdekleri ve metaller; Optik Lab'de optik malzemeler, kristaller, metaller, lazer
@@ -139,7 +139,7 @@ result. The **File** menu at the top of the window: New experiment (Ctrl+N), Ope
 Save as (Ctrl+Shift+S). An experiment file holds every setting and the seed, to hand students the same experiment or to
 reproduce a result. **File → Export**: picture (PNG), animation (GIF), data (CSV) and a **report** (Markdown) with the
 program version, every setting, the seed, the results, the data sources and the limit of the tab, and the text to cite;
-for a paper, a thesis or homework. The **Help** menu has the commands (F1), the worksheets and a copy of the citation.
+for a paper, a thesis or homework. The **Help** menu has the physics and mathematics of every tab (F1: model, equations, derivation, numerical method and error, limits, sources; searchable), the commands, the worksheets and a copy of the citation.
 
 **Catalogue** (in the menu row, Ctrl+K): the data the program uses, searchable in one window: materials, particles, every
 nuclide of NUBASE2020 and the metals in the Nuclear and Particle Physics Laboratory; optical materials, crystals, metals, laser media, the SMF-28

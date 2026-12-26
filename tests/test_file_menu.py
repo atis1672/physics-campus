@@ -120,7 +120,7 @@ for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"),
     check(f"{lab}: the menu buttons are flat, without an arrow, in the colours of the theme", all(
         (w.winfo_class() == "Button" or w.cget("indicatoron") in (0, "0", False)) and w.cget("relief") == "flat" and same(root, w.cget("bg"), app.pal["bg"]) and same(root, w.cget("fg"), app.pal["ink"])
         for w in row.pack_slaves()))
-    check(f"{lab}: Help menu: commands (F1), worksheets, citation", labels(app.help_menu) == [COMMON[k][i] for k in ("h_commands", "f_worksheet", "h_cite")]
+    check(f"{lab}: Help menu: physics and mathematics (F1), commands, worksheets, citation", labels(app.help_menu) == [COMMON[k][i] for k in ("h_theory", "h_commands", "f_worksheet", "h_cite")]
           and bool(root.bind("<F1>")))
     cited = app.copy_citation()
     check(f"{lab}: Help → Copy the citation puts the citation on the clipboard", root.clipboard_get() == cited == RP.citation(__version__))

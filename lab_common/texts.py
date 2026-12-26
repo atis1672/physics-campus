@@ -56,6 +56,7 @@ COMMON = {
     "f_worksheet": ("Föyleri aç (öğrenci ve eğitmen)", "Open the worksheets (student and instructor)"),
     "f_opened": ("Açıldı: {f}", "Opened: {f}"),
     "catalog": ("Katalog", "Catalogue"),
+    "h_theory": ("Fizik ve matematik altyapısı", "Physics and mathematics"),
     "h_commands": ("Komutlar ve kullanım", "Commands and use"),
     "h_cite": ("Atıf metnini kopyala", "Copy the citation"),
     "h_cited": ("Atıf metni panoya kopyalandı.", "The citation was copied to the clipboard."),

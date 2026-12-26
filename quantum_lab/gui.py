@@ -16,6 +16,7 @@ class App(shell.LabApp):
     from quantum_lab.guided import GUIDED
     from quantum_lab import catalog as CATALOG
     from quantum_lab.studies import STUDIES
+    from quantum_lab import theory as THEORY
     PAGES = {"bound": BoundPage, "tunnel": TunnelPage}
     # what each tab reads its numbers from (QUANTUM_LAB.md); shown in File → Export → Report
     SOURCES = {

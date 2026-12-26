@@ -285,6 +285,20 @@ except Exception as exc:
     print(f"SKIP window ({exc})")
 
 if window:
+    from lab_common.view3d import View3D
+    root_ = tk.Tk()
+    v_ = View3D(root_)
+    v_.faces, v_.frames, _k_, v_.labels = BP.graphene_surface(2.8, 0.142)
+    v_.look(-0.6, 0.55, (0, 0, 0), 1.25, fit_frames=True)
+    cover = 0
+    for pitch_ in np.linspace(-1.2, 1.5, 6):
+        for yaw_ in np.linspace(-math.pi, math.pi, 24):
+            v_.yaw, v_.pitch = yaw_, pitch_
+            v_.render(800, 560)
+            bx = v_.label_boxes
+            cover += any(a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3] for i, a in enumerate(bx) for b in bx[i + 1:])
+    check(f"graphene 3D: the labels Γ, M, K never cover each other, turned through 144 views ({cover} did)", cover == 0, cover)
+    root_.destroy()
     from lab_common.settings import write_settings
     from solid_lab.gui import App
     for mode, lang in (("light", "tr"), ("dark", "en")):

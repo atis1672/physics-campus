@@ -96,6 +96,36 @@ check("release workflow: installs and checks that the installed program runs the
 check("release workflow: refuses a tag that is not the version or not ready", 'test "v$VER" = "${GITHUB_REF_NAME}"' in wf and "tools/release.py --check" in wf)
 check("release workflow: checksum in the release text", "Get-FileHash" in wf and "SHA-256" in wf)
 
+# ------------------------------------------------------------------------------------------------- English without Turkish
+# Every (Turkish, English) pair of strings in the program and the English documents: the English half must not carry Turkish
+# letters (ğ ı ş İ Ş Ğ) or common Turkish words left over from a translation.
+import ast as _ast  # noqa: E402
+_TRL = re.compile(r"[ğışĞİŞ]")
+_TRW = re.compile(r"\b(ve|ile|için|bir|değil|olarak|gibi|çok|olan|kadar|boyunca|arasında|sonra|önce|ölçülür|irisden|hesap|gösterim|deney|sekme)\b", re.I)
+
+
+def _english_halves(tree):
+    for node in _ast.walk(tree):
+        if isinstance(node, _ast.Tuple) and len(node.elts) == 2 and all(isinstance(e, _ast.Constant) and isinstance(e.value, str) for e in node.elts):
+            if node.elts[0].value != node.elts[1].value:
+                yield node.elts[1].value, node.lineno
+
+
+_left = []
+for _p in sorted(ROOT.glob("*/*.py")) + sorted(ROOT.glob("*/pages/*.py")):
+    if _p.parts[-2] in ("tests", "packaging", "tools") or _p.name.startswith("."):
+        continue
+    for _en, _ln in _english_halves(_ast.parse(_p.read_text(encoding="utf-8"))):
+        _m = _TRL.search(_en) or _TRW.search(_en)
+        if _m:
+            _left.append(f"{_p.relative_to(ROOT)}:{_ln}: {_m.group(0)!r} in {_en[:70]!r}")
+for _doc in sorted(ROOT.glob("docs/*_EN.md")):
+    for _i, _line in enumerate(_doc.read_text(encoding="utf-8").splitlines(), 1):
+        _m = _TRL.search(_line) or _TRW.search(_line)
+        if _m:
+            _left.append(f"{_doc.relative_to(ROOT)}:{_i}: {_m.group(0)!r}")
+check("English texts carry no Turkish left over from a translation (program and English documents)", not _left, _left[:12])
+
 # ------------------------------------------------------------------------------------------------------------ check_bundle
 sys.path.insert(0, str(ROOT / "packaging"))
 import check_bundle as CB

@@ -224,9 +224,21 @@ class View3D(tk.Canvas):
             img = ImageChops.add(img, soft if self.soft >= 1 else soft.point(lambda q, k=self.soft: int(q * k)))
         dr = ImageDraw.Draw(img)
         f = _font(int(13 * k))
+        boxes = []                                       # labels already drawn: one that would cover another moves by a line
         for pt, text in self.labels:
             x, y, _d = self.project(np.asarray(pt, float), w, h)
-            dr.text((float(x) + 5 * k, float(y) - 8 * k), text, fill=(205, 212, 225), font=f)
+            at = [float(x) + 5 * k, float(y) - 8 * k]
+            if hasattr(dr, "textbbox"):
+                x0, y0, x1, y1 = dr.textbbox(tuple(at), text, font=f)
+                for step in (0, 1, -1, 2, -2, 3):
+                    dy = step * (y1 - y0 + 4 * k)
+                    if not any(x0 < b[2] and b[0] < x1 and y0 + dy < b[3] and b[1] < y1 + dy for b in boxes):
+                        break
+                at[1] += dy
+                boxes.append((x0, y0 + dy, x1, y1 + dy))
+                dr.rectangle((x0 - 3 * k, y0 + dy - 2 * k, x1 + 3 * k, y1 + dy + 2 * k), fill=(14, 18, 27))   # readable over a bright surface
+            dr.text(tuple(at), text, fill=(205, 212, 225), font=f)
+        self.label_boxes = boxes                         # the tests check that no two labels cover each other
         for i, text in enumerate(self.caption):
             at = (12 * k, (8 + 18 * i) * k)
             if hasattr(dr, "textbbox"):                      # a dark backing, so that a caption stays readable over a light picture

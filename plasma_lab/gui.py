@@ -16,6 +16,7 @@ class App(shell.LabApp):
     from plasma_lab.guided import GUIDED
     from plasma_lab import catalog as CATALOG
     from plasma_lab.studies import STUDIES
+    from plasma_lab import theory as THEORY
     PAGES = {"orbit": OrbitPage, "waves": WavesPage}
     # what each tab reads its numbers from (PLASMA_LAB.md); shown in File → Export → Report
     SOURCES = {

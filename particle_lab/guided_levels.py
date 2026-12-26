@@ -52,7 +52,7 @@ DEEPER = {
         "yayılımının φ'ye bağlılığını bulun ve fazı −40°'den +20°'ye değiştirerek programın yayılımıyla Ölçüm tablosunda karşılaştırın. Sonra giriş "
         "enerjisini 0,25 ile 30 MeV arasında değiştirip birinci kovuğun tepe kaymasını β'ya karşı çizin. Sistematik hata: makroparçacık sayısı; σ/√(2N) "
         "ile yayılımın istatistik hatasını tahmin edin.",
-        "Derive the gain: for an electron with β = 1, ∫E₀ sin(kz) sin(kz + φ) dz = E_acc·L·cos φ, k = π/d, z irisden ölçülür. With ⟨cos(φ + ωt)⟩ = cos φ·e^(−σφ²/2) for a "
+        "Derive the gain: for an electron with β = 1, ∫E₀ sin(kz) sin(kz + φ) dz = E_acc·L·cos φ, k = π/d, z measured from the iris. With ⟨cos(φ + ωt)⟩ = cos φ·e^(−σφ²/2) for a "
         "Gaussian bunch find how the energy spread depends on φ, and compare with the program's spread in the Measurement table while changing the "
         "phase from −40° to +20°. Then change the energy in between 0.25 and 30 MeV and plot the crest shift of the first cavity against β. Systematic "
         "error: the number of macroparticles; estimate the statistical error of the spread with σ/√(2N)."),

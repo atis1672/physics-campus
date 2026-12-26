@@ -22,6 +22,7 @@ class App(shell.LabApp):
     KEY = "optics"
     from optics_lab.guided import GUIDED
     from optics_lab import catalog as CATALOG
+    from optics_lab import theory as THEORY
     OWN_MATERIALS = True                      # n, k files, kept in the settings folder and usable by name on the Thin film tab
 
     @staticmethod

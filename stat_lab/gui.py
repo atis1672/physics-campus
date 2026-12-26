@@ -19,6 +19,7 @@ class App(shell.LabApp):
     from stat_lab.guided import GUIDED
     from stat_lab import catalog as CATALOG
     from stat_lab.studies import STUDIES
+    from stat_lab import theory as THEORY
     PAGES = {"ising": IsingPage, "walk": WalkPage, "qstat": QstatPage, "heat": HeatPage, "ideal": IdealPage}
     # what each tab reads its numbers from (STAT_LAB.md); shown in File → Export → Report
     SOURCES = {
