@@ -194,6 +194,7 @@ class PlotView:
         self._zoom = None                      # (a, b, c, d) in axis units (exponents on a logarithmic axis)
         self._full = None                      # the same for the whole graph
         self._key = None
+        self.stamp = 0                         # counts the graphs shown: which ones a run drew (lab_common.runlog)
         self._eff = self._eff_of = None        # the spec with the user's axes
         self._tf = None                        # how the last drawing turned values into pixels
         self._hits = None
@@ -224,6 +225,7 @@ class PlotView:
     def new_spec(self):
         """Plot.show put a graph in self.spec."""
         s = self.spec
+        self.stamp += 1
         self._eff = None
         if s is None or not s["series"]:
             return

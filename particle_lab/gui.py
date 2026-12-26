@@ -460,6 +460,9 @@ class EventsPage(Page):
         v.frames.append((np.array([[-3.4, 0, 0], [3.4, 0, 0]], float), (110, 115, 130), 1, False))
         v.legend = []
 
+    def live(self) -> bool:
+        return self.running and self.run is not None
+
     def start(self):
         d = V.Detector(b=self.num("field", "field", -10, 10))
         self.total = self.num("n_events", "n_events", 100, 5 * 10 ** 6, True)
@@ -643,6 +646,9 @@ class RingPage(Page):
                 v.frames.append((np.array([0.87 * e - z, 1.13 * e - z, 1.13 * e + z, 0.87 * e + z]), col, 1, True))
         v.legend = [((90, 150, 255), "QF"), ((255, 120, 90), "QD")]
 
+    def live(self) -> bool:
+        return self.running and self.beam is not None
+
     def start(self):
         g = self.read()
         if not g.stable():
@@ -817,8 +823,9 @@ class CrystalPage(Page):
         self.app.work(self, work)
 
     def scan(self):
-        hit = self.read()
         self.app.stop(quiet=True)
+        self.app.runlog.mark()
+        hit = self.read()
         self.begin()
         self.size, self.hit, self.scan_pts = hit.size, hit, []
         self.scene()
@@ -838,6 +845,7 @@ class CrystalPage(Page):
                 e += 5.0
             put("threshold", found)
         self.app.work(self, work)
+        self.app.run_started(self.t("threshold").rstrip("…"))
 
     def message(self, kind, data):
         if kind == "frame":

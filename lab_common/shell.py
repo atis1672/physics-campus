@@ -1,7 +1,6 @@
 """The window that every laboratory of the family uses (see LabApp)."""
 from __future__ import annotations
 
-import csv
 import os
 import queue
 import sys
@@ -18,7 +17,9 @@ import numpy as np
 from lab_common import experiment as EX
 from lab_common import report as RP
 from lab_common import theme
+from lab_common.history import table_text
 from lab_common.plotview import to_table
+from lab_common.runlog import RunLog
 from lab_common.settings import read_settings, save_language, shared_language, write_settings
 from lab_common.view3d import Plot, View3D
 
@@ -78,6 +79,8 @@ class LabApp:
         self.student = None                                # lab_common.student.Student, or None
         self.measure = None                                # the open MeasureWindow
         self.dialog = None                                 # the open student or answer key dialog
+        self.runs_window = None                            # the open HistoryWindow
+        self.runlog = RunLog(self)                         # the run that goes on, and the runs kept (Experiment → Run history)
         self.load_own_materials()
         try:
             from lab_common.icon import apply_app_icon
@@ -98,6 +101,8 @@ class LabApp:
         root.bind("<Control-n>", lambda _e: (self.new_experiment(), "break")[1])
         for k in ("m", "M"):
             root.bind(f"<Control-{k}>", lambda _e: (self.open_measure(), "break")[1])
+        for k in ("g", "G"):
+            root.bind(f"<Control-{k}>", lambda _e: (self.open_history(), "break")[1])
         for k, f in (("S", self.save), ("O", self.open_experiment), ("N", self.new_experiment)):     # the same with Caps Lock on
             root.bind(f"<Control-{k}>", lambda _e, f=f: (f(), "break")[1])
         self.build(page if page in self.PAGES else next(iter(self.PAGES)))
@@ -153,6 +158,7 @@ class LabApp:
             menu.add_command(label=self.t("f_worksheet"), command=self.open_worksheet)
             menu.add_separator()
         menu.add_command(label=self.t("m_menu"), accelerator="Ctrl+M", command=self.open_measure)
+        menu.add_command(label=self.t("hs_menu"), accelerator="Ctrl+G", command=self.open_history)
         if self.STUDIES:
             menu.add_command(label=self.t("rs_menu"), command=self.open_research)
         if self.GUIDED:
@@ -664,6 +670,16 @@ class LabApp:
             self.fluka.load()
         return self.fluka
 
+    def open_history(self):
+        """Experiment → Run history (Ctrl+G): the runs kept, one shown again, two or three compared; not modal, one at a time."""
+        from lab_common.history_window import HistoryWindow
+        if self.runs_window is not None and self.runs_window.alive():
+            self.runs_window.win.lift()
+            self.runs_window.refresh()
+            return self.runs_window
+        self.runs_window = HistoryWindow(self)
+        return self.runs_window
+
     def open_research(self):
         """Experiment → Research mode: the current experiment over a sweep, with repeats, written out for a paper."""
         from lab_common.research_window import ResearchWindow
@@ -776,7 +792,8 @@ class LabApp:
     def _lab_names(self) -> dict:
         return EX.LAB_NAMES
 
-    def _restore(self, d, name, guided=False) -> str:
+    def _restore(self, d, name, guided=False, keep=False) -> str:
+        """keep: the student's table, predictions and data stay as they are (a run from the history has none)."""
         if d["page"] not in self.PAGES:
             raise EX.ExperimentError("x_page", f=name, k=d["page"])
         pg = self.pages[d["page"]]
@@ -807,7 +824,7 @@ class LabApp:
             self.seed_auto.set(False)                # the file is opened to repeat that run
         if guided and bad:
             raise EX.ExperimentError("x_broken", f=name)
-        if not guided:                            # what the student wrote and measured comes back with the file
+        if not guided and not keep:               # what the student wrote and measured comes back with the file
             from lab_common.measure import Table
             if d.get("measurements"):
                 self.tables[d["page"]] = Table.from_dict(d["measurements"])
@@ -882,9 +899,20 @@ class LabApp:
     def start(self):
         self.stop(quiet=True)
         self.user_run = True
-        self.guard(self.page.start)
+        self.runlog.mark()
+        self.guard(self._start)
+
+    def _start(self):
+        self.page.start()
+        self.runlog.begin()                              # not reached when the page refuses the settings (ValueError)
+
+    def run_started(self, note=""):
+        """A page started a calculation of its own at the user's wish (after stop() and runlog.mark()): a run like any other."""
+        self.user_run = True
+        self.runlog.begin(note)
 
     def stop(self, quiet=False):
+        self.guard(self.runlog.close)                    # while the page still has its result
         self.stop_flag.set()
         self.stop_flag = threading.Event()
         self.job += 1
@@ -928,11 +956,14 @@ class LabApp:
                 if kind == "error":
                     self.failed = data
                     self.say(self.t("error", e=data), error=True)
+                    self.worker = None
+                    self.guard(self.runlog.close, "failed", data)
                 elif kind == "finished":
                     self.worker = None
                     # a page that fills itself in when it opens keeps the pointer to its guided experiment in the status line
                     if getattr(self, "user_run", True) or self.status.cget("text") != self.t("gd_hint"):
                         self.say(self.t("done"))
+                    self.guard(self.runlog.close, "done")
                 else:
                     self.guard(page.message, kind, data)
                 if time.time() - t0 > 0.05:
@@ -1132,12 +1163,7 @@ class LabApp:
         path = path or self._ask(".csv", self.FILES + self.page.key)
         if path:
             with open(path, "w", newline="", encoding="utf-8") as fh:
-                fh.write(f"# {self.NAME}: {tab[2]}\n")
-                if self.USES_SEED and self.page.uses_seed() and self.last_seed is not None:
-                    fh.write(f"# seed: {self.last_seed}\n")
-                w = csv.writer(fh)
-                w.writerow(tab[0])
-                w.writerows([[f"{v:.8g}" if isinstance(v, float) else v for v in r] for r in tab[1]])
+                fh.write(table_text(self.NAME, tab, self.last_seed if self.USES_SEED and self.page.uses_seed() else None))
             self.say(self.t("saved", f=path))
 
     def help(self, commands=False):

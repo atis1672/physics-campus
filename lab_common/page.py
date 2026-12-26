@@ -191,6 +191,11 @@ class Page:
     def apply(self, act, val) -> bool:
         return False
 
+    def live(self) -> bool:
+        """The run goes on by itself until Stop and its results still grow (collisions, a beam that turns). A calculation in a
+        thread needs nothing here: it ends with its thread."""
+        return False
+
     # ------------------------------------------------- random seed, experiment file
     def uses_seed(self) -> bool:              # the page (in its current experiment) draws random numbers
         return False

@@ -86,52 +86,58 @@ def read(path, lab: str, labs: dict | None = None) -> dict:
         d = json.loads(raw.decode("utf-8-sig"))
     except (UnicodeDecodeError, json.JSONDecodeError):
         raise ExperimentError("x_broken", f=path.name) from None
+    return validate(d, path.name, lab, labs)
+
+
+def validate(d, name: str, lab: str, labs: dict | None = None) -> dict:
+    """The checked dictionary from the content of an experiment file (also kept with every run, lab_common.history); name: how
+    the messages call it. Raises ExperimentError."""
     if not isinstance(d, dict) or d.get("format") != FORMAT:
-        raise ExperimentError("x_not_ours", f=path.name)
+        raise ExperimentError("x_not_ours", f=name)
     v = d.get("format_version")
     if not isinstance(v, int) or isinstance(v, bool) or v < 1:
-        raise ExperimentError("x_old", f=path.name)
+        raise ExperimentError("x_old", f=name)
     if v > FORMAT_VERSION:
-        raise ExperimentError("x_newer", f=path.name, v=v, n=FORMAT_VERSION, p=str(d.get("program_version") or "?"))
+        raise ExperimentError("x_newer", f=name, v=v, n=FORMAT_VERSION, p=str(d.get("program_version") or "?"))
     other = d.get("lab")
     if other != lab:
         names = labs or {}
         if isinstance(other, str) and other in names:
-            raise ExperimentError("x_other_lab", f=path.name, a=names[other], b=names.get(lab, lab))
-        raise ExperimentError("x_broken", f=path.name)
+            raise ExperimentError("x_other_lab", f=name, a=names[other], b=names.get(lab, lab))
+        raise ExperimentError("x_broken", f=name)
     if not isinstance(d.get("page"), str):
-        raise ExperimentError("x_broken", f=path.name)
+        raise ExperimentError("x_broken", f=name)
     fields = d.get("fields", {})
     if not isinstance(fields, dict) or not all(isinstance(k, str) and isinstance(x, str) for k, x in fields.items()):
-        raise ExperimentError("x_broken", f=path.name)
+        raise ExperimentError("x_broken", f=name)
     form = d.get("form")
     if form is not None and not (isinstance(form, dict) and isinstance(form.get("name"), str) and isinstance(form.get("value"), str)):
-        raise ExperimentError("x_broken", f=path.name)
+        raise ExperimentError("x_broken", f=name)
     seed = d.get("seed")
     if seed is not None and (not isinstance(seed, int) or isinstance(seed, bool) or not 0 <= seed <= SEED_MAX):
-        raise ExperimentError("x_broken", f=path.name)
+        raise ExperimentError("x_broken", f=name)
     if not isinstance(d.get("auto_seed", True), bool):
-        raise ExperimentError("x_broken", f=path.name)
+        raise ExperimentError("x_broken", f=name)
     meas = d.get("measurements")
     if meas is not None:
         from lab_common.measure import MeasureError, Table
         try:
             Table.from_dict(meas)
         except MeasureError:
-            raise ExperimentError("x_broken", f=path.name) from None
+            raise ExperimentError("x_broken", f=name) from None
     preds = d.get("predictions", {})
     if not isinstance(preds, dict) or not all(isinstance(k, str) and isinstance(v, dict) and isinstance(v.get("text"), str) and isinstance(v.get("at", ""), str)
                                               for k, v in preds.items()):
-        raise ExperimentError("x_broken", f=path.name)
+        raise ExperimentError("x_broken", f=name)
     student = d.get("student")
     if student is not None:
         from lab_common.student import Student, StudentError
         if not isinstance(student, dict):
-            raise ExperimentError("x_broken", f=path.name)
+            raise ExperimentError("x_broken", f=name)
         try:
             Student.make(str(student.get("class", "")), str(student.get("number", "")))
         except StudentError:
-            raise ExperimentError("x_broken", f=path.name) from None
+            raise ExperimentError("x_broken", f=name) from None
     return {"page": d["page"], "form": None if form is None else (form["name"], form["value"]), "fields": fields, "seed": seed,
             "auto_seed": d.get("auto_seed", True), "program_version": str(d.get("program_version") or ""), "measurements": meas,
             "predictions": {k: {"text": v["text"][:2000], "at": v.get("at", "")} for k, v in preds.items()},

@@ -15,6 +15,23 @@ table and guided experiments at three levels in every laboratory, research mode 
 tab no longer needs ase. **An error of v1.0.0 is fixed:** photon results in the Matter tab were wrong (pls-12 below); recompute with
 this version any result taken from photon beams in v1.0.0. The "pls-N" label on each line is the number of the patch.*
 
+- **Koşu geçmişi ve karşılaştırma (pls-35):** Deney → Koşu geçmişi ve karşılaştırma (Ctrl+G). Kullanıcının başlattığı her koşu
+  ayarları, tohumu, zamanı, süresi, durumu (bitti, durduruldu, hata), program sürümü, grafikleri, tablosu ve sonuç metniyle saklanır;
+  sekmenin açılınca kendi gösterdiği örnek koşu sayılmaz. Bir koşuya dönülür ya da aynı deneyin iki veya üç koşusu üst üste çizilir;
+  fark ortak x aralığında alınır, x noktaları farklıysa doğrusal ara değerleme yapıldığı ekranda yazar, çubuk sınırları farklı
+  histogramlar ve tek değerli olmayan eğriler çıkarılmaz. Kayıt `~/.physics_campus/runs/<laboratuvar>/<koşu>/` klasöründedir:
+  `manifest.json` (biçim numaralı; ayarlar deney dosyasının içeriğidir, ikinci bir biçim yoktur), `graphs.json`, `data.csv`,
+  `info.txt`. Tanınmayan alanlar atlanır, daha yeni bir sürümün kaydına dokunulmaz. Laboratuvar başına son 50 koşu durur; ölçüm
+  tablosu, tahminler ve öğrenci numarası saklanmaz. Test: `tests/test_history.py` (altı laboratuvarın her sekmesi ve deneyi). /
+  *Run history and comparison (pls-35): Experiment → Run history and comparison (Ctrl+G). Every run that the user starts is kept with
+  its settings, seed, time, duration, status (done, stopped, failed), program version, graphs, table and result text; the example a
+  tab shows when it is opened is not a run. Go back to a run, or draw two or three runs of the same experiment over each other; the
+  difference is taken over the common x range, the window says when it had to interpolate linearly because the x points differ, and
+  histograms with other bar edges and curves that are not single-valued are not subtracted. The record is in
+  `~/.physics_campus/runs/<laboratory>/<run>/`: `manifest.json` (with a schema number; the settings are the content of an experiment
+  file, there is no second format), `graphs.json`, `data.csv`, `info.txt`. Unknown fields are ignored and the record of a newer
+  version is left alone. The last 50 runs of each laboratory are kept; the measurement table, predictions and the student's number
+  are not. Test: `tests/test_history.py` (every tab and experiment of the six laboratories).*
 - **Etkileşimli grafikler (pls-34):** Altı laboratuvarın bütün grafiklerinde tekerlekle yakınlaştırma (eksenin üstünde ya da Shift/Ctrl
   ile yalnız o eksen), sürükleyerek kaydırma, çift tıklamayla bütün grafiğe dönme; fare bir noktanın üstüne gelince verideki değer
   (varsa belirsizliğiyle) okunur, tıklanan noktanın değeri ekranda kalır. Sağ tıklama ya da köşedeki üç nokta menüyü açar: eksenleri

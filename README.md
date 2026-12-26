@@ -46,6 +46,12 @@ gösterilir. Tablo deney dosyasına ve rapora girer.
 üstündeyken verideki değer okunur; tıklanan nokta sağ tık menüsünden ölçüm tablosuna eklenir. Aynı menü eksenleri logaritmik
 ya da doğrusal yapar; logaritmik eksenin gösteremediği sıfır ve negatif değerleri grafik sayıyla bildirir.
 
+**Koşu geçmişi ve karşılaştırma:** Başlat'a basılan her koşu ayarları, tohumu, süresi, grafikleri, veri tablosu ve sonuç metniyle
+saklanır. **Deney → Koşu geçmişi ve karşılaştırma** (Ctrl+G) listeyi açar: bir koşuya dönülür, ya da aynı deneyin iki veya üç koşusu
+üst üste çizilir, farkları ayrı grafikte gösterilir ve hangi ayarların değiştiği yazılır. x noktaları farklıysa fark doğrusal ara
+değerlemeyle alınır ve bu ekranda yazar. Her laboratuvarın son 50 koşusu `~/.physics_campus/runs` klasöründe durur; ölçüm tablosu,
+tahminler ve öğrenci numarası saklanmaz. Araştırma modunun taramaları geçmişe girmez, onların kendi dışa aktarması vardır.
+
 **Öğrenciye özel veri:** Eğitmen bir sınıf kodu verir; öğrenci **Deney → Öğrenci bilgisi**'ne kodu ve numarasını girer.
 Rehberli deneylerin ayarları ve rastgele tohum her öğrenciye ayrı olur; cevap eğitmende kalır. **Deney → Eğitmen: cevap
 anahtarı** sınıfın bütün numaraları için ayarları, tohumları ve programın beklediği sonuçları tek dosyaya yazar. Ad sorulmaz, saklanmaz.
@@ -136,6 +142,13 @@ least squares; the result comes with its error, χ², p-value and residuals. The
 **Interactive graphs:** the wheel zooms, dragging moves, a double click brings the whole graph back. Over a point the value in
 the data is read; a clicked point goes into the measurement table from the menu of the right button. The same menu makes an axis
 logarithmic or linear; the graph says how many zero and negative values a logarithmic axis cannot show.
+
+**Run history and comparison:** every run started with Start is kept with its settings, seed, duration, graphs, data table and
+result text. **Experiment → Run history and comparison** (Ctrl+G) opens the list: go back to a run, or draw two or three runs of the
+same experiment over each other, with their difference in a second graph and the settings that changed. If the x points differ, the
+difference uses linear interpolation, and the window says so. The last 50 runs of each laboratory are in `~/.physics_campus/runs`;
+the measurement table, predictions and the student's number are not kept. Sweeps of research mode are not in the history; they have
+their own export.
 
 **Data for each student:** the instructor gives a class code; the student enters it and their number in **Experiment →
 Student data**. The settings of the guided experiments and the random seed become each student's own, and the answer

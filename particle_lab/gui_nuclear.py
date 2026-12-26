@@ -634,6 +634,9 @@ class NuclearPage(Page):
                 self.playing = False
                 self.app.say(self.t("done"))
 
+    def live(self) -> bool:
+        return self.topic == "fission" and self.playing and self.fis_i > 0
+
     def has_run(self):
         return {"chain": self.ch, "reaction": self.react, "fission": self.fis_i, "rutherford": self.ruth}.get(self.topic)
 

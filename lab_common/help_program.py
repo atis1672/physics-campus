@@ -36,4 +36,27 @@ The right button or the three dots in the corner open the menu: a logarithmic or
 the measurement table (Ctrl+M). Where a logarithm makes no sense (dB, for example) the entry is off.
     ⚠ zero and negative values have no place on a logarithmic axis: the curve falls to the lower edge, points with x ≤ 0 are not drawn; the line under the title counts them
 """),
+    ("""## Koşu geçmişi ve karşılaştırma
+Başlat ile yapılan her koşu ayarları, tohumu, süresi, durumu, program sürümü, grafikleri, veri tablosu ve sonuç metniyle saklanır.
+Sekmenin açılınca kendi gösterdiği örnek koşu sayılmaz. Deney → Koşu geçmişi ve karşılaştırma (Ctrl+G) listeyi açar.
+Bu koşuya dön (ya da çift tıklama): ayarlar, metin ve grafikler geri gelir, hesap yapılmaz; Başlat aynı ayarlar ve tohumla yeniden hesaplar.
+Karşılaştırma: aynı deneyin iki ya da üç koşusu Ctrl ile seçilir; eğriler üst üste, farkları yandaki grafikte çizilir, değişen ayarlar yazılır.
+    fark(x) = y_B(x) − y_A(x);  belirsizlik σ = √(σ_A² + σ_B²), yalnız iki koşunun noktaları aynıysa
+    ⚠ x noktaları farklıysa y_B, A'nın noktalarında doğrusal ara değerlemeyle bulunur ve pencere bunu yazar; sivri tepelerde bu hata farkın kendisinden büyük olabilir
+Çubuk sınırları farklı histogramlar ve x'in tek değerli fonksiyonu olmayan eğriler çıkarılmaz.
+Her laboratuvarın son 50 koşusu kullanıcı klasöründeki .physics_campus/runs altında durur; ölçüm tablosu, tahminler ve öğrenci numarası saklanmaz.
+Araştırma modunun taramaları geçmişe girmez, kendi dışa aktarması vardır.
+""", """## Run history and comparison
+Every run started with Start is kept with its settings, seed, duration, status, program version, graphs, data table and result text.
+The example that a tab shows when it is opened is not a run. Experiment → Run history and comparison (Ctrl+G) opens the list.
+Go back to this run (or a double click): settings, text and graphs come back without a calculation; Start calculates again with the
+same settings and seed.
+Comparison: select two or three runs of the same experiment with Ctrl; the curves are drawn over each other, their difference in the
+graph beside them, and the settings that changed are listed.
+    difference(x) = y_B(x) − y_A(x);  uncertainty σ = √(σ_A² + σ_B²), only if both runs have the same points
+    ⚠ if the x points differ, y_B is found at the points of A by linear interpolation, and the window says so; at sharp peaks this error can exceed the difference itself
+Histograms with other bar edges and curves that are not a single-valued function of x are not subtracted.
+The last 50 runs of each laboratory are in .physics_campus/runs in the user's folder; the measurement table, predictions and the
+student's number are not kept. Sweeps of research mode are not in the history; they have their own export.
+"""),
 ]
