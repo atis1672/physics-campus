@@ -12,6 +12,8 @@ import tkinter as tk
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageTk
 
+from lab_common.plotview import PlotView, fine_log_ticks, tick_text
+
 BG = (9, 11, 18)
 
 
@@ -279,17 +281,20 @@ def circle(r, z, n=72, axis="z"):
     return np.column_stack([k, c, s] if axis == "x" else [c, s, k])
 
 
-class Plot(tk.Canvas):
-    """A small graph: bars, lines, points with error bars, scatter, vertical marks."""
+class Plot(PlotView, tk.Canvas):
+    """A small graph: bars, lines, points with error bars, scatter, vertical marks. Zooming, reading values and the switch
+    between linear and logarithmic axes are in lab_common.plotview."""
 
     def __init__(self, master, pal, **kw):
         super().__init__(master, bg=pal["surface"], highlightbackground=pal["line"], highlightthickness=1, height=170, width=260, **kw)
         self.pal, self.spec = pal, None
+        self.init_view()
         self.bind("<Configure>", lambda _e: self.redraw())
 
     def show(self, title, series=(), xlabel="", ylabel="", logx=False, logy=False, xlim=None, ylim=None, marks=(), note="", xticks=None):
         """series: (kind, x, y, colour, name[, error]) with kind bars | line | points | scatter; bars take edges as x."""
         self.spec = dict(title=title, series=list(series), xlabel=xlabel, ylabel=ylabel, logx=logx, logy=logy, xlim=xlim, ylim=ylim, marks=marks, note=note, xticks=xticks)
+        self.new_spec()
         self.redraw()
 
     def blank(self):
@@ -297,23 +302,34 @@ class Plot(tk.Canvas):
         self.delete("all")
 
     def redraw(self):
+        self._tf = None
+        self._draw()
+        self.after_draw()
+
+    def _draw(self):
         self.delete("all")
-        w, h, p, s = self.winfo_width(), self.winfo_height(), self.pal, self.spec
+        w, h, p, s = self.winfo_width(), self.winfo_height(), self.pal, self.effective()
         if s is None or w < 80 or h < 60:
             return
         small = ("TkDefaultFont", 8)
-        self.title_box = self.bbox(self.create_text(8, 11, anchor="w", text=s["title"], fill=p["ink"], font=("TkDefaultFont", 9, "bold")))
+        title, bold = self._fit(s["title"], ("TkDefaultFont", 9, "bold"), w - 21)
+        self.title_box = self.bbox(self.create_text(8, 11, anchor="w", text=title, fill=p["ink"], font=bold))
         self.tick_boxes = []                             # the labels of the y axis (tests check that none touches the title)
         x0, x1, y0, y1 = 46, w - 10, 24 + (13 if s["note"] else 0), h - 30
         if s["note"]:
-            self.create_text(8, 26, anchor="w", text=s["note"], fill=p["muted"], font=small)
+            text, font = self._fit(s["note"], small, w - 10)
+            self.create_text(8, 26, anchor="w", text=text, fill=p["muted"], font=font)
+        if s["note2"]:                                   # what a logarithmic axis leaves out
+            text, font = self._fit(s["note2"], small, w - 10)
+            self.create_text(8, y0 + 2, anchor="w", text=text, fill=p["warn"], font=font)
+            y0 += 13
         strip = s.get("_strip", 0)                       # rows of legend above the plot, when no corner is free of curves
         mstrip = s.get("_mstrip", 0)                     # rows for the labels of the dashed marks, when no height beside a mark is free
         legend_top = y0
         mark_top = y0 + strip
         y0 += strip + mstrip
         ylab_y = 11                                      # the unit goes under the title when both do not fit on one line
-        if s["ylabel"] and self._text_width(s["title"], ("TkDefaultFont", 9, "bold")) + self._text_width(s["ylabel"], small) + 24 > w:
+        if s["ylabel"] and self._text_width(title, bold) + self._text_width(s["ylabel"], small) + 24 > w:
             ylab_y = y0 + 2
             y0 += 13
         fx = np.log10 if s["logx"] else (lambda v: np.asarray(v, float))
@@ -326,23 +342,33 @@ class Plot(tk.Canvas):
             xs = xs[xs > 0]
         if s["logy"]:
             ys = ys[ys > 0]
+        if not len(xs) or not len(ys):                    # nothing that a logarithmic axis can show
+            return
         xa, xb = s["xlim"] or (float(xs.min()), float(xs.max()))
         ya, yb = s["ylim"] or (float(ys.min()) if s["logy"] or any(q[0] in ("scatter", "points") for q in s["series"]) else min(0.0, float(ys.min())), float(ys.max()))
         a, b, c, d = float(fx(xa)), float(fx(xb)), float(fy(ya)), float(fy(yb))
         b, d = b if b > a else a + 1, d if d > c else c + 1
         if not s["ylim"]:
             d += 0.06 * (d - c)
+        a, b, c, d = self.window(a, b, c, d)             # the part the user zoomed to
         yticks = list(self._ticks(c, d, s["logy"], max(2, (y1 - y0) // 32)))
         if yticks:                                       # room for the widest label on the y axis (e.g. 100000)
             from tkinter import font as tkfont
             x0 = max(x0, 8 + max(tkfont.Font(root=self, font=small).measure(lab) for _v, lab in yticks))
         X = lambda v: x0 + (fx(v) - a) / (b - a) * (x1 - x0)  # noqa: E731
         Y = lambda v: y1 - np.clip((fy(v) - c) / (d - c), -0.02, 1.02) * (y1 - y0)  # noqa: E731
+        self.set_transform(X, Y, a, b, c, d, x0, x1, y0, y1, bool(s["logx"]), bool(s["logy"]))
+        inside = lambda v: (v > 0 or not s["logx"]) and a - 1e-9 * (b - a) <= float(fx(v)) <= b + 1e-9 * (b - a)  # noqa: E731
         for v, lab in s["xticks"] or self._ticks(a, b, s["logx"], max(3, (x1 - x0) // 70)):
+            if s["xticks"] and self.is_zoomed() and not a <= v <= b:
+                continue
             x = x0 + (v - a) / (b - a) * (x1 - x0)
             if not s["xticks"]:
                 self.create_line(x, y0, x, y1, fill=p["line"])
-            self.create_text(x, y1 + 8, text=lab, fill=p["muted"], font=small)
+            item = self.create_text(x, y1 + 8, text=lab, fill=p["muted"], font=small)
+            over = (self.bbox(item) or (0, 0, 0, 0))[2] - (w - 2)
+            if over > 0:                                 # the last label is pushed in, not cut by the edge
+                self.move(item, -over, 0)
         try:                                             # a label of the top tick must not run into the title above it
             from tkinter import font as tkfont
             lab_min = 11 + int(tkfont.Font(root=self, font=("TkDefaultFont", 9, "bold")).metrics("linespace")) / 2 \
@@ -353,8 +379,9 @@ class Plot(tk.Canvas):
             y = y1 - (v - c) / (d - c) * (y1 - y0)
             self.create_line(x0, y, x1, y, fill=p["line"])
             self.tick_boxes.append(self.bbox(self.create_text(x0 - 4, max(y, lab_min), anchor="e", text=lab, fill=p["muted"], font=small)))
-        self.create_text(x1, h - 8, anchor="e", text=s["xlabel"], fill=p["muted"], font=small)
-        self.create_text(x1, ylab_y, anchor="e", text=s["ylabel"], fill=p["muted"], font=small)
+        for text, y in ((s["xlabel"], h - 8), (s["ylabel"], ylab_y)):
+            text, font = self._fit(text, small, x1 - 2)
+            self.create_text(x1, y, anchor="e", text=text, fill=p["muted"], font=font)
         with np.errstate(divide="ignore", invalid="ignore"):
             for q in s["series"]:
                 kind, x, y, col = q[0], np.asarray(q[1], float), np.asarray(q[2], float), q[3]
@@ -363,47 +390,57 @@ class Plot(tk.Canvas):
                 if kind == "bars":
                     base = float(Y(max(10 ** c, 1e-300) if s["logy"] else max(0.0, c)))
                     yy = Y(np.maximum(y, 1e-300)) if s["logy"] else Y(y)
-                    for xl, xr, t, v in zip(X(x[:-1]).tolist(), X(x[1:]).tolist(), yy.tolist(), y.tolist()):
-                        if v > 0:
-                            self.create_rectangle(xl, t, max(xr, xl + 1), base, fill=col, outline="")
+                    left = np.nan_to_num(X(x), nan=x0, neginf=x0)       # a first edge at 0 on a logarithmic axis
+                    for xl, xr, t, v in zip(left[:-1].tolist(), left[1:].tolist(), yy.tolist(), y.tolist()):
+                        if v > 0 and xr >= x0 and xl <= x1 and t <= base:
+                            xl = max(xl, x0)
+                            self.create_rectangle(xl, t, max(min(xr, x1), xl + 1), base, fill=col, outline="")
                 elif kind == "line":
-                    k = np.isfinite(y) & ((y > 0) if s["logy"] else True) & ((x > 0) if s["logx"] else True)
-                    if k.sum() > 1:
-                        self.create_line(*np.column_stack([X(x[k]), Y(y[k])]).ravel().tolist(), fill=col, width=1.8)
+                    for part in self.line_parts(x, y):
+                        self.create_line(*part.ravel().tolist(), fill=col, width=1.8)
                 else:
                     r = 1 if kind == "scatter" else 3
                     px, py = np.atleast_1d(X(x)), np.atleast_1d(Y(y))
+                    low = np.atleast_1d(np.isfinite(y) & (y <= 0)) & bool(s["logy"])       # zero or less on a logarithmic axis
+                    seen = np.isfinite(px) & (np.isfinite(py) | low) & (px >= x0 - 2) & (px <= x1 + 2)
+                    if self.is_zoomed():
+                        seen &= np.atleast_1d(((fy(y) >= c) & (fy(y) <= d)) | low)
                     if len(q) > 5:
-                        for u, v0, v1 in zip(px.tolist(), np.atleast_1d(Y(y - q[5])).tolist(), np.atleast_1d(Y(y + q[5])).tolist()):
+                        e0, e1 = (np.nan_to_num(np.atleast_1d(Y(np.asarray(v, float))), nan=y1) for v in (y - q[5], y + q[5]))
+                        for u, v0, v1 in zip(px[seen].tolist(), e0[seen].tolist(), e1[seen].tolist()):
                             self.create_line(u, v0, u, v1, fill=col)
-                    for u, v in zip(px.tolist(), py.tolist()):
-                        if x0 - 2 <= u <= x1 + 2:
-                            self.create_oval(u - r, v - r, u + r, v + r, fill=col, outline="")
+                    for u, v in zip(px[seen & ~low].tolist(), py[seen & ~low].tolist()):
+                        self.create_oval(u - r, v - r, u + r, v + r, fill=col, outline="")
+                    if kind != "scatter":                    # at the lower edge, pointing down: the value is below the axis
+                        for u in px[seen & low].tolist():
+                            self.create_polygon(u - 4, y1 - 6, u + 4, y1 - 6, u, y1, fill="", outline=col)
         marks_drawn: list = []                      # boxes of the labels on the marks, which the legend keeps clear of
         try:
             from tkinter import font as tkfont
             lh = int(tkfont.Font(root=self, font=small).metrics("linespace")) + 1
         except Exception:
             lh = 13
-        pts = self._curve_points(s, X, Y, x0, x1, y0, y1)
+        pts = self._curve_points(s, X, Y, x0, x1, y0, y1, self.line_parts)
         self.curve_pts = pts
         self.mark_boxes = []                        # where the labels of the marks were drawn (tests check them too)
         slots = max(1, int((y1 - y0 - 4) // lh))
         crowded = False
         strip_rows: list[list] = []                 # (left, right) of the labels already in each row of the mark strip
         for v, col, text in sorted(s["marks"], key=lambda m: m[0]):
-            if xa <= v <= xb:
+            if inside(v):
                 x = float(X(v))
+                text = self._fit(text, small, w - 12, sizes=())[0]
                 wide = self._text_width(text, small) + 4
                 if mstrip:                          # all labels above the plot, a row each where two would touch
                     self.create_line(x, mark_top, x, y1, fill=col, dash=(3, 2))
                     right_side = x + 3 + wide < x1
-                    span = (x + 1, x + 3 + wide) if right_side else (x - 3 - wide, x - 1)
+                    left = max(2, x - 3 - wide)     # a label longer than the room left of its line begins at the edge of the graph
+                    span = (x + 1, x + 3 + wide) if right_side else (left, left + wide + 2)
                     row = next((i for i, used in enumerate(strip_rows) if all(span[1] + 2 < a or span[0] - 2 > b for a, b in used)), len(strip_rows))
                     if row == len(strip_rows):
                         strip_rows.append([])
                     strip_rows[row].append(span)
-                    box = self._label(x + (3 if right_side else -3), mark_top + lh // 2 + lh * row, "w" if right_side else "e", text, col, small)
+                    box = self._label(x + 3 if right_side else left + 2, mark_top + lh // 2 + lh * row, "w", text, col, small)
                     marks_drawn.append(box)
                     self.mark_boxes.append(box)
                     continue
@@ -422,36 +459,39 @@ class Plot(tk.Canvas):
                             best = (key, top, right_side)
                     if best and best[0][0] == 0:
                         break
-                if best is None or best[0][0] > 0:
+                if best is None or best[0][0] > 0 and not self.is_zoomed():       # a zoomed graph keeps its layout under the wheel
                     crowded = True
                     continue
                 _k, top, right_side = best
                 box = self._label(x + (3 if right_side else -3), top + lh // 2, "w" if right_side else "e", text, col, small)
                 marks_drawn.append(box)
                 self.mark_boxes.append(box)
-        if mstrip and len(strip_rows) * lh + 2 > mstrip:   # more rows than were kept free
+        if mstrip and len(strip_rows) * lh + 2 > mstrip and not self.is_zoomed():   # more rows than were kept free
             s["_mstrip"] = len(strip_rows) * lh + 2
-            self.redraw()
+            self._draw()
             return
-        if crowded:                                 # some label would cover a curve: all of them go to rows above the plot
-            n = len([m for m in s["marks"] if xa <= m[0] <= xb])
+        if crowded and not self.is_zoomed():        # some label would cover a curve: all of them go to rows above the plot
+            n = len([m for m in s["marks"] if inside(m[0])])
             s["_mstrip"] = lh * max(1, min(n, 3)) + 2
-            self.redraw()
+            self._draw()
             return
-        names = [(q[3], q[4]) for q in s["series"] if q[4]]
+        names = [(q[3], line) for q in s["series"] if q[4] for line in self._wrap(q[4], small, x1 - 8)]
+        stacked = len(names) > sum(1 for q in s["series"] if q[4])       # a name longer than the graph goes on in the next row
         self.legend_boxes = []                           # where the legend was drawn (tests check that no curve runs through it)
         if names:                                        # the legend goes in a corner that no curve crosses, else in a strip above the plot
             widths = [self._text_width(n, small) for _c, n in names]
             if strip:
                 rows_, right, top = [], x1 - 4, legend_top
-                for (col, name), wd in reversed(list(zip(names, widths))):
+                for i, (col, name) in enumerate(names if stacked else ()):
+                    self.legend_boxes.append(self._label(right, top + lh // 2 + lh * i, "e", name, col, small))
+                for (col, name), wd in () if stacked else reversed(list(zip(names, widths))):
                     if right - wd < x0 - 30:                 # wrap to the next row of the strip
                         right, top = x1 - 4, top + lh
                     self.legend_boxes.append(self._label(right, top + lh // 2, "e", name, col, small))
                     right -= wd + 12
                 return
             layouts = [False]                            # names one under the other, or (short names) in one row
-            if len(names) > 1 and sum(widths) + 12 * len(names) < 0.75 * (x1 - x0):
+            if len(names) > 1 and not stacked and sum(widths) + 12 * len(names) < 0.75 * (x1 - x0):
                 layouts.insert(0, True)
             options = []
             for flat in layouts:
@@ -461,16 +501,18 @@ class Plot(tk.Canvas):
                                                       (x0 + 4 + wide, y1 - tall - 2))):
                     hit = int(((pts[:, 0] > right - wide - 3) & (pts[:, 0] < right + 3) & (pts[:, 1] > top - 2) & (pts[:, 1] < top + tall + 2)).sum())
                     hit += 1000 * sum(1 for b in marks_drawn if b and b[0] < right and b[2] > right - wide and b[1] < top + tall and b[3] > top)
+                    hit += wide > x1 - x0 + 30               # it would cover the numbers of the y axis
                     options.append((hit, order, not flat, flat, right, top))
             _hit, _o, _v, flat, right, top = min(options)    # the fewest points of the curves under it
-            if _hit > 0:                                    # every corner is crossed: a strip above the plot, wide enough for the names
+            right = min(right, x1 - 4)
+            if _hit > 0 and not self.is_zoomed():           # every corner is crossed: a strip above the plot, wide enough for the names
                 need, rows_n, right_ = 0, 1, x1 - 4
                 for wd in reversed(widths):
                     if right_ - wd < x0 - 30:
                         rows_n, right_ = rows_n + 1, x1 - 4
                     right_ -= wd + 12
-                s["_strip"] = rows_n * lh + 2
-                self.redraw()
+                s["_strip"] = (len(names) if stacked else rows_n) * lh + 2
+                self._draw()
                 return
             if flat:
                 for (col, name), wd in reversed(list(zip(names, widths))):
@@ -481,12 +523,20 @@ class Plot(tk.Canvas):
                     self.legend_boxes.append(self._label(right, top + lh // 2 + lh * i, "e", name, col, small))
 
     @staticmethod
-    def _curve_points(s, X, Y, x0, x1, y0, y1):
+    def _curve_points(s, X, Y, x0, x1, y0, y1, line_parts):
         """Pixels of every curve, lines filled in every 2 px, inside the plot: what a legend must not cover."""
         out = []
         with np.errstate(divide="ignore", invalid="ignore"):
             for q in s["series"]:
                 xx, yy = np.asarray(q[1], float).ravel(), np.asarray(q[2], float).ravel()
+                if q[0] == "line":                       # only what is seen: a zoomed curve is thousands of pixels long outside
+                    for part in line_parts(xx, yy):
+                        px, py = part[:, 0], part[:, 1]
+                        m = np.maximum(np.ceil(np.hypot(np.diff(px), np.diff(py)) / 2.0), 1).astype(int)
+                        t = np.concatenate([np.arange(c) / c for c in m])
+                        i = np.repeat(np.arange(len(m)), m)
+                        out.append(np.column_stack([np.append(px[i] + t * np.diff(px)[i], px[-1]), np.append(py[i] + t * np.diff(py)[i], py[-1])]))
+                    continue
                 if q[0] == "bars":
                     xx = 0.5 * (xx[1:] + xx[:-1]) if len(xx) == len(yy) + 1 else xx
                 n = min(len(xx), len(yy))
@@ -494,13 +544,6 @@ class Plot(tk.Canvas):
                 if not k.any():
                     continue
                 px, py = np.asarray(X(xx[:n][k]), float), np.asarray(Y(yy[:n][k]), float)
-                if q[0] == "line" and len(px) > 1:
-                    seg = np.hypot(np.diff(px), np.diff(py))
-                    m = np.maximum(np.ceil(seg / 2.0), 1).astype(int)
-                    t = np.concatenate([np.arange(c) / c for c in m])
-                    i = np.repeat(np.arange(len(seg)), m)
-                    px = np.concatenate([px[i] + t * np.diff(px)[i], px[-1:]])
-                    py = np.concatenate([py[i] + t * np.diff(py)[i], py[-1:]])
                 out.append(np.column_stack([px, py]))
         pts = np.concatenate(out) if out else np.zeros((0, 2))
         keep = (pts[:, 0] >= x0) & (pts[:, 0] <= x1) & (pts[:, 1] >= y0 - 1) & (pts[:, 1] <= y1 + 1)
@@ -514,6 +557,25 @@ class Plot(tk.Canvas):
             bg = self.create_rectangle(box[0] - 1, box[1], box[2] + 1, box[3], fill=self.pal["surface"], outline="")
             self.tag_lower(bg, item)
         return box
+
+    def _fit(self, text, font, room, sizes=(8, 7)):
+        """(text, font) that fits in room pixels, whatever the width of the font: smaller first, then without its end."""
+        for size in sizes:
+            if self._text_width(text, font) > room:
+                font = (font[0], min(size, font[1]), *font[2:])
+        while len(text) > 2 and self._text_width(text, font) > room:
+            text = text[:-2].rstrip() + "…"
+        return text, font
+
+    def _wrap(self, text, font, room) -> list[str]:
+        """The rows of a name that is wider than room, broken at its spaces."""
+        rows = []
+        for word in text.split(" "):
+            if rows and self._text_width(rows[-1] + " " + word, font) <= room:
+                rows[-1] += " " + word
+            else:
+                rows.append(word)
+        return [self._fit(row, font, room, sizes=())[0] for row in rows]
 
     def _text_width(self, text, font) -> int:
         try:
@@ -529,12 +591,14 @@ class Plot(tk.Canvas):
             k = max(1, math.ceil((hi - lo + 1) / n))
             if hi - lo >= 1:
                 return [(v, f"{10.0 ** v:g}" if -3 <= v <= 4 else f"1e{v}") for v in range(lo, hi + 1, k)]
-            return [(v, f"{10 ** v:.3g}" if -3 < v < 4 else f"{10 ** v:.1e}".replace("e+", "e")) for v in (a, b)]
+            return fine_log_ticks(a, b)
         raw = (b - a) / max(n, 1)
         mag = 10 ** math.floor(math.log10(raw))
         st = next(m * mag for m in (1, 2, 5, 10) if m * mag >= raw * 0.999)
         v, out = math.ceil(a / st - 1e-9) * st, []
         while v <= b + 1e-9 * st:
-            out.append((v, f"{0.0 if abs(v) < 1e-9 * st else v:.6g}"))
+            out.append((v, tick_text(v, st)))
             v += st
+        if len(out) < 2 and n < 12:                      # one label says nothing about the scale
+            return Plot._ticks(a, b, log, n + 1)
         return out

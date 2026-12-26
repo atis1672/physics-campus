@@ -74,12 +74,13 @@ class BeamPage(OpticsPage):
         res = B.Resonator(length, *r, lam)
         g1, g2 = res.g
         m = res.mode()
-        a = np.linspace(-3, 3, 400)
+        lim = max(3.0, 1.15 * abs(g1), 1.15 * abs(g2))          # the axes grow to a cavity far outside; its point is not moved
+        a = np.linspace(-lim, lim, 400)
         with np.errstate(divide="ignore"):
             edge = 1 / a
-        dot = ("points", np.clip([g1], -2.9, 2.9), np.clip([g2], -2.9, 2.9), C3 if m else C4, t("b_stable") if m else t("b_unstable"))
-        pl[0].show(t("p_stable"), [("line", a[a > 0], np.where(edge < 3.2, edge, np.nan)[a > 0], C1, ""), ("line", a[a < 0], np.where(edge > -3.2, edge, np.nan)[a < 0], C1, ""), dot],
-                   "g₁", "g₂", xlim=(-3, 3), ylim=(-3, 3), marks=[(0, "#94a3b8", "")])
+        dot = ("points", [g1], [g2], C3 if m else C4, t("b_stable") if m else t("b_unstable"))
+        pl[0].show(t("p_stable"), [("line", a[a > 0], np.where(edge < 1.07 * lim, edge, np.nan)[a > 0], C1, ""), ("line", a[a < 0], np.where(edge > -1.07 * lim, edge, np.nan)[a < 0], C1, ""), dot],
+                   "g₁", "g₂", xlim=(-lim, lim), ylim=(-lim, lim), marks=[(0, "#94a3b8", "")])
         if m is None:
             self.stage(np.array([0, length]), np.array([1e-3, 1e-3]), [(0, "mirror", r[0]), (length, "mirror", r[1])], empty=True)
             for g in pl[1:]:

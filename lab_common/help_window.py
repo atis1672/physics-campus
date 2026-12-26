@@ -74,7 +74,7 @@ class HelpWindow:
         self.win = w = tk.Toplevel(app.root, bg=p["bg"])
         w.transient(app.root)
         w.minsize(640, 420)
-        w.geometry(f"{app.px(1040)}x{app.px(600)}")
+        w.geometry(f"{min(app.px(1040), w.winfo_screenwidth() - 24)}x{min(app.px(600), w.winfo_screenheight() - 90)}")    # never wider than a small screen
         top = tk.Frame(w, bg=p["bg"], padx=10, pady=8)
         top.pack(fill="x")
         self.lbl_search = tk.Label(top, bg=p["bg"], fg=p["ink"], font=(theme.FONT, 9, "bold"))

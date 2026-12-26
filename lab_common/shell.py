@@ -18,6 +18,7 @@ import numpy as np
 from lab_common import experiment as EX
 from lab_common import report as RP
 from lab_common import theme
+from lab_common.plotview import to_table
 from lab_common.settings import read_settings, save_language, shared_language, write_settings
 from lab_common.view3d import Plot, View3D
 
@@ -245,6 +246,7 @@ class LabApp:
         for i, g in enumerate(self.plots):
             g.grid(row=0, column=i, sticky="nsew", padx=(0 if i == 0 else 6, 0))
             graphs.columnconfigure(i, weight=1, uniform="g")
+            g.lang, g.on_send = self.lang, lambda hit, g=g: self.guard(to_table, self, g, hit)
         bar = tk.Frame(right, bg=p["bg"])
         bar.pack(side="bottom", fill="x", pady=(4, 0))
         ttk.Button(bar, text=self.t("replay"), command=self.replay).pack(side="left")
@@ -890,6 +892,9 @@ class LabApp:
         self.user_run = False                            # a calculation the page starts by itself when it opens is not a run
         if self.page is not None:
             self.page.halt()
+        if quiet:                                        # another run, experiment or tab follows: its graphs start whole
+            for g in self.plots:
+                g.reset_view(draw=False)
         if not quiet:
             self.say(self.t("stopped"))
 

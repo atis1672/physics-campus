@@ -4,6 +4,7 @@ from __future__ import annotations
 import numpy as np
 
 from lab_common.page import C1, C2, C3, C4
+from lab_common.plotview import log_limits
 from optics_lab import laser as L
 from optics_lab.constants import C
 from optics_lab.materials import LASERS, rgb
@@ -114,8 +115,7 @@ class LaserPage(OpticsPage):
             lines += [t("l_pulse", e=eng(d["energy"], "J"), w=eng(d["width"], "s"), p=eng(d["peak"], "W")), t("l_used", a=d["x0"], b=round(d["xf"], 4), c=100 * (d["x0"] - d["xf"]) / d["x0"])]
             if self.kind == "passive" and d["period"]:
                 lines.append(t("l_rate", f=eng(1 / d["period"], "Hz"), p=eng(d["energy"] / d["period"], "W")))
-            y = np.maximum(d["photons"], 1)
-            pl[2].show(t("p_photons"), [("line", x, y, C3, "")], unit, "", logy=True)
+            pl[2].show(t("p_photons"), [("line", x, d["photons"], C3, "")], unit, "", logy=True, ylim=log_limits(1.0, d["photons"]))
         self.lines_ = lines
         self.info(lines)
         self.rows = ["time_s", "power_W", "inversion_over_threshold", "photons"], np.column_stack([d["t"], d["power"], d["n"], d["photons"]]).tolist(), f"{self.kind}, {z}"

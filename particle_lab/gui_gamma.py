@@ -52,7 +52,7 @@ def _display(edges, counts):
 
 def _spectrum_plot(pg, title, edges, counts, marks, log):
     x, y = _display(edges, counts)
-    pg.app.plots[0].show(title, [("line", x, np.maximum(y, 0.5) if log else y, C1, "")], "E (keV)", "", logy=log, marks=marks,
+    pg.app.plots[0].show(title, [("line", x, y, C1, "")], "E (keV)", "", logy=log, marks=marks,
                          ylim=(0.5, max(float(y.max()) * 2, 2.0)) if log else None)
 
 

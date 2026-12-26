@@ -253,7 +253,7 @@ class WalkPage(KindPage):
             err.append(np.sqrt(max(c, 1)) / len(first) / width)
         cen, val, err = np.array(cen), np.array(val), np.array(err)
         ok = val > 0
-        pl[1].show(t("p_first"), [("line", steps, np.maximum(f, 1e-12), C1, t("l_kesin")),
+        pl[1].show(t("p_first"), [("line", steps, f, C1, t("l_kesin")),
                                   ("dots", cen[ok], val[ok], C4, t("l_walkers_bins"), err[ok])], t("step_ax"), t("p_first_y"), logx=True, logy=True,
                    xlim=(1.5, n * 1.6))
         big = np.unique(np.round(np.geomspace(2, 2e5, 200) / 2).astype(int) * 2)
@@ -286,7 +286,7 @@ class WalkPage(KindPage):
         self.at = "drawn"
         errs = np.array([np.sqrt(s["h"] * np.sum((u - W.exact_profile(x, tt, p["length"], p["D"], p["bc"], p["start"])) ** 2))
                          for tt, u in zip(s["t"], s["u"])])
-        pl[1].show(t("p_err"), [("line", s["t"][1:], np.maximum(errs[1:], 1e-16), C4, t("l_l2"))], t("time_ax"), t("p_err_y"), logy=True)
+        pl[1].show(t("p_err"), [("line", s["t"][1:], errs[1:], C4, t("l_l2"))], t("time_ax"), t("p_err_y"), logy=True)
         em = W.exact_mass(s["t"], p["length"], p["D"], p["bc"], p["start"])
         pl[2].show(t("p_mass"), [("line", s["t"], em, C1, t("l_kesin")), ("dots", s["t"][::3], s["mass"][::3], C4, t("l_cn"))], t("time_ax"),
                    t("p_mass_y"), ylim=(0, 1.08 * max(float(em.max()), float(s["mass"].max()))))

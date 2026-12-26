@@ -909,7 +909,7 @@ class CrystalPage(Page):
         x = np.array([q.t_fs for q in self.frames])
         mark = [(float(x[self.at]), C4, "")]
         pl[0].show(t("p_def"), [("line", x, [len(q.vacancies) for q in self.frames], C1, "")], t("time_fs"), "", marks=mark)
-        pl[1].show(t("p_kin"), [("line", x, [max(float(q.kin_ev.max()), 1e-3) for q in self.frames], C2, "")], t("time_fs"), "", logy=True, marks=mark)
+        pl[1].show(t("p_kin"), [("line", x, [float(q.kin_ev.max()) for q in self.frames], C2, "")], t("time_fs"), "", logy=True, marks=mark)
         s = np.array(self.scan_pts).reshape(-1, 2)
         if len(s):
             pl[2].show(t("p_scan") + f": {self.hit.metal} <{self.hit.direction}>", [("points", s[:, 0], s[:, 1], C4, t("pairs"))], "eV", "", xlim=(5, 125), ylim=(0, max(3, s[:, 1].max() + 1)))

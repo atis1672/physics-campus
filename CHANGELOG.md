@@ -15,6 +15,21 @@ table and guided experiments at three levels in every laboratory, research mode 
 tab no longer needs ase. **An error of v1.0.0 is fixed:** photon results in the Matter tab were wrong (pls-12 below); recompute with
 this version any result taken from photon beams in v1.0.0. The "pls-N" label on each line is the number of the patch.*
 
+- **Etkileşimli grafikler (pls-34):** Altı laboratuvarın bütün grafiklerinde tekerlekle yakınlaştırma (eksenin üstünde ya da Shift/Ctrl
+  ile yalnız o eksen), sürükleyerek kaydırma, çift tıklamayla bütün grafiğe dönme; fare bir noktanın üstüne gelince verideki değer
+  (varsa belirsizliğiyle) okunur, tıklanan noktanın değeri ekranda kalır. Sağ tıklama ya da köşedeki üç nokta menüyü açar: eksenleri
+  logaritmik ya da doğrusal yapma ve noktayı ölçüm tablosuna ekleme. Logaritmik eksende gösterilemeyen sıfır ve negatif değerler
+  artık küçük bir pozitif sayıyla değiştirilmiyor: eğri alt kenara iner ve grafik kaç nokta olduğunu yazar. Eğriler grafiğin kenarında
+  bükülmüyor, kesiliyor. Dar grafikte uzun başlık küçülür, uzun ad alt satırda sürer; Yardım penceresi 1024 × 768 ekrana sığar. Yardım'da "Grafikler" bölümü.
+  Test: `tests/test_plotview.py` (altı laboratuvarın her sekmesi ve deneyi). /
+  *Interactive graphs (pls-34): in every graph of the six laboratories the wheel zooms (over an axis, or with Shift/Ctrl, only that
+  axis), dragging moves, a double click brings the whole graph back; over a point the value in the data is read (with its uncertainty
+  if it has one), and a clicked point keeps its value on the screen. The right button or the three dots in the corner open a menu:
+  logarithmic or linear axes, and adding the point to the measurement table. Zero and negative values, which a logarithmic axis cannot
+  show, are no longer replaced by a small positive number: the curve runs down to the lower edge and the graph says how many points
+  there are. Curves are cut at the edge of a graph instead of being bent along it. In a narrow graph a long title gets smaller and a
+  long name goes on in the next row; the Help window fits a 1024 x 768 screen. The Help has a section "Graphs". Test: `tests/test_plotview.py` (every tab and
+  experiment of the six laboratories).*
 - **Yardım: fizik ve matematik altyapısı (pls-32):** Altı laboratuvarın her sekmesi ve her deney türü için Yardım → Fizik ve
   matematik altyapısı (F1): model ve varsayımlar, denklemler (simgeler ve birimleriyle), türetmenin ana adımları, programın sayısal
   yöntemi ve hatası, geçerlilik sınırı, kaynaklar; Türkçe ve İngilizce, aranabilir. F1 açık sekmenin ve seçili deney türünün

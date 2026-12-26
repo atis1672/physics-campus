@@ -404,7 +404,7 @@ if root is not None:
             check(f"{key}: a command leads to {kind}", PAGE_OF[kind] == key)
             app.page.set_kind(kind)
             app.start()
-            pump(40, lambda: app.page.ready and app.worker is None or app.failed or errors)
+            pump(240, lambda: app.page.ready and app.worker is None or app.failed or errors)       # the photonic crystal: 6 s alone, 40 s on a busy machine
             pump(0.15)
             app.page.seek(0.5)
             t = app.page.table()

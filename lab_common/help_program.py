@@ -19,4 +19,21 @@ numerical method and error, limits of validity, sources. The equations are the o
 The search box searches all topics; Enter or F3 goes to the next match. The language choice is independent of the
 program's language. Help → Commands and use lists the syntax of the command line and the allowed ranges of the values.
 """),
+    ("""## Grafikler
+Pencerenin altındaki her grafik fareyle kullanılır. Tekerlek işaretçinin çevresinde yakınlaştırır; bir eksenin üstünde yalnız o ekseni,
+Shift ile yalnız x'i, Ctrl ile yalnız y'yi değiştirir. Sürüklemek kaydırır, çift tıklamak bütün grafiği geri getirir.
+İşaretçi bir noktaya yaklaşınca kutuda verideki değer yazar (varsa ± belirsizliğiyle); tıklanan noktanın değeri ekranda kalır. Yakında
+nokta yoksa kutu işaretçinin eksenlerdeki yerini ≈ işaretiyle verir; bu bir hesap sonucu değildir.
+Sağ tıklama ya da köşedeki üç nokta menüyü açar: x ve y eksenini logaritmik ya da doğrusal yapma ve seçili noktayı ölçüm tablosuna
+(Ctrl+M) ekleme. Logaritmik olmanın anlamsız olduğu eksende (örneğin dB) seçenek kapalıdır.
+    ⚠ logaritmik eksende sıfır ve negatif değerlerin yeri yoktur: eğri alt kenara iner, x ≤ 0 olan noktalar çizilmez; sayıları başlığın altında yazar
+""", """## Graphs
+Every graph at the bottom of the window takes the mouse. The wheel zooms around the pointer; over an axis it changes only that axis,
+with Shift only x, with Ctrl only y. Dragging moves the graph, a double click brings the whole graph back.
+Near a point the box shows the value in the data (with its ± uncertainty if it has one); a clicked point keeps its value on the
+screen. Where no point is near, the box gives the place of the pointer on the axes with the sign ≈; that is not a computed result.
+The right button or the three dots in the corner open the menu: a logarithmic or linear x and y axis, and adding the picked point to
+the measurement table (Ctrl+M). Where a logarithm makes no sense (dB, for example) the entry is off.
+    ⚠ zero and negative values have no place on a logarithmic axis: the curve falls to the lower edge, points with x ≤ 0 are not drawn; the line under the title counts them
+"""),
 ]

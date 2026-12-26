@@ -9,6 +9,7 @@ import numpy as np
 
 from lab_common.kinds import KindPage
 from lab_common.page import C1, C2, C3, C4
+from lab_common.plotview import log_limits
 from quantum_lab import schro as S
 from lab_common.scene import Scene
 
@@ -230,14 +231,14 @@ class TunnelPage(KindPage):
         t, pl, p, r = self.t, self.app.plots, self.par, self.res
         g = r["grid"]
         marks = [(e, C4, "") for e, _ in r["peaks"][:4]] + [(p["V0"], "#888888", "V₀")]
-        pl[0].show(t("p_TE"), [("line", g, np.maximum(r["T"], 1e-12), C1, t("l_tm"))], "E (eV)", "T", logy=True, marks=marks)
+        pl[0].show(t("p_TE"), [("line", g, r["T"], C1, t("l_tm"))], "E (eV)", "T", logy=True, ylim=log_limits(1e-12, r["T"]), marks=marks)
         lines = [t("i_note_double")]
         if "gamma" in r:
             er = r["peaks"][0][0]
             pl[1].show(t("p_zoom"), [("line", r["zoom"], r["Tz"], C1, t("l_tm")), ("points", r["zoom"][::16], r["bw"][::16], C4, t("l_bw"))],
                        "E (eV)", "T", ylim=(0, 1.05))
-            pl[2].show(t("p_dens2"), [("line", r["xs"], np.maximum(r["dens_res"], 1e-9), C4, t("l_atres")), ("line", r["xs"], np.maximum(r["dens_e"], 1e-9), C1, t("l_atE"))],
-                       "x (nm)", "|ψ|²", logy=True, marks=[(b, "#888888", "") for b in r["bounds"]])
+            pl[2].show(t("p_dens2"), [("line", r["xs"], r["dens_res"], C4, t("l_atres")), ("line", r["xs"], r["dens_e"], C1, t("l_atE"))],
+                       "x (nm)", "|ψ|²", logy=True, ylim=log_limits(1e-9, r["dens_res"], r["dens_e"]), marks=[(b, "#888888", "") for b in r["bounds"]])
             lines.append(t("i_res", e=", ".join(f"{e:.5g}" for e, _ in r["peaks"][:4]), t=r["peaks"][0][1]))
             well = r["well"][np.isfinite(r["well"])]
             lines.append(t("i_well", e=", ".join(f"{e:.5g}" for e in well[:3]) if len(well) else "—"))

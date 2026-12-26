@@ -134,7 +134,7 @@ class WavesPage(OpticsPage):
         if self.far or D.fresnel_number(self.span, self.lam_, z) < 0.3:
             ser.append(("line", 1e3 * x, far, C4, t("formula")))
         pl[0].show(t("p_screen"), ser, "x (mm)", "", ylim=(0, 1.05))
-        pl[1].show(t("p_log"), [("line", 1e3 * x, np.maximum(y / max(y.max(), 1e-300), 1e-6), C2, "")], "x (mm)", "", logy=True, ylim=(1e-6, 1.5))
+        pl[1].show(t("p_log"), [("line", 1e3 * x, y / max(y.max(), 1e-300), C2, "")], "x (mm)", "", logy=True, ylim=(1e-6, 1.5))
         if not self.far:
             zs = np.array([q[0] for q in self.frames_])
             ax = np.array([q[2][len(q[2]) // 2] for q in self.frames_])

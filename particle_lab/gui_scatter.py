@@ -66,13 +66,13 @@ class ScatterPage(KindPage):
         sig = mott * ff ** 2
         deg = np.degrees(th)
         pl[0].show(t("sc_p_sigma", n=name, e=f"{e:g}"), [("line", deg, S.rutherford(e, th, z), "#94a3b8", t("sc_ruth")), ("line", deg, mott, C2, t("sc_mott")),
-                                                          ("line", deg, np.maximum(sig, 1e-30), C1, t("sc_mott_f"))], "θ (°)", "mb/sr", logy=True,
+                                                          ("line", deg, sig, C1, t("sc_mott_f"))], "θ (°)", "mb/sr", logy=True,
                    ylim=(max(float(sig.min()), float(mott.max()) * 1e-14), float(S.rutherford(e, th, z).max()) * 2))
         qmax = max(float(S.q_transfer(e, math.radians(hi), mass)) * 1.25, 1.0)
         qs = np.linspace(0.005, qmax, 500)
         models = ("sphere", "fermi", "ho") if z <= 8 else ("sphere", "fermi")
         qa, qb = float(S.q_transfer(e, math.radians(lo), mass)), float(S.q_transfer(e, math.radians(hi), mass))
-        pl[1].show(t("sc_p_ff"), [("line", qs, np.maximum(S.form_factor(mm, z, rms, qs) ** 2, 1e-12), MODEL_COL[mm], t("sc_" + mm)) for mm in models],
+        pl[1].show(t("sc_p_ff"), [("line", qs, S.form_factor(mm, z, rms, qs) ** 2, MODEL_COL[mm], t("sc_" + mm)) for mm in models],
                    "q (fm⁻¹)", "|F|²", logy=True, ylim=(1e-8, 1.5), marks=[(qa, "#94a3b8", ""), (qb, "#94a3b8", "")])
         r = np.linspace(0, max(2.2 * rms, 6.0), 400)
         pl[2].show(t("sc_p_rho"), [("line", r, S.density(mm, z, rms, r), MODEL_COL[mm], t("sc_" + mm)) for mm in models], "r (fm)", "e/fm³")

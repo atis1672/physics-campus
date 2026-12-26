@@ -42,6 +42,10 @@ tablodan yapıştırır; aynı x'teki okumalar ortalanır (s/√n okuma belirsiz
 parabol, kuvvet yasası ya da üstel model ağırlıklı en küçük karelerle uydurulur; sonuç ± hatası, χ², p değeri ve artıklarla
 gösterilir. Tablo deney dosyasına ve rapora girer.
 
+**Etkileşimli grafikler:** tekerlek yakınlaştırır, sürükleme kaydırır, çift tıklama bütün grafiğe döner. Fare bir noktanın
+üstündeyken verideki değer okunur; tıklanan nokta sağ tık menüsünden ölçüm tablosuna eklenir. Aynı menü eksenleri logaritmik
+ya da doğrusal yapar; logaritmik eksenin gösteremediği sıfır ve negatif değerleri grafik sayıyla bildirir.
+
 **Öğrenciye özel veri:** Eğitmen bir sınıf kodu verir; öğrenci **Deney → Öğrenci bilgisi**'ne kodu ve numarasını girer.
 Rehberli deneylerin ayarları ve rastgele tohum her öğrenciye ayrı olur; cevap eğitmende kalır. **Deney → Eğitmen: cevap
 anahtarı** sınıfın bütün numaraları için ayarları, tohumları ve programın beklediği sonuçları tek dosyaya yazar. Ad sorulmaz, saklanmaz.
@@ -128,6 +132,10 @@ The instructor says which levels to do; the answer key is for level 1.
 uncertainties or pastes them from a spreadsheet; readings at the same x are averaged (s/√n added in quadrature to the
 reading uncertainty), and a line, a line through zero, a parabola, a power law or an exponential is fitted by weighted
 least squares; the result comes with its error, χ², p-value and residuals. The table goes into the experiment file and the report.
+
+**Interactive graphs:** the wheel zooms, dragging moves, a double click brings the whole graph back. Over a point the value in
+the data is read; a clicked point goes into the measurement table from the menu of the right button. The same menu makes an axis
+logarithmic or linear; the graph says how many zero and negative values a logarithmic axis cannot show.
 
 **Data for each student:** the instructor gives a class code; the student enters it and their number in **Experiment →
 Student data**. The settings of the guided experiments and the random seed become each student's own, and the answer

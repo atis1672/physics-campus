@@ -293,7 +293,7 @@ class PhotonPage(OpticsPage):
         pl[0].show(t("p_eye"), [("line", x, s * f, C1, "") for s in seg], t("bit_ax"), unit)
         db = np.linspace(-45, 0, 200)
         b = np.array([float(P.bit_errors(d.q(1e-3 * 10 ** (v / 10)))) for v in db])
-        pl[1].show(t("p_ber"), [("line", db, np.maximum(b, 1e-15), C4, "")], "dBm", "", logy=True, ylim=(1e-15, 1), marks=[(10 * np.log10(p * 1e3), C1, "")])
+        pl[1].show(t("p_ber"), [("line", db, b, C4, "")], "dBm", "", logy=True, ylim=(1e-15, 1), marks=[(10 * np.log10(p * 1e3), C1, "")])
         s, th = d.noise(p)
         ps = np.geomspace(1e-9, 1e-2, 120)
         ns, nt = d.noise(ps)
