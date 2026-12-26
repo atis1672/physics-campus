@@ -58,6 +58,7 @@ class MatterPage(Page):
         self.field("thickness2", "thickness", 1)
         self.field("repeat", "repeat", 1)
         self.field("field", "field", 0)
+        self.pair("spread2", ("spread", 0), ("width", 0))
         self.field("n_show", "n_show", 25)
         self.field("n_total", "n_total", 2000)
         self.safety("safety_dose")
@@ -77,6 +78,8 @@ class MatterPage(Page):
         self.put("thickness2", s.layers[1][1] if len(s.layers) > 1 else 1)
         self.put("repeat", len(s.layers) // 2 if len(s.layers) > 1 else 1)
         self.put("field", s.field_t)
+        self.put("spread", f"{100 * s.spread:g}")
+        self.put("width", f"{10 * s.width:g}")
         many = {"shower": (1, 100), "calorimeter": (2, 100), "pions": (2, 60), "gammas": (80, 5000), "carbon": (10, 300), "muon": (12, 500)}
         a, b = many.get(key, (25, 2000))
         self.put("n_show", a)
@@ -102,7 +105,8 @@ class MatterPage(Page):
             layers.append((self.get("second"), self.num("thickness2", "thickness", 1e-5, 1e6)))
         layers *= self.num("repeat", "repeat", 1, 100, True)
         cut = 0.05 if e < 300 else 0.5
-        s = TR.Setup(layers, self.get("beam"), e, field_t=self.num("field", "field", -20, 20), cut=cut, knock=max(4 * cut, 1e-3 * e if e > 2000 else 0))
+        s = TR.Setup(layers, self.get("beam"), e, spread=self.num("spread", "spread2", 0, 20) / 100, width=self.num("width", "spread2", 0, 1000) / 10,
+                     field_t=self.num("field", "field", -20, 20), cut=cut, knock=max(4 * cut, 1e-3 * e if e > 2000 else 0))
         base = TR.PRESETS[self.get("preset")]
         if base.layers == layers and base.beam == s.beam and abs(base.energy - e) < 1e-3 * e:       # an unchanged experiment keeps its own cuts
             s.cut, s.knock, s.half = base.cut, base.knock, base.half

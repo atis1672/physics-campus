@@ -640,6 +640,7 @@ vuruk elektronlar. Malzeme verileri (yoğunluk, Z/A, I, X₀, λ) PDG'den, yoğu
     elektronlar: Berger–Seltzer kaybı; frenleme ışıması −dE/dx = E/X₀ (tam perdelemede)
     çoklu saçılma (Highland) θ₀ = (13.6 MeV/βcp) z √(x/X₀)[1 + 0.038 ln(x/X₀)]
     menzil (CSDA) R = ∫ dE/(dE/dx);  Cherenkov eşiği β > 1/n,  cos θ_C = 1/(nβ)
+    demet: T Gauss dağılımlı (σ_T/T), y ve z'de Gauss genişlik σ;  menzil dağılması σ_R² = σ_yol² + (dR/dT)² σ_T²,  dR/dT ≈ 1.77 R/T (suda proton)
     ⚠ sınır: blok sonlu genişlikte; yandan çıkan saçılmış parçacıklar kaybolur, sonuç genişliğe bağlıdır
 ### Türetme
 Bethe formülü, hızlı yüklü parçacığın atom elektronlarına verdiği momentumun çarpma parametresi üzerinden tümlevidir (kuantum düzeltmeli);
@@ -676,6 +677,28 @@ Araştırma modu etkileşmeden geçen payı e^{−μρx} ile karşılaştırır 
 Floresans ve Auger elektronları yerinde bırakılır; kutuplanma izlenmez.
 ### Kaynaklar
 J. H. Hubbell, S. M. Seltzer, NIST X-Ray Mass Attenuation Coefficients; O. Klein, Y. Nishina (1929); D. E. Cullen ve ark., EPDL97 (1997).
+
+## FLUKA'ya yazılan girdi
+### Model ve varsayımlar
+Dosya → FLUKA (isteğe bağlı) bu deneyi bir FLUKA girdisine yazar: aynı katmanlar, demet, enerji yayılımı, genişlik ve alan. FLUKA bu programda
+yoktur ve burada çalışmaz. Laboratuvar ile FLUKA büyüklükleri aynı biçimde tanımlamaz; çevrimler aşağıdadır.
+### Denklemler
+    BEAM enerjisi: −T (GeV); α için çekirdeğin toplam kinetik enerjisi, ¹²C için nükleer kütle birimi başına −T/12
+    BEAM yayılımı: momentumun FWHM'si = 2.3548 σ_T/β (GeV/c);  eksi işaret Gauss biçimini seçer
+    BEAM genişliği: FWHM = 2.3548 σ (cm), iki yönde;  eksi işaret Gauss biçimini seçer
+    MGNFIELD: laboratuvarın (x, y, z) eksenleri FLUKA'nın (z, x, y) eksenleridir;  B_z → B_y, aynı işaretle
+    ⚠ sınır: ¹²C'nin enerji yayılımı yazılmaz, dosyada not olarak durur: kılavuz birimini belirtmiyor
+### Türetme
+E² = p² + m² bağıntısından E dE = p dp, yani dp = dT/β. Gauss dağılımının yarı yükseklikteki tam genişliği 2√(2 ln 2) σ = 2.3548 σ. Eksenlerin
+döngüsel değişimi sağ el düzenini korur; bu yüzden kuvvetin ve sapmanın işareti değişmez: artı yük −x'e bükülür.
+### Sayısal yöntem ve hata
+Testte: yayılım laboratuvarın çektiği demetin momentumlarıyla %0.6, genişlik %4 (4000 parçacık), alan laboratuvarın izinin sapmasıyla %1 içinde.
+Yayılım çevrimi birinci mertebe bir yaklaşımdır; %20'lik yayılımda hatası yaklaşık %1.5'tir.
+### Geçerlilik sınırı
+Girdi henüz gerçek FLUKA ile çalıştırılmadı; kartlar INFN kılavuzundan okundu, CERN sürümünün kılavuzuyla karşılaştırılmadı. Nükleon başına
+125 MeV'in üstünde iyonlar için FLUKA'ya DPMJET ve RQMD bağlanmalıdır. Koşudan önce her kartı kendi kılavuzunuzla denetleyin.
+### Kaynaklar
+FLUKA kılavuzu (INFN, manual.fluka.eu, 2025): BEAM, HI-PROPE, IONTRANS, MGNFIELD, ASSIGNMA, USRBDX kartları; ayrıntılar FLUKA_BRIDGE.md.
 """, """# Through matter
 Particles followed by Monte Carlo through a block of material: ionisation, multiple scattering, bremsstrahlung, photoelectric effect,
 Compton, coherent scattering, pair production, annihilation, muon and pion decay, simplified nuclear reactions. Energy in MeV, length in cm.
@@ -690,6 +713,7 @@ by one. Material data (density, Z/A, I, X₀, λ) from the PDG, the density effe
     electrons: the Berger–Seltzer loss; bremsstrahlung −dE/dx = E/X₀ (complete screening)
     multiple scattering (Highland) θ₀ = (13.6 MeV/βcp) z √(x/X₀)[1 + 0.038 ln(x/X₀)]
     range (CSDA) R = ∫ dE/(dE/dx);  Cherenkov threshold β > 1/n,  cos θ_C = 1/(nβ)
+    beam: T Gaussian (σ_T/T), a Gaussian width σ in y and z;  range straggling σ_R² = σ_path² + (dR/dT)² σ_T²,  dR/dT ≈ 1.77 R/T (protons in water)
     ⚠ limit: the block is finite; scattered particles that leave through the side are lost, so the result depends on its width
 ### Derivation
 Bethe's formula is the momentum a fast charged particle gives the atomic electrons, integrated over the impact parameter (with quantum
@@ -728,6 +752,29 @@ Research mode compares the share that passes without interaction with e^{−μρ
 Fluorescence and Auger electrons are left on the spot; polarisation is not followed.
 ### Sources
 J. H. Hubbell, S. M. Seltzer, NIST X-Ray Mass Attenuation Coefficients; O. Klein, Y. Nishina (1929); D. E. Cullen et al., EPDL97 (1997).
+
+## The input written for FLUKA
+### Model and assumptions
+File → FLUKA (optional) writes this experiment into a FLUKA input: the same layers, beam, energy spread, width and field. FLUKA is not in this
+program and does not run here. The laboratory and FLUKA do not define the quantities in the same way; the conversions are below.
+### Equations
+    BEAM energy: −T (GeV); for α the kinetic energy of the whole nucleus, for ¹²C per nuclear mass unit, −T/12
+    BEAM spread: FWHM of the momentum = 2.3548 σ_T/β (GeV/c);  the minus sign selects a Gaussian
+    BEAM width: FWHM = 2.3548 σ (cm), both ways;  the minus sign selects a Gaussian
+    MGNFIELD: the laboratory's axes (x, y, z) are FLUKA's (z, x, y);  B_z → B_y, with the same sign
+    ⚠ limit: the energy spread of ¹²C is not written, it stays a note in the file: the manual does not state its unit
+### Derivation
+From E² = p² + m², E dE = p dp, that is dp = dT/β. The full width at half maximum of a Gaussian is 2√(2 ln 2) σ = 2.3548 σ. A cyclic change
+of the axes keeps them right handed, so the force and the bend keep their sign: a positive charge bends towards −x.
+### Numerical method and error
+In the test: the spread against the momenta of the beam that the laboratory draws, within 0.6 %; the width within 4 % (4000 particles); the
+field against the bend of the laboratory's track, within 1 %. The conversion of the spread is first order; at a spread of 20 % its error is
+about 1.5 %.
+### Limits of validity
+The input has not been run in real FLUKA yet; the cards were read in INFN's manual and not compared with the manual of the CERN version. Ions
+above 125 MeV per nucleon need DPMJET and RQMD linked into FLUKA. Check every card against your own manual before a run.
+### Sources
+FLUKA manual (INFN, manual.fluka.eu, 2025): the cards BEAM, HI-PROPE, IONTRANS, MGNFIELD, ASSIGNMA, USRBDX; details in FLUKA_BRIDGE.md.
 """),
     "crystal": ("""# Kristale çarpma
 Hızlı bir parçacık bir metal kristalinde bir atoma çarpar: vurulan atomun moleküler dinamiği ve geride bıraktıkları.

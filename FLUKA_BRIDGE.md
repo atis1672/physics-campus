@@ -21,8 +21,19 @@ python launch_particle_lab.py --fluka-read sonuc_tab.lis --csv sonuc.csv
 ## Yazılan girdi
 
 - Önce `TITLE` ve sabit biçimde `DEFAULTS PRECISIO`, sonra serbest biçim (`FREE`); ad tabanlı geometri (`GEOBEGIN … COMBNAME`).
-- Demet: `BEAM` (−E, GeV cinsinden kinetik enerji; tek enerjili ince demet) ve `BEAMPOS` (z = −0.1 cm, +z yönünde). Demet parçacıkları:
-  p, e⁻, e⁺, γ, μ±, π±. α ve ¹²C yazılmaz: FLUKA'da iyonlar `HI-PROPE` ister, bu köprü onları kurmaz.
+- Demet: `BEAM` ve `BEAMPOS` (z = −0.1 cm, +z yönünde). Demet parçacıkları: p, e⁻, e⁺, γ, μ±, π±, α (`4-HELIUM`) ve ¹²C (`HEAVYION`,
+  `HI-PROPE` ile Z = 6, A = 12). İyonlarda `IONTRANS −2` (bütün iyonların tam taşınması) yazılır.
+- Laboratuvarın tanımı ile FLUKA'nınki aynı değildir; çevrimler şöyledir ve `tests/test_fluka.py` her birini sınar:
+
+  | Laboratuvar | FLUKA | Çevrim |
+  |---|---|---|
+  | T, bütün parçacığın kinetik enerjisi | `BEAM` WHAT(1) < 0, GeV | −T; ¹²C'de nükleer kütle birimi başına: −T/12; α'da çekirdeğin tamamı: −T |
+  | enerji yayılımı σ_T/T (Gauss) | WHAT(2) < 0: Gauss biçimli **momentum** yayılımının FWHM'si, GeV/c | −2,3548·σ_T/β (E dE = p dp) |
+  | demet genişliği σ (Gauss, iki yönde) | WHAT(4), WHAT(5) < 0: FWHM, cm | −2,3548·σ |
+  | B, z boyunca; demet +x | `MGNFIELD` WHAT(4–6) = Bx, By, Bz, tesla; demet +z | lab (x, y, z) = FLUKA (z, x, y): By = +B; artı yüklü parçacık −x'e bükülür |
+
+- Manyetik alan yalnız katmanlardadır (`ASSIGNMA` WHAT(5) = 1). `MGNFIELD` bir adımda en çok 20° bükülmeye, en ince katmanın yüzde biri kadar
+  sınır hatasına izin verir; ince katmanlarda ve yavaş parçacıklarda bunları gözden geçirin, `STEPSIZE` ekleyin (dosyada not vardır).
 - Geometri: kara cisim küresi, içinde boşluk; laboratuvardaki katmanlar sırayla `RPP` dilimleri (aynı kalınlık, aynı yan genişlik),
   arkada ince bir boşluk bölgesi (`BACK`). Bölgeler küreyi boşluksuz ve örtüşmesiz doldurur (test rastgele noktalarla sınar).
 - Malzemeler FLUKA'nın önceden tanımlı adlarıyla: su WATER, hava AIR, plastik POLYSTYR, Al ALUMINUM, Si SILICON, Fe IRON, Pb LEAD,
@@ -32,7 +43,11 @@ python launch_particle_lab.py --fluka-read sonuc_tab.lis --csv sonuc.csv
 - `RANDOMIZ` laboratuvarın tohumuyla, `START` sekmedeki toplam parçacık sayısıyla.
 - Taşıma ve üretim eşikleri `DEFAULTS PRECISIO`'dan gelir; USRBDX tayfları 1 keV'a (nötronlarda 10⁻⁵ eV'a) iner, ama eşiklerin
   altındaki kanallar boş kalır. Düşük enerjiler için `EMFCUT` ve `PART-THR` ekleyin (dosyada bir `* NOTE:` satırı bunu söyler).
-- Yazılmayanlar dosyanın başında `* NOTE:` satırlarıyla söylenir: manyetik alan (`MGNFIELD` ister), enerji yayılımı ve demet genişliği.
+- Yazılmayan bir şey dosyanın başında `* NOTE:` satırıyla söylenir: ¹²C demetinin enerji yayılımı (kılavuz `HEAVYION`'da WHAT(2)'nin
+  nükleer kütle birimi başına olup olmadığını söylemiyor). Nükleon başına 125 MeV'in üstünde iyonlar için DPMJET ve RQMD'nin bağlı olması
+  gerektiği ve iyon tayflarının toplam kinetik enerjiyle bölündüğü de not edilir.
+- Kart alanları INFN'nin resmî kılavuzundan okundu (manual.fluka.eu, 2025 sürümü: BEAM, HI-PROPE, MGNFIELD, ASSIGNMA, IONTRANS, USRBDX).
+  **Yazılan girdi henüz gerçek FLUKA ile çalıştırılmadı.** CERN sürümünün kılavuzuyla karşılaştırılmadı.
 - Her kartı bir FLUKA çalıştırmasından önce FLUKA kılavuzuyla karşılaştırın. Bu dosya bir başlangıçtır, doğrulanmış bir girdi değildir.
 
 ## Okuyucunun durumu
@@ -65,8 +80,19 @@ python launch_particle_lab.py --fluka-read results_tab.lis --csv results.csv
 ## The input written
 
 - First `TITLE` and `DEFAULTS PRECISIO` in fixed format, then free format (`FREE`); name-based geometry (`GEOBEGIN … COMBNAME`).
-- Beam: `BEAM` (−E, kinetic energy in GeV; a monoenergetic pencil beam) and `BEAMPOS` (z = −0.1 cm, along +z). Beam particles: p, e⁻,
-  e⁺, γ, μ±, π±. α and ¹²C are not written: ions in FLUKA need `HI-PROPE`, which this bridge does not set up.
+- Beam: `BEAM` and `BEAMPOS` (z = −0.1 cm, along +z). Beam particles: p, e⁻, e⁺, γ, μ±, π±, α (`4-HELIUM`) and ¹²C (`HEAVYION`, with
+  Z = 6, A = 12 in `HI-PROPE`). For ions `IONTRANS −2` (full transport of all ions) is written.
+- The laboratory and FLUKA do not define things the same way; these are the conversions, each checked in `tests/test_fluka.py`:
+
+  | Laboratory | FLUKA | Conversion |
+  |---|---|---|
+  | T, kinetic energy of the whole particle | `BEAM` WHAT(1) < 0, GeV | −T; for ¹²C per nuclear mass unit: −T/12; for α the whole nucleus: −T |
+  | energy spread σ_T/T (Gaussian) | WHAT(2) < 0: FWHM of a Gaussian **momentum** spread, GeV/c | −2.3548·σ_T/β (E dE = p dp) |
+  | beam width σ (Gaussian, both ways) | WHAT(4), WHAT(5) < 0: FWHM, cm | −2.3548·σ |
+  | B along z; beam along +x | `MGNFIELD` WHAT(4–6) = Bx, By, Bz, tesla; beam along +z | lab (x, y, z) = FLUKA (z, x, y): By = +B; a positive particle bends towards −x |
+
+- The magnetic field is in the layers only (`ASSIGNMA` WHAT(5) = 1). `MGNFIELD` allows a bend of at most 20° in one step and a boundary
+  error of one hundredth of the thinnest layer; look at these for thin layers and slow particles, and add `STEPSIZE` (the file has a note).
 - Geometry: a black-hole sphere with vacuum inside; the lab's layers in order as `RPP` slabs (same thicknesses, same width across),
   with a thin vacuum region behind (`BACK`). The regions fill the sphere without gaps or overlaps (the test checks this with random
   points).
@@ -79,8 +105,11 @@ python launch_particle_lab.py --fluka-read results_tab.lis --csv results.csv
 - Transport and production thresholds come from `DEFAULTS PRECISIO`; the USRBDX spectra go down to 1 keV (10⁻⁵ eV for
   neutrons), but channels below the thresholds stay empty. For low energies add `EMFCUT` and `PART-THR` (a `* NOTE:` line in the
   file says so).
-- What is not written is said in `* NOTE:` lines at the top of the file: a magnetic field (needs `MGNFIELD`), the energy spread and
-  the beam width.
+- What is not written is said in a `* NOTE:` line at the top of the file: the energy spread of a ¹²C beam (the manual does not say whether
+  WHAT(2) is per nuclear mass unit for `HEAVYION`). It is also noted that ions above 125 MeV per nucleon need DPMJET and RQMD linked in, and
+  that ion spectra are binned in total kinetic energy.
+- The card fields were read in INFN's official manual (manual.fluka.eu, 2025 version: BEAM, HI-PROPE, MGNFIELD, ASSIGNMA, IONTRANS, USRBDX).
+  **The input has not been run in real FLUKA yet.** It was not compared with the manual of the CERN version.
 - Check every card against the FLUKA manual before a FLUKA run. The file is a starting point, not a validated input.
 
 ## Status of the reader

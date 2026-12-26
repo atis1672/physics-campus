@@ -15,6 +15,16 @@ table and guided experiments at three levels in every laboratory, research mode 
 tab no longer needs ase. **An error of v1.0.0 is fixed:** photon results in the Matter tab were wrong (pls-12 below); recompute with
 this version any result taken from photon beams in v1.0.0. The "pls-N" label on each line is the number of the patch.*
 
+- **FLUKA girdisine demet yayılımı, genişlik, manyetik alan, α ve ¹²C (pls-37):** Maddeden geçiş sekmesine iki alan eklendi: demetin enerji
+  yayılımı (σ, %) ve genişliği (σ, mm); araştırma modunda da taranır. FLUKA girdisi bunları `BEAM`'e (laboratuvarın kinetik enerji σ'sı
+  momentum FWHM'sine çevrilerek), alanı `MGNFIELD` ve `ASSIGNMA`'ya, α'yı `4-HELIUM`, ¹²C'yi `HEAVYION` ve `HI-PROPE` ile yazar. Kartlar
+  INFN'nin 2025 kılavuzundan okundu; ¹²C'nin enerji yayılımı kılavuzda açık olmadığı için `* NOTE:` olarak kalır. Yazılan girdi henüz
+  gerçek FLUKA ile çalıştırılmadı. TARLA için bir sayfalık deneme notu: `docs/TARLA_TRIAL_TR.md`. Test: `tests/test_fluka.py`. /
+  *Beam spread, width, magnetic field, α and ¹²C in the FLUKA input (pls-37): the Through matter tab has two new fields, the energy spread
+  (σ, %) and the width (σ, mm) of the beam, also for sweeps in research mode. The FLUKA input writes them into `BEAM` (the lab's σ of the
+  kinetic energy turned into the FWHM of the momentum), the field into `MGNFIELD` and `ASSIGNMA`, α as `4-HELIUM`, ¹²C as `HEAVYION` with
+  `HI-PROPE`. The cards were read in INFN's manual of 2025; the energy spread of ¹²C stays a `* NOTE:` because the manual leaves it open.
+  The input has not been run in real FLUKA yet. A one-page trial note for TARLA: `docs/TARLA_TRIAL_EN.md`. Test: `tests/test_fluka.py`.*
 - **Parçacık laboratuvarında dört sekmeye araştırma modu (pls-36):** Maddeden geçiş, Dedektör tasarımı (izleme, kalorimetre, uçuş
   süresi), Hızlandırıcı ve Işık kaynakları (dipol, ondülatör, akromat halkası, FEL, plazma) sekmelerinin on deneyi de araştırma modunda:
   Deney → Araştırma modu ya da `launch_particle_lab.py --research girdi.json` (bu komut satırı daha önce yoktu, linak da artık buradan

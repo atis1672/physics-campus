@@ -2,7 +2,9 @@
 
 Writer: every card is read back by an independent little parser (free format, name-based geometry); the geometry is checked by
 classifying random points with the bodies and the region expressions (each point in exactly one region); materials are FLUKA's own
-pre-defined ones; the beam energy, the areas and the bins follow the setup. Reader: files in the layout of the CERN course notes,
+pre-defined ones; the beam energy, the areas and the bins follow the setup. Energy spread and width are held against the beam the lab's
+own Monte Carlo draws, the magnetic field against the lab's own track, turned into FLUKA's axes, the ions' energies against their
+definition in the manual. Reader: files in the layout of the CERN course notes,
 with our own numbers, blocks and headings; the totals of a _sum.lis, including one real line from a FLUKA run (USRYIELD, 250 MeV
 protons, ×4π = 0.17268 neutrons per proton). FLUKA itself is never needed."""
 import math
@@ -87,6 +89,19 @@ def parse_inp(text):
     return cards, bodies, regions, geo[0]
 
 
+def notes_of(text):
+    """The '* NOTE:' comments, their continuation lines ('*   ') joined."""
+    out = []
+    for line in text.splitlines():
+        if line.startswith("* NOTE:"):
+            out.append(line[8:])
+        elif line.startswith("*   ") and out:
+            out[-1] += " " + line[4:].strip()
+        elif not line.startswith("*"):
+            break
+    return out
+
+
 def inside(body, p):
     kind, v = body
     if kind == "SPH":
@@ -113,7 +128,8 @@ check("every number in a card has a decimal point", all("." in f for f in num_fi
 beam = dict(cards)["BEAM"]
 check("BEAM: kinetic energy as −E in GeV, monoenergetic pencil, PROTON", float(beam[0]) == -0.15 and all(float(x) == 0 for x in beam[1:6]) and beam[6] == "PROTON")
 check("the file says that thresholds come from DEFAULTS and that low energies need EMFCUT and PART-THR",
-      any(x.startswith("* NOTE:") and "EMFCUT" in x and "PART-THR" in x for x in text.splitlines()))
+      any("EMFCUT" in x and "PART-THR" in x for x in notes_of(text)))
+check("no line of the input is longer than 100 characters", max(len(x) for x in text.splitlines()) <= 100, max(text.splitlines(), key=len))
 check("DEFAULTS PRECISIO, RANDOMIZ from unit 1 with a seed below 9e8", dict(cards)["DEFAULTS"][-1] == "PRECISIO" and dict(cards)["RANDOMIZ"][:2] == ["1.", "12345."])
 check("START: the number of primaries of the tab", float(dict(cards)["START"][0]) == 2000)
 assign = {fs[1]: fs[0] for n, fs in cards if n == "ASSIGNMA"}
@@ -147,15 +163,89 @@ check("USRBIN: energy deposition, Cartesian, the whole stack in 100 bins along z
       and float(ub[1][2]) == 0 and float(ub[1][5]) == 100 and ub[1][-1] == "&")
 el = F.write_inp(F.setup_from_lab([("al", 1.0)], "e-", 10.0, 5.0))
 check("an electron beam scores electrons and photons, not neutrons", "ELECTRON" in el and "BACKPHOT" in el and "NEUTRON" not in el)
-for beam_, msg in (("alpha", "ions"), ("C12", "ions")):
+try:
+    F.setup_from_lab([("water", 1.0)], "n", 100, 5)
+    check("a particle without a FLUKA name is refused", False)
+except F.FlukaError:
+    check("a particle without a FLUKA name is refused", True)
+
+# ---------------------------------------------------------------- energy spread, width, magnetic field, ions
+from particle_lab import transport as TR  # noqa: E402
+from particle_lab.particles import ID, MASS  # noqa: E402
+
+check("rest energies are those of the laboratory", all(abs(F.MASS[v] - MASS[ID[k]]) <= 2e-4 * max(MASS[ID[k]], 1e-9) for k, v in F.PARTICLE.items()),
+      [(k, F.MASS[v], float(MASS[ID[k]])) for k, v in F.PARTICLE.items()])
+rng = np.random.default_rng(11)
+for beam_, e_, sp in (("p", 150.0, 0.01), ("e-", 30.0, 0.02), ("gamma", 10.0, 0.03), ("alpha", 600.0, 0.01), ("mu+", 60.0, 0.005)):
+    card_ = dict(parse_inp(F.write_inp(F.setup_from_lab([("water", 1.0)], beam_, e_, 5, spread=sp)))[0])["BEAM"]
+    t_ = e_ * (1 + sp * rng.standard_normal(400000))                        # the beam the lab draws (transport.simulate), as momenta
+    m_ = float(MASS[ID[beam_]])
+    p_ = np.sqrt(t_ * (t_ + 2 * m_)) / 1000
+    x_ = np.sort(p_)
+    lo, hi = np.searchsorted(x_, p_.mean() - abs(float(card_[1])) / 2), np.searchsorted(x_, p_.mean() + abs(float(card_[1])) / 2)
+    check(f"{beam_}, {e_:g} MeV, σ_E {100 * sp:g} %: WHAT(2) = {card_[1]} (negative: Gaussian) is the FWHM of the momenta in GeV/c (2.3548·σ = {2.35482 * p_.std():.6f}); "
+          f"{100 * (hi - lo) / len(p_):.2f} % within it (76.10)", float(card_[1]) < 0 and abs(-float(card_[1]) / (2.35482 * p_.std()) - 1) < 0.006 and abs((hi - lo) / len(p_) - 0.7610) < 0.004)
+T_, tr_ = TR.simulate(TR.Setup([("vacuum", 1.0)], "p", 150.0, width=0.3, half=50.0), 4000, np.random.default_rng(5), keep_tracks=True)
+first = tr_.a[(tr_.a[:, 0] == 0)]
+card_ = dict(parse_inp(F.write_inp(F.setup_from_lab([("water", 1.0)], "p", 150, 5, width=0.3)))[0])["BEAM"]
+check(f"beam width: WHAT(4) = WHAT(5) = {card_[3]} cm (negative: Gaussian FWHM), the lab's own beam has 2.3548·σ = {2.35482 * first[:, 1].std():.4f} and {2.35482 * first[:, 2].std():.4f} cm",
+      card_[3] == card_[4] and abs(float(card_[3]) + 0.3 * 2.354820) < 1e-5 and all(abs(2.35482 * first[:, k].std() / -float(card_[3]) - 1) < 0.04 for k in (1, 2)), (len(first), card_))
+check("without spread and width the beam stays a monoenergetic pencil", [float(x) for x in beam[1:6]] == [0] * 5)
+
+
+def fluka_bend(b, charge, e, m, length):
+    """End point and direction of a particle of charge e·charge that starts along FLUKA's +z in the uniform field b (T): the Lorentz force, RK4."""
+    p = math.sqrt(e * (e + 2 * m)) / 1000                                  # GeV/c
+    k = 0.299792458 * charge / p / 100                                     # du/ds = k u × B, per cm
+    y = np.array([0, 0, 0, 0, 0, 1.0])
+    b = np.array(b)
+    n = 2000
+    h = length / n
+    rhs = lambda q: np.concatenate([q[3:], k * np.cross(q[3:], b)])  # noqa: E731
+    for _ in range(n):
+        k1 = rhs(y); k2 = rhs(y + h / 2 * k1); k3 = rhs(y + h / 2 * k2); k4 = rhs(y + h * k3)  # noqa: E702
+        y = y + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+    return y
+
+
+for beam_, e_, b_ in (("p", 100.0, 2.0), ("e-", 50.0, 0.3), ("mu+", 60.0, -0.5), ("alpha", 400.0, 3.0)):
+    t_ = F.write_inp(F.setup_from_lab([("vacuum", 8.0), ("vacuum", 2.0)], beam_, e_, 50, field_t=b_))
+    cs = parse_inp(t_)[0]
+    mg = [float(x) for x in dict(cs)["MGNFIELD"]]
+    _T, tk_ = TR.simulate(TR.Setup([("vacuum", 10.0)], beam_, e_, field_t=b_, half=50.0, decays=False), 1, np.random.default_rng(1), keep_tracks=True)
+    end = tk_.b[np.argmax(tk_.b[:, 0])]                                    # the lab: x along the beam, B along z
+    q_ = {"p": 1, "e-": -1, "mu+": 1, "alpha": 2}[beam_]
+    way = float(np.linalg.norm(tk_.b - tk_.a, axis=1).sum())
+    y_ = fluka_bend(mg[3:6], q_, e_, float(MASS[ID[beam_]]), way)
+    check(f"{beam_}, {e_:g} MeV, {b_:g} T: MGNFIELD's field bends the beam in FLUKA's axes as the lab's track bends (lab y = {end[1]:+.4f}, FLUKA x = {y_[0]:+.4f} cm)",
+          mg[3] == 0 and mg[5] == 0 and mg[4] == b_ and abs(y_[0] - end[1]) < 0.01 * abs(end[1]) + 1e-3 and abs(y_[2] - end[0]) < 0.02 and abs(y_[1] - end[2]) < 1e-9
+          and (y_[0] < 0) == (q_ * b_ > 0), (mg, end, y_))
+    flagged = {fs[1]: (fs[4] if len(fs) > 4 else "") for n, fs in cs if n == "ASSIGNMA"}
+    check(f"{beam_}: the layers, and only they, feel the field (WHAT(5) of ASSIGNMA)", flagged == {"BLKBODY": "", "VOID": "", "BACK": "", "LAYER1": "1.", "LAYER2": "1."}, flagged)
+check("MGNFIELD: steps of 20 degrees, boundaries well inside the thinnest layer", mg[0] == 20 and mg[1] <= 0.02 and mg[2] <= 0.1 and "STEPSIZE" in " ".join(notes_of(t_)))
+check("no field, no MGNFIELD", "MGNFIELD" not in text and all(len(fs) == 2 for n, fs in cards if n == "ASSIGNMA"))
+
+t_ = F.write_inp(F.setup_from_lab([("air", 6.0)], "alpha", 5.486, 5, spread=0.01, width=0.1))
+cs = dict(parse_inp(t_)[0])
+check("α: 4-HELIUM with the kinetic energy of the whole nucleus, no HI-PROPE, ions transported", cs["BEAM"][-1] == "4-HELIUM" and abs(float(cs["BEAM"][0]) + 5.486e-3) < 1e-12
+      and "HI-PROPE" not in cs and cs["IONTRANS"] == ["-2."] and not any("DPMJET" in x for x in notes_of(t_)), cs)
+t_ = F.write_inp(F.setup_from_lab([("water", 20.0)], "C12", 3400.0, 7, spread=0.01, width=0.1))
+cs = dict(parse_inp(t_)[0])
+check("¹²C: HEAVYION, HI-PROPE 6, 12, the energy per nuclear mass unit (3400 MeV / 12 = 283.33 MeV)", cs["BEAM"][-1] == "HEAVYION" and abs(float(cs["BEAM"][0]) * 12 + 3.4) < 1e-6
+      and [float(x) for x in cs["HI-PROPE"]][:2] == [6, 12], cs)
+nt = notes_of(t_)
+check("  its spread is a note, not a value (the manual leaves its unit open); the width is written", float(cs["BEAM"][1]) == 0 and any("spread" in x and "NOT written" in x for x in nt) and float(cs["BEAM"][3]) < 0, nt)
+check("  above 125 MeV per nucleon the note on DPMJET and RQMD; the energy scale of the spectrum is said", any("DPMJET" in x for x in nt) and any("USRBDX" in x for x in nt), nt)
+bd = [fs for n, fs in parse_inp(t_)[0] if n == "USRBDX"]
+check("  scored as HEAVYION up to its total kinetic energy", bd[0][1] == "HEAVYION" and abs(float(bd[1][0]) - 3.4 * 1.05) < 1e-6, bd[:2])
+known |= {"HI-PROPE", "IONTRANS", "MGNFIELD"}
+check("only known card names with ions and a field", {c[0] for c in parse_inp(F.write_inp(F.setup_from_lab([("water", 1.0)], "C12", 1200, 5, field_t=1, width=0.1)))[0]} <= known)
+for kw in ({"spread": 0.9}, {"width": -1}, {"field_t": 100}):
     try:
-        F.setup_from_lab([("water", 1.0)], beam_, 100, 5)
-        check(f"a {beam_} beam is refused (FLUKA ions need HI-PROPE)", False)
+        F.write_inp(F.setup_from_lab([("water", 1.0)], "p", 100, 5, **kw))
+        check(f"a value out of range is refused: {kw}", False)
     except F.FlukaError:
-        check(f"a {beam_} beam is refused (FLUKA ions need HI-PROPE)", True)
-noted = F.setup_from_lab([("water", 1.0)], "p", 100, 5, field_t=1.0, spread=0.01, width=0.2)
-txt = F.write_inp(noted)
-check("what is not written is said in the file: field, spread, width (and the thresholds)", txt.count("* NOTE:") == 4 and "MGNFIELD" in txt)
+        check(f"a value out of range is refused: {kw}", True)
 check("every lab material has a pre-defined FLUKA name", set(F.MATERIAL.values()) <= set(F.PREDEFINED) and len(F.PREDEFINED) == 2 + 23 + 12)
 
 # ---------------------------------------------------------------- the reader
@@ -272,6 +362,17 @@ if window:
         c2, b2, r2, _h = parse_inp(written)
         check(f"{lang}: the Matter tab's experiment becomes an input file (beam, layers, primaries)", p and dict(c2)["BEAM"][-1] == "PROTON"
               and "WATER" in [fs[0] for n, fs in c2 if n == "ASSIGNMA"] and float(dict(c2)["START"][0]) == float(app.page.get("n_total")), written[:300])
+        for k, v in (("beam", "alpha"), ("energy", "600 MeV"), ("spread", "1"), ("width", "2,5"), ("field", "1.5")):
+            app.page.put(k, v)
+        s_ = app.page.read()
+        check(f"{lang}: the tab's fields for the spread (%) and the width (mm)", s_.spread == 0.01 and s_.width == 0.25)
+        c3 = dict(parse_inp(Path(w.write(str(TMP / f"a_{lang}.inp"))).read_text(encoding="ascii"))[0])
+        check(f"{lang}: an alpha beam with spread, width and field from the tab", c3["BEAM"][-1] == "4-HELIUM" and abs(float(c3["BEAM"][3]) + 0.25 * 2.35482) < 1e-4 and float(c3["BEAM"][1]) < 0
+              and float(c3["MGNFIELD"][4]) == 1.5, c3)
+        app.page.put("spread", "30")
+        check(f"{lang}: a spread above 20 % is refused with a sentence", w.write(str(TMP / "no.inp")) is None and "20" in w.status.cget("text"), w.status.cget("text"))
+        app.page.load("bragg")
+        check(f"{lang}: a ready experiment sets them back to its own", app.page.get("spread") == "0" and app.page.get("width") == "0")
         got = w.load(str(TMP / "a_tab.lis"))
         pump(0.5)
         check(f"{lang}: a _tab.lis opens: detectors listed, graph drawn, warning shown", got["kind"] == "tab" and len(w.det_box.cget("values")) == 2 and w.plot.spec

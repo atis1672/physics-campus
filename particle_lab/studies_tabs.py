@@ -111,7 +111,7 @@ def _compare_lines(rows, spec, exact, keys, lang, turns=()):
 
 # ------------------------------------------------------------------------------------------------------ through matter
 FIELDS_MATTER = {"preset": "bragg", "beam": "p", "energy": "150 MeV", "material": "water", "thickness": "20", "second": "", "thickness2": "1", "repeat": "1",
-                 "field": "0", "n_show": "25", "n_total": "2000"}
+                 "field": "0", "spread": "0", "width": "0", "n_show": "25", "n_total": "2000"}
 BATCHES = 10
 CRITICAL = {"water": 78.33, "al": 42.70, "si": 40.19, "fe": 21.68, "pb": 7.43}      # MeV, electrons (PDG, Atomic and Nuclear Properties)
 
@@ -150,7 +150,7 @@ def matter_setup(fields):
         layers.append((f["second"], _get(f, "thickness2", 1e-5, 1e6)))
     layers *= _get(f, "repeat", 1, 100, True)
     cut = 0.05 if e < 300 else 0.5
-    return TR.Setup(layers, f["beam"], e, field_t=_get(f, "field", -20, 20), cut=cut, knock=max(4 * cut, 1e-4 * e)), _get(f, "n_total", 1, 10 ** 6, True)
+    return TR.Setup(layers, f["beam"], e, spread=_get(f, "spread", 0, 20) / 100, width=_get(f, "width", 0, 1000) / 10, field_t=_get(f, "field", -20, 20), cut=cut, knock=max(4 * cut, 1e-4 * e)), _get(f, "n_total", 1, 10 ** 6, True)
 
 
 def shower_peak(depth, length) -> float:
@@ -225,15 +225,18 @@ def _exact_matter(f, key):
     s, _n = matter_setup(f)
     one = len({m for m, _t in s.layers}) == 1 and s.layers[0][0] != "vacuum"
     m0 = s.layers[0][0]
+    u, w = np.polynomial.hermite_e.hermegauss(9) if s.spread else (np.zeros(1), np.ones(1))      # the beam's Gaussian energy spread
+    energies, w = s.energy * np.maximum(1 + s.spread * u, 1e-3), w / w.sum()
     if key == "straight" and s.beam == "gamma":
-        return 100 * math.exp(-sum(float(sum(M.photon_mu(s.energy, m))[0]) * M.MATERIALS[m].rho * d for m, d in s.layers))
+        return 100 * sum(q * math.exp(-sum(float(sum(M.photon_mu(e, m))[0]) * M.MATERIALS[m].rho * d for m, d in s.layers)) for e, q in zip(energies, w))
     if key in ("range", "straggle") and one and s.beam not in ("e-", "e+", "gamma") and not s.field_t:
-        r = _range_cm(s.energy, s.beam, m0)
-        if r >= s.length:
+        rs = np.array([_range_cm(float(e), s.beam, m0) for e in energies])
+        r = float((w * rs).sum())
+        if rs[w > 1e-3].max() >= s.length:
             return None
         if key == "range":
             return r
-        return 0.012 * r ** 0.935 if s.beam == "p" and m0 == "water" and 50 <= s.energy <= 250 else None
+        return math.hypot(0.012 * r ** 0.935, math.sqrt(float((w * (rs - r) ** 2).sum()))) if s.beam == "p" and m0 == "water" and 50 <= s.energy <= 250 else None
     if key == "peak" and one and s.beam in ("e-", "e+", "gamma") and s.energy >= 1000 and m0 in CRITICAL:
         mat = M.MATERIALS[m0]
         t = math.log(s.energy / CRITICAL[m0]) + (0.5 if s.beam == "gamma" else -0.5)
@@ -1045,9 +1048,10 @@ STUDIES_TABS = {
                 "down for the stopping depth (one material, down to the energy at which the particle is stopped: 0.1 MeV, α 0.2, ¹²C 0.6; with multiple scattering the real depth is a little shorter); Bortfeld's 0.012·R^0.935 cm for protons of "
                 "50–250 MeV in water; PDG's t = ln(E/E_c) ∓ 0.5 for showers of 1 GeV and more (the maximum of this simplified model comes 0.3–0.6 X₀ before it). Not for dose or shielding decisions."),
         compare={"straight": ("exp(−Σμρd)", "exp(−Σμρd)"), "range": ("sürekli yavaşlama menzili", "CSDA range"), "straggle": ("Bortfeld 1997", "Bortfeld 1997"), "peak": ("PDG formülü", "PDG formula")},
-        numeric=("energy", "thickness", "thickness2", "repeat", "field", "n_total"),
+        numeric=("energy", "thickness", "thickness2", "repeat", "field", "spread", "width", "n_total"),
         labels={"energy": ("enerji (MeV)", "energy (MeV)"), "thickness": ("kalınlık (cm)", "thickness (cm)"), "thickness2": ("2. kalınlık (cm)", "2nd thickness (cm)"),
-                "repeat": ("yineleme", "layers repeated"), "field": ("B (T)", "B (T)"), "n_total": ("parçacık", "particles")},
+                "repeat": ("yineleme", "layers repeated"), "field": ("B (T)", "B (T)"), "spread": ("σ_E (%)", "σ_E (%)"), "width": ("demet σ (mm)", "beam σ (mm)"),
+                "n_total": ("parçacık", "particles")},
         defaults={"field": "energy", "start": 60, "stop": 160, "step": 20, "repeats": 1}),
     ("design", "tracking"): Study(
         quantities=(("r1", ("σ(pT)/pT, 1 GeV/c", "σ(pT)/pT, 1 GeV/c"), "%"), ("r10", ("σ(pT)/pT, 10 GeV/c", "σ(pT)/pT, 10 GeV/c"), "%"), ("r100", ("σ(pT)/pT, 100 GeV/c", "σ(pT)/pT, 100 GeV/c"), "%"),

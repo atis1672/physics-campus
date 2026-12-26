@@ -74,6 +74,10 @@ for r in rows:
     check(f"  range straggling {r['straggle']:.4f} cm (Bortfeld {w:.4f}, within 15 %)", abs(r["straggle"] / w - 1) < 0.15)
 p, pe = T.power_law(rows, "range")
 check(f"  range ∝ E^{p:.3f} (Bragg-Kleeman exponent 1.77)", abs(p - 1.77) < 0.02)
+_s, _st, rows = study("matter", None, {"energy": "150 MeV", "n_total": "1500"}, "spread", [1, 3])
+for r in rows:                                                            # dR/dT = 1.77·R/T: the spread adds in quadrature
+    w = math.hypot(0.012 * 15.77 ** 0.935, 1.77 * 15.77 * r["x"] / 100)
+    check(f"energy spread of {r['x']:g} %: straggling {r['straggle']:.3f} ± {r['straggle_err']:.3f} cm (Bortfeld and 1.77·R·σ_E/E in quadrature {w:.3f})", abs(r["straggle"] - w) < 3.5 * r["straggle_err"] + 0.03 * w)
 _s, _st, rows = study("matter", None, {"beam": "alpha", "material": "air", "thickness": "6", "n_total": "300"}, "energy", [5.486])
 near = T._exact_matter({**T.FIELDS_MATTER, "beam": "alpha", "material": "air", "thickness": "6", "energy": "5.486"}, "range")
 check(f"alphas in air: the comparison ends at the energy where the Monte Carlo stops them ({rows[0]['range']:.3f}, {near:.3f} cm)", abs(rows[0]["range"] / near - 1) < 0.005)
@@ -205,6 +209,28 @@ check(f"plasma, a₀ = 2: energy of the electron {rows[2]['gain']:.4f} GeV, from
 _s, _st, rows = study("light", "plasma", {}, "density", [1, 200])
 check("plasma: where the laser cannot enter the point stays empty", math.isfinite(rows[0]["amp"]) and math.isnan(rows[1]["amp"]))
 
+# ---------------------------------------------------------------- the figures of docs/TARLA_TRIAL_*.md are those of the program
+notes = [(ROOT / "docs" / f"TARLA_TRIAL_{x}.md").read_text(encoding="utf-8") for x in ("TR", "EN")]
+
+
+def said(*values):
+    return all(v.replace(".", ",") in notes[0] and v in notes[1] for v in values)
+
+
+_s, _st, rf = study("linac", "rf", {}, "phase", [-10, 0])
+_s, _st, low = study("linac", "rf", {}, "e_acc", [9.6])
+check("TARLA note, RF cavities", said("41.6 MeV", "9.6 MV/m") and abs(rf[1]["w"] - 41.6) < 0.05 and abs(low[0]["w"] - 40) < 0.1 and abs(rf[1]["crest"] + 36) < 0.5
+      and abs(rf[1]["spread"] - 20) < 3 and abs(rf[0]["spread"] - 112) < 8, (rf, low))
+_s, _st, ch = study("linac", "chicane", {}, "theta", [10, 14])
+check("TARLA note, chicane", said("1.54 ps", "1.12 ps", "71 mm") and abs(ch[0]["sigma"] - 1.54) < 0.03 and abs(ch[1]["sigma"] - 1.12) < 0.03 and abs(ch[0]["r56"] - 71.4) < 0.1, ch)
+lam = lambda e, k: 0.09 * (1 + k * k / 2) / 2 / (1 + e / 0.51099895) ** 2 * 1e6  # noqa: E731
+_s, _st, fe = study("linac", "irfel", {}, "w_mev", [15, 30, 40], series=("k", [0.554, 1.5, 3.048]))
+lams = [r["lam"] for r in fe]
+check(f"TARLA note, infrared FEL: {min(lams):.1f}–{max(lams):.0f} µm", said("26.8 µm", "8.3–276 µm") and all(abs(r["lam"] / lam(r["x"], r["series"]) - 1) < 1e-4 for r in fe) and abs(min(lams) - 8.3) < 0.05
+      and abs(max(lams) - 276) < 0.5 and abs(lam(30, 1.5) - 26.8) < 0.05, lams)
+check("TARLA note: says that TARLA has not approved the preset and that the input was never run in FLUKA", "onaylamadı" in notes[0] and "has not seen or approved" in notes[1]
+      and "gerçek FLUKA ile koşulmadı" in notes[0] and "has not been run in real FLUKA" in notes[1])
+
 # ---------------------------------------------------------------- output: comparison names, empty quantities, series
 TMP = Path(tempfile.mkdtemp())
 META = {"program": "Physics Campus", "version": "test", "lab": "Lab", "page": "Matter", "experiment": "", "sweep_label": "x", "series_label": "s"}
@@ -293,7 +319,7 @@ if window:
                 for key in TR.PRESETS:                                    # the study builds the same experiment as the tab
                     pg.load(key)
                     a, (b, n) = pg.read(), T.matter_setup({k: pg.get(k) for k in pg.vars})
-                    check(f"{tag}: ready experiment {key}: same layers, beam, energy and field as the tab", a.layers == b.layers and (a.beam, a.energy, a.field_t) == (b.beam, b.energy, b.field_t) and n == int(pg.get("n_total")))
+                    check(f"{tag}: ready experiment {key}: same layers, beam, energy and field as the tab", a.layers == b.layers and (a.beam, a.energy, a.field_t, a.spread, a.width) == (b.beam, b.energy, b.field_t, b.spread, b.width) and n == int(pg.get("n_total")))
                 pg.load("bragg")
             w = app.open_research()
             pump(0.2)
