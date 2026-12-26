@@ -646,6 +646,8 @@ Bethe formülü, hızlı yüklü parçacığın atom elektronlarına verdiği mo
 yoğunluk etkisi uzak elektronların kutuplanmasıdır. Highland formülü Molière kuramına uydurmadır.
 ### Sayısal yöntem ve hata
 Adımlı Monte Carlo (tohumlu). Proton menzilleri (NIST PSTAR), en az iyonlaşma ve kritik enerjiler (PDG), enerji dengesi testte.
+Araştırma modu durma derinliğini, menzil dağılmasını ve enerji paylarını hatalarıyla verir. Suda 60–160 MeV protonun derinliği CSDA
+menzilinden %0.1 kısadır (çoklu saçılma); dağılma Bortfeld'in 0.012·R^{0.935} cm'inden (1997) yaklaşık %6 büyüktür.
 ### Geçerlilik sınırı
 Nötronlar izlenmez; çekirdek tepkimeleri yalınlaştırılmıştır: 1 GeV altında enerjinin %60'ı yerinde kalır, gerisi izlenmeyen nötronlarla
 gider. **Doz, tedavi ya da zırh kararı için kullanmayın** (Geant4, FLUKA, MCNP kullanın).
@@ -668,6 +670,8 @@ Her süreç bağımsız; toplam kesit kısmi kesitlerin toplamıdır. Klein–Ni
 ### Sayısal yöntem ve hata
 NIST toplamı ve kısımları (Kissel, Hubbell, EPDL97; programın dışında xraylib 4.3 ile okundu); 1 MeV altında toplam %0.2 içinde, 2 MeV'den
 sonra tam. Sağanak tepesi ve 662 keV fotonların 2 cm kurşundan geçişi testte.
+Araştırma modu etkileşmeden geçen payı e^{−μρx} ile karşılaştırır (hatası içinde aynı). Sağanak tepesi, yukarıdaki formülden 0.3–0.6 X₀
+önde çıkar: formül uydurma bir ortalamadır, tepe burada bırakılan enerjinin momentlerinden bulunur.
 ### Geçerlilik sınırı
 Floresans ve Auger elektronları yerinde bırakılır; kutuplanma izlenmez.
 ### Kaynaklar
@@ -693,6 +697,8 @@ corrections); the density effect is the polarisation of the distant electrons. H
 ### Numerical method and error
 Stepwise Monte Carlo (seeded). Proton ranges (NIST PSTAR), minimum ionisation and critical energies (PDG) and the energy balance are in the
 test.
+Research mode gives the stopping depth, the range straggling and the shares of the energy with their errors. For 60–160 MeV protons in water
+the depth is 0.1 % shorter than the CSDA range (multiple scattering); the straggling is about 6 % above Bortfeld's 0.012·R^{0.935} cm (1997).
 ### Limits of validity
 Neutrons are not followed; nuclear reactions are simplified: below 1 GeV 60 % of the energy stays on the spot and the rest leaves with
 neutrons that are not followed. **Do not use it for dose, treatment or shielding decisions** (use Geant4, FLUKA, MCNP).
@@ -716,6 +722,8 @@ scattering on a free electron.
 ### Numerical method and error
 The NIST total and its parts (Kissel, Hubbell, EPDL97; read with xraylib 4.3 outside the program); within 0.2 % of the total below 1 MeV,
 exact from 2 MeV on. The shower maximum and 662 keV photons through 2 cm of lead are in the test.
+Research mode compares the share that passes without interaction with e^{−μρx} (equal within its error). The shower maximum comes out
+0.3–0.6 X₀ before the formula above: the formula is a fitted mean, the maximum here is found from the moments of the deposited energy.
 ### Limits of validity
 Fluorescence and Auger electrons are left on the spot; polarisation is not followed.
 ### Sources
@@ -878,6 +886,7 @@ Bir parabolün üç parametresinin en küçük kareler kestirimi; ölçümler ar
 matrisinin köşegen dışına girer. Yüksek momentumda isabet hatası (∝ p_T), düşük momentumda saçılma (sabit) baskındır.
 ### Sayısal yöntem ve hata
 Doğrusal en küçük kareler; Gluckstern'in kesin formülü, ince katmanlar için yayımlanmış saçılma formülü ve kendi Monte Carlo'su ile sınanır.
+Araştırma modu benzetilen izlerin dağılımını hatasıyla ölçer; kovaryans formülüyle istatistik hata içinde aynıdır.
 ### Geçerlilik sınırı
 Uç kapaklar yok; malzeme ortalaması ince katmanlarla; manyetik alan düzgün.
 ### Kaynaklar
@@ -891,12 +900,14 @@ Elektromanyetik sağanak: PDG gama işlevi profili; hadron sağanağı: t_max ve
     dE/dt = E b (bt)^{a−1} e^{−bt} / Γ(a),  b = 0.5,  t_max = (a − 1)/b = ln(E/E_c) + C  (C = −0.5 elektron, +0.5 foton)
     hadron: t_max = 0.2 ln E[GeV] + 0.7 (λ biriminde),  %95 t_max + λ_att içinde,  λ_att = E^{0.3}
     sızan kesir 1 − P(a, b·d) (düzenlileştirilmiş tamamlanmamış gama)
-    ⚠ sınır: basit hadron profili düşük enerjide ölçülenden kısadır: verdiği sızma bir alt sınırdır
+    ⚠ sınır: basit hadron profili 180 GeV'e kadar ölçülenden kısadır, sızmayı olduğundan az gösterir; derinlik seçimi için Tile uydurması: %98 0.95 ln E + 4.7 λ
 ### Türetme
 Sağanak, bremsstrahlung ve çift oluşumunun X₀ başına çoğalmasıdır; parçacık enerjisi kritik enerjiye düşünce büyüme durur (Heitler
 modeli: t_max ∝ ln(E/E_c)). Gama işlevi bu büyüme ve sönümün uydurmasıdır.
 ### Sayısal yöntem ve hata
 SciPy gammainc; PDG malzeme değerleri ve ATLAS Tile %98 ölçümüyle karşılaştırılır.
+Araştırma modu profilden derinlik çeker: sızan pay ve %95, %98 derinlikleri hatalarıyla. Basit hadron profili %98 için 10 GeV'de 3.7 λ
+(Tile ölçümü 5.9–6.9), 50 GeV'de 5.6 λ (7.1–8.4), 180 GeV'de 7.9 λ (8.0–9.6) verir. Kalorimetre boyutlandırırken Tile değerini kullanın.
 ### Geçerlilik sınırı
 Enine yayılım (Molière yarıçapı) yalnız bilgi olarak; ölü malzeme ve örnekleme dalgalanması yok.
 ### Kaynaklar
@@ -915,6 +926,8 @@ TOF katmanı yarıçapı r'de; yol solenoitteki sarmalın boyu; zaman çözünü
 β = p/E; aynı momentumda ağır parçacık yavaştır. Yüksek momentumda fark m²/p² ile söner.
 ### Sayısal yöntem ve hata
 Kapalı formüller; Olaylar sekmesinin sınırlarıyla aynı (π/K 1.31 GeV/c, K/p 2.21 GeV/c).
+Araştırma modu 3σ ayırma sınırını eğri yolla arar ve sınırda yanlış tanınan payı ölçer (kuram %6.68). p ≫ m için düz yol formülü
+p = √(L(m₂² − m₁²)c²/(6cσ_t)) sınırı %2–3 yüksek gösterir.
 ### Geçerlilik sınırı
 Zaman çözünürlüğü sabit; başlangıç zamanının belirsizliği yok.
 ### Kaynaklar
@@ -941,6 +954,7 @@ enters the off-diagonal of the covariance matrix. At high momentum the hit error
 ### Numerical method and error
 Linear least squares; checked against Gluckstern's exact formula, the published multiple-scattering formula for thin layers and its own
 Monte Carlo.
+Research mode measures the spread of simulated tracks with its error; it equals the covariance formula within the statistical error.
 ### Limits of validity
 No end caps; the material as thin layers; a uniform magnetic field.
 ### Sources
@@ -954,12 +968,15 @@ length. The resolution terms (5 %/√E, 100 %/√E) are choices.
     dE/dt = E b (bt)^{a−1} e^{−bt} / Γ(a),  b = 0.5,  t_max = (a − 1)/b = ln(E/E_c) + C  (C = −0.5 electron, +0.5 photon)
     hadrons: t_max = 0.2 ln E[GeV] + 0.7 (in λ),  95 % within t_max + λ_att,  λ_att = E^{0.3}
     leaking fraction 1 − P(a, b·d) (regularised incomplete gamma)
-    ⚠ limit: the simple hadron profile is shorter than measured at low energy: the leakage it gives is a lower limit
+    ⚠ limit: up to 180 GeV the simple hadron profile is shorter than measured and understates the leakage; to choose a depth use the Tile fit: 98 % in 0.95 ln E + 4.7 λ
 ### Derivation
 A shower is the multiplication by bremsstrahlung and pair production per X₀; growth stops when the particle energy falls to the critical
 energy (Heitler's model: t_max ∝ ln(E/E_c)). The gamma function fits this growth and decay.
 ### Numerical method and error
 SciPy gammainc; compared with PDG material values and the 98 % ATLAS Tile measurement.
+Research mode draws depths from the profile: the share leaking and the 95 and 98 % depths with their errors. For 98 % the simple hadron
+profile gives 3.7 λ at 10 GeV (Tile measurement 5.9–6.9), 5.6 λ at 50 GeV (7.1–8.4) and 7.9 λ at 180 GeV (8.0–9.6). To size a
+calorimeter use the Tile value.
 ### Limits of validity
 The lateral spread (Molière radius) as information only; no dead material and no sampling fluctuations.
 ### Sources
@@ -978,6 +995,8 @@ A TOF layer at radius r; the path is the length of the helix in the solenoid; ti
 β = p/E; at the same momentum a heavier particle is slower. At high momentum the difference fades as m²/p².
 ### Numerical method and error
 Closed formulas; the same limits as the Events tab (π/K 1.31 GeV/c, K/p 2.21 GeV/c).
+Research mode looks for the 3σ separation limit along the curved path and measures the share identified wrongly at the limit (theory 6.68 %).
+For p ≫ m the straight-path formula p = √(L(m₂² − m₁²)c²/(6cσ_t)) puts the limit 2–3 % too high.
 ### Limits of validity
 A fixed time resolution; no uncertainty of the start time.
 ### Sources
@@ -1004,6 +1023,9 @@ bağlı bir kuadrupol gibi davranır.
 ### Sayısal yöntem ve hata
 Kesin doğrusal haritalar (ince mercek ve sürüklenme); ayar izlemeden FFT ile de ölçülür ve formülle karşılaştırılır. Sıfır renkliliği veren
 iki sekstupol ailesi doğrusal denklemden.
+Araştırma modunda ayar demet merkezinin salınımından, renklilik δ = ±2·10⁻⁴'teki bir turluk matrislerden bulunur; formülle fark %0.001'in
+altındadır. Ayar tam sayıya çok yakınsa demet merkezi salınmaz ve nokta boş bırakılır. Kaydırılmış demet renklilikle karışır; yayınımı
+ε + x₀²/2β'ya büyür.
 ### Geçerlilik sınırı
 Uzay yükü, uyanış alanları, mıknatıs hataları ve rezonans sürüşü yok; dinamik açıklık yalnız sekstupollerden.
 ### Kaynaklar
@@ -1029,6 +1051,7 @@ rastgeleliği uyarmadır, ikisinin dengesi denge yayınımıdır.
 ### Sayısal yöntem ve hata
 Turdan tura harita; kayıp LEP (45.6 GeV'de 126 MeV) ve LHC (7 TeV'de yaklaşık 6.7 keV) ile karşılaştırılır; denge yayınımı ve
 sinkrotron ayarı formüllerle testte.
+Araştırma modu küçük genlikte sinkrotron ayarını ve kova yüksekliğini izleyerek ölçer; formüllerle %0.1 içinde aynıdır.
 ### Geçerlilik sınırı
 Halka içi saçılma, Touschek ömrü, uyanışlar ve çok demetli etkiler yok.
 ### Kaynaklar
@@ -1054,6 +1077,9 @@ dispersion acts as a momentum-dependent quadrupole.
 ### Numerical method and error
 Exact linear maps (thin lens and drift); the tune is also measured by FFT of the tracking and compared with the formula. The two sextupole
 families that zero the chromaticity follow from a linear equation.
+In research mode the tune comes from the oscillation of the beam centre, the chromaticity from one-turn matrices at δ = ±2·10⁻⁴; it departs
+from the formula by less than 0.001 %. Very near a whole-number tune the beam centre does not oscillate and the point is left empty. A
+displaced beam filaments through the chromaticity; its emittance grows to ε + x₀²/2β.
 ### Limits of validity
 No space charge, wake fields, magnet errors or resonance driving; the dynamic aperture comes from the sextupoles alone.
 ### Sources
@@ -1079,6 +1105,7 @@ damp; the randomness of photon emission is the excitation, and their balance is 
 ### Numerical method and error
 A turn-by-turn map; the loss is compared with LEP (126 MeV at 45.6 GeV) and the LHC (about 6.7 keV at 7 TeV); the equilibrium emittance
 and the synchrotron tune are checked against the formulas in the test.
+Research mode measures the small-amplitude synchrotron tune and the bucket height by tracking; both equal the formulas within 0.1 %.
 ### Limits of validity
 No intrabeam scattering, Touschek lifetime, wakes or multi-bunch effects.
 ### Sources
@@ -1233,6 +1260,7 @@ Göreli elektronun ışıması 1/γ açılı bir koni içinde öne yığılır; 
 Bessel işlevleriyle verilir.
 ### Sayısal yöntem ve hata
 SciPy kv; G₁'in tümlevi kapalı ifadeden (K_{5/3} için özdeşlik) ve sayısal tümlevle; tayfın tümlevi toplam güce %0.2 içinde eşit.
+Araştırma modu akıyı dikey açılar üzerinden toplar ve K_{5/3} tümleviyle karşılaştırır; güç 88.46·E⁴I/ρ ile %0.01 içinde aynıdır.
 ### Geçerlilik sınırı
 Kuantum geri tepme (ε ≈ E) yok.
 ### Kaynaklar
@@ -1253,6 +1281,7 @@ Periyodik sapma, her periyotta bir dalga katarı üretir; N katarın girişimi d
 yörüngenin harmoniklere dağılımıdır.
 ### Sayısal yöntem ve hata
 Eksendeki yoğunluk, elektronun yolundan sayısal Fourier dönüşümüyle her harmonikte %1 içinde sınanır.
+Araştırma modu bu karşılaştırmayı her noktada yapar (fark 10⁻⁶'nın altında); çift harmonikler eksende ışık vermediği için kabul edilmez.
 ### Geçerlilik sınırı
 Halka içi saçılma ve ondülatör kesikliği (taper) yok.
 ### Kaynaklar
@@ -1274,6 +1303,7 @@ yüzden dördüncü nesil halkalar hücre başına çok sayıda küçük dipol k
 ### Sayısal yöntem ve hata
 Kalın öğeler dilimlenerek tümlev; kendi hücresinden hiçbir şey uydurulmadan MAX IV için 328 pm'nin %16'sı içinde; yayımlanmış halkalar
 kuramsal alt sınırın üstünde.
+Araştırma modunda yayınım dipol sayısının −3. kuvvetiyle azalır; MAX IV hücresinde yayınım %14 küçük, tur kaybı %4 büyük, α %1 içinde.
 ### Geçerlilik sınırı
 Doğrusal olmayan dinamik (dinamik açıklık) yok.
 ### Kaynaklar
@@ -1294,6 +1324,8 @@ Işık alanı elektronları dalgaboyu ölçeğinde demetler (mikro-demetlenme); 
 kararsızlık kübik bir denklem verir; büyüme oranı √3 (ρ biriminde).
 ### Sayısal yöntem ve hata
 LCLS tasarımı (Huang–Kim 2007) ρ = 4.5×10⁻⁴ ve L_g = 4.3 m; 1B denklemlerde büyüme oranı √3, ilk tepe gücü 1.37 ve enerji korunumu testte.
+Araştırma modu kazanç uzunluğunu alanın üstel büyümesinden ölçer. Enerji yayılımı olan demet düzenli başlatılır (eşit olasılıklı enerjiler ×
+eşit aralıklı fazlar); sonuç dağınım bağıntısının köküyle %0.1 içinde aynıdır.
 ### Geçerlilik sınırı
 Osilatör FEL'leri yok (Linak sekmesi yalnız dalgaboyunu verir).
 ### Kaynaklar
@@ -1316,6 +1348,7 @@ yetecek hızla giren elektron dalgada sörf yapar ve faz kayması uzunluğunda e
 ### Sayısal yöntem ve hata
 Kendi RK4 tümlevimiz; zayıf lazerde doğrusal kuramla %1, güçlü uyanışta φ–E ilişkisiyle %0.4 içinde; elektronun Hamiltonyeni sabit; BELLA
 2019 (7.8 GeV) 3B ölçekleme ile 1B dalga arasında.
+Araştırma modunda elektronun kazancı hareket sabitinden bulunan değerle %0.001 içinde aynıdır; lazerin giremediği yoğunlukta nokta boş kalır.
 ### Geçerlilik sınırı
 Kendi kendine tuzaklanma, iyon hareketi ve lazerin kırınımı yok.
 ### Kaynaklar
@@ -1340,6 +1373,7 @@ that pulse is given by Bessel functions on the scale ε_c.
 ### Numerical method and error
 SciPy kv; the integral in G₁ from a closed identity for K_{5/3}, checked by numerical integration; the integral of the spectrum equals the
 total power within 0.2 %.
+Research mode adds the flux up over the vertical angles and compares it with the K_{5/3} integral; the power equals 88.46·E⁴I/ρ within 0.01 %.
 ### Limits of validity
 No quantum recoil (ε ≈ E).
 ### Sources
@@ -1360,6 +1394,7 @@ The periodic deflection makes one wave train per period; the interference of N t
 is how the figure-eight orbit spreads over the harmonics.
 ### Numerical method and error
 The density on the axis is checked against a numerical Fourier transform of the electron's path at every harmonic within 1 %.
+Research mode makes this comparison at every point (difference below 10⁻⁶); even harmonics give no light on the axis and are refused.
 ### Limits of validity
 No intrabeam scattering and no undulator taper.
 ### Sources
@@ -1381,6 +1416,8 @@ This is why fourth-generation rings use many small dipoles per cell.
 ### Numerical method and error
 Thick elements integrated in slices; MAX IV from its own cell with nothing fitted, within 16 % of 328 pm; published rings lie above the
 theoretical minimum.
+In research mode the emittance falls with the third power of the number of dipoles; for the MAX IV cell it is 14 % smaller, the loss per turn
+4 % larger and α within 1 %.
 ### Limits of validity
 No nonlinear dynamics (dynamic aperture).
 ### Sources
@@ -1402,6 +1439,8 @@ grow. This instability gives a cubic equation; the growth rate is √3 (in units
 ### Numerical method and error
 LCLS design (Huang–Kim 2007) ρ = 4.5×10⁻⁴ and L_g = 4.3 m; in the 1D equations the growth rate √3, the first peak power 1.37 and energy
 conservation are in the test.
+Research mode measures the gain length from the exponential growth of the field. A beam with an energy spread gets a quiet start (energies of
+equal probability × evenly spaced phases); the result equals the root of the dispersion relation within 0.1 %.
 ### Limits of validity
 No oscillator FELs (the Linac tab gives the wavelength only).
 ### Sources
@@ -1423,6 +1462,8 @@ laser (γ_p). An electron that enters fast enough surfs on the wave and reaches 
 ### Numerical method and error
 Our own RK4 integration; within 1 % of linear theory for a weak laser and within 0.4 % of the φ–E relation for a strong wake; the electron's
 Hamiltonian stays constant; BELLA 2019 (7.8 GeV) lies between the 3D scaling and the 1D wave.
+In research mode the electron's gain equals the value from the constant of motion within 0.001 %; where the laser cannot enter the plasma the
+point is left empty.
 ### Limits of validity
 No self-injection, ion motion or diffraction of the laser.
 ### Sources

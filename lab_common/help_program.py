@@ -59,4 +59,25 @@ Histograms with other bar edges and curves that are not a single-valued function
 The last 50 runs of each laboratory are in .physics_campus/runs in the user's folder; the measurement table, predictions and the
 student's number are not kept. Sweeps of research mode are not in the history; they have their own export.
 """),
+    ("""## Araştırma modu
+Deney → Araştırma modu bir deneyi bir alanın değerleri boyunca (istenirse ikinci bir alan seri olarak) pencere olmadan koşar. Girdi: taranan
+alan, aralık, tekrar sayısı ve ilk tohum; öbür alanlar formdan alınır.
+Her nokta ölçülen büyüklükleri hatalarıyla verir; kapalı formülü ya da yayımlanmış değeri olan büyüklük onun yanında yazılır.
+    k tekrarın ortalaması, hatası max(s/√k, √Σσᵢ²/k)  (s: tekrarların standart sapması, σᵢ: tekrarın kendi hatası)
+Çıktı klasörü: girdi dosyası, her tekrar ve birleşmiş sonuçlar (CSV), her büyüklük için SVG grafik, yöntem metni (sürümler, tohumlar, kaynaklar).
+Aynı girdi dosyası penceresiz de koşar: laboratuvarın launch_….py dosyası --research girdi.json ile çağrılır; aynı tohum aynı sayıları verir.
+    ⚠ hata yalnız istatistiktir: modelin eksikleri onda görünmez, yöntem metninde yazılıdır; değeri olmayan nokta boş bırakılır
+Optik ve Lazer laboratuvarında araştırma modu yoktur; Nükleer ve Parçacık laboratuvarında beş sekmededir: Maddeden geçiş, Dedektör tasarımı,
+Hızlandırıcı, Linak, Işık kaynakları.
+""", """## Research mode
+Experiment → Research mode runs an experiment over the values of one field (and, if wanted, a second field as a series) without the window.
+Input: the swept field, its range, the number of repeats and the first seed; the other fields are taken from the form.
+Every point gives the measured quantities with their errors; a quantity with a closed formula or a published value has it beside it.
+    mean of k repeats, its error max(s/√k, √Σσᵢ²/k)  (s: standard deviation of the repeats, σᵢ: a repeat's own error)
+Output folder: the input file, every repeat and the joined results (CSV), an SVG chart for each quantity, a methods text (versions, seeds, sources).
+The same input file runs without the window: the laboratory's launch_….py is called with --research input.json; the same seed gives the same numbers.
+    ⚠ the error is statistical only: what the model leaves out does not show in it, it is written in the methods text; a point without a value is left empty
+The Optics and Laser laboratory has no research mode; the Nuclear and Particle laboratory has it in five tabs: Through matter, Detector design,
+Accelerator, Linac, Light sources.
+"""),
 ]

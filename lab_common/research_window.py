@@ -31,7 +31,7 @@ class ResearchWindow:
         wrap = app.px(470)
         tk.Label(f, text=self.t("rs_note"), bg=p["bg"], fg=p["muted"], justify="left", wraplength=wrap).grid(row=0, column=0, columnspan=4, sticky="w", pady=(0, 6))
         exp = app.t(f"k_{self.key[1]}") if self.key[1] else ""
-        tk.Label(f, text=self.t("rs_experiment", p=app.t(pg.key), e=exp), bg=p["bg"], fg=p["ink"], font=("TkDefaultFont", 10, "bold"),
+        tk.Label(f, text=self.t("rs_experiment", p=app.t(pg.key), e=exp).rstrip(" ·"), bg=p["bg"], fg=p["ink"], font=("TkDefaultFont", 10, "bold"),
                  justify="left", wraplength=wrap).grid(row=1, column=0, columnspan=4, sticky="w", pady=(0, 6))
         if self.study is None:
             tk.Label(f, text=self.t("rs_no_study"), bg=p["bg"], fg=p["warn"], justify="left", wraplength=wrap).grid(row=2, column=0, columnspan=4, sticky="w")
@@ -49,12 +49,13 @@ class ResearchWindow:
         self.v["values"].set(str(d.get("values", "")))
         self.v["repeats"].set(str(d.get("repeats", 1)))
         self.v["seed"].set(str(app.seed_var.get() if getattr(app, "seed_var", None) is not None and app.seed_var.get().strip().isdigit() else 1))
+        wide = max(14, min(24, max(len(x) for x in self.names.values()) + 1))
         r = 2
 
         def label(text, row):
             tk.Label(f, text=self.t(text), bg=p["bg"], fg=p["ink"], anchor="w").grid(row=row, column=0, sticky="w", pady=2)
         label("rs_sweep", r)
-        self.sweep_box = ttk.Combobox(f, textvariable=self.v["sweep"], values=list(self.names.values()), state="readonly", width=14)
+        self.sweep_box = ttk.Combobox(f, textvariable=self.v["sweep"], values=list(self.names.values()), state="readonly", width=wide)
         self.sweep_box.grid(row=r, column=1, columnspan=3, sticky="w", padx=(8, 0), pady=2)
         r += 1
         label("rs_range", r)
@@ -62,7 +63,7 @@ class ResearchWindow:
             ttk.Entry(f, textvariable=self.v[k], width=8).grid(row=r, column=c, sticky="ew", padx=(8 if c == 1 else 4, 0), pady=2)
         r += 1
         label("rs_series", r)
-        self.series_box = ttk.Combobox(f, textvariable=self.v["series"], values=[self.none] + list(self.names.values()), state="readonly", width=14)
+        self.series_box = ttk.Combobox(f, textvariable=self.v["series"], values=[self.none] + list(self.names.values()), state="readonly", width=wide)
         self.series_box.grid(row=r, column=1, columnspan=3, sticky="w", padx=(8, 0), pady=2)
         r += 1
         label("rs_values", r)
@@ -160,7 +161,7 @@ class ResearchWindow:
 
     def shown_label(self, k) -> str:
         lab = self.app.page.labels.get(k)
-        return self.app.t(lab) if isinstance(lab, str) else k
+        return self.app.t(lab) if isinstance(lab, str) else self.names.get(k, k)
 
     def shown_value(self, k, v) -> str:
         return str(self.app.page.maps.get(k, {}).get(v, v))

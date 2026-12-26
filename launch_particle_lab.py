@@ -1,6 +1,7 @@
 """Particle Lab: nuclei, particles through matter, collisions and decays, an accelerator ring, a hit on a crystal atom.
 
     python launch_particle_lab.py [--page nuclear|matter|events|ring|crystal] [--selftest | --guitest | --version]
+    python launch_particle_lab.py --research input.json [--out folder] [--lang tr|en]   (research mode without the window)
     python launch_particle_lab.py --fluka-read results_tab.lis [--csv out.csv] [--lang tr|en]   (FLUKA results, without the window)"""
 import sys
 from pathlib import Path
@@ -33,6 +34,14 @@ if __name__ == "__main__":
     if "--selftest" in argv:
         from particle_lab.selfcheck import run_physics_check
         sys.exit(_check(run_physics_check, "selftest"))
+    if "--research" in argv:
+        from lab_common.research import cli
+        from particle_lab.studies import DEFAULT_FIELDS, STUDIES
+        from particle_lab.texts import text
+
+        def names(lang, page, experiment):
+            return ("Nükleer ve Parçacık Fiziği Laboratuvarı" if lang == "tr" else "Nuclear and Particle Physics Laboratory"), text(lang, page), text(lang, f"k_{experiment}") if experiment else ""
+        sys.exit(cli("particle", STUDIES, DEFAULT_FIELDS, names, argv))
     if "--fluka-read" in argv:
         from lab_common import fluka as F
         i = argv.index("--fluka-read")

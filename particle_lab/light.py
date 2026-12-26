@@ -378,15 +378,22 @@ class Fel:
         return self.gain * float(np.log(9 * self.saturation / self.noise))
 
 
-def fel_run(start: float, particles: int = 1024, zend: float = 16.0, step: float = 0.04, spread: float = 0.0, detune: float = 0.0, every: int = 2, seed: int = 1) -> dict:
+def fel_run(start: float, particles: int = 1024, zend: float = 16.0, step: float = 0.04, spread: float = 0.0, detune: float = 0.0, every: int = 2, seed: int = 1, beamlets: int = 0) -> dict:
     """The 1D equations of one frequency in Bonifacio's units: z in 1/(2 k_u rho), power in rho times the beam power, energy in rho gamma.
 
-    start: power at z = 0 in these units. Returns z, power, bunching and the electrons (phase, energy) of every second step."""
+    start: power at z = 0 in these units. beamlets: with an energy spread, this many evenly spaced phases for each energy, the energies
+    at equal steps of the Gaussian, so that the spread brings no bunching of its own (a random spread does). Returns z, power, bunching and the electrons (phase, energy) of every second step."""
     n = particles // 2
     th = (np.arange(n) + 0.5) / n * 2 * np.pi - np.pi
     th = np.concatenate([th, th])                                              # a quiet start: no bunching of its own
     p = np.zeros(2 * n)
-    if spread:
+    if spread and beamlets:
+        from scipy.special import erfinv
+        n = particles // beamlets
+        q = np.sqrt(2) * erfinv((2 * np.arange(n) + 1) / n - 1)
+        p = np.repeat(spread * q / q.std(), beamlets)
+        th = (np.tile((np.arange(beamlets) + 0.5) / beamlets, n) * 2 - 1) * np.pi
+    elif spread:
         q = np.random.default_rng(seed).normal(0, spread, n)
         p = np.concatenate([q, -q])
     p = p + detune

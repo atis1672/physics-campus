@@ -159,7 +159,8 @@ def try_graph(app, g, errors):
         g.event_generate("<Motion>", x=X, y=Y)
         h = g.hit
         aimed += 1
-        if h is None or not in_data(g.effective(), h) or (q[0] != "bars" and math.hypot(h.px - X, h.py - Y) > 1.5):
+        # where a curve crosses the top of a bar the bar may be read, and its middle lies further away than a point of the curve
+        if h is None or not in_data(g.effective(), h) or (h.kind != "bars" and math.hypot(h.px - X, h.py - Y) > 1.5):
             bad.append(f"{s['title']}/{q[4]}: read {h}")
         elif not any(str(PV.value_text(h.y)) in g.itemcget(it, "text") for it in g.find_withtag("hover") if g.type(it) == "text"):
             bad.append(f"{s['title']}/{q[4]}: the value is not on the screen")

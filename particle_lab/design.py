@@ -220,6 +220,11 @@ def had_profile(t, e_gev):
 # lambda, a and b fitted by T. Carli, C. Helsens, A. Henriques Correia, C. Solans Sanchez, "Containment and resolution of
 # hadronic showers at the FCC", CERN note (2018), arXiv:1604.01415, table 2 ("mean" includes the tails, "peak" does not)
 TILE_98 = {"mean": (0.95, 4.7), "peak": (0.74, 4.2)}
+TILE_MAX_GEV = 180.0
+# The simple profile above is shorter than this measurement at every energy of the test beam: 98 % within 3.7 λ against 5.9 (peak)
+# to 6.9 λ (mean) at 10 GeV, 5.6 against 7.1–8.4 at 50 GeV, 7.9 against 8.0–9.6 at 180 GeV. It understates the leakage; the depth
+# of a calorimeter is to be taken from tile_98. TURNA's 8.7 λ (1.40 m of HCAL: a choice, not a result of the profile) hold 98 % up
+# to 66 GeV by the mean fit, and at 180 GeV by the peak fit.
 
 
 def tile_98(e_gev, which="mean"):

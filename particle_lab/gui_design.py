@@ -143,7 +143,7 @@ class DesignPage(KindPage):
                     t("dz_had_tmax", t=D.had_tmax(e), l95=D.had_l95(e)),
                     t("dz_had_leak", l=100 * leak),
                     t("dz_tile", m=float(D.tile_98(e, "mean")), p=float(D.tile_98(e, "peak")), d=lam_all),
-                    t("dz_model_short", d=D.depth_for(0.98, e, em=False))]
+                    t("dz_model_short" if e <= D.TILE_MAX_GEV else "dz_model_high", d=D.depth_for(0.98, e, em=False))]
             self.shower = ("had", e, D.had_tmax(e))
         em_leak = 1 - D.em_contained(ex * ch, es, ec)
         had_leak = 1 - D.had_contained(lam_all, es)

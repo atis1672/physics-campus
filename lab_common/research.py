@@ -10,8 +10,8 @@ and the number of repeats:
      "series": {"field": "L", "values": [8, 16, 32]},
      "repeats": 4, "seed": 1}
 
-A tab offers research for an experiment by giving a Study (quantities and a measure function that computes one point
-without the window). run() goes over the grid (series × sweep × repeats; seed of each point = seed + its index, so that any
+A tab without a list of experiments has "experiment": null. A tab offers research for an experiment by giving a Study
+(quantities and a measure function that computes one point without the window). run() goes over the grid (series × sweep × repeats; seed of each point = seed + its index, so that any
 point can be repeated alone), combine() joins the repeats (mean; error the larger of the repeats' standard error and the runs'
 own errors joined, or the run's own error for a single repeat), complete() adds the sweep values the analysis needs, write() puts into a folder: the input file again (to repeat the study), results.csv (every repeat),
 summary.csv (repeats joined), one SVG chart per quantity (vector, for a paper) and methods.md (what was computed, how, with
@@ -48,6 +48,9 @@ class Study:
     labels: dict = field(default_factory=dict)     # field -> (Turkish, English) short name for axes and the methods text
     defaults: dict = field(default_factory=dict)   # a sensible sweep for the window: {"field", "start", "stop", "step", "series", "values"}
     extra: Callable | None = None           # (spec) -> sweep values the analysis needs besides the grid (for example the exact T_c)
+    compare: dict = field(default_factory=dict)    # quantity -> (Turkish, English) name of what `exact` gives, where it is not an exact value
+                                                   # but a published formula or an approximation; it stands in the charts instead of "exact"
+    fine: bool = True                       # draw `exact` on a fine grid; False: at the points of the study only (where it is slow)
 
 
 def grid(spec: dict) -> list:
@@ -275,6 +278,10 @@ def svg_chart(title, xlabel, ylabel, lines, width=640, height=420) -> str:
     return "\n".join(out)
 
 
+def _same(a, b) -> bool:
+    return all(x == y or (math.isnan(x) and math.isnan(y)) for x, y in zip(a, b))
+
+
 def write(folder, spec: dict, rows: list, study: Study, lang: str, meta: dict) -> dict:
     """Write the study into folder; returns {what: path}. meta: program, version, lab name, tab, experiment names (for the
     methods text) and labels of the swept fields: {"program", "version", "lab", "page", "experiment", "sweep_label", "series_label"}."""
@@ -292,7 +299,7 @@ def write(folder, spec: dict, rows: list, study: Study, lang: str, meta: dict) -
     for name, data, extra in (("results.csv", rows, ["repeat", "seed"]), ("summary.csv", summary, ["n"])):
         p = folder / name
         with open(p, "w", newline="", encoding="utf-8") as fh:
-            fh.write(f"# {meta['program']} {meta['version']}: {meta['lab']}, {meta['page']}, {meta['experiment']}\n")
+            fh.write(f"# {meta['program']} {meta['version']}: {', '.join(x for x in (meta['lab'], meta['page'], meta['experiment']) if x)}\n")
             w = csv.writer(fh)
             cols = head + extra + [c for k in keys for c in (k, k + "_err")] + ([k + "_exact" for k in keys] if study.exact else [])
             w.writerow(cols)
@@ -304,6 +311,8 @@ def write(folder, spec: dict, rows: list, study: Study, lang: str, meta: dict) -
         paths[name.split(".")[0]] = p
     series = sorted({r["series"] for r in summary}, key=lambda v: (v is None, v))
     for n, (key, label, unit) in enumerate(study.quantities):
+        if not any(math.isfinite(r[key]) for r in summary):              # a quantity this setting does not have (the range of a photon)
+            continue
         lines = []
         for j, s in enumerate(series):
             g = sorted((r for r in summary if r["series"] == s), key=lambda r: r["x"])
@@ -312,10 +321,15 @@ def write(folder, spec: dict, rows: list, study: Study, lang: str, meta: dict) -
             lines.append((name, [r["x"] for r in g], [r[key] for r in g], [r[key + "_err"] for r in g], col, False))
         if study.exact:
             xs = sorted({r["x"] for r in summary})
-            fine = [xs[0] + (xs[-1] - xs[0]) * q / 200 for q in range(201)] if len(xs) > 1 else xs
-            ys = [study.exact({**spec.get("fields", {}), sw: _num(x)}, key) for x in fine]
-            if any(v is not None for v in ys):
-                lines.append((("kesin" if lang == "tr" else "exact"), fine, [math.nan if v is None else v for v in ys], None, "#111827", True))
+            fine = [xs[0] + (xs[-1] - xs[0]) * q / 200 for q in range(201)] if len(xs) > 1 and study.fine else xs
+            name = study.compare.get(key, ("kesin", "exact"))[i]
+            curves = [[study.exact({**spec.get("fields", {}), **({se: _num(s)} if se else {}), sw: _num(x)}, key) for x in fine] for s in series]
+            curves = [[math.nan if v is None else v for v in ys] for ys in curves]
+            if all(_same(ys, curves[0]) for ys in curves):               # one line, unless it depends on the series: then one in each colour
+                curves = curves[:1]
+            for j, ys in enumerate(curves):
+                if any(math.isfinite(v) for v in ys):
+                    lines.append((name if j == 0 else "", fine, ys, None, "#111827" if len(curves) == 1 else COLOURS[j % len(COLOURS)], True))
         svg = svg_chart(label[i], meta.get("sweep_label", sw), f"{label[i]}" + (f" ({unit})" if unit else ""), lines)
         p = folder / f"chart_{n + 1}_{key}.svg"
         p.write_text(svg, encoding="utf-8")
@@ -343,7 +357,7 @@ def methods(spec, study, lang, meta, n_rows, analysis) -> str:
     used = meta.get("fields") or spec.get("fields", {})
     method = study.method(used) if callable(study.method) else study.method
     sources = study.sources(used) if callable(study.sources) else study.sources
-    lines = [f"# {'Yöntem' if tr else 'Methods'}: {meta['lab']}, {meta['page']}, {meta['experiment']}", "",
+    lines = [f"# {'Yöntem' if tr else 'Methods'}: {', '.join(x for x in (meta['lab'], meta['page'], meta['experiment']) if x)}", "",
              method[0 if tr else 1], ""]
     if tr:
         lines += [f"- Taranan alan: {meta.get('sweep_label', sw['field'])}, {len(vals)} değer, {vals[0]:g} … {vals[-1]:g}"
@@ -414,7 +428,7 @@ def cli(lab_key, studies, default_fields, names, argv, log=print) -> int:
             raise ResearchError(f"this input file is for the laboratory '{spec['lab']}', not '{lab_key}'")
         key = (spec["page"], spec["experiment"])
         if key not in studies:
-            raise ResearchError(f"no research mode for {key[0]} / {key[1]}; there is: {', '.join('/'.join(k) for k in studies)}")
+            raise ResearchError(f"no research mode for {key[0]} / {key[1] or '-'}; there is: {', '.join('/'.join(x for x in k if x) for k in studies)}")
         study = studies[key]
         out = Path(arg("--out") or Path(path).with_name(Path(path).stem + "_results"))
         n = len(points(spec))

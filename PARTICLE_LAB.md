@@ -25,7 +25,7 @@
 - Gama spektrumu: kristal çıplaktır (kutu, yansıtıcı, ölü katman, koaksiyel HPGe'nin iç boşluğu, zırh ve geri saçılma tepesi yok); elektronlar enerjisini doğduğu yerde bırakır; Rayleigh saçılması izlenmez (enerji kaybettirmez); çözünürlük tipik veri sayfası değerleridir; Ba-133 ve Am-241'in X-ışınları, açısal bağlılık, ölü zaman ve üst üste binme yoktur. Bu yüzden verimler gerçek dedektörden yüksek çıkar: 3″×3″ NaI, 25 cm, 1332 keV için model 1,38·10⁻³, IEEE 325 değeri 1,2·10⁻³ (oran 1,15).
 - Maddeden geçişte blok sonludur: genişliği kalınlığın 0,7 katıdır (ya da hazır deneyin verdiği değer); yandan çıkan saçılmış parçacıklar kaybolur. Bu yüzden sonuç bloğun genişliğine bağlıdır: 2 cm kurşundan 662 keV fotonlarının yaklaşık %13,5'i 1,4 cm genişliğindeki blokta, yaklaşık %14,4'ü geniş bir levhada arkadan çıkar.
 - Çarpışma sayfasında kinematik kesindir, olay oranları temsilidir.
-- TURNA bir öğretim tasarımıdır, gerçek bir dedektör değildir: yalnız namlu katmanları vardır (uç kapak yok, η ≤ 1,6), katmanlar ince ve tekdüzedir, hizalama hatası ve isabet kaybı yoktur. Kalorimetrelerin çözünürlük terimleri (%5/√E, %100/√E) seçimdir, hesaplanmaz. Hadron sağanağının basit profil modeli düşük enerjide ölçülenden kısadır; verdiği sızma alt sınırdır (sekme ATLAS Tile ölçümünü yanında gösterir). Olaylar sekmesinin çizimi kalorimetreleri sıkıştırarak 1,1–1,5 m arasına koyar; TURNA'nın yarıçapları gerçekçi boyutlardır.
+- TURNA bir öğretim tasarımıdır, gerçek bir dedektör değildir: yalnız namlu katmanları vardır (uç kapak yok, η ≤ 1,6), katmanlar ince ve tekdüzedir, hizalama hatası ve isabet kaybı yoktur. Kalorimetrelerin çözünürlük terimleri (%5/√E, %100/√E) seçimdir, hesaplanmaz. Hadron sağanağının basit profil modeli ölçülenden kısadır ve sızmayı olduğundan az gösterir: %98 için 10 GeV'de 3,7 λ (ATLAS Tile demet testi 5,9–6,9), 50 GeV'de 5,6 λ (7,1–8,4), 180 GeV'de 7,9 λ (8,0–9,6). Derinlik seçerken sekmenin yanında gösterdiği Tile değerini kullanın. Olaylar sekmesinin çizimi kalorimetreleri sıkıştırarak 1,1–1,5 m arasına koyar; TURNA'nın yarıçapları gerçekçi boyutlardır.
 - Olay okuma: dedektör tek silindirdir, katmanlar arasında malzeme yoktur, çözünürlükler sabittir (izleyici σ(pT)/pT = 3·10⁻⁴·pT ⊕ %0,8, uçuş süresi 80 ps, EM kalorimetre %5/√E ⊕ %0,7, hadronik %100/√E ⊕ %5); bunlar modelin seçimidir, tipik değerlerdir. Uçuş yolu demet hattından hesaplanır; dE/dx, yeniden yapılandırma hatası ve üst üste binen çarpışma yoktur. Formüller ve kaynaklar raporda (Dosya → Dışa aktar → Rapor).
 - Hızlandırıcı tek parçacık fiziğidir: uzay yükü, iz alanları, mıknatıs hataları ve dipollerin zayıf odaklaması yoktur; ışıma ve kavite turda bir kez, dağılımın sıfır olduğu varsayılan bir yerde uygulanır.
 - Linak: alan ideal π kipidir, E_z = E₀ sin(πz/d) sin(ωt + φ), E₀ = 2E_acc: irislerde sıfır, hücre ortalarında en büyük; tek uzay harmoniği, uç hücrelerin ötesinde demet borusunda alan yok; uç hücre ayarı, kuplör, yüksek kipler, iz alanları ve uzay yükü (250 keV'de de) yoktur; kovuklar arasında boşluk yoktur, enine hareket yoktur. 20 keV'in altına düşen elektron durmuş sayılır. İlk kovuktan önce demetleyici yoktur: TARLA'nın tabancadan sonraki normal iletken demetleyicileri burada yok sayılır (varsayım). Şikanda CSR, uzay yükü ve iz alanları yoktur; şikan ölçüleri ve girişteki enerji yayılımı örnektir, TARLA'nın değildir. U25 ve U90'ın K değerleri tepe değeri olarak okunmuştur (makalenin 2,5–250 µm aralığıyla uyumlu). FEL'in kazancı ve doyumu hesaplanmaz. Doz ya da üretim planı aracı değildir.
@@ -35,6 +35,24 @@
 - Fisyon parça dağılımı beş Gauss'lu bir modeldir. Kritik kütle ve düzenek hesabı bilerek yoktur; reaktör kinetiği verilen reaktiviteyle ve yalnız ani kritikliğin altında çalışır.
 - NUBASE2020 tablosu izomerlere giden dalları ayrı vermez; örneğin ⁹⁹Mo doğrudan ⁹⁹Tc'ye gider.
 - "Son gelişmeler" 22 Aralık 2026'da denetlendi; kendiliğinden güncellenmez.
+
+**Araştırma modu** (Deney → Araştırma modu ya da `launch_particle_lab.py --research girdi.json`; girdi biçimi pencerede "Girdi dosyasını kaydet" ile alınır) beş sekmede vardır. Sekmenin kendi hesabı pencere olmadan koşar, sonuç bağımsız bir karşılaştırmanın yanına yazılır:
+
+| Deney | Ölçülen | Karşılaştırma ve bulunan fark (öntanımlı ayarlar) |
+|---|---|---|
+| Maddeden geçiş | menzil ve dağılması, etkileşmeden geçen pay, geçen, bırakılan ve kaçan enerji, sağanak doruğu | CSDA menzili (−%0,1), Bortfeld'in dağılma formülü (+%6), exp(−μx) (hatası içinde), PDG sağanak formülü (bu model 0,3–0,6 X₀ daha önde; formül eşikli bir uydurmadır) |
+| Tasarım: izleme | σ(pT)/pT 1, 10, 100 GeV/c'de, isabet ve saçılma terimleri | kovaryans formülü (hatası içinde) |
+| Tasarım: kalorimetre | sızma, %98 derinliği, doruk | gama profilinin integrali (hatası içinde); hadronlarda ATLAS Tile ölçümü: basit profil daha kısadır |
+| Tasarım: uçuş süresi | 3σ ayrım sınırları, sınırda yanlış tanıma | 3σ'da %6,68; Δt ≈ L(m₂² − m₁²)/2cp² yaklaşımı (%2–3) |
+| Hızlandırıcı | izlenen ayar, kromatiklik, sinkrotron ayarı, kova yüksekliği, emitans | ince mercek ve sarkaç formülleri (%0,1); kaydırılmış demette ε + x₀²/2β |
+| Işık: dipol | E_c, dikey açılardan toplanan akı, polarlanma, güç | K₅/₃ integrali, 88,46·E⁴I/ρ |
+| Işık: ondülatör | eksende açısal akı (elektronun yolundan), enerji, güç | Bessel formülü, 0,950 ve 0,633'lü formüller |
+| Işık: akromat halkası | emitans, tur kaybı, momentum sıkışması | MAX IV (−%14, +%4, −%0,7: uçlar ideal sayılır); ε ∝ N⁻³ |
+| Işık: FEL | ρ, kazanç uzunluğu, doyum | dağınım bağıntısının kökü (%0,1), ρ ∝ I^(1/3) |
+| Işık: plazma | dalga alanı ve boyu, elektronun kazandığı enerji | doğrusal kuram (a₀ ≤ 0,2'de %1,5), hareket sabiti |
+| Linak (üç deney) | yukarıdaki satır | yukarıdaki satır |
+
+Hiçbir değerin çıkmadığı nokta (kararsız örgü, tam sayı ayar, kazançsız FEL) boş bırakılır ve nedeni özetin sonunda yazar. Test: `tests/test_studies.py`, `tests/test_linac.py`.
 
 ## English
 
@@ -59,7 +77,7 @@
 - Gamma spectrum: the crystal is bare (no can, reflector, dead layer, core hole of a coaxial HPGe, shield or backscatter peak); electrons leave their energy where they are made; Rayleigh scattering is not followed (it takes no energy); the resolutions are typical data-sheet values; the X-rays of Ba-133 and Am-241, angular correlation, dead time and pile-up are left out. The efficiencies therefore come out higher than those of a real detector: for a 3″×3″ NaI at 25 cm and 1332 keV the model gives 1.38·10⁻³, the IEEE 325 value is 1.2·10⁻³ (ratio 1.15).
 - Through matter, the block is finite: it is 0.7 times as wide as it is thick (or as the ready experiment sets it), and scattered particles that leave through the side are lost. The result therefore depends on the width: of 662 keV photons in 2 cm of lead, about 13.5 % come out behind a 1.4 cm wide block and about 14.4 % behind a wide slab.
 - On the collision page the kinematics is exact, the event rates are illustrative.
-- TURNA is a teaching design, not a real detector: barrel layers only (no end caps, η ≤ 1.6), thin uniform layers, no misalignment and no lost hits. The resolution terms of the calorimeters (5 %/√E, 100 %/√E) are choices, not calculations. The simple profile model of hadron showers is shorter than measured at low energy, so the leakage it gives is a lower limit (the tab shows the ATLAS Tile measurement next to it). The Events tab draws the calorimeters squeezed between 1.1 and 1.5 m; TURNA's radii are realistic sizes.
+- TURNA is a teaching design, not a real detector: barrel layers only (no end caps, η ≤ 1.6), thin uniform layers, no misalignment and no lost hits. The resolution terms of the calorimeters (5 %/√E, 100 %/√E) are choices, not calculations. The simple profile model of hadron showers is shorter than measured and understates the leakage: for 98 % it gives 3.7 λ at 10 GeV (ATLAS Tile test beam 5.9–6.9), 5.6 λ at 50 GeV (7.1–8.4), 7.9 λ at 180 GeV (8.0–9.6). To choose a depth use the Tile value that the tab shows next to it. The Events tab draws the calorimeters squeezed between 1.1 and 1.5 m; TURNA's radii are realistic sizes.
 - Event reading: the detector is one cylinder with no material between its layers and fixed resolutions (tracker σ(pT)/pT = 3·10⁻⁴·pT ⊕ 0.8 %, time of flight 80 ps, EM calorimeter 5 %/√E ⊕ 0.7 %, hadronic 100 %/√E ⊕ 5 %); these are choices of the model, typical values. The flight path is taken from the beam line; there is no dE/dx, no reconstruction error and no pile-up. Formulas and sources are in the report (File → Export → Report).
 - The accelerator is single-particle physics: no space charge, wake fields, magnet errors or weak focusing of the dipoles; radiation and the cavity act once per turn, at a place assumed to be free of dispersion.
 - Light sources: for the MBA ring only the unit cell is exact, the ends of the achromat are ideal, so the emittance comes out somewhat smaller than in the real ring. Hybrid lattices (ESRF-EBS, APS-U) cannot be built from this cell; only their published values are shown. No intrabeam scattering. The FEL equations have one frequency and one dimension; the effect of three dimensions enters through Ming Xie's formula. The plasma wave is one-dimensional and the laser does not weaken.
@@ -69,6 +87,24 @@
 - The fission fragment distribution is a model of five Gaussians. Critical masses and assemblies are left out on purpose; reactor kinetics works with a given reactivity, below prompt critical only.
 - The NUBASE2020 table does not list branches to isomers; ⁹⁹Mo, for example, goes straight to ⁹⁹Tc.
 - "Latest developments" was checked on 22 December 2026 and does not update itself.
+
+**Research mode** (Experiment → Research mode, or `launch_particle_lab.py --research input.json`; "Save input file" in the window gives the format) exists in five tabs. The tab's own calculation runs without the window and the result is written next to an independent comparison:
+
+| Experiment | Measured | Comparison and difference found (default settings) |
+|---|---|---|
+| Through matter | range and its straggling, share through without interaction, transmitted, deposited and escaping energy, shower maximum | CSDA range (−0.1 %), Bortfeld's straggling formula (+6 %), exp(−μx) (within its error), the PDG shower formula (this model 0.3–0.6 X₀ earlier; the formula is a fit with a threshold) |
+| Design: tracking | σ(pT)/pT at 1, 10, 100 GeV/c, hit and scattering terms | covariance formula (within its error) |
+| Design: calorimetry | leakage, depth for 98 %, maximum | integral of the gamma profile (within its error); for hadrons the ATLAS Tile measurement: the simple profile is shorter |
+| Design: timing | 3σ separation limits, wrong identification at the limit | 6.68 % at 3σ; the approximation Δt ≈ L(m₂² − m₁²)/2cp² (2–3 %) |
+| Accelerator | tracked tune, chromaticity, synchrotron tune, bucket height, emittance | thin-lens and pendulum formulas (0.1 %); ε + x₀²/2β for a displaced beam |
+| Light: dipole | E_c, flux added up over the vertical angles, polarisation, power | the K₅/₃ integral, 88.46·E⁴I/ρ |
+| Light: undulator | angular flux on the axis (from the electron's path), energy, power | Bessel formula, the formulas with 0.950 and 0.633 |
+| Light: achromat ring | emittance, loss per turn, momentum compaction | MAX IV (−14 %, +4 %, −0.7 %: the ends are idealised); ε ∝ N⁻³ |
+| Light: FEL | ρ, gain length, saturation | root of the dispersion relation (0.1 %), ρ ∝ I^(1/3) |
+| Light: plasma | field and length of the wake, energy won by an electron | linear theory (1.5 % at a₀ ≤ 0.2), constant of motion |
+| Linac (three experiments) | the row above | the row above |
+
+A point where a quantity does not exist (unstable lattice, whole-number tune, FEL without gain) is left empty and the reason stands at the end of the summary. Test: `tests/test_studies.py`, `tests/test_linac.py`.
 
 ## Veri ve yöntem kaynakları / Data and methods
 

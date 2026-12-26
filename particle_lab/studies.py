@@ -1,13 +1,14 @@
 """Research mode of the Nuclear and Particle Physics Laboratory (lab_common.research): what each experiment offers to a sweep.
 
-For now the linac tab: acceleration in the cavities (tracking against the β = 1 formulas) and the chicane (exact path length
-against the linear compression formula)."""
+Here the linac tab: acceleration in the cavities (tracking against the β = 1 formulas), the chicane (exact path length against the
+linear compression formula) and the infrared free-electron laser. Through matter, detector design, ring and light sources come from
+particle_lab.studies_tabs. The other tabs (nuclear, decay, scatter, neutrino, crystal, events) have no research mode yet."""
 from __future__ import annotations
 
 import math
 
-
 from lab_common.research import COLOURS, Study, svg_chart
+from particle_lab.studies_tabs import DEFAULT_FIELDS_TABS, STUDIES_TABS
 
 FIELDS_RF = {"w_inj": "0.25", "n_cav": "4", "e_acc": "10", "phase": "0", "sigma_ps": "2", "spread_kev": "10", "count": "1000"}
 FIELDS_CHICANE = {"w_mev": "30", "v_mev": "20.8", "phase": "-10", "sigma_ps": "2", "spread_kev": "20", "q_pc": "77", "theta": "10", "lb": "0.2", "d1": "1", "d2": "0.5"}
@@ -188,3 +189,5 @@ STUDIES = {
         labels={"w_mev": ("elektron enerjisi", "electron energy"), "k": ("K", "K"), "period": ("periyot", "period"), "periods": ("periyot sayısı", "periods")},
         defaults={"field": "w_mev", "start": 15, "stop": 40, "step": 2.5, "series": "k", "values": "0.554, 1.5, 3.048", "repeats": 1}),
 }
+STUDIES.update(STUDIES_TABS)
+DEFAULT_FIELDS = {("linac", "rf"): FIELDS_RF, ("linac", "chicane"): FIELDS_CHICANE, ("linac", "irfel"): FIELDS_FEL, **DEFAULT_FIELDS_TABS}

@@ -5,16 +5,33 @@
 **Özet / Summary.** 1.1.0, Physics Campus'un eğitim ve araştırma sürümüdür. Dört yeni laboratuvar (İstatistiksel Fizik ve
 Termodinamik, Kuantum Fiziği, Katıhal Fiziği, Plazma Fiziği), Nükleer ve Parçacık Fiziği laboratuvarında yeni sekmeler (beta ve gama
 bozunması, NaI ve HPGe gama spektrumları, elektron saçılması, nötrino salınımı, TURNA dedektör tasarımı, elektron linakı), bütün
-laboratuvarlarda ölçüm tablosu ve üç düzeyli rehberli deneyler, Optik dışındakilerde araştırma modu, FLUKA'ya isteğe bağlı dosya köprüsü. Kristal sayfası
+laboratuvarlarda ölçüm tablosu ve üç düzeyli rehberli deneyler, Optik dışındakilerde araştırma modu (parçacık laboratuvarının beş sekmesinde), FLUKA'ya isteğe bağlı dosya köprüsü. Kristal sayfası
 artık ase istemez. **v1.0.0'ın bir hatası düzeltildi:** Maddeden geçiş sekmesinde foton sonuçları yanlıştı (aşağıda pls-12); v1.0.0
 ile foton demetlerinden alınmış sonuçları bu sürümle yeniden hesaplayın. Satırlardaki "pls-N" etiketi değişikliğin yama numarasıdır. /
 *1.1.0 is the teaching and research release of Physics Campus. Four new laboratories (Statistical Physics and Thermodynamics,
 Quantum Physics, Solid State Physics, Plasma Physics), new tabs in the Nuclear and Particle Physics laboratory (beta and gamma decay,
 NaI and HPGe gamma spectra, electron scattering, neutrino oscillation, TURNA detector design, an electron linac), a measurement
-table and guided experiments at three levels in every laboratory, research mode in all but Optics, and an optional file bridge to FLUKA. The Crystal
+table and guided experiments at three levels in every laboratory, research mode in all but Optics (in five tabs of the particle laboratory), and an optional file bridge to FLUKA. The Crystal
 tab no longer needs ase. **An error of v1.0.0 is fixed:** photon results in the Matter tab were wrong (pls-12 below); recompute with
 this version any result taken from photon beams in v1.0.0. The "pls-N" label on each line is the number of the patch.*
 
+- **Parçacık laboratuvarında dört sekmeye araştırma modu (pls-36):** Maddeden geçiş, Dedektör tasarımı (izleme, kalorimetre, uçuş
+  süresi), Hızlandırıcı ve Işık kaynakları (dipol, ondülatör, akromat halkası, FEL, plazma) sekmelerinin on deneyi de araştırma modunda:
+  Deney → Araştırma modu ya da `launch_particle_lab.py --research girdi.json` (bu komut satırı daha önce yoktu, linak da artık buradan
+  koşar). Her deney ölçtüğünü hatasıyla verir ve bağımsız bir sonucun yanına koyar: CSDA menzili ve exp(−μx), PDG'nin sağanak formülü,
+  izin kovaryans formülü, gama profilinin integrali, ince mercek formülleri ve kova yüksekliği, K₅/₃ akısı ve Bessel formülü, MAX IV'ün
+  yayımlanan değerleri, FEL'in dağınım bağıntısı, plazma dalgasının hareket sabiti. Farklar yöntem metninde yazılıdır (ör. sağanak doruğu
+  PDG'den 0,3–0,6 X₀ önde, MAX IV emitansı %14 küçük). Grafiklerde karşılaştırma eğrisi kendi adıyla ve serinin her değeri için ayrı
+  çizilir. Kalan sekmeler ve Optik 1.2.0'a kaldı. Test: `tests/test_studies.py`; yöntemler `PARTICLE_LAB.md`. /
+  *Research mode in four tabs of the particle laboratory (pls-36): all ten experiments of Through matter, Detector design (tracking,
+  calorimetry, timing), Accelerator and Light sources (dipole, undulator, achromat ring, FEL, plasma) have research mode: Experiment →
+  Research mode, or `launch_particle_lab.py --research input.json` (this command line did not exist before; the linac now runs from it
+  too). Each experiment gives what it measures with its error, next to an independent result: the CSDA range and exp(−μx), the PDG's
+  shower formula, the covariance formula of the track, the integral of the gamma profile, thin-lens formulas and the bucket height, the
+  K₅/₃ flux and the Bessel formula, the published values of MAX IV, the FEL dispersion relation, the constant of motion of the plasma
+  wave. The differences are written in the methods text (for example the shower maximum 0.3–0.6 X₀ before the PDG's, the emittance of
+  MAX IV 14 % smaller). In the charts the comparison has its own name and one line for each value of the series. The other tabs and
+  Optics are left for 1.2.0. Test: `tests/test_studies.py`; methods in `PARTICLE_LAB.md`.*
 - **Koşu geçmişi ve karşılaştırma (pls-35):** Deney → Koşu geçmişi ve karşılaştırma (Ctrl+G). Kullanıcının başlattığı her koşu
   ayarları, tohumu, zamanı, süresi, durumu (bitti, durduruldu, hata), program sürümü, grafikleri, tablosu ve sonuç metniyle saklanır;
   sekmenin açılınca kendi gösterdiği örnek koşu sayılmaz. Bir koşuya dönülür ya da aynı deneyin iki veya üç koşusu üst üste çizilir;
