@@ -121,7 +121,27 @@ check("LICENSE: MIT, Copyright (c) 2026 Serdar Önen and no one else", lic.start
 check("CITATION.cff: Physics Campus by Serdar Önen and Emre Genc", "title: \"Physics Campus\"" in cff and "Onen" in cff and "Genc" in cff and "license: MIT" in cff)
 check("no .zenodo.json (Zenodo would ignore CITATION.cff)", not (ROOT / ".zenodo.json").exists())
 need = ["NUBASE2020", "CC BY 3.0", "NIST", "Particle Data Group", "ASE 3.30.0", "not read from the paper itself", "Schott", "Malitson", "Kato", "Zelmon", "Kirby", "Corning SMF-28", "MPB", "Outfit"]
-check("THIRD_PARTY_LICENSES: data sources of both laboratories and the libraries", all(n in third for n in need), [n for n in need if n not in third])
+check("THIRD_PARTY_LICENSES: data sources of the laboratories and the libraries", all(n in third for n in need), [n for n in need if n not in third])
+# every laboratory of campus.labs in the documents that list them, so that a new one is not forgotten
+docs = {lab.key: lab.package.split("_")[0].upper() + "_LAB.md" for lab in labs.LABS}
+check("every laboratory has its methods document", all((ROOT / d).is_file() for d in docs.values()), docs)
+for fname in ("THIRD_PARTY_LICENSES.md", "README.md"):
+    body = read(fname)
+    check(f"{fname} names the methods document of every laboratory", all(d in body for d in docs.values()), [d for d in docs.values() if d not in body])
+check("THIRD_PARTY_LICENSES names the FLUKA bridge document", "FLUKA_BRIDGE.md" in third)
+logo_part = third.split("## Logos and fonts")[1] if "## Logos and fonts" in third else ""
+check("THIRD_PARTY_LICENSES: the logos of every laboratory", all(lab.name[1].replace(" Laboratory", "") in logo_part.replace("\n", " ") for lab in labs.LABS),
+      [lab.name[1] for lab in labs.LABS if lab.name[1].replace(" Laboratory", "") not in logo_part.replace("\n", " ")])
+launch_doc = read("launch_campus.py").split('"""')[1]
+check("launch_campus.py names every laboratory in its help", all(lab.key in launch_doc for lab in labs.LABS), launch_doc[:300])
+spec = read("packaging/physics_campus.spec")
+check("no document speaks of two laboratories", not any(w in spec + third + read("launch_campus.py") for w in ("both laboratories", "two laboratories", "particle|optics ")))
+for bat_name in sorted(p.name for p in ROOT.glob("*.bat") if p.name != "Install.bat"):
+    bat = read(bat_name)
+    check(f"{bat_name} console passes the other arguments, not the word console itself", "PC_ARGS" in bat and bat.count("\nshift /1\n") == 2
+          and "\nshift\n" not in bat and re.search(r'%~dp0\w+\.py"%PC_ARGS%', bat) is not None)
+from campus.texts import TEXTS as _CT  # noqa: E402
+check("the theme that follows the system is called after the system it runs on", _CT["system"] == (("Windows'a uy", "Follow Windows") if sys.platform.startswith("win") else ("Sisteme uy", "Follow system")))
 check("README in Turkish and English, with the limits of use", "Türkçe" in readme and "English" in readme and "doz" in readme and "dose" in readme and "lazer güvenlik" in readme)
 for name in ("requirements.txt", "requirements-voice.txt"):
     lines = [ln.strip() for ln in read(name).splitlines() if ln.strip() and not ln.startswith("#")]
@@ -226,6 +246,12 @@ if root is not None:
                 cut = [f"{k}.{n}" for k, c in w.cards.items() for n, part in c._parts.items() if not inside(part, c)]
                 cut += [n for n, x in (("tagline", w.tagline), ("limits", w.limits), ("settings", w.settings_btn)) if not inside(x, root)]
                 check(f"start screen {tag}: nothing cut off (cards, texts, buttons)", not cut, cut)
+                from campus.start import room  # noqa: E402
+                rw, rh = room(root)
+                check(f"start screen {tag}: all six cards and the footer fit this {root.winfo_screenwidth()} x {root.winfo_screenheight()} screen above the "
+                      "taskbar with the title bar, without scrolling", root.winfo_reqwidth() <= rw and root.winfo_reqheight() <= rh
+                      and root.winfo_width() <= rw and root.winfo_height() <= rh, (root.winfo_reqwidth(), root.winfo_reqheight(), rw, rh, w.level))
+                check(f"start screen {tag}: cards in rows of three", sorted({int(c.grid_info()["column"]) for c in w.cards.values()}) == list(range(min(3, len(w.cards)))))
                 names = [c._parts["name"].cget("text") for c in w.cards.values()]
                 check(f"start screen {tag}: laboratory names in the language", names == [lab.name[0 if lang == "tr" else 1] for lab in labs.LABS], names)
     root.tk.call("tk", "scaling", 96 / 72)

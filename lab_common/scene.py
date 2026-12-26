@@ -1,6 +1,8 @@
 """Pictures shared by the laboratories: a potential with its levels and wave functions on an energy axis, and plain x–y pictures (PIL)."""
 from __future__ import annotations
 
+import functools
+
 import numpy as np
 
 W, H = 640, 480
@@ -9,6 +11,7 @@ POT_FILL, POT_EDGE = (48, 56, 76), (150, 160, 182)
 LEFT, RIGHT, TOP, BOTTOM = 62, 50, 70, 44
 
 
+@functools.lru_cache(maxsize=64)          # a font found once per size: looking a name up searches the font folders every time
 def _font(size):
     from PIL import ImageFont
     for name in ("segoeui.ttf", "DejaVuSans.ttf", "Arial.ttf", "/System/Library/Fonts/Helvetica.ttc"):

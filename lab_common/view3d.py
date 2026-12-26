@@ -4,6 +4,8 @@ Tracks appear in the order of the laboratory clock. While the camera rests only 
 thousand pieces still runs smoothly; turning the view draws everything again."""
 from __future__ import annotations
 
+import functools
+
 import math
 import tkinter as tk
 
@@ -13,6 +15,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageTk
 BG = (9, 11, 18)
 
 
+@functools.lru_cache(maxsize=64)          # a font found once per size: looking a name up searches the font folders every time
 def _font(size):
     for name in ("segoeui.ttf", "DejaVuSans.ttf", "Arial.ttf", "/System/Library/Fonts/Helvetica.ttc"):
         try:

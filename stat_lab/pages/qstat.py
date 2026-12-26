@@ -3,6 +3,8 @@ harmonic trap (exact canonical sums next to the grand canonical ensemble and the
 radiation."""
 from __future__ import annotations
 
+import functools
+
 import math
 
 import numpy as np
@@ -16,6 +18,7 @@ BG, LEVEL, DOT, MU = (250, 250, 247), (150, 150, 150), (37, 99, 235), (220, 38, 
 COL = {"fd": C1, "be": C4, "mb": C3}
 
 
+@functools.lru_cache(maxsize=64)          # a font found once per size: looking a name up searches the font folders every time
 def _font(size):
     from PIL import ImageFont
     for name in ("segoeui.ttf", "DejaVuSans.ttf", "Arial.ttf", "/System/Library/Fonts/Helvetica.ttc"):

@@ -61,15 +61,21 @@ if window:
                 root = tk.Tk()
                 root.tk.call("tk", "scaling", 1.6667)
 
-                def pump(s=0.35):
-                    end = time.time() + s
-                    while time.time() < end:
+                def pump(s=0.05, limit=60.0):
+                    """Until the calculation of the tab has come back and the window is idle (at least s seconds): no fixed waits."""
+                    t0 = time.time()
+                    while time.time() - t0 < limit:
                         root.update()
-                        time.sleep(0.01)
+                        if time.time() - t0 >= s and getattr(app, "worker", None) is None and app.q.empty():
+                            for _ in range(3):
+                                root.update_idletasks()
+                                root.update()
+                            return
+                        time.sleep(0.005)
                 app = App(root, key)
                 app.set_language(lang)
                 root.geometry(geometry)
-                pump(0.5)
+                pump(0.1)
                 states = [(k, None) for k in (getattr(app.page, "kinds", ()) or (None,))]
                 if key == "nuclear":
                     from particle_lab.gui_nuclear import TOPICS
@@ -86,7 +92,7 @@ if window:
                     if out > 0:
                         bad_frames.append((name, f"{100 * out:.1f} %", ext))
                     app.view.fit()
-                    pump(0.15)
+                    pump(0.02)
                     out, ext = frames_out(app.view)
                     if out > 0:
                         bad_fit.append((name, f"{100 * out:.1f} %", ext))

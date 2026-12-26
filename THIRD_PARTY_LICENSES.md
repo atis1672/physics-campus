@@ -2,7 +2,8 @@
 
 Physics Campus is MIT-licensed (see `LICENSE`). It uses the libraries, data and fonts below. Nothing of them is changed;
 data are reformatted, numbers unchanged. The full list of methods and sources of each laboratory is in
-`PARTICLE_LAB.md` and `OPTICS_LAB.md`.
+`PARTICLE_LAB.md`, `OPTICS_LAB.md`, `STAT_LAB.md`, `QUANTUM_LAB.md`, `SOLID_LAB.md` and `PLASMA_LAB.md`; the optional
+FLUKA bridge, which bundles nothing of FLUKA, is described in `FLUKA_BRIDGE.md`.
 
 ## Libraries
 
@@ -57,6 +58,7 @@ Voice-command models are not bundled; the one chosen in Settings is downloaded b
 
 ## Logos and fonts
 
-The Physics Campus, Particle Lab and Optics & Laser Lab logos (`assets/icons`, `docs/logo`) are part of this project
+The logos of Physics Campus and of its six laboratories (Nuclear and Particle Physics, Optics and Laser, Statistical Physics
+and Thermodynamics, Quantum Physics, Solid State Physics, Plasma Physics; `assets/icons`, `docs/logo`) are part of this project
 (MIT). Their lettering uses the Outfit typeface (SIL Open Font License 1.1, `docs/logo/OFL-Outfit.txt`), converted to
 outlines; no font file is shipped.

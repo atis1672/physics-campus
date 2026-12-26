@@ -1,6 +1,11 @@
 """Words of the start screen and its settings window (Turkish, English)."""
 from __future__ import annotations
 
+import sys
+
+# the theme "system" follows Windows' own setting there; elsewhere it is the system's (lab_common.theme)
+_SYSTEM = ("Windows'a uy", "Follow Windows") if sys.platform.startswith("win") else ("Sisteme uy", "Follow system")
+
 TEXTS = {
     "title": ("Physics Campus", "Physics Campus"),
     "tagline": ("Fizik laboratuvarları: canlı 3B deneyler, yazılı ve sesli komut. Her laboratuvar kendi penceresinde açılır.",
@@ -16,7 +21,7 @@ TEXTS = {
     "s_title": ("Ayarlar", "Settings"),
     "s_lang": ("Dil", "Language"),
     "s_theme": ("Tema", "Theme"),
-    "light": ("Açık", "Light"), "dark": ("Koyu", "Dark"), "system": ("Windows'a uy", "Follow Windows"),
+    "light": ("Açık", "Light"), "dark": ("Koyu", "Dark"), "system": _SYSTEM,
     "s_voice": ("Sesli komut", "Voice commands"),
     "v_off": ("Kapalı", "Off"), "v_vosk": ("Vosk (küçük, hızlı)", "Vosk (small, quick)"), "v_whisper": ("Whisper (daha doğru, daha büyük)", "Whisper (more accurate, larger)"),
     "s_size": ("Whisper modeli", "Whisper model"),

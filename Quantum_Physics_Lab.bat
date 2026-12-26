@@ -15,5 +15,15 @@ if /i "%~1"=="konsol" goto console
 start "" "%PC_PY%\pythonw.exe" "%~dp0launch_quantum_lab.py" %*
 exit /b
 :console
-"%PC_PY%\python.exe" "%~dp0launch_quantum_lab.py"
+rem the arguments after "console": shift does not change %*, so they are collected one by one;
+rem shift /1 keeps %0, so that %~dp0 is still this folder
+set "PC_ARGS="
+shift /1
+:args
+if "%~1"=="" goto run
+set PC_ARGS=%PC_ARGS% %1
+shift /1
+goto args
+:run
+"%PC_PY%\python.exe" "%~dp0launch_quantum_lab.py"%PC_ARGS%
 pause

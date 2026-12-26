@@ -86,7 +86,7 @@ komut yoktur; sesli komut için aşağıdaki kaynak kurulumunu kullanın.
 
 Linux ve macOS: `bash install.sh`, sonra `./Physics_Campus.sh` (macOS'ta `Physics_Campus.command`).
 
-Dil, tema (açık, koyu, Windows'a uy) ve sesli komut başlangıç ekranındaki **Ayarlar**'dadır. Sesli komut: laboratuvarda
+Dil, tema (açık, koyu, Windows'a uy; Linux ve macOS'ta Sisteme uy) ve sesli komut başlangıç ekranındaki **Ayarlar**'dadır. Sesli komut: laboratuvarda
 Ctrl+Space basılı tutularak konuşulur.
 
 ### Atıf ve lisans
@@ -175,7 +175,7 @@ no voice commands; for those use the installation from the source below.
 
 Linux and macOS: `bash install.sh`, then `./Physics_Campus.sh` (`Physics_Campus.command` on macOS).
 
-Language, theme (light, dark, follow Windows) and voice commands are in **Settings** on the start screen. Voice: in a
+Language, theme (light, dark, follow Windows; follow system on Linux and macOS) and voice commands are in **Settings** on the start screen. Voice: in a
 laboratory, hold Ctrl+Space and speak.
 
 ### Tests

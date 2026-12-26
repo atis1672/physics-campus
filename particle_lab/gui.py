@@ -1,5 +1,5 @@
 """Particle Lab window: pages in three groups (nucleus, decays, scattering, neutrinos; through matter, crystal; collisions, detector design,
-accelerator, light sources), one 3D view, three graphs, a command line and voice.
+accelerator, linac, light sources), one 3D view, three graphs, a command line and voice.
 
 Calculations run in a thread and report through a queue; only the Tk thread draws."""
 from __future__ import annotations

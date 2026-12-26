@@ -1,5 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
-# PyInstaller spec of Physics Campus: one folder with the start screen and both laboratories, each as a program with and
+# PyInstaller spec of Physics Campus: one folder with the start screen and every laboratory (campus.labs.LABS), each as a program with and
 # without a console window. Python, Tk, numpy, scipy and Pillow are shared.
 # Every page, the crystal page too, needs only these.
 #

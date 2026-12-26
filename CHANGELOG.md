@@ -15,6 +15,18 @@ table and guided experiments at three levels in every laboratory, research mode 
 tab no longer needs ase. **An error of v1.0.0 is fixed:** photon results in the Matter tab were wrong (pls-12 below); recompute with
 this version any result taken from photon beams in v1.0.0. The "pls-N" label on each line is the number of the patch.*
 
+- **Küçük ekranlar ve testler (pls-31):** Başlangıç ekranı kaydırmasız olarak 1024 × 768 ekrana da sığar (%100 ve %125 ölçek):
+  pencere taşarsa resimler, yazılar ve boşluklar kademe kademe küçülür, kartlar ekranın genişliğine göre sarılır, yazı kısaltılmaz.
+  3B resimler yazı tipini her çizimde yeniden aramaz (Linux'ta her çizimde yazı tipi klasörleri taranıyordu); testler ve
+  laboratuvarlar bu yüzden hızlanır. Hata ayıklama için `… console` ile başlatılan programlar kalan argümanları (`--lab`,
+  `--selftest` gibi) iletir. Ayarlar'daki tema seçeneği Linux ve macOS'ta "Sisteme uy" adını taşır. GitHub testleri her işletim
+  sisteminde dört paralel parçada çalışır (`tests/run_all.py --part k/4`); her test dosyası tam bir parçadadır. /
+  *Small screens and tests (pls-31): the start screen fits a 1024 x 768 screen without scrolling (100 % and 125 %): if the window
+  would overflow, pictures, type and padding get smaller step by step and the cards wrap to the screen's width; no text is cut. 3D
+  pictures no longer look the font up on every drawing (on Linux every drawing searched the font folders), so tests and
+  laboratories are faster. Programs started with `… console` for debugging pass on the other arguments (`--lab`, `--selftest`).
+  The theme choice in Settings is called "Follow system" on Linux and macOS. GitHub runs the tests in four parallel parts on each
+  operating system (`tests/run_all.py --part k/4`); every test file is in exactly one part.*
 - **İsteğe bağlı FLUKA köprüsü (pls-29):** Nükleer ve Parçacık Fiziği laboratuvarında Dosya → FLUKA (isteğe bağlı). Maddeden geçiş
   sekmesinin deneyi bir FLUKA girdisine yazılır (serbest biçim, ad tabanlı geometri, FLUKA'nın önceden tanımlı malzemeleri, USRBIN
   enerji bırakımı ve USRBDX akıları; yazılmayan alan, yayılım ve genişlik dosyada not edilir). FLUKA'nın `_tab.lis` ve `_sum.lis`

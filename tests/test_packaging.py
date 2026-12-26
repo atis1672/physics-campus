@@ -87,6 +87,11 @@ check("release workflow: the steps that run the programs have a time limit", wf.
 _tw = read(".github/workflows/tests.yml")
 check("test workflow: every step that runs tests has a time limit, the window test runs, and the start screen on a 1024 x 768 screen",
       _tw.count("timeout-minutes:") >= 6 and "--guitest" in _tw and "1024x768" in _tw)
+sys.path.insert(0, str(ROOT / "tests"))
+import run_all  # noqa: E402
+check("run_all: every test file is in exactly one part", run_all.parts_problems() == [], run_all.parts_problems())
+check("test workflow: one job per operating system and part, each part runs only its files",
+      "part: [" + ", ".join(str(i + 1) for i in range(len(run_all.PARTS))) + "]" in _tw and f"--part ${{{{ matrix.part }}}}/{len(run_all.PARTS)}" in _tw)
 check("release workflow: installs and checks that the installed program runs the crystal hit", "/COMPONENTS" not in wf and "ok: energy drift of a crystal hit" in wf)
 check("release workflow: refuses a tag that is not the version or not ready", 'test "v$VER" = "${GITHUB_REF_NAME}"' in wf and "tools/release.py --check" in wf)
 check("release workflow: checksum in the release text", "Get-FileHash" in wf and "SHA-256" in wf)

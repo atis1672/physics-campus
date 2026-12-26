@@ -7,13 +7,15 @@ on:
 
 jobs:
   tests:
-    name: ${{ matrix.os }}
+    # each part on its own machine, at once (tests/run_all.py PARTS); one display per machine, no two GUI tests side by side
+    name: ${{ matrix.os }} part ${{ matrix.part }}/4
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 40
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
+        part: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -26,21 +28,23 @@ jobs:
       - name: Display (Linux)
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y xvfb fonts-dejavu-core
-      - name: All tests (Linux, virtual display)
+      - name: Tests of this part (Linux, virtual display)
         if: runner.os == 'Linux'
-        timeout-minutes: 30
-        run: xvfb-run -a -s "-screen 0 1536x864x24" python tests/run_all.py
+        timeout-minutes: 20
+        run: xvfb-run -a -s "-screen 0 1536x864x24" python tests/run_all.py --part ${{ matrix.part }}/4
+      - name: Tests of this part (Windows)
+        if: runner.os == 'Windows'
+        timeout-minutes: 20
+        run: python tests/run_all.py --part ${{ matrix.part }}/4
       - name: Start screen on a 1024 x 768 screen (Linux, virtual display)
-        if: runner.os == 'Linux'
+        if: runner.os == 'Linux' && matrix.part == 4
         timeout-minutes: 5
         run: xvfb-run -a -s "-screen 0 1024x768x24" python tests/test_campus.py
-      - name: All tests (Windows)
-        if: runner.os == 'Windows'
-        timeout-minutes: 30
-        run: python tests/run_all.py
       - name: Self-tests of every laboratory
+        if: matrix.part == 4
         timeout-minutes: 15
         run: python launch_campus.py --selftest
       - name: Window test (start screen and every laboratory, each with a time limit)
+        if: matrix.part == 4
         timeout-minutes: 10
         run: ${{ runner.os == 'Linux' && 'xvfb-run -a -s "-screen 0 1536x864x24" ' || '' }}python launch_campus.py --guitest

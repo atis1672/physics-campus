@@ -1,7 +1,7 @@
 """Physics Campus: the start screen, or one laboratory directly.
 
     python launch_campus.py                         start screen (one card per laboratory)
-    python launch_campus.py --lab particle|optics [--page <tab>]
+    python launch_campus.py --lab particle|optics|stat|quantum|solid|plasma [--page <tab>]
     python launch_campus.py --version | --selftest | --guitest | --startcheck
 
 --selftest runs the physics checks of every laboratory, --guitest opens the start screen and every laboratory window
