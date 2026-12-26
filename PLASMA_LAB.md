@@ -27,6 +27,8 @@ Bu sürümde Yörüngeler ve Dalgalar ve perdeleme sekmeleri ve araştırma modu
 
 **Ne gerçek, ne yalınlaştırılmış:** yörüngeler verilmiş alanlarda (parçacık alanı değiştirmez, ışıma yok); şişe paraksiyel; Debye perdelemesinde iki tür aynı sıcaklıkta Boltzmann dağılımında, kılıf yok; soğuk plazmada yalnız elektronlar; PIC bir boyutlu, iyonlar hareketsiz.
 
+**Gösterim:** yörüngeler fareyle döndürülen 3B sahnedir: bütün yol soluk, o ana kadarki yol parlak (zaman sırasıyla), parçacık ucunda; B, E ve ∇B okları; şişede alan çizgileri ve bobinler. Şişede yarıçap, uzun sarmalda B boyu ölçeklenir; alt yazı bunu söyler.
+
 ## English
 
 **Particle orbits** (`tests/test_plasma.py`): relativistic Boris push
@@ -49,6 +51,8 @@ Bu sürümde Yörüngeler ve Dalgalar ve perdeleme sekmeleri ve araştırma modu
 **Research mode:** all seven experiments (the error slope −2 against steps per turn, the slope of v_d against E, the grad-B ratio, the bounce period and turning point, λ_D ∝ n₀^(−1/2), the n², the PIC growth rates).
 
 **What is real and what is simplified:** the orbits are in given fields (the particle does not change them and does not radiate); the bottle is paraxial; Debye shielding has both species in Boltzmann equilibrium at one temperature and no sheath; the cold plasma has electrons only; the PIC code is one-dimensional with ions at rest.
+
+**Pictures:** the orbits are a 3D scene turned with the mouse: the whole path faint, the path so far bright (in the order of time), the particle at its head; arrows for B, E and grad B; in the bottle the field lines and coils. In the bottle the radius, on a long helix the length along B, is rescaled; the caption says so.
 
 ## Kaynaklar / Sources
 

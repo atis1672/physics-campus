@@ -153,7 +153,17 @@ class View3D(tk.Canvas):
             f = 0.94 * min(w / iw, h / ih) * self.zoom
             s, t = max(2, int(iw * f)), max(2, int(ih * f))
             img.paste(self.image.resize((s, t), 2), (int((w - s) / 2 + self.pan[0]), int((h - t) / 2 + self.pan[1])))
+        solid = [f for f in self.faces if f[2] >= 0.999]
+        if solid:                                         # opaque faces (a surface): far ones first, each with a darker edge
+            quads = np.stack([np.asarray(f[0], float).reshape(-1, 3)[:4] for f in solid])
+            x, y, d = self.project(quads, w, h)
+            dr = ImageDraw.Draw(img)
+            for i in np.argsort(d.mean(axis=1)).tolist():
+                c = tuple(int(v) for v in solid[i][1])
+                dr.polygon(list(zip(x[i].tolist(), y[i].tolist())), fill=c, outline=tuple(int(0.62 * v) for v in c))
         for pts, col, alpha in self.faces:
+            if alpha >= 0.999:
+                continue
             x, y, _d = self.project(pts, w, h)
             over = Image.new("L", (w, h), 0)
             ImageDraw.Draw(over).polygon(list(zip(x.tolist(), y.tolist())), fill=int(alpha * 255))

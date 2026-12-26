@@ -9,65 +9,10 @@ import numpy as np
 
 from lab_common.kinds import KindPage
 from lab_common.page import C1, C2, C3, C4
-from lab_common.scene import _font
 from plasma_lab import orbits as O
 
-W, H = 640, 480
 BG, INK, FIELD, TRAIL = (14, 17, 26), (205, 210, 220), (70, 84, 110), (96, 165, 250)
 HEAD, EFIELD, COIL = (253, 224, 71), (248, 113, 113), (180, 120, 255)
-
-
-def project(p, yaw=0.6, pitch=0.35):
-    """Oblique view of points of shape (n, 3): z up the screen, x and y turned by yaw and tilted by pitch."""
-    x, y, z = p[:, 0], p[:, 1], p[:, 2]
-    cx, sx, cp, sp = math.cos(yaw), math.sin(yaw), math.cos(pitch), math.sin(pitch)
-    u = cx * x - sx * y
-    v = (sx * x + cx * y) * sp + z * cp
-    return np.column_stack([u, v])
-
-
-def orbit_image(pts, upto, extra=(), label="", view=(0.6, 0.35), arrows=(), bdot=False):
-    """The whole path faintly, the path up to index upto brightly with the particle at its head; extra: lines (points, colour)
-    drawn first; arrows: (from, to, colour, text) in the same coordinates; bdot: B points out of the screen (drawn as ⊙ B)."""
-    from PIL import Image, ImageDraw
-    img = Image.new("RGB", (W, H), BG)
-    d = ImageDraw.Draw(img)
-    allp = [pts] + [e[0] for e in extra] + [np.array([a[0], a[1]]) for a in arrows]
-    q = project(np.vstack(allp), *view)
-    lo, hi = q.min(axis=0), q.max(axis=0)
-    span = max(hi[0] - lo[0], hi[1] - lo[1], 1e-300)
-    sc = 0.82 * min(W, H - 60) / span
-    mid = (lo + hi) / 2
-
-    def S(p):
-        a = project(np.atleast_2d(p), *view)
-        return [(W / 2 + (u - mid[0]) * sc, (H + 20) / 2 - (v - mid[1]) * sc) for u, v in a]
-    for line, col in extra:
-        s = S(line)
-        if len(s) > 1:
-            d.line(s, fill=col, width=1)
-    for a, b, col, txt in arrows:
-        (x0, y0), (x1, y1) = S(np.array([a, b]))
-        d.line([(x0, y0), (x1, y1)], fill=col, width=3)
-        ang = math.atan2(y1 - y0, x1 - x0)
-        for s in (2.6, -2.6):
-            d.line([(x1, y1), (x1 - 12 * math.cos(ang + s * 0.2), y1 - 12 * math.sin(ang + s * 0.2))], fill=col, width=3)
-        d.text((x1 + 6, y1), txt, fill=col, font=_font(16), anchor="lm")
-    whole = S(pts)
-    if len(whole) > 1:
-        d.line(whole, fill=(44, 58, 86), width=1)
-    s = S(pts[: max(2, upto + 1)])
-    if len(s) > 1:
-        d.line(s, fill=TRAIL, width=2)
-    hx, hy = s[-1]
-    d.ellipse((hx - 6, hy - 6, hx + 6, hy + 6), fill=HEAD)
-    if bdot:
-        d.ellipse((W - 74, 30, W - 50, 54), outline=INK, width=2)
-        d.ellipse((W - 65, 39, W - 59, 45), fill=INK)
-        d.text((W - 42, 42), "B", fill=INK, font=_font(16), anchor="lm")
-    if label:
-        d.text((W / 2, H - 18), label, fill=INK, font=_font(15), anchor="mm")
-    return img
 
 
 class OrbitPage(KindPage):
@@ -168,12 +113,12 @@ class OrbitPage(KindPage):
         self.show()
 
     # ------------------------------------------------------------------------------------------------ picture
-    def picture(self):
+    def orbit_scene(self):
+        """The path and its surroundings in the page's own coordinates: (path n x 3, extra lines [(points, colour)], arrows
+        [(from, to, colour, text)], note or ""). The radius of a bottle and the length of a long helix are rescaled so that
+        the turns show; the caption says so."""
         p, r = self.par, self.res
         x = r["x"]
-        n = len(x)
-        upto = int(self.u * (n - 1))
-        span = float(np.max(np.ptp(x, axis=0))) or r["rl"]
         if self.kind == "mirror":
             L, zmax = p["L"], r["zmax"]
             zz = np.linspace(-zmax, zmax, 80)
@@ -186,29 +131,70 @@ class OrbitPage(KindPage):
                 rc = r["rl"] * 3.0 / math.sqrt(p["Rm"])
                 extra.append((np.column_stack([rc * np.cos(f), rc * np.sin(f), np.full_like(f, z0)]), COIL))
             sc = np.array([0.18 * zmax / r["rl"], 0.18 * zmax / r["rl"], 1.0])   # the radius is magnified so that the gyration shows
-            return orbit_image(x * sc, upto, [(e * sc, col) for e, col in extra], view=(0.6, 0.2), label=self.t("cap_mag"))
+            b0 = np.array([0.0, 0.0, -zmax * 1.05])
+            arrows = [(b0 * sc, (b0 + np.array([0, 0, 0.35 * zmax])) * sc, (148, 163, 184), "B")]
+            return x * sc, [(e * sc, col) for e, col in extra], arrows, self.t("cap_mag")
         if self.kind == "gyro":
             rp = r["rl"] * math.sin(math.radians(p["pitch"])) or r["rl"]
             zspan = float(np.ptp(x[:, 2]))
             fz = min(1.0, 8 * rp / zspan) if zspan > 0 else 1.0           # a long helix is squeezed along B so that its turns show
             sc = np.array([1.0, 1.0, fz])
-            b0 = np.array([-2.2 * rp, 0.0, 0.0])
+            b0 = np.array([-2.2 * rp, 0.0, float(x[0, 2]) * fz])
             arrows = [(b0, b0 + np.array([0, 0, max(zspan * fz, 2 * rp) * 0.6]), (148, 163, 184), "B")]
-            return orbit_image(x * sc, upto, (), view=(0.6, 0.35), arrows=arrows, label=self.t("cap_squeeze") if fz < 1 else "")
+            return x * sc, [], arrows, self.t("cap_squeeze") if fz < 1 else ""
         lo = x.min(axis=0)
         ext = float(max(np.ptp(x[:, 0]), np.ptp(x[:, 1]))) or r["rl"]
         b0 = np.array([lo[0], lo[1] - 0.25 * ext, 0.0])
         col, txt = (EFIELD, "E") if self.kind == "exb" else ((74, 222, 128), "∇B")
-        arrows = [(b0, b0 + np.array([0, 0.25 * ext, 0]), col, txt)]
-        return orbit_image(x, upto, (), view=(0.0, math.pi / 2), arrows=arrows, bdot=True)
+        arrows = [(b0, b0 + np.array([0, 0.25 * ext, 0]), col, txt), (b0, b0 + np.array([0, 0, 0.25 * ext]), (148, 163, 184), "B")]
+        return x, [], arrows, ""
+
+    def stage(self):
+        """Puts the scene into the rotatable 3D view once per run: the whole path faintly, the path so far brightly (drawn in
+        the order of time), the fields, arrows with their names; the animation only moves the particle along."""
+        v = self.app.view
+        pts, extra, arrows, note = self.orbit_scene()
+        allp = np.vstack([pts] + [e for e, _c in extra] + [np.array([a, b]) for a, b, _c, _t in arrows])
+        mid = 0.5 * (allp.min(axis=0) + allp.max(axis=0))
+        k = 2.0 / max(float(np.max(np.ptp(allp, axis=0))), 1e-300)
+
+        def N(q):
+            return (np.asarray(q, float) - mid) * k
+        self.pts = N(pts)
+        v.image = None
+        v.faces = []
+        v.frames = [(self.pts, (44, 58, 86), 1, False)] + [(N(e), col, 1, False) for e, col in extra]
+        v.labels = []
+        for a, b, col, txt in arrows:
+            a, b = N(a), N(b)
+            d = b - a
+            ln = float(np.linalg.norm(d)) or 1.0
+            u = d / ln
+            side = np.cross(u, [0.0, 0.0, 1.0]) if abs(u[2]) < 0.9 else np.cross(u, [1.0, 0.0, 0.0])
+            side /= np.linalg.norm(side)
+            tip = 0.12 * ln
+            v.frames.append((np.array([a, b]), col, 3, False))
+            v.frames.append((np.array([b - tip * u + 0.5 * tip * side, b, b - tip * u - 0.5 * tip * side]), col, 3, False))
+            v.labels.append((b, txt))
+        n = len(self.pts)
+        v.set_lines(self.pts[:-1], self.pts[1:], np.tile(TRAIL, (max(n - 1, 0), 1)), 2)
+        v.soft = 1.0 if n < 3000 else 0.35                 # a crowded path (many turns in a bottle) glows less
+        view = {"gyro": (-0.6, 0.3), "mirror": (-0.6, 0.15), "exb": (-0.35, 0.95), "gradb": (-0.35, 0.95)}[self.kind]
+        v.look(view[0], view[1], (0, 0, 0), 1.3, fit_frames=True)
+        self.note = note
 
     def show(self):
         if not self.ready or self.res is None:
             return
         t, v, p, r = self.t, self.app.view, self.par, self.res
-        v.show_image(self.picture())
+        if self.at != "drawn":
+            self.stage()
+        n = len(self.pts)
+        upto = int(self.u * (n - 1))
+        v.shown = upto
+        v.dots = (self.pts[upto:upto + 1], np.array([HEAD]), 6.0, None)
         i = int(self.u * (len(r["t"]) - 1))
-        v.caption = [t("cap_" + self.kind, s=t("sp_" + p["species"])), t("cap_t", t=float(r["t"][i]) / r["period"])]
+        v.caption = [t("cap_" + self.kind, s=t("sp_" + p["species"])), t("cap_t", t=float(r["t"][i]) / r["period"])] + ([self.note] if self.note else [])
         if self.at == "drawn":
             return
         self.at = "drawn"

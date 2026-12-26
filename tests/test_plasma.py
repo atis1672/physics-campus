@@ -322,6 +322,19 @@ if window:
                 for qq in (0.0, 0.5, 0.999):
                     pg.seek(qq)
                 check(f"{lang}/{kind}: the slider moves through the run without an error", not errors and app.failed is None, errors)
+                if pg.key == "orbit":                       # pls-33: the orbit is a rotatable 3D scene, drawn in the order of time
+                    v_ = app.view
+                    n_ = len(pg.pts)
+                    pg.seek(0.5)
+                    check(f"{lang}/{kind}: the orbit is a 3D scene (no flat picture), one line piece per step, B named",
+                          v_.image is None and v_.lines is not None and len(v_.lines["a"]) == n_ - 1 and any(t_ == "B" for _p, t_ in v_.labels),
+                          (v_.image is None, None if v_.lines is None else len(v_.lines["a"]), n_, [t_ for _p, t_ in v_.labels]))
+                    check(f"{lang}/{kind}: half way through, half the path is bright and the particle sits at its end",
+                          v_.shown == int(0.5 * (n_ - 1)) and np.allclose(v_.dots[0][0], pg.pts[v_.shown]), (v_.shown, n_))
+                    yaw0 = v_.yaw
+                    v_.turn_by(40)
+                    pg.seek(0.6)
+                    check(f"{lang}/{kind}: the view keeps its turn while the particle moves", abs(v_.yaw - yaw0 - math.radians(40)) < 1e-12)
         app.show_page("orbit")
         pump(0.3)
         app.page.set_kind("exb")

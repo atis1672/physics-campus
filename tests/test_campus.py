@@ -129,6 +129,11 @@ for fname in ("THIRD_PARTY_LICENSES.md", "README.md"):
     body = read(fname)
     check(f"{fname} names the methods document of every laboratory", all(d in body for d in docs.values()), [d for d in docs.values() if d not in body])
 check("THIRD_PARTY_LICENSES names the FLUKA bridge document", "FLUKA_BRIDGE.md" in third)
+for lab in labs.LABS:                                   # pls-33: the lettered logo of every laboratory, for light and dark ground
+    for th_ in ("light", "dark"):
+        f_ = ROOT / "docs" / "logo" / f"{lab.icon}-wordmark-{th_}.svg"
+        body_ = f_.read_text(encoding="utf-8") if f_.is_file() else ""
+        check(f"docs/logo: {f_.name}", body_.startswith("<svg") and "<title>" in body_ and "<text" not in body_ and body_.count("<path") >= 2 and len(body_) > 2000, f_.name)
 logo_part = third.split("## Logos and fonts")[1] if "## Logos and fonts" in third else ""
 check("THIRD_PARTY_LICENSES: the logos of every laboratory", all(lab.name[1].replace(" Laboratory", "") in logo_part.replace("\n", " ") for lab in labs.LABS),
       [lab.name[1] for lab in labs.LABS if lab.name[1].replace(" Laboratory", "") not in logo_part.replace("\n", " ")])
@@ -169,19 +174,20 @@ root = tk.Tk()
 root.tk.call("tk", "scaling", scale)
 if maxw:
     root.maxsize(maxw, 4000)
-n, last = [0], [time.time()]
+n, last, log, t0 = [0], [time.time()], [], time.time()
 def seen(e):
     if e.widget is root:
         n[0] += 1
         last[0] = time.time()
+        log.append([round(last[0] - t0, 2), e.width, e.height])
 root.bind("<Configure>", seen, add="+")
 from campus.start import StartWindow
 w = StartWindow(root, popen=lambda *a, **k: None)
-end = time.time() + 2.5
-while time.time() < end:
+start = time.time()                                # at least 2.5 s; a busy computer gets up to 20 s to become still (a loop never does)
+while time.time() - start < 2.5 or (time.time() - last[0] < 1.0 and time.time() - start < 20):
     root.update()
     time.sleep(0.005)
-print(json.dumps({"events": n[0], "quiet": time.time() - last[0], "w": root.winfo_width(), "sw": root.winfo_screenwidth(), "cards": len(w.cards)}))
+print(json.dumps({"events": n[0], "quiet": time.time() - last[0], "w": root.winfo_width(), "sw": root.winfo_screenwidth(), "cards": len(w.cards), "log": log[-12:]}))
 """
 start_ok = True
 for scale, maxw, lang in ((96 / 72, 0, "en"), (96 * 1.25 / 72, 0, "tr"), (96 / 72, 900, "en"), (96 * 1.25 / 72, 760, "tr")):

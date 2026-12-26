@@ -175,6 +175,45 @@ e0 = [float(np.min(np.abs(B.ssh_finite(n_, 0.5, 1.0)[0]))) for n_ in (6, 8, 10, 
 sl = np.polyfit([6, 8, 10, 12], np.log(e0), 1)[0]
 check(f"SSH: its energy falls as (t₁/t₂)^N ({sl:.4f} against ln ½ = {math.log(0.5):.4f})", abs(sl - math.log(0.5)) < 0.01, e0)
 
+# ---------------------------------------------------------------- pictures (pls-33)
+from solid_lab.pages import bands as BP  # noqa: E402
+xs_ = np.linspace(-1.5, 2.5, 600)
+d_, e_, psi_ = BP.bloch(0.5 * math.pi, 1.0, 0.2, 2.0, 1.0, 40, 0, xs_, wave=True)
+check("Kronig–Penney picture: the density drawn is |ψ|² of the wave drawn", np.max(np.abs(np.abs(psi_) ** 2 - d_)) < 1e-12 * max(1.0, float(d_.max())))
+turned = [np.abs(psi_ * np.exp(-2j * math.pi * u_)) ** 2 for u_ in (0.0, 0.3, 0.7)]
+check("Kronig–Penney picture: |ψ|² of a Bloch state is the same at every time (no pulsing), Re ψ is not",
+      max(float(np.max(np.abs(q - d_))) for q in turned) < 1e-12 * float(d_.max())
+      and float(np.max(np.abs(np.real(psi_) - np.real(psi_ * np.exp(-0.6j * math.pi))))) > 0.1 * float(np.abs(psi_).max()))
+check("Kronig–Penney picture: no factor that changes |ψ|² with the animation is left in the code", "math.cos(phase)" not in Path(BP.__file__).read_text(encoding="utf-8"))
+check("SSH graph: the edge state is plotted as it is, with no floor that would hide zeros", "np.maximum(amp" not in Path(BP.__file__).read_text(encoding="utf-8"))
+wt_, vt_ = B.ssh_finite(20, 0.5, 1.0)
+wn_, vn_ = B.ssh_finite(20, 1.0, 0.5)
+norms = [float(np.sum(np.abs(BP.ssh_evolve(wt_, vt_, t_)) ** 2)) for t_ in (0.0, 3.0, 17.0, 60.0)]
+check("SSH picture: the electron's wave stays normalised at every time", max(abs(n_ - 1) for n_ in norms) < 1e-12, norms)
+start_ = BP.ssh_evolve(wt_, vt_, 0.0)
+check("SSH picture: at t = 0 the electron is on the first atom only", abs(abs(start_[0]) - 1) < 1e-12 and float(np.max(np.abs(start_[1:]))) < 1e-12)
+taus = np.linspace(20, 80, 61)
+p_topo = float(np.mean([np.sum(np.abs(BP.ssh_evolve(wt_, vt_, t_)[:4]) ** 2) for t_ in taus]))
+p_triv = float(np.mean([np.sum(np.abs(BP.ssh_evolve(wn_, vn_, t_)[:4]) ** 2) for t_ in taus]))
+# the edge state of a long chain has the weight 1 − r² on the first atom (r = t₁/t₂ = ½): it holds 3/4 of the electron, and
+# 1 − r⁴ = 15/16 of that state lies on the first four atoms; the rest spreads into the chain, so on average 3/4·15/16 = 0.703 stays
+check(f"SSH picture: t₁ < t₂ keeps {p_topo:.3f} of the electron on the first 4 atoms (edge state: 0.703), t₁ > t₂ lets it go ({p_triv:.3f})",
+      abs(p_topo - 0.703) < 0.02 and p_triv < 0.05, (p_topo, p_triv))
+from lab_common.view3d import View3D  # noqa: E402
+vv = object.__new__(View3D)                      # only the drawing, no window: two opaque squares, the far one listed last
+vv.yaw, vv.pitch, vv.zoom, vv.pan, vv.center, vv.radius, vv.image, vv.frames = 0.0, 0.0, 1.0, [0.0, 0.0], np.zeros(3), 1.0, None, []
+sq = lambda y_: np.array([[-0.5, y_, -0.5], [0.5, y_, -0.5], [0.5, y_, 0.5], [-0.5, y_, 0.5]])  # noqa: E731
+vv.faces = [(sq(-0.3), (255, 0, 0), 1.0), (sq(0.3), (0, 0, 255), 1.0)]     # at yaw = pitch = 0 a smaller y is nearer
+px = vv._background(200, 200, 1.0).getpixel((100, 100))
+check("3D view: opaque faces are drawn far first, so the nearer one covers the farther one", px[0] > 150 and px[2] < 100, px)
+faces_, frames_, kp_, labels_ = BP.graphene_surface(2.8, 0.142)
+zmax = max(float(np.max(q[:, 2])) for q, _c, _a in faces_)
+zmin = min(float(np.min(q[:, 2])) for q, _c, _a in faces_)
+check("graphene picture: two bands, opaque faces, ±3t at the top and bottom (z = ±0.75)",
+      all(a_ == 1.0 for _q, _c, a_ in faces_) and abs(zmax - 0.75) < 1e-9 and abs(zmin + 0.75) < 1e-9, (zmax, zmin))
+R_ = 1.12 * 4 * math.pi / (3 * math.sqrt(3) * 0.142)
+check("graphene picture: the six corners K of the zone are Dirac points (E = 0)", float(np.max(np.abs(B.graphene_exact(kp_[:, :2] * R_, 2.8, 0.142)))) < 1e-6)
+
 # ---------------------------------------------------------------- commands
 check("commands: 'iki atomlu zincir', 'optik dal'", parse("iki atomlu zincir") == [("kind", "diatomic")] and parse("optik dal") == [("branch", "optical")])
 check("commands: 'yay 10 kütle 40', 'dalga sayısı 0,5'", parse("yay 10 kütle 40") == [("K", 10.0), ("M", 40.0)] and parse("dalga sayısı 0,5") == [("kf", 0.5)])

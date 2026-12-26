@@ -9,15 +9,16 @@ import numpy as np
 
 from lab_common.kinds import KindPage
 from lab_common.page import C1, C2, C3, C4
-from lab_common.scene import Scene, _font
+from lab_common.scene import Scene
 from solid_lab import bands as B
 
 COLS = [(96, 165, 250), (251, 191, 36), (74, 222, 128), (248, 113, 113)]
 BG, INK, LINE = (14, 17, 26), (205, 210, 220), (110, 118, 138)
 
 
-def bloch(k, a, b, v0, m, ng, band, xs):
-    """|ψ_k(x)|² of one band from the eigenvector of the plane-wave matrix, normalised to 1 per cell."""
+def bloch(k, a, b, v0, m, ng, band, xs, wave=False):
+    """|ψ_k(x)|² of one band from the eigenvector of the plane-wave matrix, normalised to 1 per cell; wave: also ψ_k(x)
+    itself, with the same normalisation (|ψ|² of the returned ψ is the returned density)."""
     c = B.C0 / m
     g = 2 * math.pi / a * np.arange(-ng, ng + 1)
     dg = g[:, None] - g[None, :]
@@ -26,58 +27,83 @@ def bloch(k, a, b, v0, m, ng, band, xs):
     cg = vec[:, band]
     psi = np.exp(1j * np.outer(xs, k + g)) @ cg
     d = np.abs(psi) ** 2
-    return d / (d.mean() * a), w[band]
+    norm = d.mean() * a
+    if wave:
+        return d / norm, w[band], psi / math.sqrt(norm)
+    return d / norm, w[band]
 
 
-def graphene_image(t, a_cc):
-    """The hexagonal Brillouin zone in the colour of the upper band E₊(k), with the path Γ–M–K–Γ."""
-    from PIL import Image, ImageDraw
-    S = 480
-    kmax = 4 * math.pi / (3 * math.sqrt(3) * a_cc) * 1.25
-    lin = np.linspace(-kmax, kmax, S)
-    KX, KY = np.meshgrid(lin, -lin)
-    e = B.graphene_exact(np.column_stack([KX.ravel(), KY.ravel()]), t, a_cc)[:, 1].reshape(S, S) / (3 * t)
-    r = (np.clip(e, 0, 1) ** 0.7)
-    rgb = np.stack([20 + 200 * r, 30 + 120 * r ** 1.5, 60 + 190 * (1 - r) * r * 2], axis=-1).clip(0, 255).astype(np.uint8)
-    img = Image.fromarray(rgb)
-    d = ImageDraw.Draw(img)
-
-    def P(kx, ky):
-        return ((kx + kmax) / (2 * kmax) * S, (kmax - ky) / (2 * kmax) * S)
+def graphene_surface(t, a_cc, nr=22, nt=96):
+    """The two bands E±(k) of graphene over a disc a little larger than the Brillouin zone (a polar grid, so that the rim is
+    round), as opaque shaded quads for the rotatable 3D view: k scaled to the disc's radius 1, E to ±0.75 at ±3t.
+    Returns faces, frames, the six K points (the Dirac points, at E = 0) and labels."""
     kk = 4 * math.pi / (3 * math.sqrt(3) * a_cc)                # distance Γ–K
-    corners = [P(2 * math.pi / (3 * a_cc), 2 * math.pi / (3 * math.sqrt(3) * a_cc))]
-    ang0 = math.atan2(2 * math.pi / (3 * math.sqrt(3) * a_cc), 2 * math.pi / (3 * a_cc))
-    corners = [P(kk * math.cos(ang0 + q * math.pi / 3), kk * math.sin(ang0 + q * math.pi / 3)) for q in range(6)]
-    d.line(corners + [corners[0]], fill=(235, 238, 246), width=2)
-    G, M, K = P(0, 0), P(2 * math.pi / (3 * a_cc), 0), corners[0]
-    d.line([G, M, K, G], fill=(253, 224, 71), width=3)
-    f = _font(18)
-    for pt, s in ((G, "Γ"), (M, "M"), (K, "K")):
-        d.ellipse((pt[0] - 5, pt[1] - 5, pt[0] + 5, pt[1] + 5), fill=(253, 224, 71))
-        d.text((pt[0] + 8, pt[1] - 8), s, fill=(255, 255, 255), font=f, anchor="lb")
-    return img
+    R = 1.12 * kk
+    rr = np.linspace(0, 1, nr + 1)
+    th = np.linspace(0, 2 * math.pi, nt + 1)
+    RR, TH = np.meshgrid(rr, th, indexing="ij")
+    X, Y = RR * np.cos(TH), RR * np.sin(TH)
+    e = B.graphene_exact(np.column_stack([X.ravel() * R, Y.ravel() * R]), t, a_cc)[:, 1].reshape(X.shape) / (3 * t)
+    zs = 0.75
+    light = np.array([-0.35, -0.55, 0.76])
+    light /= np.linalg.norm(light)
+    faces = []
+    for i in range(nr):
+        for j in range(nt):
+            ii, jj = [i, i, i + 1, i + 1], [j, j + 1, j + 1, j]
+            h = float(np.mean(e[ii, jj]))                         # 0 at the Dirac points, 1 at Γ
+            for sgn in (1, -1):
+                q = np.column_stack([X[ii, jj], Y[ii, jj], sgn * zs * e[ii, jj]])
+                nrm = np.cross(q[2] - q[0], q[3] - q[1])
+                nrm /= max(np.linalg.norm(nrm), 1e-12)
+                lam = 0.42 + 0.58 * abs(float(nrm @ light))
+                base = (250, 120 + 110 * (1 - h), 60 + 40 * (1 - h)) if sgn > 0 else (60 + 40 * (1 - h), 130 + 90 * (1 - h), 250)
+                faces.append((q, tuple(min(255, int(c * lam)) for c in base), 1.0))
+    ang0 = math.pi / 6
+    ks = np.array([[kk * math.cos(ang0 + q * math.pi / 3), kk * math.sin(ang0 + q * math.pi / 3)] for q in range(6)]) / R
+    kpts = np.column_stack([ks, np.zeros(6)])
+    # the path Γ–M–K–Γ on the upper band, as in the first graph (frames are drawn over the surface, so only this one)
+    M = np.array([2 * math.pi / (3 * a_cc), 0.0])
+    corner = ks[0] * R
+    path = np.concatenate([np.linspace([0, 0], M, 40), np.linspace(M, corner, 30), np.linspace(corner, [0, 0], 50)])
+    ep = B.graphene_exact(path, t, a_cc)[:, 1] / (3 * t)
+    frames = [(np.column_stack([path / R, zs * ep + 0.012]), (253, 224, 71), 2.5, False)]
+    labels = [((0, 0, zs + 0.07), "Γ  E = +3t"), ((0, 0, -zs - 0.1), "Γ  E = −3t"), ((M[0] / R, 0, zs * float(ep[39]) + 0.07), "M  ±t"),
+              ((ks[0][0], ks[0][1], 0.07), "K  E = 0")]
+    return faces, frames, kpts, labels
 
 
-def ssh_image(t1, t2, amp):
-    """The open chain: bonds as thick as their hopping, each site in the shade of its weight in the state nearest E = 0."""
+def ssh_evolve(w, vec, tau):
+    """ψ(τ) of an electron put on the first atom at τ = 0 (ħ = 1, τ in the units of the hoppings): Σ_n e^(−iE_n τ) v_n v_n(0)."""
+    return vec.T @ (np.exp(-1j * w * tau) * vec[:, 0])
+
+
+def ssh_image(t1, t2, dens, amp):
+    """The open chain: bonds as thick as their hopping; each site's disc as bright and as large as the electron's probability
+    there now (dens); under the chain, bars of the state nearest E = 0 (amp), which does not move."""
     from PIL import Image, ImageDraw
     W_, H_ = 640, 300
     img = Image.new("RGB", (W_, H_), BG)
     d = ImageDraw.Draw(img)
     n = len(amp)
     step = (W_ - 60) / (n - 1)
-    y = H_ / 2
+    y = 110
     xs = [30 + i * step for i in range(n)]
-    tmax = max(t1, t2)
+    tmax = max(t1, t2, 1e-30)
     for i in range(n - 1):
         tt = t1 if i % 2 == 0 else t2
         d.line((xs[i], y, xs[i + 1], y), fill=LINE, width=max(1, int(8 * tt / tmax)))
-    top = max(float(amp.max()), 1e-30)
-    for x, a_ in zip(xs, amp):
-        f = (a_ / top) ** 0.5
-        col = tuple(int(40 + (c - 40) * f) for c in (253, 224, 71))
-        r = 4 + 8 * f
+    for x, p_ in zip(xs, dens):
+        f = min(1.0, float(p_)) ** 0.5
+        col = tuple(int(40 + (c - 40) * f) for c in (96, 220, 255))
+        r = 3 + 11 * f
         d.ellipse((x - r, y - r, x + r, y + r), fill=col, outline=(150, 160, 182))
+    top = max(float(amp.max()), 1e-30)
+    base = H_ - 40
+    d.line((20, base, W_ - 20, base), fill=LINE, width=1)
+    for x, a_ in zip(xs, amp):
+        h = 90 * float(a_) / top
+        d.rectangle((x - max(1.5, step * 0.3), base - h, x + max(1.5, step * 0.3), base), fill=(253, 224, 71))
     return img
 
 
@@ -152,7 +178,11 @@ class BandsPage(KindPage):
         w, vec = B.ssh_finite(n, t1, t2)
         i0 = int(np.argmin(np.abs(w)))
         self.par = dict(t1=t1, t2=t2, n=n)
-        self.res = {"ks": ks, "num": B.ssh_bands(ks, t1, t2), "ex": B.ssh_exact(ks, t1, t2), "w": w, "vec": vec, "i0": i0}
+        tm = t2 if t2 > 0 else t1
+        # long enough for a wave from the first atom to cross the chain and come back once (the fastest group velocity is
+        # max(t1, t2) atoms·ħ⁻¹ per cell); in units of ħ/t2
+        tau = 2.2 * n / max(t1, t2, 1e-30) * tm if max(t1, t2) > 0 else 0.0
+        self.res = {"ks": ks, "num": B.ssh_bands(ks, t1, t2), "ex": B.ssh_exact(ks, t1, t2), "w": w, "vec": vec, "i0": i0, "tau": tau, "tm": tm or 1.0}
 
     # ------------------------------------------------------------------------------------------------ pictures
     def show(self):
@@ -166,22 +196,35 @@ class BandsPage(KindPage):
             sc = Scene((xs[0], xs[-1]), (-0.06 * max(top, p["V0"]), max(top, p["V0"] * 1.15)))
             vv = np.where(np.abs(((xs + p["a"] / 2) % p["a"]) - p["a"] / 2) <= p["b"] / 2, p["V0"], 0.0)
             sc.potential(xs, vv)
-            phase = 2 * math.pi * self.u
+            # a Bloch state is stationary: |ψ|² does not change in time; only the phase turns, ψ(x, t) = ψ_k(x) e^(−iEt/ħ),
+            # so Re ψ moves while |ψ|² stands. One loop of the animation is one period h/E₁ of the lowest band shown.
+            e1 = None
             for band in range(2):
-                d, e = bloch(k, p["a"], p["b"], p["V0"], p["m"], 40, band, xs)
+                d, e, psi = bloch(k, p["a"], p["b"], p["V0"], p["m"], 40, band, xs, wave=True)
+                e1 = e if e1 is None else e1
                 gap = (r["edges"][1][0] - r["edges"][0][1]) if len(r["edges"]) > 1 else e
                 sc.level(e, xs[0], xs[-1], COLS[band], f"n={band + 1}")
                 scale = 0.35 * max(gap, 0.2 * e) / max(float(d.max()), 1e-30)
-                sc.curve(xs, e + scale * d * (0.85 + 0.15 * math.cos(phase)), COLS[band], width=2, base=e, alpha=0.3)
+                sc.curve(xs, e + scale * d, COLS[band], width=2, base=e, alpha=0.3)
+                amp = scale * float(d.max()) / max(float(np.abs(psi).max()), 1e-30)
+                turn = np.exp(-2j * math.pi * self.u * e / e1) if e1 > 0 else 1.0
+                sc.curve(xs, e + amp * np.real(psi * turn), tuple(int(0.6 * c + 0.4 * 235) for c in COLS[band]), width=1)
             v.show_image(sc.img)
-            v.caption = [t("cap_kp"), t("cap_k", k=p["kf"])]
+            v.caption = [t("cap_kp"), t("cap_kp_t", k=p["kf"], u=self.u)]
         elif self.kind == "graphene":
-            v.show_image(graphene_image(p["t"], p["acc"]))
+            if self.at != "drawn":                    # the surface is built once; the user turns it with the mouse
+                v.image = None
+                v.faces, v.frames, _kpts, v.labels = graphene_surface(p["t"], p["acc"])
+                v.look(-0.6, 0.55, (0, 0, 0), 1.25, fit_frames=True)
+                v.legend = [((250, 150, 80), t("l_upper")), ((80, 160, 250), t("l_lower")), ((253, 224, 71), t("l_dirac"))]
             v.caption = [t("cap_graphene"), t("cap_vf", v=r["vf"] / 1e6)]
         else:
             amp = r["vec"][r["i0"]] ** 2
-            v.show_image(ssh_image(p["t1"], p["t2"], amp))
-            v.caption = [t("cap_ssh"), t("cap_e0", e=float(r["w"][r["i0"]]))]
+            tau = self.u * r["tau"]
+            dens = np.abs(ssh_evolve(r["w"] / r["tm"], r["vec"], tau)) ** 2          # τ in units of ħ/t₂
+            v.show_image(ssh_image(p["t1"], p["t2"], dens, amp))
+            unit = "t₂" if p["t2"] > 0 else "t₁"
+            v.caption = [t("cap_ssh_t", t=tau, u=unit), t("cap_ssh_p", p=float(dens[:4].sum()), e=float(r["w"][r["i0"]]))]
         if self.at == "drawn":
             return
         self.at = "drawn"
@@ -245,7 +288,9 @@ class BandsPage(KindPage):
         idx = np.arange(len(r["w"]))
         pl[1].show(t("p_open"), [("points", idx, r["w"], C1, t("l_open"))], t("l_index"), "E")
         amp = r["vec"][r["i0"]] ** 2
-        pl[2].show(t("p_edge"), [("line", np.arange(len(amp)), np.maximum(amp, 1e-16), C4, "|ψ|²")], t("l_site"), "|ψ|²", logy=True)
+        sites, pos = np.arange(len(amp)), amp > 0
+        # the values as they are (no floor); the points mark every site with |ψ|² > 0, so that a state on one site still shows
+        pl[2].show(t("p_edge"), [("line", sites, amp, C4, ""), ("points", sites[pos], amp[pos], C4, "|ψ|²")], t("l_site"), "|ψ|²", logy=True)
         gap = 2 * abs(p["t1"] - p["t2"])
         lines = [t("i_note_ssh"), t("i_ssh_err", e=float(np.max(np.abs(r["num"] - r["ex"]))), g=gap),
                  t("i_ssh_zero", e=float(abs(r["w"][r["i0"]])), r=(p["t1"] / p["t2"]) ** p["n"] if p["t2"] > 0 else float("nan"))]

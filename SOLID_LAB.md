@@ -26,6 +26,8 @@ Bu sürümde Fononlar ve Elektron bantları sekmeleri ve araştırma modu var. B
 
 **Ne gerçek, ne yalınlaştırılmış:** zincirler bir boyutlu, yalnız en yakın komşu yaylı; gerçek katıda üç boyut, enine dallar, uzak komşular vardır. Elektronlar etkileşmez; grafende yalnız en yakın komşu atlaması.
 
+**Gösterim:** Kronig–Penney'de k'deki Bloch durumunun |ψ|²'si durgun çizilir (Bloch durumu durağandır, zamanla yalnız evresi döner); ince çizgi Re ψ e^(−iEt/ħ), bir tur h/E₁. Grafende iki bant E±(k) fareyle döndürülen 3B yüzeydir; bantlar Brillouin bölgesinin altı köşesinde (K) değer. SSH'de 1. atoma konan elektronun yayılışı özdurumların toplamıyla kesin hesaplanır; t₁ < t₂'de elektronun bir kısmı kenarda kalır (t₁/t₂ = ½'de ilk dört atomda ortalama 3/4 · 15/16 = 0,703; test), t₁ > t₂'de zincire dağılır.
+
 ## English
 
 **Phonons** (`tests/test_solid.py`)
@@ -47,6 +49,8 @@ Bu sürümde Fononlar ve Elektron bantları sekmeleri ve araştırma modu var. B
 **Research mode:** all six experiments (ν_max and the speed of sound, the gap of the diatomic chain, the modes of the finite chain, the Kronig–Penney gaps and their ratio to 2\|V_G\|, v_F and the bandwidth of graphene, the end-state energy of the SSH chain and its (t₁/t₂)^N slope).
 
 **What is real and what is simplified:** the chains are one-dimensional with nearest-neighbour springs only; a real solid has three dimensions, transverse branches and further neighbours. The electrons do not interact; graphene has nearest-neighbour hopping only.
+
+**Pictures:** in Kronig–Penney the |ψ|² of the Bloch state at k is drawn steady (a Bloch state is stationary; in time only its phase turns); the thin line is Re ψ e^(−iEt/ħ), one loop being h/E₁. In graphene both bands E±(k) are a 3D surface turned with the mouse; the bands touch at the six corners (K) of the Brillouin zone. In SSH an electron put on atom 1 spreads in time, computed exactly as a sum over eigenstates; for t₁ < t₂ part of it stays at the edge (for t₁/t₂ = ½ on average 3/4 · 15/16 = 0.703 on the first four atoms; tested), for t₁ > t₂ it spreads into the chain.
 
 ## Kaynaklar / Sources
 

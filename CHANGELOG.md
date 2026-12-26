@@ -15,6 +15,19 @@ table and guided experiments at three levels in every laboratory, research mode 
 tab no longer needs ase. **An error of v1.0.0 is fixed:** photon results in the Matter tab were wrong (pls-12 below); recompute with
 this version any result taken from photon beams in v1.0.0. The "pls-N" label on each line is the number of the patch.*
 
+- **Grafikler (pls-33):** Katıhal Fiziği: Kronig–Penney resmindeki zamanla değişen |ψ|² bir fizik hatasıydı (Bloch durumu
+  durağandır) ve kaldırıldı; |ψ|² durgun, ince çizgi Re ψ e^(−iEt/ħ) ile döner. Grafende iki bant E±(k) fareyle döndürülen 3B
+  yüzeydir, Dirac konileri K'de. SSH zincirinde 1. atoma konan elektronun yayılışı kesin hesaplanır: t₁ < t₂'de bir kısmı kenarda
+  kalır (t₁/t₂ = ½'de 0,703, test), t₁ > t₂'de dağılır. Plazma Fiziği: yörüngeler döndürülebilir 3B sahne (iz zaman sırasıyla, B,
+  E, ∇B okları, şişede alan çizgileri ve bobinler). 3B görünüm opak yüzeyleri uzaktan yakına çizer. Dört yeni laboratuvarın
+  açık ve koyu zemin için yazılı logoları `docs/logo` içinde. SSH kenar durumu grafiğinde sıfırları gizleyen 1e-16 tabanı kaldırıldı. /
+  *Graphics (pls-33): Solid State Physics: the time-varying |ψ|² in the Kronig–Penney picture was a physics error (a Bloch state is
+  stationary) and is removed; |ψ|² stands, a thin line Re ψ turns as e^(−iEt/ħ). Graphene's two bands E±(k) are a 3D surface
+  turned with the mouse, the Dirac cones at K. In the SSH chain an electron put on atom 1 spreads, computed exactly: for t₁ < t₂
+  part of it stays at the edge (0.703 for t₁/t₂ = ½, tested), for t₁ > t₂ it spreads. Plasma Physics: the orbits are a rotatable
+  3D scene (the trail in the order of time, arrows for B, E and grad B, field lines and coils in the bottle). The 3D view draws
+  opaque surfaces far to near. Lettered logos of the four new laboratories for light and dark ground are in `docs/logo`. The 1e-16
+  floor that hid zeros in the SSH edge-state graph is removed.*
 - **Küçük ekranlar ve testler (pls-31):** Başlangıç ekranı kaydırmasız olarak 1024 × 768 ekrana da sığar (%100 ve %125 ölçek):
   pencere taşarsa resimler, yazılar ve boşluklar kademe kademe küçülür, kartlar ekranın genişliğine göre sarılır, yazı kısaltılmaz.
   3B resimler yazı tipini her çizimde yeniden aramaz (Linux'ta her çizimde yazı tipi klasörleri taranıyordu); testler ve
