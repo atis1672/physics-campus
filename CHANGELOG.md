@@ -2,6 +2,26 @@
 
 ## 1.1.0 (hazırlanıyor / in preparation)
 
+- **Yeni laboratuvar: Kuantum Fiziği (pls-26):** Dördüncü laboratuvar, başlangıç ekranında kendi kartı ve simgesiyle, ayrı program
+  olarak (`Quantum_Physics_Lab.bat`, Windows kurulumunda "Quantum Physics Lab"). İki sekme. Bağlı durumlar: sonsuz ve sonlu kuyu,
+  harmonik salınıcı, çift kuyu, Morse (H₂, ölçülmüş D_e ve ω_e ile) ve doğrusal duvar; düzeyler sonlu farklarla (iki ızgara ve
+  Richardson, kesin sonuçlardan 10⁻⁹ düzeyinde), dalga fonksiyonları, (ψ₀ + ψ₁)/√2'nin zamanla salınımı kapalı biçimde ve
+  Crank–Nicolson ile. Tünelleme: dikdörtgen engel aktarım matrisiyle kapalı formülün yanında, çift engelde rezonans, genişlik ve
+  Breit–Wigner, Gauss dalga paketi Crank–Nicolson ile ve geçen payın T(E) ortalamasıyla karşılaştırılması. Her sekmede "Hesap: …
+  Gösterim: …" satırı; araştırma modu dokuz deneyde; dört rehberli deney üç düzeyiyle; katalogda kesin sonuçlar ve kaynakları;
+  öz-sınama ve pencere sınaması. Test: `tests/test_quantum.py`; yöntemler `QUANTUM_LAB.md`. /
+  *New laboratory: Quantum Physics (pls-26): the fourth laboratory, with its own card and icon on the start screen, as a separate
+  program (`Quantum_Physics_Lab.bat`, "Quantum Physics Lab" in the Windows installation). Two tabs. Bound states: infinite and
+  finite wells, harmonic oscillator, double well, Morse (H₂, with the measured D_e and ω_e) and a linear wall; levels by finite
+  differences (two grids and Richardson, within about 10⁻⁹ of the exact results), wave functions, how (ψ₀ + ψ₁)/√2 moves in time in
+  closed form and by Crank–Nicolson. Tunnelling: a rectangular barrier by transfer matrices next to the closed formula, resonance,
+  width and Breit–Wigner in a double barrier, a Gaussian wave packet by Crank–Nicolson with its transmitted part compared with T(E)
+  averaged over it. Every tab has its "Calculation: … Picture: …" line; research mode in nine experiments; four guided experiments
+  with their three levels; exact results and their sources in the catalogue; self test and window test. Test:
+  `tests/test_quantum.py`; methods in `QUANTUM_LAB.md`.*
+- **pyproject.toml istatistik laboratuvarını da paketliyor (pls-26):** `pip install` ile kurulumda `stat_lab` ve başlatıcısı eksikti;
+  şimdi o da, kuantum laboratuvarı da pakette. / *pyproject.toml packages the statistical lab too (pls-26): an installation with
+  `pip install` left out `stat_lab` and its launcher; now it and the quantum lab are in the package.*
 - **Nükleer ve Parçacık Fiziği laboratuvarı, yeni sekme: Linak (pls-25):** Hızlandırıcı grubunda. Üç deney: RF kovukları (TESLA
   tipi 9 hücreli 1,3 GHz süperiletken kovuklarda her elektron duran dalga alanında izlenir; yavaş elektronun faz kayması, her
   kovuğun tepeye ayarlanması, enerji yayılımı ve hız demetlemesi; duran elektronlar sayılır), demet sıkıştırma (şikanda her

@@ -30,7 +30,7 @@ def check(name, ok, info=""):
 import re  # noqa: E402
 
 failed = []
-for pkg in ("campus", "lab_common", "particle_lab", "optics_lab", "stat_lab"):
+for pkg in ("campus", "lab_common", "particle_lab", "optics_lab", "stat_lab", "quantum_lab"):
     mod = importlib.import_module(pkg)
     for info in pkgutil.walk_packages(mod.__path__, pkg + "."):
         try:
@@ -38,9 +38,9 @@ for pkg in ("campus", "lab_common", "particle_lab", "optics_lab", "stat_lab"):
         except Exception as exc:
             failed.append(f"{info.name}: {exc}")
 check("every module of every laboratory imports without ase and matplotlib", not failed, failed)
-used = [str(p.relative_to(ROOT)) for d in ("campus", "lab_common", "particle_lab", "optics_lab", "stat_lab") for p in (ROOT / d).rglob("*.py")
+used = [str(p.relative_to(ROOT)) for d in ("campus", "lab_common", "particle_lab", "optics_lab", "stat_lab", "quantum_lab") for p in (ROOT / d).rglob("*.py")
         if re.search(r"^\s*(import|from)\s+(ase|matplotlib)\b", p.read_text(encoding="utf-8"), re.M)]
-used += [n for n in ("launch_campus.py", "launch_particle_lab.py", "launch_optics_lab.py", "launch_stat_lab.py")
+used += [n for n in ("launch_campus.py", "launch_particle_lab.py", "launch_optics_lab.py", "launch_stat_lab.py", "launch_quantum_lab.py")
          if re.search(r"^\s*(import|from)\s+(ase|matplotlib)\b", (ROOT / n).read_text(encoding="utf-8"), re.M)]
 check("no file of the program imports ase or matplotlib", not used, used)
 deps = " ".join((ROOT / n).read_text(encoding="utf-8").lower() for n in ("requirements.txt", "requirements-voice.txt", "pyproject.toml"))

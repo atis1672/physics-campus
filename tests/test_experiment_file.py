@@ -408,5 +408,25 @@ check("stat: a Particle Lab file is refused with both names", "Particle Lab" in 
 app.close()
 check("stat: no error in the window", not errors, errors)
 
+# ------------------------------------------------------------------------------------------------------ the Quantum Physics Lab
+root = tk.Tk()
+root.report_callback_exception = lambda *e: errors.append(repr(e[1]))
+from quantum_lab.gui import App as Quantum  # noqa: E402
+
+app = Quantum(root)
+root.update()
+check("quantum: no seed row (nothing random)", not app.seed_row.winfo_ismapped())
+roundtrip(app, "quantum")
+app.show_page("tunnel")
+app.page.set_kind("resonant")
+app.page.put("w", "6")
+d = app.experiment()
+check("quantum: its files have no seed and keep the experiment and a field", d["seed"] is None and d["lab"] == "quantum" and d["form"]["value"] == "resonant"
+      and d["fields"]["w"] == "6", d)
+m = app.open_experiment(str(TMP / "a.json"))
+check("quantum: a Particle Lab file is refused with both names", "Particle Lab" in m and "Quantum Physics Lab" in m, m)
+app.close()
+check("quantum: no error in the window", not errors, errors)
+
 print(f"\n{sum(results)}/{len(results)} passed")
 sys.exit(0 if all(results) else 1)

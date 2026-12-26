@@ -610,6 +610,80 @@ This file is written from the program's list of experiments (`python tools/make_
 
 **Research (level 3, doctorate):** In research mode sweep the volume ratio from 4 to 20 and compare the Otto and Diesel efficiencies at the same temperatures; compare a real engine's published efficiency (brake thermal efficiency) with the ideal cycle and list the reasons for the difference. Source: J.B. Heywood, Internal Combustion Engine Fundamentals, 2nd ed. (2018), ch. 5.
 
+### Quantum Physics Laboratory
+
+#### 1. What changes when the well is finite?
+
+**Goal:** Find the bound levels of a finite square well, compare them with the infinite well and see the wave function leak into the wall.
+
+**Settings:** Bound states: finite square well; a = 1 nm, V₀ = 2 eV, m = 1 mₑ (electron).
+
+**Your prediction (before the experiment):** Compared with an infinite well of the same width, is the ground level of the finite well higher or lower?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Halve the depth to V₀ = 1 eV. How many bound levels are left? How does the ground level change?
+
+**Going deeper (level 2, master's):** Write ψ = cos(kx) inside the well and e^(−κ|x|) outside, and derive k·tan(ka/2) = κ for the even states from the continuity of ψ and ψ′; with z = ka/2 bring it to z·tan z = √(z₀² − z²) and find the roots graphically. Systematic error: finite differences make an error that goes as h²; you cannot change the number of points, but in research mode sweep a and show that the difference between the numerical and the exact value stays near 10⁻⁹ in the info box. Compare the probability inside the well with the share outside.
+
+**Research (level 3, doctorate):** In research mode sweep a from 3 to 15 nm for a GaAs/AlGaAs quantum well (m = 0.067 mₑ, V₀ = 0.3 eV) and get how E₀ depends on a. Compare with a published photoluminescence measurement (for example R. Dingle, W. Wiegmann, C.H. Henry, Phys. Rev. Lett. 33, 827 (1974)); discuss the contribution of the holes and the difference of the effective mass as systematic errors.
+
+#### 2. Tunnel splitting in a double well
+
+**Goal:** Measure the difference of the two lowest levels of a symmetric double well and find how long the particle takes to pass from one well to the other.
+
+**Settings:** Bound states: double well V₀((x/b)² − 1)²; V₀ = 0.3 eV, b = 1 nm, m = 1 mₑ.
+
+**Your prediction (before the experiment):** Does a particle that starts in one well get to the other? When the barrier is raised, does the crossing speed up or slow down?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Raise the barrier to V₀ = 0.5 eV. What happens to the splitting and the crossing time?
+
+**Going deeper (level 2, master's):** In the two-well picture ψ± = (ψ_L ± ψ_R)/√2 derive ΔE = 2|⟨ψ_L|H|ψ_R⟩| and that Ψ(0) = ψ_L gives ⟨x⟩(t) = x₀cos(ΔEt/ħ). With WKB write ΔE ∝ exp(−∫κdx) and plot ln ΔE against ∫κdx for V₀ = 0.2, 0.3, 0.4, 0.5 eV. Systematic error: the difference between the closed form of ⟨x⟩(t) and Crank–Nicolson shrinks with Δt²; explain why the difference in the info box is about 10⁻⁴ nm.
+
+**Research (level 3, doctorate):** Fit a published double-well potential for the bending coordinate of ammonia (for example J.D. Swalen, J.A. Ibers, J. Chem. Phys. 36, 1914 (1962)) here with suitable V₀, b and reduced mass; compare ΔE with the measured 0.796 cm⁻¹ (23.87 GHz). Discuss the systematic error of the shape of the potential and of the one-dimensional picture.
+
+#### 3. Getting through a barrier: tunnelling
+
+**Goal:** Work out the probability that an electron passes a barrier higher than its energy, and see how it depends on the thickness.
+
+**Settings:** Tunnelling: rectangular barrier; V₀ = 1 eV, a = 0.5 nm, E = 0.5 eV, m = 1 mₑ.
+
+**Your prediction (before the experiment):** When the barrier is twice as thick, does the transmission halve, or fall by much more?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Make the barrier twice as thick, a = 1 nm. By how much does T fall?
+
+**Going deeper (level 2, master's):** Write ψ = Ae^(ikx) + Be^(−ikx) in each region, build the 2×2 transfer matrix from the continuity of ψ and ψ′ and derive T for the rectangular barrier; show that T = [1 + mV₀a²/(2ħ²)]⁻¹ in the limit E → V₀. Using that the probability current j = (ħ/m)Im(ψ*ψ′) is the same in every region, prove R + T = 1. Systematic error: read the error of the thick-barrier formula against a (the T against a graph).
+
+**Research (level 3, doctorate):** In research mode sweep a, get κ from the slope of ln T, and find the effective barrier height by comparing with the current against distance curve of a scanning tunnelling microscope (for example G. Binnig, H. Rohrer et al., Phys. Rev. Lett. 49, 57 (1982)). Discuss the work function and the image force as systematic errors.
+
+#### 4. A wave packet hits a barrier
+
+**Goal:** Follow a Gaussian packet as it splits in two at a barrier, and compare the transmitted part with T(E).
+
+**Settings:** Tunnelling: wave packet; E₀ = 0.5 eV, σ = 3 nm, V₀ = 0.6 eV, a = 0.5 nm, m = 1 mₑ.
+
+**Your prediction (before the experiment):** Is the transmitted part of the packet larger or smaller than T(E₀) at its mean energy?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Why is the transmitted part not exactly T(E₀) = 0.4060? Make σ = 10 nm; what changes?
+
+**Going deeper (level 2, master's):** Derive the momentum distribution of the Gaussian packet |φ(k)|² ∝ exp(−2σ²(k − k₀)²) and explain why the transmitted part should be ∫T(E(k))|φ(k)|²dk. Show from the eigenvalues of (1 + iHΔt/2ħ)⁻¹(1 − iHΔt/2ħ) that Crank–Nicolson is unitary (the norm is kept). Systematic error: the numerical T(E) changes with the grid step h; discuss where the difference in the info box (10⁻⁴) comes from.
+
+**Research (level 3, doctorate):** In research mode sweep σ, measure how the transmitted part approaches T(E₀), and compare with the 1/σ² correction expected from the second derivative of T(E). Compare your result with the packet simulations of A. Goldberg, H.M. Schey, J.L. Schwartz, Am. J. Phys. 35, 177 (1967).
+
 ## Instructor note
 
 The settings and expected results of each student: Experiment → Instructor: answer key (with the class code and a range of numbers).
@@ -883,3 +957,37 @@ The settings and expected results of each student: Experiment → Instructor: an
 **Answer (level 1):** At ratio 10 the efficiency becomes 0.602; with a monatomic gas (γ = 5/3) at ratio 8 it is 0.750. The hot T does not change the efficiency, only the work: the Otto efficiency has no temperature in it.
 
 **Where the model departs from reality:** The cycle is reversible and frictionless, the gas ideal with a constant heat capacity; in a real petrol engine combustion, heat losses and the knock limit bring the efficiency to about 0.25–0.35.
+
+### Quantum Physics Laboratory
+
+#### 1. What changes when the well is finite?
+
+**What you will see:** Three bound levels: 0.22894, 0.88716 and 1.81479 eV; the same as the roots of the transcendental equation. The ground level of an infinite well of the same width is 0.37603 eV: the levels of the finite well lie lower, because ψ leaks into the wall and the particle sees a wider well.
+
+**Answer (level 1):** Two bound levels are left, because z₀ = (a/2)√(2mV₀)/ħ becomes 2.56 and the number of levels is ⌈2z₀/π⌉ = 2. The ground level drops to 0.19076 eV: in the shallow well ψ leaks further into the wall. In one dimension a well, however shallow, always has at least one bound level.
+
+**Where the model departs from reality:** The walls are sharp and the mass is the same everywhere; in a real quantum well (GaAs/AlGaAs) the interface is a few atomic layers thick and the effective mass differs in the wall; the well is three-dimensional, and the motion in the plane turns each level into a subband.
+
+#### 2. Tunnel splitting in a double well
+
+**What you will see:** The two lowest levels lie close together, ΔE = 0.035721 eV apart: ψ₀ is symmetric, ψ₁ antisymmetric. The white |Ψ|² moves from one well to the other and back; ⟨x⟩ swings like a cosine and the particle passes from one well to the other in h/(2ΔE) = 57.89 fs.
+
+**Answer (level 1):** ΔE shrinks to 0.019989 eV and the crossing time grows to 103.45 fs: the splitting falls with the decay under the barrier, roughly as e^(−∫κdx). The flip of the nitrogen atom of ammonia through the plane of the hydrogens (the maser) is this effect.
+
+**Where the model departs from reality:** One dimension and one particle; in a real molecule the double well is one coordinate of the motion of many atoms, and the surroundings (collisions) destroy the oscillation.
+
+#### 3. Getting through a barrier: tunnelling
+
+**What you will see:** T = 0.10136: ten per cent, where classical physics says zero. The transfer matrix gives the same as the closed formula; R + T = 1. Inside the barrier ψ decays and comes out on the right as a smaller wave.
+
+**Answer (level 1):** T drops to 0.0028502, by a factor of 35.6. For a thick barrier T ≈ 16E(V₀−E)/V₀²·e^(−2κa) = 4e^(−2κa) = 0.0028542: twice the thickness makes T fall exponentially. The scanning tunnelling microscope sees atoms through this sensitivity.
+
+**Where the model departs from reality:** The barrier has sharp edges and is one-dimensional; in a real oxide layer the barrier height depends on the position, the thickness changes in steps of atomic layers and the electron's effective mass differs in the barrier.
+
+#### 4. A wave packet hits a barrier
+
+**What you will see:** The packet reaches the barrier, part of it is reflected and part passes. The transmitted part is 0.4071; T(E) averaged over the packet's own energies gives 0.4070. The total probability is kept to better than 10⁻⁹.
+
+**Answer (level 1):** A narrow packet has a wide spread of energies (Δk = 1/(2σ)); its high-energy part passes more easily, so the average is above T(E₀). At σ = 10 nm the energy distribution is narrower and the average comes down to 0.4061, close to T(E₀): a wide packet resembles a plane wave.
+
+**Where the model departs from reality:** The ends of the grid are walls; the calculation ends before the packet gets there. The packet is the probability amplitude of one particle; a measurement finds the particle either left or right, not half of it on each side.

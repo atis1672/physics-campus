@@ -1,7 +1,7 @@
 """The laboratories of Physics Campus. A laboratory is a package of its own (particle_lab, optics_lab, ...) with a launcher
 script next to it; adding one means adding its folder, its launcher, its icons and one entry in LABS, nothing in the
-others. Statistical physics and thermodynamics is the third; quantum physics, solid state physics and plasma physics
-follow, in this order, before v1.1.0.
+others. Statistical physics and thermodynamics is the third, quantum physics the fourth; solid state physics and plasma
+physics follow, in this order, before v1.1.0.
 
 Each laboratory starts as a separate program: from source as ``python launch_<key>_lab.py``, in the installed build as
 ``<exe>.exe`` next to the start screen's own program."""
@@ -46,6 +46,13 @@ LABS: tuple = (
          "Ising model: Monte Carlo, Onsager's and Yang's exact solutions, every state of a 4×4 lattice, the 1D chain. Random walk and diffusion: ⟨r²⟩, Pólya, the diffusion equation. "
          "Quantum distributions: Fermi and Bose gases, Bose–Einstein condensation in a trap, the black body. Heat capacity: Debye, Einstein, fitting a measurement, Schottky. Ideal gas: hard disks, cycles."),
         ("ising", "walk", "qstat", "heat", "ideal"), "#8FC46A"),
+    Lab("quantum", "quantum_lab", "launch_quantum_lab.py", "Quantum Physics Lab", "quantum-lab",
+        ("Kuantum Fiziği Laboratuvarı", "Quantum Physics Laboratory"),
+        ("Bağlı durumlar: sonsuz ve sonlu kuyu, harmonik salınıcı, çift kuyu, Morse (H₂), doğrusal duvar; sayısal düzeyler kesin sonuçlarla, üst üste binmenin zamanla salınımı. "
+         "Tünelleme: dikdörtgen engel, çift engelde rezonans, zaman içinde dalga paketi.",
+         "Bound states: infinite and finite wells, harmonic oscillator, double well, Morse (H₂), linear wall; numerical levels against exact results, a superposition moving in time. "
+         "Tunnelling: rectangular barrier, resonance in a double barrier, a wave packet in time."),
+        ("bound", "tunnel"), "#9B8CF2"),
 )
 
 

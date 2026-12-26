@@ -610,6 +610,80 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Araştırma (3. düzey, doktora):** Araştırma modunda hacim oranını 4'ten 20'ye tarayıp Otto ve Diesel verimlerini aynı sıcaklıklarla karşılaştırın; gerçek bir motorun yayımlanmış verimini (fren ısıl verimi) ideal çevrimle karşılaştırıp farkın nedenlerini sıralayın. Kaynak: J.B. Heywood, Internal Combustion Engine Fundamentals, 2nd ed. (2018), bölüm 5.
 
+### Kuantum Fiziği Laboratuvarı
+
+#### 1. Kuyu sonlu olunca ne değişir?
+
+**Amaç:** Sonlu kare kuyunun bağlı düzeylerini bulmak, sonsuz kuyuyla karşılaştırmak ve dalga fonksiyonunun duvarın içine sızdığını görmek.
+
+**Ayarlar:** Bağlı durumlar: sonlu kare kuyu; a = 1 nm, V₀ = 2 eV, m = 1 mₑ (elektron).
+
+**Tahmininiz (deneyden önce):** Aynı genişlikteki sonsuz kuyuya göre sonlu kuyunun taban düzeyi daha yüksek mi, daha alçak mı olur?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** Derinliği yarıya, V₀ = 1 eV'a indirin. Kaç bağlı düzey kalır? Taban düzeyi nasıl değişir?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Kuyunun içinde ψ = cos(kx), dışında e^(−κ|x|) yazıp ψ ve ψ′'nin sürekliliğinden çift durumlar için k·tan(ka/2) = κ koşulunu türetin; z = ka/2 ile z·tan z = √(z₀² − z²) biçimine getirip kökleri çizimle bulun. Sistematik hata: sonlu farklar ızgara adımı h ile h² gibi hata yapar; Ölçüm tablosunda nokta sayısını değiştiremezsiniz ama Araştırma modunda a'yı tarayıp sayısal ve kesin değerin farkının bilgi kutusunda 10⁻⁹ düzeyinde kaldığını gösterin. Kuyunun ortasında ψ'nin bulunma olasılığını kuyunun dışındaki payla karşılaştırın.
+
+**Araştırma (3. düzey, doktora):** Araştırma modunda GaAs/AlGaAs kuantum kuyusu için (m = 0,067 mₑ, V₀ = 0,3 eV) a'yı 3'ten 15 nm'ye tarayın ve E₀'ın a'ya bağlılığını çıkarın. Yayımlanmış bir fotolüminesans ölçümüyle (ör. R. Dingle, W. Wiegmann, C.H. Henry, Phys. Rev. Lett. 33, 827 (1974)) karşılaştırın; boşlukların katkısını ve etkin kütle farkını sistematik hata olarak tartışın.
+
+#### 2. Çift kuyuda tünel yarılması
+
+**Amaç:** Simetrik çift kuyunun en düşük iki düzeyinin farkını ölçmek ve parçacığın bir kuyudan ötekine ne kadar sürede geçtiğini bulmak.
+
+**Ayarlar:** Bağlı durumlar: çift kuyu V₀((x/b)² − 1)²; V₀ = 0.3 eV, b = 1 nm, m = 1 mₑ.
+
+**Tahmininiz (deneyden önce):** Bir kuyuda başlayan parçacık ötekine geçer mi? Engeli yükseltince geçiş hızlanır mı, yavaşlar mı?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** Engeli V₀ = 0,5 eV'a yükseltin. Yarılma ve geçiş süresi ne olur?
+
+**Derinleştirme (2. düzey, yüksek lisans):** ψ± = (ψ_L ± ψ_R)/√2 iki kuyulu yaklaşımında ΔE = 2|⟨ψ_L|H|ψ_R⟩| olduğunu ve Ψ(0) = ψ_L'nin ⟨x⟩(t) = x₀cos(ΔEt/ħ) verdiğini türetin. WKB ile ΔE ∝ exp(−∫κdx) yazıp V₀ = 0,2, 0,3, 0,4, 0,5 eV için ln ΔE'yi ∫κdx'e karşı çizin. Sistematik hata: ⟨x⟩(t)'nin kapalı biçimi ile Crank–Nicolson farkı Δt² ile küçülür; bilgi kutusundaki farkın neden 10⁻⁴ nm düzeyinde olduğunu açıklayın.
+
+**Araştırma (3. düzey, doktora):** Amonyak molekülünün eğilme koordinatı için yayımlanmış bir çift kuyu potansiyeli (ör. J.D. Swalen, J.A. Ibers, J. Chem. Phys. 36, 1914 (1962)) uygun V₀, b ve indirgenmiş kütleyle buraya yaklaştırın; ΔE'yi ölçülen 0,796 cm⁻¹ (23,87 GHz) ile karşılaştırın. Potansiyelin biçiminin ve tek boyut yaklaşımının sistematik hatasını tartışın.
+
+#### 3. Engelden geçmek: tünelleme
+
+**Amaç:** Bir elektronun enerjisinden yüksek bir engelden geçme olasılığını hesaplamak ve engelin kalınlığına bağlılığını görmek.
+
+**Ayarlar:** Tünelleme: dikdörtgen engel; V₀ = 1 eV, a = 0.5 nm, E = 0.5 eV, m = 1 mₑ.
+
+**Tahmininiz (deneyden önce):** Engelin kalınlığı iki katına çıkınca geçiş olasılığı yarıya mı iner, çok daha mı fazla düşer?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** Engeli iki katına, a = 1 nm'ye kalınlaştırın. T kaç kat küçülür?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Her bölgede ψ = Ae^(ikx) + Be^(−ikx) yazıp ψ ve ψ′'nin sürekliliğinden 2×2 aktarım matrisini kurun ve dikdörtgen engel için T'yi türetin; E → V₀ limitinde T = [1 + mV₀a²/(2ħ²)]⁻¹ olduğunu gösterin. Olasılık akımı j = (ħ/m)Im(ψ*ψ′)'nin her bölgede aynı olduğunu kullanarak R + T = 1'i kanıtlayın. Sistematik hata: kalın engel formülünün hatasını a'ya karşı (T ve a grafiği) okuyun.
+
+**Araştırma (3. düzey, doktora):** Araştırma modunda a'yı tarayıp ln T'nin eğiminden κ'yı çıkarın ve bir taramalı tünelleme mikroskobu ölçümündeki akım–uzaklık eğrisiyle (ör. G. Binnig, H. Rohrer et al., Phys. Rev. Lett. 49, 57 (1982)) karşılaştırarak etkin engel yüksekliğini bulun. İş fonksiyonunu ve görüntü kuvvetini sistematik hata olarak tartışın.
+
+#### 4. Dalga paketi engele çarpınca
+
+**Amaç:** Zaman içinde bir Gauss paketinin engelde ikiye ayrılmasını izlemek ve geçen payı T(E) ile karşılaştırmak.
+
+**Ayarlar:** Tünelleme: dalga paketi; E₀ = 0.5 eV, σ = 3 nm, V₀ = 0.6 eV, a = 0.5 nm, m = 1 mₑ.
+
+**Tahmininiz (deneyden önce):** Paketin geçen payı, ortalama enerjisindeki T(E₀)'dan büyük mü, küçük mü olur?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** Geçen pay neden tam T(E₀) = 0,4060 değil? σ'yı 10 nm yapın; ne değişir?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Gauss paketinin momentum dağılımını |φ(k)|² ∝ exp(−2σ²(k − k₀)²) olarak türetin ve geçen payın ∫T(E(k))|φ(k)|²dk olması gerektiğini açıklayın. Crank–Nicolson'un birim dönüşümlü olduğunu (norm korunur) (1 + iHΔt/2ħ)⁻¹(1 − iHΔt/2ħ) matrisinin özdeğerlerinden gösterin. Sistematik hata: ızgara adımı h ile sayısal T(E) değişir; bilgi kutusundaki farkın (10⁻⁴) nereden geldiğini tartışın.
+
+**Araştırma (3. düzey, doktora):** Araştırma modunda σ'yı tarayıp geçen payın T(E₀)'a yaklaşmasını ölçün ve 1/σ² ile beklenen düzeltmeyle karşılaştırın (T(E)'nin ikinci türevinden). Sonucunuzu A. Goldberg, H.M. Schey, J.L. Schwartz, Am. J. Phys. 35, 177 (1967)'nin paket simülasyonlarıyla karşılaştırın.
+
 ## Eğitmen notu
 
 Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğitmen: cevap anahtarı (sınıf kodu ve numara aralığı ile).
@@ -883,3 +957,37 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğit
 **Cevap (1. düzey):** Oran 10'da verim 0,602 olur; tek atomlu gazda (γ = 5/3) oran 8'de 0,750. Sıcak T verimi değiştirmez, yalnız işi değiştirir: Otto veriminde sıcaklık yoktur.
 
 **Modelin sınırı:** Çevrim tersinir ve sürtünmesizdir, gaz ideal ve ısı sığası sabittir; gerçek benzinli motorda yanma, ısı kaybı ve vuruntu sınırı yüzünden verim yaklaşık 0,25–0,35'tir.
+
+### Kuantum Fiziği Laboratuvarı
+
+#### 1. Kuyu sonlu olunca ne değişir?
+
+**Ne göreceksiniz:** Üç bağlı düzey: 0,22894, 0,88716 ve 1,81479 eV; aşkın denklemin kökleriyle aynı. Aynı genişlikte sonsuz kuyunun taban düzeyi 0,37603 eV'tur: sonlu kuyunun düzeyleri daha aşağıdadır, çünkü ψ duvarın içine sızar ve parçacığın gördüğü genişlik büyür.
+
+**Cevap (1. düzey):** İki bağlı düzey kalır, çünkü z₀ = (a/2)√(2mV₀)/ħ = 2,56 olur ve düzey sayısı ⌈2z₀/π⌉ = 2'dir. Taban düzeyi 0,19076 eV'a iner: sığ kuyuda ψ duvarın daha da içine sızar. Bir boyutta kuyu ne kadar sığ olursa olsun en az bir bağlı düzey vardır.
+
+**Modelin sınırı:** Duvarlar keskindir ve kütle her yerde aynıdır; gerçek bir kuantum kuyusunda (GaAs/AlGaAs) sınır birkaç atom katmanı kalınlığındadır ve etkin kütle duvarda başkadır; kuyu üç boyutludur, düzlemdeki hareket her düzeyi bir alt banda çevirir.
+
+#### 2. Çift kuyuda tünel yarılması
+
+**Ne göreceksiniz:** En düşük iki düzey birbirine yakındır, aralarında ΔE = 0,035721 eV vardır: ψ₀ simetrik, ψ₁ antisimetriktir. Beyaz |Ψ|² bir kuyudan ötekine gider gelir; ⟨x⟩ kosinüs gibi salınır ve parçacık bir kuyudan ötekine h/(2ΔE) = 57,89 fs'de geçer.
+
+**Cevap (1. düzey):** ΔE 0,019989 eV'a küçülür, geçiş süresi 103,45 fs'ye uzar: yarılma engelin içindeki sönme ile, kabaca e^(−∫κdx) gibi azalır. Amonyak molekülündeki azot atomunun düzlemden düzleme geçişi (maser) bu olaydır.
+
+**Modelin sınırı:** Tek boyut ve tek parçacık; gerçek bir molekülde çift kuyu birçok atomun hareketinin bir koordinatıdır ve ortam (çarpışmalar) salınımı bozar.
+
+#### 3. Engelden geçmek: tünelleme
+
+**Ne göreceksiniz:** T = 0,10136: klasik olarak sıfır olacak olasılık yüzde on. Aktarım matrisi kapalı formülle aynı sonucu verir; R + T = 1. Engelin içinde ψ söner, sağda daha küçük bir dalga olarak çıkar.
+
+**Cevap (1. düzey):** T = 0,0028502'ye iner, 35,6 kat. Kalın engelde T ≈ 16E(V₀−E)/V₀²·e^(−2κa) = 4e^(−2κa) = 0,0028542: kalınlık iki katına çıkınca T üstel olarak düşer. Taramalı tünelleme mikroskobu bu duyarlılıkla atomları görür.
+
+**Modelin sınırı:** Engel keskin kenarlıdır ve bir boyutludur; gerçek bir oksit katmanında engel yüksekliği konuma bağlıdır, kalınlık atom katmanlarıyla değişir ve elektronun etkin kütlesi engelde başkadır.
+
+#### 4. Dalga paketi engele çarpınca
+
+**Ne göreceksiniz:** Paket engele varır, bir kısmı yansır, bir kısmı geçer. Geçen pay 0,4071; paketin kendi enerjileri üzerinden ortalanmış T(E) 0,4070 verir. Toplam olasılık 10⁻⁹'dan iyi korunur.
+
+**Cevap (1. düzey):** Dar bir paketin enerjileri yayvandır (Δk = 1/(2σ)); yüksek enerjili kısmı daha kolay geçtiği için ortalama T(E₀)'dan büyüktür. σ = 10 nm'de enerji dağılımı daralır ve ortalama 0,4061'e, T(E₀)'a yaklaşır: geniş paket düzlem dalgaya benzer.
+
+**Modelin sınırı:** Izgaranın uçları duvardır; hesap paket oraya varmadan biter. Paket tek bir parçacığın olasılık genliğidir; ölçümde parçacık ya solda ya sağda bulunur, yarısı iki tarafta değil.

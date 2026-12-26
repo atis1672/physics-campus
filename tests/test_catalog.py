@@ -42,7 +42,7 @@ from particle_lab import nuclear as N  # noqa: E402
 from particle_lab.particles import P  # noqa: E402
 from stat_lab import ising as SI  # noqa: E402
 
-for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"), ("stat", "stat_lab.gui")):
+for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"), ("stat", "stat_lab.gui"), ("quantum", "quantum_lab.gui")):
     App = __import__(mod, fromlist=["App"]).App
     root = tk.Tk()
     errors = []
@@ -83,6 +83,13 @@ for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"),
               and all(calc for _, _, calc in by["ising:4x4"].rows[1:]))
         check("stat: the chain with Kramers and Wannier", "Kramers" in by["ising:chain"].source)
         tries = [sq, by["ising:4x4"], by["ising:chain"]]
+    elif lab == "quantum":
+        mo = by["bound:morse"]
+        check("quantum: H₂ in the Morse entry with Huber and Herzberg, the measured D₀ next to the program's", "Herzberg" in mo.source
+              and "4.4781" in C.details(mo, "en") and "4.4757" in C.details(mo, "en"), C.details(mo, "en"))
+        check("quantum: the infinite well and the barrier are marked as calculated", all(calc for _, _, calc in by["bound:infinite"].rows)
+              and by["tunnel:barrier"].rows[0][2])
+        tries = [by["bound:infinite"], mo, by["tunnel:barrier"], by["tunnel:resonant"]]
     else:
         for k, m in OM.MATERIALS.items():
             e = by[f"mat:{k}"]
@@ -103,7 +110,7 @@ for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"),
     check(f"{lab}: the catalogue shows every entry at first", len(w.tree.get_children()) == len(es))
     p = app.pal
     check(f"{lab}: the catalogue in the colours of the theme", root.winfo_rgb(w.win.cget("bg")) == root.winfo_rgb(p["bg"]) and root.winfo_rgb(w.info.cget("bg")) == root.winfo_rgb(p["surface"]))
-    w.query.set({"particle": "U-238", "optics": "KTP", "stat": "Onsager"}[lab])
+    w.query.set({"particle": "U-238", "optics": "KTP", "stat": "Onsager", "quantum": "Airy"}[lab])
     root.update()
     got = [w._by[i].name for i in w.tree.get_children()]
     check(f"{lab}: search", got and (("U-238" in got) if lab == "particle" else any("KTP" in g for g in got) if lab == "optics" else len(got) == 1), got[:5])
@@ -172,7 +179,7 @@ for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"),
 # ---------------------------------------------------------------- 125 %: the buttons of the catalogue fit, dark theme
 from lab_common.settings import write_settings  # noqa: E402
 write_settings(theme="dark")
-for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"), ("stat", "stat_lab.gui")):
+for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"), ("stat", "stat_lab.gui"), ("quantum", "quantum_lab.gui")):
     App = __import__(mod, fromlist=["App"]).App
     for lang in ("tr", "en"):
         os.environ["PHYSICS_CAMPUS_LANG"] = lang

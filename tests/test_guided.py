@@ -22,6 +22,7 @@ from lab_common.texts import COMMON  # noqa: E402
 from optics_lab.guided import GUIDED as OPTICS  # noqa: E402
 from particle_lab.guided import GUIDED as PARTICLE  # noqa: E402
 from stat_lab.guided import GUIDED as STAT  # noqa: E402
+from quantum_lab.guided import GUIDED as QUANTUM  # noqa: E402
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(errors="replace")
@@ -37,11 +38,12 @@ def check(name, ok, info=""):
 from optics_lab.texts import T as OPTICS_TEXTS  # noqa: E402
 from particle_lab.texts import T as PARTICLE_TEXTS  # noqa: E402
 from stat_lab.texts import T as STAT_TEXTS  # noqa: E402
+from quantum_lab.texts import T as QUANTUM_TEXTS  # noqa: E402
 
-for lab, texts in (("particle", PARTICLE_TEXTS), ("optics", OPTICS_TEXTS), ("stat", STAT_TEXTS)):
+for lab, texts in (("particle", PARTICLE_TEXTS), ("optics", OPTICS_TEXTS), ("stat", STAT_TEXTS), ("quantum", QUANTUM_TEXTS)):
     clash = [k for k in COMMON if texts.get(k) != COMMON[k]]
     check(f"{lab}: no text of the laboratory hides a text of the window frame (a button would read wrong)", not clash, clash)
-for lab, guided in (("particle", PARTICLE), ("optics", OPTICS), ("stat", STAT)):
+for lab, guided in (("particle", PARTICLE), ("optics", OPTICS), ("stat", STAT), ("quantum", QUANTUM)):
     keys = [g.key for g in guided]
     check(f"{lab}: names of the guided experiments are unique", len(set(keys)) == len(keys), keys)
     for g in guided:
@@ -70,11 +72,11 @@ for lang, f in (("tr", "GUIDED_EXPERIMENTS_TR.md"), ("en", "GUIDED_EXPERIMENTS_E
     student, _, teacher = text.partition("## " + ("Eğitmen notu" if lang == "tr" else "Instructor note"))
     i = 0 if lang == "tr" else 1
     check(f"docs/{f}: every experiment, answers only in the instructor part",
-          all(g.title[i] in student and g.title[i] in teacher and g.answer[i] not in student and g.answer[i] in teacher for g in PARTICLE + OPTICS + STAT))
+          all(g.title[i] in student and g.title[i] in teacher and g.answer[i] not in student and g.answer[i] in teacher for g in PARTICLE + OPTICS + STAT + QUANTUM))
     check(f"docs/{f}: the prediction with room to write in the student part, what you will see only in the instructor part",
-          all(g.predict[i] in student and g.observe[i] not in student and g.observe[i] in teacher for g in PARTICLE + OPTICS + STAT) and student.count("." * 90) == 2 * len(PARTICLE + OPTICS + STAT))
+          all(g.predict[i] in student and g.observe[i] not in student and g.observe[i] in teacher for g in PARTICLE + OPTICS + STAT + QUANTUM) and student.count("." * 90) == 2 * len(PARTICLE + OPTICS + STAT + QUANTUM))
     check(f"docs/{f}: three levels for every experiment in the student part (question, going deeper, research), with the note on levels",
-          all(g.question[i] in student and g.deeper[i] in student and g.research[i] in student for g in PARTICLE + OPTICS + STAT)
+          all(g.question[i] in student and g.deeper[i] in student and g.research[i] in student for g in PARTICLE + OPTICS + STAT + QUANTUM)
           and ("Üç düzey" if lang == "tr" else "Three levels") in student)
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
 check("README: the three levels in Turkish and English", "**Üç düzey:**" in readme and "**Three levels:**" in readme and "doktora" in readme.lower() and "doctorate" in readme.lower())
@@ -102,7 +104,7 @@ def settle(app, root, limit=120.0):
 
 
 errors = []
-for lab, mod, guided, cls_pages in (("particle", "particle_lab.gui", PARTICLE, None), ("optics", "optics_lab.gui", OPTICS, None), ("stat", "stat_lab.gui", STAT, None)):
+for lab, mod, guided, cls_pages in (("particle", "particle_lab.gui", PARTICLE, None), ("optics", "optics_lab.gui", OPTICS, None), ("stat", "stat_lab.gui", STAT, None), ("quantum", "quantum_lab.gui", QUANTUM, None)):
     root = tk.Tk()
     root.report_callback_exception = lambda *e: errors.append(repr(e[1]))
     App = __import__(mod, fromlist=["App"]).App

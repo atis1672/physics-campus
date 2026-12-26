@@ -33,7 +33,7 @@ jobs:
           $expected = (python -c "from lab_common.version import __version__; print(__version__)").Trim()
           $got = (& "$d\Physics Campus (console).exe" --version | Select-Object -Last 1).Trim()
           if ($got -ne $expected) { throw "built version '$got' is not '$expected'" }
-          foreach ($p in "Particle Lab", "Optics Lab", "Statistical Physics Lab") {
+          foreach ($p in "Particle Lab", "Optics Lab", "Statistical Physics Lab", "Quantum Physics Lab") {
             & "$d\$p (console).exe" --selftest
             if ($LASTEXITCODE -ne 0) { throw "selftest of $p failed with exit code $LASTEXITCODE" }
           }
@@ -60,6 +60,8 @@ jobs:
           if (-not ($out | Select-String -SimpleMatch "ok: energy drift of a crystal hit")) { throw "the installed program did not run the crystal hit" }
           & (Join-Path $target "Statistical Physics Lab (console).exe") --selftest
           if ($LASTEXITCODE -ne 0) { throw "selftest of the installed Statistical Physics Lab failed" }
+          & (Join-Path $target "Quantum Physics Lab (console).exe") --selftest
+          if ($LASTEXITCODE -ne 0) { throw "selftest of the installed Quantum Physics Lab failed" }
           & (Join-Path $target "Physics Campus (console).exe") --guitest
           if ($LASTEXITCODE -ne 0) { throw "window test of the installed program failed" }
           "installed: OK"

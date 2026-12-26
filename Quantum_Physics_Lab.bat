@@ -1,0 +1,19 @@
+@echo off
+rem Quantum Physics Lab - programi baslatir / starts the program.
+rem Hata ayiklamak icin / for debugging: Quantum_Physics_Lab.bat console
+cd /d "%~dp0"
+set "PC_PY=%LOCALAPPDATA%\PhysicsCampus\env\Scripts"
+if not exist "%PC_PY%\python.exe" (
+    echo Physics Campus henuz kurulmamis / not installed yet.
+    choice /c EH /m "Simdi Install.bat ile kurulsun mu? / Install it now with Install.bat? (E=evet/yes, H=hayir/no)"
+    if errorlevel 2 exit /b 1
+    call "%~dp0Install.bat"
+)
+if not exist "%PC_PY%\python.exe" exit /b 1
+if /i "%~1"=="console" goto console
+if /i "%~1"=="konsol" goto console
+start "" "%PC_PY%\pythonw.exe" "%~dp0launch_quantum_lab.py" %*
+exit /b
+:console
+"%PC_PY%\python.exe" "%~dp0launch_quantum_lab.py"
+pause

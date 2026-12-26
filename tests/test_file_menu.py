@@ -97,7 +97,7 @@ c2 = RP.citation("1.0.0", tmp / "cff")
 check("report: after the release the citation carries the year and the DOI", "(2027)" in c2 and "https://doi.org/10.5281/zenodo.1" in c2, c2)
 check("report: every text in Turkish and English", all(isinstance(v, tuple) and len(v) == 2 and all(v) for v in RP.TEXTS.values()))
 
-for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"), ("stat", "stat_lab.gui")):
+for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"), ("stat", "stat_lab.gui"), ("quantum", "quantum_lab.gui")):
     App = __import__(mod, fromlist=["App"]).App
     check(f"{lab}: every tab lists its sources (empty only for tabs of closed formulas)", set(App.SOURCES) == set(App.PAGES)
           and all(isinstance(v, tuple) for v in App.SOURCES.values()), sorted(App.SOURCES))
@@ -314,7 +314,7 @@ shell._finish_workers(0.1)
 # ---------------------------------------------------------------- clipping at 125 % (1536 x 864), both languages, dark theme
 from lab_common.settings import write_settings  # noqa: E402
 write_settings(theme="dark")
-for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"), ("stat", "stat_lab.gui")):
+for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"), ("stat", "stat_lab.gui"), ("quantum", "quantum_lab.gui")):
     App = __import__(mod, fromlist=["App"]).App
     for lang in ("tr", "en"):
         root = tk.Tk()
