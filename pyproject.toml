@@ -5,14 +5,14 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "physics-campus"
 version = "1.1.0"
-description = "Physics laboratories for teaching and research: particles and accelerators, optics and lasers, statistical physics, quantum physics; live experiments, typed and spoken commands."
+description = "Physics laboratories for teaching and research: particles and accelerators, optics and lasers, statistical physics, quantum physics, solid state physics; live experiments, typed and spoken commands."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE", "THIRD_PARTY_LICENSES.md"]
 authors = [{ name = "Serdar Önen" }, { name = "Emre Genc" }]
 requires-python = ">=3.10"
 dependencies = ["numpy==2.5.5", "scipy==1.18.1", "pillow==13.0.0"]
-keywords = ["physics education", "particle physics", "accelerator physics", "optics", "lasers", "statistical physics", "quantum mechanics", "simulation"]
+keywords = ["physics education", "particle physics", "accelerator physics", "optics", "lasers", "statistical physics", "quantum mechanics", "solid state physics", "simulation"]
 classifiers = ["Programming Language :: Python :: 3", "Topic :: Education", "Topic :: Scientific/Engineering :: Physics", "Operating System :: OS Independent"]
 
 [project.optional-dependencies]
@@ -22,5 +22,5 @@ voice = ["vosk==0.3.45", "sounddevice==0.5.6", "faster-whisper==1.2.1"]
 Repository = "https://github.com/atis1672/physics-campus"
 
 [tool.setuptools]
-packages = { find = { include = ["campus*", "lab_common*", "particle_lab*", "optics_lab*", "stat_lab*", "quantum_lab*"] } }
-py-modules = ["launch_campus", "launch_particle_lab", "launch_optics_lab", "launch_stat_lab", "launch_quantum_lab"]
+packages = { find = { include = ["campus*", "lab_common*", "particle_lab*", "optics_lab*", "stat_lab*", "quantum_lab*", "solid_lab*"] } }
+py-modules = ["launch_campus", "launch_particle_lab", "launch_optics_lab", "launch_stat_lab", "launch_quantum_lab", "launch_solid_lab"]

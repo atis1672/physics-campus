@@ -82,7 +82,7 @@ try:
 except ImportError:
     check("release workflow: two jobs (text)", "windows-installer:" in wf and "needs: windows-installer" in wf)
 check("release workflow: builds on every push to main and on v* tags", "branches: [main]" in wf and 'tags: ["v*"]' in wf)
-check("release workflow: tests the built programs, every laboratory", all(s in wf for s in ("--version", "--selftest", "--guitest", "Particle Lab", "Optics Lab", "Statistical Physics Lab", "Quantum Physics Lab")))
+check("release workflow: tests the built programs, every laboratory", all(s in wf for s in ("--version", "--selftest", "--guitest", "Particle Lab", "Optics Lab", "Statistical Physics Lab", "Quantum Physics Lab", "Solid State Physics Lab")))
 check("release workflow: the steps that run the programs have a time limit", wf.count("timeout-minutes:") >= 3)
 _tw = read(".github/workflows/tests.yml")
 check("test workflow: every step that runs tests has a time limit, the window test runs, and the start screen on a 1024 x 768 screen",

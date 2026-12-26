@@ -22,7 +22,7 @@ MAX_BYTES = 1_000_000                         # an experiment file is a few hund
 SEED_MAX = 2 ** 32 - 1
 # names of the laboratories for the message about a file of another one (a laboratory may not import the start screen;
 # test_campus checks that this matches campus.labs.LABS)
-LAB_NAMES = {"particle": "Particle Lab", "optics": "Optics Lab", "stat": "Statistical Physics Lab", "quantum": "Quantum Physics Lab"}
+LAB_NAMES = {"particle": "Particle Lab", "optics": "Optics Lab", "stat": "Statistical Physics Lab", "quantum": "Quantum Physics Lab", "solid": "Solid State Physics Lab"}
 
 
 class ExperimentError(ValueError):

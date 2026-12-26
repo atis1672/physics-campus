@@ -30,6 +30,7 @@ from lab_common.texts import COMMON  # noqa: E402
 from optics_lab.guided import GUIDED as OPTICS  # noqa: E402
 from stat_lab.guided import GUIDED as STAT  # noqa: E402
 from quantum_lab.guided import GUIDED as QUANTUM  # noqa: E402
+from solid_lab.guided import GUIDED as SOLID  # noqa: E402
 from particle_lab.guided import GUIDED as PARTICLE  # noqa: E402
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -116,7 +117,7 @@ check("every refusal has a text in both languages", all(k in COMMON for k in ("m
 import ast  # noqa: E402
 import collections  # noqa: E402
 _dups = []
-for _p in [ROOT / "lab_common" / "texts.py", *sorted((ROOT / "particle_lab").glob("texts*.py")), ROOT / "optics_lab" / "texts.py", ROOT / "stat_lab" / "texts.py", ROOT / "quantum_lab" / "texts.py"]:
+for _p in [ROOT / "lab_common" / "texts.py", *sorted((ROOT / "particle_lab").glob("texts*.py")), ROOT / "optics_lab" / "texts.py", ROOT / "stat_lab" / "texts.py", ROOT / "quantum_lab" / "texts.py", ROOT / "solid_lab" / "texts.py"]:
     for _n in ast.walk(ast.parse(_p.read_text(encoding="utf-8"))):
         if isinstance(_n, ast.Dict):
             _keys = [k.value for k in _n.keys if isinstance(k, ast.Constant)]
@@ -196,7 +197,7 @@ for bad, key in (("5-3", "st_bad_range"), ("1-600", "st_too_many"), ("", "st_no_
         check(f"numbers: {bad!r} refused ({key})", exc.key == key, exc.key)
 
 class_ = [Student.make("FIZ501-2027", str(i)) for i in range(1, 41)]
-for lab, guided in (("particle", PARTICLE), ("optics", OPTICS), ("stat", STAT), ("quantum", QUANTUM)):
+for lab, guided in (("particle", PARTICLE), ("optics", OPTICS), ("stat", STAT), ("quantum", QUANTUM), ("solid", SOLID)):
     for g in guided:
         check(f"{lab}/{g.key}: a prediction to write first, in Turkish and English", g.predict[0].strip() and g.predict[1].strip() and g.predict[0] != g.predict[1]
               and "?" in g.predict[0] and "?" in g.predict[1])
@@ -306,7 +307,7 @@ def settle(app, root, limit=120.0):
 
 
 errors = []
-for lab, mod, guided in (("particle", "particle_lab.gui", PARTICLE), ("optics", "optics_lab.gui", OPTICS), ("stat", "stat_lab.gui", STAT), ("quantum", "quantum_lab.gui", QUANTUM)):
+for lab, mod, guided in (("particle", "particle_lab.gui", PARTICLE), ("optics", "optics_lab.gui", OPTICS), ("stat", "stat_lab.gui", STAT), ("quantum", "quantum_lab.gui", QUANTUM), ("solid", "solid_lab.gui", SOLID)):
     root = tk.Tk()
     root.report_callback_exception = lambda *e: errors.append(repr(e[1]))
     App = __import__(mod, fromlist=["App"]).App

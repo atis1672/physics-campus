@@ -10,7 +10,7 @@ import numpy as np
 from lab_common.kinds import KindPage
 from lab_common.page import C1, C2, C3, C4
 from quantum_lab import schro as S
-from quantum_lab.pages.draw import Scene
+from lab_common.scene import Scene
 
 WAVE, ENV, DENS = (96, 165, 250), (148, 163, 184), (253, 224, 71)
 

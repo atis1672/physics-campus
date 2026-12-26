@@ -2,6 +2,21 @@
 
 ## 1.1.0 (hazırlanıyor / in preparation)
 
+- **Yeni laboratuvar: Katıhal Fiziği (pls-27):** Beşinci laboratuvar, kendi kartı, simgesi ve programıyla
+  (`Solid_State_Physics_Lab.bat`). İki sekme. Fononlar: tek ve iki atomlu zincirin dağınımı dinamik matrisin özdeğerlerinden, kapalı
+  formüllerle karşılaştırılarak; durum yoğunluğu, ısı sığası (1B Debye ve Dulong–Petit ile), sonlu zincirin kipleri. Elektron bantları:
+  Kronig–Penney düzlem dalga açılımıyla, cos(ka) = f(E) koşulunun kesin kökleriyle karşılaştırılarak; neredeyse serbest elektron
+  kestirimi; grafende sıkı bağ, Dirac konisi, Fermi hızı ve sıfır yakınındaki doğrusal durum yoğunluğu; iki atlamalı zincirde (SSH)
+  uç durumları. Araştırma modu altı deneyde, dört rehberli deney üç düzeyiyle, katalog, öz-sınama. Ortak çizim modülü
+  `lab_common/scene.py`'ye taşındı. Test: `tests/test_solid.py`; yöntemler `SOLID_LAB.md`. /
+  *New laboratory: Solid State Physics (pls-27): the fifth laboratory, with its own card, icon and program
+  (`Solid_State_Physics_Lab.bat`). Two tabs. Phonons: dispersion of the monatomic and the diatomic chain from the eigenvalues of the
+  dynamical matrix, compared with the closed formulas; density of states, heat capacity (against 1D Debye and Dulong–Petit), modes of
+  a finite chain. Electron bands: Kronig–Penney by a plane-wave expansion, compared with the exact roots of cos(ka) = f(E); the nearly
+  free electron estimate; graphene by tight binding, the Dirac cone, the Fermi velocity and the linear density of states near zero;
+  end states of the chain with two hoppings (SSH). Research mode in six experiments, four guided experiments with their three
+  levels, catalogue, self test. The shared drawing module moved to `lab_common/scene.py`. Test: `tests/test_solid.py`; methods in
+  `SOLID_LAB.md`.*
 - **Yeni laboratuvar: Kuantum Fiziği (pls-26):** Dördüncü laboratuvar, başlangıç ekranında kendi kartı ve simgesiyle, ayrı program
   olarak (`Quantum_Physics_Lab.bat`, Windows kurulumunda "Quantum Physics Lab"). İki sekme. Bağlı durumlar: sonsuz ve sonlu kuyu,
   harmonik salınıcı, çift kuyu, Morse (H₂, ölçülmüş D_e ve ω_e ile) ve doğrusal duvar; düzeyler sonlu farklarla (iki ızgara ve

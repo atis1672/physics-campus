@@ -684,6 +684,80 @@ This file is written from the program's list of experiments (`python tools/make_
 
 **Research (level 3, doctorate):** In research mode sweep σ, measure how the transmitted part approaches T(E₀), and compare with the 1/σ² correction expected from the second derivative of T(E). Compare your result with the packet simulations of A. Goldberg, H.M. Schey, J.L. Schwartz, Am. J. Phys. 35, 177 (1967).
 
+### Solid State Physics Laboratory
+
+#### 1. Sound in a chain: the dispersion relation
+
+**Goal:** Get the dispersion of a monatomic chain, find the speed of sound and the highest frequency.
+
+**Settings:** Phonons: monatomic chain; K = 10 N/m, M = 40 u, a = 0.5 nm.
+
+**Your prediction (before the experiment):** When the mass is doubled, what happens to the speed of sound in the chain: does it halve, or drop a little?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Double the mass to M = 80 u. What happens to the speed of sound and the highest frequency?
+
+**Going deeper (level 2, master's):** Put u_n = A e^(i(kna − ωt)) into Mu″_n = K(u_(n+1) − 2u_n + u_(n−1)) and derive ω = 2√(K/M)|sin(ka/2)|; write the group velocity as dω/dk and show that it vanishes at k = π/a. Derive the density of states from g(ω) = (L/π)/|dω/dk| and compare with the numerical histogram in the graph. Systematic error: how does the bin width round off the divergence at ν_max?
+
+**Research (level 3, doctorate):** In research mode sweep M and show that the highest frequency goes as M^(−1/2). Fit the chain model to a measured phonon dispersion of an element along [100] (for example copper: E.C. Svensson, B.N. Brockhouse, J.M. Rowe, Phys. Rev. 155, 619 (1967)), get K, and discuss why the fit fails near the zone edge.
+
+#### 2. The optical branch and the gap of a diatomic chain
+
+**Goal:** Find the two branches of a chain with two different masses and the frequency gap between them.
+
+**Settings:** Phonons: diatomic chain; M₁ = 22.99 u (Na), M₂ = 35.45 u (Cl), K = 15 N/m, a = 0.564 nm.
+
+**Your prediction (before the experiment):** When the two masses are equal, what happens to the frequency gap between the two branches?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Set both masses to 30 u. What happens to the gap? Why?
+
+**Going deeper (level 2, master's):** Set up the 2×2 equations of motion of the diatomic chain and derive the two roots of ω²; find the values at k = 0 and k = π/a by hand. Show that in the optical branch at k = 0 the amplitudes of the two atoms have the ratio −M₂/M₁. Settings: change M₂ from 25 to 80 u and plot the gap against M₂ in the Measurement table.
+
+**Research (level 3, doctorate):** Fit K by comparing with the measured phonon dispersion of NaCl (for example G. Raunio, L. Almqvist, R. Stedman, Phys. Rev. 178, 1496 (1969)); discuss why this model cannot give the splitting of the optical branch into LO and TO, and relate it to the Lyddane–Sachs–Teller relation.
+
+#### 3. Where do band gaps come from? Kronig–Penney
+
+**Goal:** Find the allowed bands and the gaps in a periodic potential of square barriers, and compare with the nearly free electron estimate.
+
+**Settings:** Electron bands: Kronig–Penney; a = 1 nm, b = 0.2 nm, V₀ = 2 eV, m = 1 mₑ.
+
+**Your prediction (before the experiment):** When the barrier height is halved, does the first band gap halve too?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Lower the barrier to V₀ = 1 eV. What happens to the first gap and the estimate?
+
+**Going deeper (level 2, master's):** Derive the condition cos(ka) = f(E) with Bloch's theorem and transfer matrices. Show with perturbation theory that for a weak potential the gap at the zone edge is 2|V_G|, and work out V_G as the Fourier coefficient of the square barrier. Systematic error: how do the bands change with fewer plane waves (161 in the code)? Take the limit b → 0 with V₀b fixed: the Dirac comb.
+
+**Research (level 3, doctorate):** In research mode sweep V₀ and get how the first gap depends on it; show the linear law (2|V_G|) for a weak potential and the approach to the tight-binding limit for a strong one. Compare the miniband widths with a semiconductor superlattice measurement (for example L. Esaki, R. Tsu, IBM J. Res. Dev. 14, 61 (1970)).
+
+#### 4. The Dirac cone of graphene
+
+**Goal:** See the two bands of graphene meet at the K point, and measure the Fermi velocity from the slope.
+
+**Settings:** Electron bands: graphene; t = 2.8 eV, a_CC = 0.142 nm.
+
+**Your prediction (before the experiment):** Do the two bands of graphene meet at a point, or does a gap stay between them?
+
+..........................................................................................
+
+..........................................................................................
+
+**Question (level 1, undergraduate):** Set t to 3 eV. What happens to the Fermi velocity? Which is closer to the measured value of about 10⁶ m/s?
+
+**Going deeper (level 2, master's):** Set up the 2×2 Hamiltonian of the honeycomb lattice with sublattices A and B and derive E = ±t|f(k)|; expand around K to find E = ±(3ta/2)|q|. Derive that the density of states is linear in |E| near zero, with its coefficient, and compare with the ratio in the info box. Systematic error: how does the grid spoil the density of states as |E| → 0?
+
+**Research (level 3, doctorate):** In research mode sweep t and show that v_F is linear in t. Get t from the measured Fermi velocity (for example K.S. Novoselov et al., Nature 438, 197 (2005)) and compare with the value from DFT (A.H. Castro Neto et al., Rev. Mod. Phys. 81, 109 (2009)); discuss how the electron–electron interaction raises v_F.
+
 ## Instructor note
 
 The settings and expected results of each student: Experiment → Instructor: answer key (with the class code and a range of numbers).
@@ -991,3 +1065,37 @@ The settings and expected results of each student: Experiment → Instructor: an
 **Answer (level 1):** A narrow packet has a wide spread of energies (Δk = 1/(2σ)); its high-energy part passes more easily, so the average is above T(E₀). At σ = 10 nm the energy distribution is narrower and the average comes down to 0.4061, close to T(E₀): a wide packet resembles a plane wave.
 
 **Where the model departs from reality:** The ends of the grid are walls; the calculation ends before the packet gets there. The packet is the probability amplitude of one particle; a measurement finds the particle either left or right, not half of it on each side.
+
+### Solid State Physics Laboratory
+
+#### 1. Sound in a chain: the dispersion relation
+
+**What you will see:** At small k, ν rises along a straight line: its slope is the speed of sound, a√(K/M) = 6135 m/s. At the zone edge (k = π/a) the curve flattens and the highest frequency is 3.9057 THz; there the group velocity is zero and the wave stands still.
+
+**Answer (level 1):** Both fall by √2: the speed of sound to 4338.1 m/s, the highest frequency to 2.7617 THz. Solids of heavy atoms have slow sound and low phonon frequencies; their Debye temperatures are small for the same reason (lead 105 K, diamond 2230 K).
+
+**Where the model departs from reality:** One dimension, nearest-neighbour springs only, small vibrations; a real solid has three dimensions, transverse branches and further neighbours, and the springs are not linear for large vibrations.
+
+#### 2. The optical branch and the gap of a diatomic chain
+
+**What you will see:** There are two branches. At the zone edge the acoustic branch ends at 3.5929 THz and the optical starts at 4.4616 THz: a gap with no vibration at all lies between them. The optical branch is at 5.7284 THz at k = 0; there the two atoms swing against each other.
+
+**Answer (level 1):** The gap closes: the two branches meet at 3.9057 THz at the zone edge. With equal masses the real cell is half as long; the diatomic picture folds the dispersion of the monatomic chain in half. The gap opens only when the masses (or the springs) differ.
+
+**Where the model departs from reality:** One spring constant is chosen; in real NaCl the forces include the long-range Coulomb interaction between the ions, and the optical branch splits into longitudinal and transverse (the LO–TO splitting).
+
+#### 3. Where do band gaps come from? Kronig–Penney
+
+**What you will see:** The first band starts at 0.2427 eV. The gaps are 0.5778 and 0.6412 eV; the plane waves give the same bands as the exact roots. In the cos(ka) = f(E) graph there is no solution where |f| > 1: those are the gaps. The nearly free estimate gives 0.7484 eV for the first gap.
+
+**Answer (level 1):** The first gap falls to 0.3296 eV and the estimate to 0.3742 eV: as the potential gets weaker the estimate comes closer, because 2|V_G| is a first-order result. The gap opens at the zone edge, where Bragg reflection makes two standing waves.
+
+**Where the model departs from reality:** One electron, one dimension, square barriers; in a real crystal the potential is smooth and the electrons repel each other.
+
+#### 4. The Dirac cone of graphene
+
+**What you will see:** The bands are at ±8.4 eV (±3t) at Γ, ±2.8 eV at M, and meet at zero at K. Around K the energy grows linearly with |q|: ħv_F = 0.5964 eV·nm, v_F = 9.061·10⁵ m/s, about one three-hundredth of the speed of light. The density of states near zero is linear in |E|.
+
+**Answer (level 1):** v_F is proportional to t: it becomes 9.708·10⁵ m/s and is closer to the measured value. The interaction between the electrons also adds to the measured v_F; the choice of t therefore depends on which measurement is used.
+
+**Where the model departs from reality:** Nearest-neighbour hopping only; second neighbours break the electron–hole symmetry, one layer and no substrate; in a real sample the substrate and defects can open small gaps at the cones.

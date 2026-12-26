@@ -684,6 +684,80 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Araştırma (3. düzey, doktora):** Araştırma modunda σ'yı tarayıp geçen payın T(E₀)'a yaklaşmasını ölçün ve 1/σ² ile beklenen düzeltmeyle karşılaştırın (T(E)'nin ikinci türevinden). Sonucunuzu A. Goldberg, H.M. Schey, J.L. Schwartz, Am. J. Phys. 35, 177 (1967)'nin paket simülasyonlarıyla karşılaştırın.
 
+### Katıhal Fiziği Laboratuvarı
+
+#### 1. Zincirde ses: dağınım bağıntısı
+
+**Amaç:** Tek atomlu zincirin dağınımını çıkarmak, ses hızını ve en yüksek frekansı bulmak.
+
+**Ayarlar:** Fononlar: tek atomlu zincir; K = 10 N/m, M = 40 u, a = 0.5 nm.
+
+**Tahmininiz (deneyden önce):** Kütle iki katına çıkınca zincirde ses hızı ne olur: yarıya mı iner, biraz mı azalır?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** Kütleyi iki katına, M = 80 u'ya çıkarın. Ses hızı ve en yüksek frekans ne olur?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Mu″_n = K(u_(n+1) − 2u_n + u_(n−1)) denklemine u_n = A e^(i(kna − ωt)) koyarak ω = 2√(K/M)|sin(ka/2)| bağıntısını türetin; grup hızını dω/dk olarak yazın ve k = π/a'da sıfır olduğunu gösterin. Durum yoğunluğunu g(ω) = (L/π)/|dω/dk| ile türetip grafikteki sayısal histogramla karşılaştırın. Sistematik hata: histogramın kutu genişliği ν_max'taki sonsuzluğu nasıl yuvarlıyor?
+
+**Araştırma (3. düzey, doktora):** Araştırma modunda M'yi tarayıp en yüksek frekansın M^(−1/2) ile değiştiğini gösterin. Bir elementin ölçülmüş fonon dağınımını (ör. bakır için E.C. Svensson, B.N. Brockhouse, J.M. Rowe, Phys. Rev. 155, 619 (1967)) [100] yönünde zincir modeline uydurup K'yı çıkarın ve uydurmanın neden bölge kenarında bozulduğunu tartışın.
+
+#### 2. İki atomlu zincirde optik dal ve aralık
+
+**Amaç:** Kütleleri farklı iki atomlu zincirin iki dalını ve aralarındaki frekans aralığını bulmak.
+
+**Ayarlar:** Fononlar: iki atomlu zincir; M₁ = 22.99 u (Na), M₂ = 35.45 u (Cl), K = 15 N/m, a = 0.564 nm.
+
+**Tahmininiz (deneyden önce):** İki kütle eşit olunca iki dal arasındaki frekans aralığı ne olur?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** İki kütleyi de 30 u yapın. Aralık ne olur? Neden?
+
+**Derinleştirme (2. düzey, yüksek lisans):** İki atomlu zincirin 2×2 hareket denklemini kurup ω²'nin iki kökünü türetin; k = 0 ve k = π/a'daki değerleri elle bulun. Optik dalda k = 0'da iki atomun genliklerinin oranının −M₂/M₁ olduğunu gösterin. Ayarlar: M₂'yi 25'ten 80 u'ya değiştirip aralığın M₂'ye bağlılığını Ölçüm tablosunda çizin.
+
+**Araştırma (3. düzey, doktora):** NaCl'nin ölçülmüş fonon dağınımıyla (ör. G. Raunio, L. Almqvist, R. Stedman, Phys. Rev. 178, 1496 (1969)) karşılaştırarak K'yı uydurun; optik dalın LO ve TO olarak ayrılmasını bu modelin neden veremediğini tartışın ve Lyddane–Sachs–Teller bağıntısıyla ilişkilendirin.
+
+#### 3. Bant aralıkları nereden gelir? Kronig–Penney
+
+**Amaç:** Kare engellerden oluşan periyodik potansiyelde izinli bantları ve aralıkları bulmak, neredeyse serbest elektron kestirimiyle karşılaştırmak.
+
+**Ayarlar:** Elektron bantları: Kronig–Penney; a = 1 nm, b = 0.2 nm, V₀ = 2 eV, m = 1 mₑ.
+
+**Tahmininiz (deneyden önce):** Engel yüksekliği yarıya inince ilk bant aralığı da yarıya mı iner?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** Engeli V₀ = 1 eV'a indirin. İlk aralık ve kestirim ne olur?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Bloch kuramı ve aktarım matrisiyle cos(ka) = f(E) koşulunu türetin. Zayıf potansiyelde ikinci mertebe pertürbasyonla bölge kenarındaki aralığın 2|V_G| olduğunu gösterin ve V_G'yi kare engelin Fourier katsayısı olarak hesaplayın. Sistematik hata: düzlem dalga sayısı azaldıkça (kodda 161) bantlar nasıl değişir? b → 0, V₀b sabit limitinde Dirac tarağına geçin.
+
+**Araştırma (3. düzey, doktora):** Araştırma modunda V₀'ı tarayıp ilk aralığın V₀'a bağlılığını çıkarın; zayıf potansiyelde doğrusal (2|V_G|), güçlü potansiyelde sıkı bağ sınırına geçişi gösterin. Bir yarıiletken üstörgüsü ölçümüyle (ör. L. Esaki, R. Tsu, IBM J. Res. Dev. 14, 61 (1970)) minibant genişliklerini karşılaştırın.
+
+#### 4. Grafende Dirac konisi
+
+**Amaç:** Grafenin iki bandının K noktasında birleştiğini görmek ve Fermi hızını eğimden ölçmek.
+
+**Ayarlar:** Elektron bantları: grafen; t = 2.8 eV, a_CC = 0.142 nm.
+
+**Tahmininiz (deneyden önce):** Grafende iki bant bir noktada birleşir mi, yoksa aralarında bir aralık mı kalır?
+
+..........................................................................................
+
+..........................................................................................
+
+**Soru (1. düzey, lisans):** t'yi 3 eV yapın. Fermi hızı ne olur? Ölçülen yaklaşık 10⁶ m/s'ye hangisi daha yakın?
+
+**Derinleştirme (2. düzey, yüksek lisans):** Bal peteği örgüsünde A ve B alt örgüleriyle 2×2 Hamilton matrisini kurup E = ±t|f(k)| bağıntısını türetin; K çevresinde açarak E = ±(3ta/2)|q| bulun. Durum yoğunluğunun sıfır yakınında |E| ile doğrusal olduğunu ve katsayısını türetip bilgi kutusundaki oranla karşılaştırın. Sistematik hata: ızgara durum yoğunluğunu |E| → 0'da nasıl bozar?
+
+**Araştırma (3. düzey, doktora):** Araştırma modunda t'yi tarayıp v_F'nin t ile doğrusal olduğunu gösterin. Ölçülen Fermi hızını (ör. K.S. Novoselov et al., Nature 438, 197 (2005)) kullanarak t'yi çıkarın ve DFT ile verilen değerle (A.H. Castro Neto et al., Rev. Mod. Phys. 81, 109 (2009)) karşılaştırın; elektron–elektron etkileşmesinin v_F'yi artırmasını tartışın.
+
 ## Eğitmen notu
 
 Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğitmen: cevap anahtarı (sınıf kodu ve numara aralığı ile).
@@ -991,3 +1065,37 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğit
 **Cevap (1. düzey):** Dar bir paketin enerjileri yayvandır (Δk = 1/(2σ)); yüksek enerjili kısmı daha kolay geçtiği için ortalama T(E₀)'dan büyüktür. σ = 10 nm'de enerji dağılımı daralır ve ortalama 0,4061'e, T(E₀)'a yaklaşır: geniş paket düzlem dalgaya benzer.
 
 **Modelin sınırı:** Izgaranın uçları duvardır; hesap paket oraya varmadan biter. Paket tek bir parçacığın olasılık genliğidir; ölçümde parçacık ya solda ya sağda bulunur, yarısı iki tarafta değil.
+
+### Katıhal Fiziği Laboratuvarı
+
+#### 1. Zincirde ses: dağınım bağıntısı
+
+**Ne göreceksiniz:** Küçük k'de ν doğru gibi artar: eğimi ses hızıdır, a√(K/M) = 6135 m/s. Bölge kenarında (k = π/a) eğri düzleşir ve en yüksek frekans 3,9057 THz'dir; orada grup hızı sıfırdır, dalga durur.
+
+**Cevap (1. düzey):** İkisi de √2 kat küçülür: ses hızı 4338,1 m/s, en yüksek frekans 2,7617 THz. Ağır atomlu katılarda ses yavaştır ve fonon frekansları düşüktür; Debye sıcaklıkları da bu yüzden küçüktür (kurşun 105 K, elmas 2230 K).
+
+**Modelin sınırı:** Tek boyut, yalnız en yakın komşu yayları ve küçük titreşimler; gerçek katıda üç boyut, enine dallar ve uzak komşular vardır, büyük titreşimlerde yaylar doğrusal değildir.
+
+#### 2. İki atomlu zincirde optik dal ve aralık
+
+**Ne göreceksiniz:** İki dal var. Bölge kenarında akustik dal 3,5929 THz'de biter, optik dal 4,4616 THz'de başlar: arada hiçbir titreşimin olmadığı bir aralık vardır. Optik dal k = 0'da 5,7284 THz'dedir; orada iki atom birbirine karşı titreşir.
+
+**Cevap (1. düzey):** Aralık kapanır: iki dal bölge kenarında 3,9057 THz'de buluşur. Kütleler eşitse hücre gerçekte iki kat küçüktür; iki atomlu anlatım tek atomlu zincirin dağınımını yarıya katlar. Aralık yalnız kütleler (ya da yaylar) farklı olunca açılır.
+
+**Modelin sınırı:** Tek yay sabiti seçilmiştir; gerçek NaCl'de kuvvetler iyonlar arası uzun erimli Coulomb etkileşmesini de içerir ve optik dal boyuna ve enine olarak ayrılır (LO–TO yarılması).
+
+#### 3. Bant aralıkları nereden gelir? Kronig–Penney
+
+**Ne göreceksiniz:** İlk bant 0,2427 eV'ta başlar. Aralıklar 0,5778 ve 0,6412 eV'tur; düzlem dalgalar kesin köklerle aynı bantları verir. cos(ka) = f(E) grafiğinde |f| > 1 olan enerjilerde çözüm yoktur: aralıklar oralardır. Neredeyse serbest kestirim ilk aralık için 0,7484 eV verir.
+
+**Cevap (1. düzey):** İlk aralık 0,3296 eV'a iner, kestirim 0,3742 eV olur: potansiyel zayıfladıkça kestirim gerçeğe yaklaşır, çünkü 2|V_G| birinci mertebe bir sonuçtur. Aralık bölge kenarında açılır, orada Bragg yansıması iki duran dalga yaratır.
+
+**Modelin sınırı:** Tek elektron, bir boyut, kare engeller; gerçek bir kristalde potansiyel yumuşaktır ve elektronlar birbirini iter.
+
+#### 4. Grafende Dirac konisi
+
+**Ne göreceksiniz:** Bantlar Γ'da ±8,4 eV (±3t), M'de ±2,8 eV, K'da sıfırda birleşir. K çevresinde enerji |q| ile doğrusal artar: ħv_F = 0,5964 eV·nm, v_F = 9,061·10⁵ m/s, ışık hızının yaklaşık üç yüzde biri. Durum yoğunluğu sıfırın yakınında |E| ile doğrusaldır.
+
+**Cevap (1. düzey):** v_F t ile orantılıdır: 9,708·10⁵ m/s olur ve ölçülene daha yakındır. Ölçülen v_F'ye elektronlar arası etkileşme de katkı yapar; t'nin seçimi bu yüzden kullanılan ölçüme bağlıdır.
+
+**Modelin sınırı:** Yalnız en yakın komşu atlaması; ikinci komşular elektron–boşluk simetrisini bozar, tek katman ve alt tabaka yok; gerçek örnekte alt tabaka ve kusurlar K'daki konilere küçük aralıklar açabilir.

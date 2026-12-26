@@ -428,5 +428,25 @@ check("quantum: a Particle Lab file is refused with both names", "Particle Lab" 
 app.close()
 check("quantum: no error in the window", not errors, errors)
 
+# ------------------------------------------------------------------------------------------------------ the Solid State Physics Lab
+root = tk.Tk()
+root.report_callback_exception = lambda *e: errors.append(repr(e[1]))
+from solid_lab.gui import App as Solid  # noqa: E402
+
+app = Solid(root)
+root.update()
+check("solid: no seed row (nothing random)", not app.seed_row.winfo_ismapped())
+roundtrip(app, "solid")
+app.show_page("phonon")
+app.page.set_kind("diatomic")
+app.page.put("M2", "50")
+d = app.experiment()
+check("solid: its files have no seed and keep the experiment and a field", d["seed"] is None and d["lab"] == "solid" and d["form"]["value"] == "diatomic"
+      and d["fields"]["M2"] == "50", d)
+m = app.open_experiment(str(TMP / "a.json"))
+check("solid: a Particle Lab file is refused with both names", "Particle Lab" in m and "Solid State Physics Lab" in m, m)
+app.close()
+check("solid: no error in the window", not errors, errors)
+
 print(f"\n{sum(results)}/{len(results)} passed")
 sys.exit(0 if all(results) else 1)

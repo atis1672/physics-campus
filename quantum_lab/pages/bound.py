@@ -10,7 +10,7 @@ import numpy as np
 from lab_common.kinds import KindPage
 from lab_common.page import C1, C2, C3, C4
 from quantum_lab import schro as S
-from quantum_lab.pages.draw import Scene
+from lab_common.scene import Scene
 
 NLEV = 6
 COLS = [(96, 165, 250), (251, 191, 36), (74, 222, 128), (248, 113, 113), (192, 132, 252), (45, 212, 191)]

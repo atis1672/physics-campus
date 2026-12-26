@@ -41,7 +41,7 @@ def read(name):
 
 # ---- the list of laboratories -------------------------------------------------------------------------------------
 keys = [lab.key for lab in labs.LABS]
-check("four laboratories, unique keys", keys == ["particle", "optics", "stat", "quantum"] and len(set(keys)) == len(keys), keys)
+check("five laboratories, unique keys", keys == ["particle", "optics", "stat", "quantum", "solid"] and len(set(keys)) == len(keys), keys)
 for lab in labs.LABS:
     check(f"{lab.key}: package, launcher and Windows starter are there", (ROOT / lab.package / "__init__.py").exists() and (ROOT / lab.launcher).exists()
           and (ROOT / f"{lab.exe.replace(' ', '_')}.bat").exists(), lab)

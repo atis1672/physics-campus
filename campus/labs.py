@@ -1,7 +1,7 @@
 """The laboratories of Physics Campus. A laboratory is a package of its own (particle_lab, optics_lab, ...) with a launcher
 script next to it; adding one means adding its folder, its launcher, its icons and one entry in LABS, nothing in the
-others. Statistical physics and thermodynamics is the third, quantum physics the fourth; solid state physics and plasma
-physics follow, in this order, before v1.1.0.
+others. Statistical physics and thermodynamics is the third, quantum physics the fourth, solid state physics the fifth;
+plasma physics follows before v1.1.0.
 
 Each laboratory starts as a separate program: from source as ``python launch_<key>_lab.py``, in the installed build as
 ``<exe>.exe`` next to the start screen's own program."""
@@ -53,6 +53,13 @@ LABS: tuple = (
          "Bound states: infinite and finite wells, harmonic oscillator, double well, Morse (H₂), linear wall; numerical levels against exact results, a superposition moving in time. "
          "Tunnelling: rectangular barrier, resonance in a double barrier, a wave packet in time."),
         ("bound", "tunnel"), "#9B8CF2"),
+    Lab("solid", "solid_lab", "launch_solid_lab.py", "Solid State Physics Lab", "solid-lab",
+        ("Katıhal Fiziği Laboratuvarı", "Solid State Physics Laboratory"),
+        ("Fononlar: tek ve iki atomlu zincirin dağınımı, durum yoğunluğu, ısı sığası, sonlu zincirin kipleri. "
+         "Elektron bantları: Kronig–Penney, grafende Dirac konisi ve Fermi hızı, iki atlamalı zincirde uç durumları.",
+         "Phonons: dispersion of the monatomic and the diatomic chain, density of states, heat capacity, modes of a finite chain. "
+         "Electron bands: Kronig–Penney, the Dirac cone and Fermi velocity of graphene, end states of a chain with two hoppings."),
+        ("phonon", "bands"), "#3FB8AF"),
 )
 
 

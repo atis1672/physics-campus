@@ -1,4 +1,4 @@
-"""Pictures of the Quantum Physics Laboratory: a potential with its levels and wave functions, on an energy axis (PIL)."""
+"""Pictures shared by the laboratories: a potential with its levels and wave functions on an energy axis, and plain x–y pictures (PIL)."""
 from __future__ import annotations
 
 import numpy as np

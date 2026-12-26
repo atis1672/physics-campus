@@ -6,7 +6,7 @@
 # Voice commands are not part of this build (they need about 300 MB); the source installation (Install.bat) has them.
 #
 # Build:   python -m PyInstaller --noconfirm --clean packaging/physics_campus.spec
-# Result:  dist/PhysicsCampus/  ("Physics Campus.exe", "Particle Lab.exe", "Optics Lab.exe", "Statistical Physics Lab.exe", "Quantum Physics Lab.exe" and their "(console)" twins)
+# Result:  dist/PhysicsCampus/  ("Physics Campus.exe", "Particle Lab.exe", "Optics Lab.exe", "Statistical Physics Lab.exe", "Quantum Physics Lab.exe", "Solid State Physics Lab.exe" and their "(console)" twins)
 import os
 import sys
 
@@ -22,7 +22,7 @@ for pkg in ["lab_common", "campus"] + [lab.package for lab in LABS]:
     hidden += collect_submodules(pkg)
 
 datas = []
-for name in ("LICENSE", "THIRD_PARTY_LICENSES.md", "README.md", "CHANGELOG.md", "CITATION.cff", "PARTICLE_LAB.md", "OPTICS_LAB.md", "STAT_LAB.md", "QUANTUM_LAB.md"):
+for name in ("LICENSE", "THIRD_PARTY_LICENSES.md", "README.md", "CHANGELOG.md", "CITATION.cff", "PARTICLE_LAB.md", "OPTICS_LAB.md", "STAT_LAB.md", "QUANTUM_LAB.md", "SOLID_LAB.md"):
     datas.append((os.path.join(ROOT, name), "."))
 datas += [(os.path.join(ROOT, "assets"), "assets"), (os.path.join(ROOT, "docs"), "docs")]
 # the licence text of every package passed on with the program (PyInstaller leaves most of them out): folder "licenses"
