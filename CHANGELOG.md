@@ -2,6 +2,19 @@
 
 ## 1.1.0 (hazırlanıyor / in preparation)
 
+**Özet / Summary.** 1.1.0, Physics Campus'un eğitim ve araştırma sürümüdür. Dört yeni laboratuvar (İstatistiksel Fizik ve
+Termodinamik, Kuantum Fiziği, Katıhal Fiziği, Plazma Fiziği), Nükleer ve Parçacık Fiziği laboratuvarında yeni sekmeler (beta ve gama
+bozunması, NaI ve HPGe gama spektrumları, elektron saçılması, nötrino salınımı, TURNA dedektör tasarımı, elektron linakı), bütün
+laboratuvarlarda ölçüm tablosu ve üç düzeyli rehberli deneyler, Optik dışındakilerde araştırma modu, FLUKA'ya isteğe bağlı dosya köprüsü. Kristal sayfası
+artık ase istemez. **v1.0.0'ın bir hatası düzeltildi:** Maddeden geçiş sekmesinde foton sonuçları yanlıştı (aşağıda pls-12); v1.0.0
+ile foton demetlerinden alınmış sonuçları bu sürümle yeniden hesaplayın. Satırlardaki "pls-N" etiketi değişikliğin yama numarasıdır. /
+*1.1.0 is the teaching and research release of Physics Campus. Four new laboratories (Statistical Physics and Thermodynamics,
+Quantum Physics, Solid State Physics, Plasma Physics), new tabs in the Nuclear and Particle Physics laboratory (beta and gamma decay,
+NaI and HPGe gamma spectra, electron scattering, neutrino oscillation, TURNA detector design, an electron linac), a measurement
+table and guided experiments at three levels in every laboratory, research mode in all but Optics, and an optional file bridge to FLUKA. The Crystal
+tab no longer needs ase. **An error of v1.0.0 is fixed:** photon results in the Matter tab were wrong (pls-12 below); recompute with
+this version any result taken from photon beams in v1.0.0. The "pls-N" label on each line is the number of the patch.*
+
 - **İsteğe bağlı FLUKA köprüsü (pls-29):** Nükleer ve Parçacık Fiziği laboratuvarında Dosya → FLUKA (isteğe bağlı). Maddeden geçiş
   sekmesinin deneyi bir FLUKA girdisine yazılır (serbest biçim, ad tabanlı geometri, FLUKA'nın önceden tanımlı malzemeleri, USRBIN
   enerji bırakımı ve USRBDX akıları; yazılmayan alan, yayılım ve genişlik dosyada not edilir). FLUKA'nın `_tab.lis` ve `_sum.lis`

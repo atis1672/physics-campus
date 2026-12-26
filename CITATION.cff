@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use Physics Campus in teaching or research, please cite it using the metadata below."
 type: software
 title: "Physics Campus"
-abstract: "Physics laboratories for teaching and demonstration: a particle and accelerator laboratory and an optics and laser laboratory, with live 3D experiments, typed and spoken commands, checked against published values."
+abstract: "Physics laboratories for teaching and research training at bachelor, master and doctoral level: nuclear and particle physics (with accelerators and detector design), optics and lasers, statistical physics and thermodynamics, quantum physics, solid state physics and plasma physics. Each tab says what it calculates and what it only shows; the calculations use the program's own NumPy and SciPy solvers and are checked against exact results and published values. Live 3D experiments, guided experiments with worksheets, a measurement table with uncertainties, a research mode with input files and parameter scans (all laboratories but optics), typed and spoken commands in Turkish and English, and an optional file bridge to FLUKA."
 # version and date-released are written here on the day of the release (see CHANGELOG.md), not before.
 doi: "10.5281/zenodo.25613115"
 license: MIT
@@ -21,4 +21,8 @@ keywords:
   - optics
   - lasers
   - photonics
+  - statistical physics
+  - quantum mechanics
+  - solid state physics
+  - plasma physics
   - simulation

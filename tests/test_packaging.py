@@ -147,6 +147,13 @@ before = (read("CHANGELOG.md"), read("CITATION.cff"))
 released = R.PREPARING not in before[0]
 check("release: CHANGELOG.md and CITATION.cff agree on whether this version is released",
       (R.ready(__version__) == []) == released and ("\ndate-released:" in before[1]) == released, R.ready(__version__))
+check("release: pyproject.toml gives the version of lab_common/version.py", re.search(r'^version = "([^"]+)"', read("pyproject.toml"), re.M).group(1) == __version__)
+abstract = re.search(r'^abstract: "(.*)"$', before[1], re.M).group(1).lower()
+check("release: the abstract in CITATION.cff names every laboratory (Zenodo shows it)", all(w in abstract for w in
+      ("particle", "optics", "statistical", "quantum", "solid state", "plasma")), abstract)
+check("release: the notes of this version open with a summary (for 1.1.0 naming the v1.0.0 photon error)",
+      R.notes(__version__).startswith("**Özet / Summary.**") and (__version__ != "1.1.0" or "v1.0.0" in R.notes(__version__).split("\n\n")[0]))
+check("release: the steps of a release are written down", "tools/release.py" in read("docs/RELEASING.md"))
 copy = Path(tempfile.mkdtemp())
 for rel in ("CHANGELOG.md", "CITATION.cff", "lab_common/version.py"):
     (copy / rel).parent.mkdir(parents=True, exist_ok=True)
