@@ -1,6 +1,6 @@
 # Değişiklikler / Changelog
 
-## 1.1.0 (hazırlanıyor / in preparation)
+## 1.1.0 (2026-12-27)
 
 **Özet / Summary.** 1.1.0, Physics Campus'un eğitim ve araştırma sürümüdür. Dört yeni laboratuvar (İstatistiksel Fizik ve
 Termodinamik, Kuantum Fiziği, Katıhal Fiziği, Plazma Fiziği), Nükleer ve Parçacık Fiziği laboratuvarında yeni sekmeler (beta ve gama
