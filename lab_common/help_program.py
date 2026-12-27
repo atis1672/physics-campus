@@ -3,6 +3,8 @@ it as its own topic, after the list of commands). Each entry is one "## " sectio
 theory modules. A patch that adds a tool to all laboratories adds its section here, in the same patch, so that the Help never
 describes something the program cannot do yet (the tests check that every section has both languages and a heading)."""
 
+from lab_common.version import AUTHORSHIP_SEAL, __version__
+
 SECTIONS = [
     ("""## Yardım penceresi
 F1 (Yardım → Fizik ve matematik altyapısı) pencereyi açık sekmenin ve seçili deney türünün konusunda açar; soldaki listeden başka bir konu
@@ -79,5 +81,17 @@ The same input file runs without the window: the laboratory's launch_….py is c
     ⚠ the error is statistical only: what the model leaves out does not show in it, it is written in the methods text; a point without a value is left empty
 The Optics and Laser laboratory has no research mode; the Nuclear and Particle laboratory has it in five tabs: Through matter, Detector design,
 Accelerator, Linac, Light sources.
+"""),
+    (f"""## Sürüm ve yazar mührü
+Physics Campus {__version__}. Yazarlar: Serdar Önen, Emre Genc. MIT lisansı.
+Yazar mührü, yalnız yazarların bildiği bir cümlenin SHA-256 özetidir:
+    {AUTHORSHIP_SEAL}
+Programda hiçbir işlevi yoktur, bilgi toplamaz ve bir yere bağlanmaz. Yazarlık tartışılırsa cümle açıklanır; README nasıl sınanacağını yazar.
+""", f"""## Version and seal of the authors
+Physics Campus {__version__}. Authors: Serdar Önen, Emre Genc. MIT licence.
+The seal of the authors is the SHA-256 of a sentence that only the authors know:
+    {AUTHORSHIP_SEAL}
+It has no function in the program, collects nothing and connects to nothing. If the authorship is ever disputed the sentence is
+disclosed; the README says how to check it.
 """),
 ]

@@ -15,6 +15,12 @@ table and guided experiments at three levels in every laboratory, research mode 
 tab no longer needs ase. **An error of v1.0.0 is fixed:** photon results in the Matter tab were wrong (pls-12 below); recompute with
 this version any result taken from photon beams in v1.0.0. The "pls-N" label on each line is the number of the patch.*
 
+- **Yazar mührü ve Yardım penceresinin işaretçisi (pls-38):** yalnız yazarların bildiği bir cümlenin SHA-256 özeti `lab_common/version.py`,
+  README ve Yardım penceresinin "Programın kullanımı" konusunda durur; programda işlevi yoktur. Yardım penceresinde ↔ işaretçisi ayırma çizgisinden çıkınca
+  kalmaz. Test: `tests/test_help.py`, `tests/test_packaging.py`. /
+  *Seal of the authors and the pointer of the Help window (pls-38): the SHA-256 of a sentence known only to the authors is in
+  `lab_common/version.py`, the README and Help → Using the program; it does nothing in the program. In the Help window the ↔ pointer no
+  longer stays after it has left the divider.*
 - **FLUKA girdisine demet yayılımı, genişlik, manyetik alan, α ve ¹²C (pls-37):** Maddeden geçiş sekmesine iki alan eklendi: demetin enerji
   yayılımı (σ, %) ve genişliği (σ, mm); araştırma modunda da taranır. FLUKA girdisi bunları `BEAM`'e (laboratuvarın kinetik enerji σ'sı
   momentum FWHM'sine çevrilerek), alanı `MGNFIELD` ve `ASSIGNMA`'ya, α'yı `4-HELIUM`, ¹²C'yi `HEAVYION` ve `HI-PROPE` ile yazar. Kartlar

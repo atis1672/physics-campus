@@ -18,7 +18,7 @@ os.environ["PHYSICS_CAMPUS_SETTINGS_DIR"] = tempfile.mkdtemp()
 os.environ["PHYSICS_CAMPUS_LANG"] = "tr"
 
 from campus.labs import LABS  # noqa: E402
-from lab_common.version import __version__  # noqa: E402
+from lab_common.version import AUTHORSHIP_SEAL, __version__  # noqa: E402
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(errors="replace")
@@ -182,6 +182,7 @@ before = (read("CHANGELOG.md"), read("CITATION.cff"))
 released = R.PREPARING not in before[0]
 check("release: CHANGELOG.md and CITATION.cff agree on whether this version is released",
       (R.ready(__version__) == []) == released and ("\ndate-released:" in before[1]) == released, R.ready(__version__))
+check("the authors' seal is a SHA-256, the same in the program and the README", re.fullmatch(r"[0-9a-f]{64}", AUTHORSHIP_SEAL) is not None and f"`{AUTHORSHIP_SEAL}`" in read("README.md"))
 check("release: pyproject.toml gives the version of lab_common/version.py", re.search(r'^version = "([^"]+)"', read("pyproject.toml"), re.M).group(1) == __version__)
 abstract = re.search(r'^abstract: "(.*)"$', before[1], re.M).group(1).lower()
 check("release: the abstract in CITATION.cff names every laboratory (Zenodo shows it)", all(w in abstract for w in

@@ -210,3 +210,11 @@ DOI (all versions, always resolves to the latest): [10.5281/zenodo.25613115](htt
 v1.0.0 only: [10.5281/zenodo.25613116](https://doi.org/10.5281/zenodo.25613116). In a paper, give the DOI of the version you used.
 In v1.0.0 the photon results of the Matter tab are wrong (the split of the attenuation into its parts); fixed in 1.1.0, details in `CHANGELOG.md`.
 Authors: Serdar Önen, Emre Genc.
+
+## Yazar mührü / Seal of the authors
+
+`bccf7d09cd0cebdfd0035e91b701fa9aba30803d8672672aa6f4c4a2dc5e4fd4`
+
+*Türkçe:* Bu, yalnız yazarların bildiği bir cümlenin SHA-256 özetidir (UTF-8). Programda hiçbir işlevi yoktur, bilgi toplamaz ve bir yere bağlanmaz. Yazarlık tartışılırsa cümle açıklanır ve herkes aynı özeti verdiğini sınayabilir: `python -c "import hashlib; print(hashlib.sha256(input().encode('utf-8')).hexdigest())"`.
+
+*English:* The SHA-256 (UTF-8) of a sentence kept private by the authors. It has no function in the program, collects nothing and connects to nothing. If the authorship is ever disputed the sentence is disclosed, and anyone can check with the command above that it gives this value.

@@ -17,6 +17,7 @@ os.environ["PHYSICS_CAMPUS_SETTINGS_DIR"] = tempfile.mkdtemp()
 os.environ["PHYSICS_CAMPUS_LANG"] = "tr"
 
 from lab_common import help_program  # noqa: E402
+from lab_common.version import AUTHORSHIP_SEAL  # noqa: E402
 from lab_common import help_window as HW  # noqa: E402
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -162,7 +163,10 @@ if window:
             check(f"{lab}/{lang}: the list names the commands, the use of the program and every tab",
                   len(names) == len(A.PAGES) + 2 and names[0] == HW.tr("hw_commands", lang) and names[1] == HW.tr("hw_program", lang), names)
             check(f"{lab}/{lang}: every topic lists its sections", all(hw.tree.get_children(k) for k in A.PAGES))
+            panes = [hw.win.nametowidget(str(x)) for w in hw.win.winfo_children() if w.winfo_class() == "Panedwindow" for x in w.panes()]
+            check(f"{lab}/{lang}: both panes have their own pointer, not the resize arrow of the divider", len(panes) == 2 and all(str(x.cget("cursor")) == "arrow" for x in panes))
             hw.show("_program")
+            check(f"{lab}/{lang}: Help shows the seal of the authors", AUTHORSHIP_SEAL in hw.text.get("1.0", "end"))
             pump(0.05)
             check(f"{lab}/{lang}: the use of the program shows, with its limit line", "⚠" in hw.text.get("1.0", "end") and hw.text.tag_ranges("lim"))
             last = list(A.PAGES)[-1]

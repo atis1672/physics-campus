@@ -94,14 +94,16 @@ class HelpWindow:
         self.lbl_lang.pack(side="right", padx=(0, 6))
         body = tk.PanedWindow(w, orient="horizontal", bg=p["line"], sashwidth=4, bd=0)
         body.pack(fill="both", expand=True, padx=10, pady=(0, 10))
-        left = tk.Frame(body, bg=p["bg"])
+        # Both panes have a pointer of their own: without one a pane shows that of the PanedWindow, which on Windows stays the
+        # resize arrow after the pointer has left the divider.
+        left = tk.Frame(body, bg=p["bg"], cursor="arrow")
         self.tree = ttk.Treeview(left, show="tree", selectmode="browse")
         sb0 = ttk.Scrollbar(left, orient="vertical", command=self.tree.yview)
         self.tree.configure(yscrollcommand=sb0.set)
         sb0.pack(side="right", fill="y")
         self.tree.pack(fill="both", expand=True)
         self.tree.bind("<<TreeviewSelect>>", lambda _e: self.picked())
-        right = tk.Frame(body, bg=p["surface"])
+        right = tk.Frame(body, bg=p["surface"], cursor="arrow")
         self.text = tk.Text(right, bg=p["surface"], fg=p["ink"], relief="flat", wrap="word", padx=14, pady=10, highlightthickness=0,
                             font=(theme.FONT, 10), spacing1=1, spacing3=2, insertwidth=0)
         sb = ttk.Scrollbar(right, orient="vertical", command=self.text.yview)
