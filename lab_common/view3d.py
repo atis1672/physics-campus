@@ -312,7 +312,7 @@ class Plot(PlotView, tk.Canvas):
         if s is None or w < 80 or h < 60:
             return
         small = ("TkDefaultFont", 8)
-        title, bold = self._fit(s["title"], ("TkDefaultFont", 9, "bold"), w - 21)
+        title, bold = self._fit(s["title"], ("TkDefaultFont", 9, "bold"), w - (21 if self.on_big is None else 40))
         self.title_box = self.bbox(self.create_text(8, 11, anchor="w", text=title, fill=p["ink"], font=bold))
         self.tick_boxes = []                             # the labels of the y axis (tests check that none touches the title)
         x0, x1, y0, y1 = 46, w - 10, 24 + (13 if s["note"] else 0), h - 30

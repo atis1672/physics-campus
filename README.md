@@ -44,7 +44,8 @@ gösterilir. Tablo deney dosyasına ve rapora girer.
 
 **Etkileşimli grafikler:** tekerlek yakınlaştırır, sürükleme kaydırır, çift tıklama bütün grafiğe döner. Fare bir noktanın
 üstündeyken verideki değer okunur; tıklanan nokta sağ tık menüsünden ölçüm tablosuna eklenir. Aynı menü eksenleri logaritmik
-ya da doğrusal yapar; logaritmik eksenin gösteremediği sıfır ve negatif değerleri grafik sayıyla bildirir.
+ya da doğrusal yapar; logaritmik eksenin gösteremediği sıfır ve negatif değerleri grafik sayıyla bildirir. Köşedeki □ düğmesi
+grafiği büyütür, aynı düğme ya da Esc eski boyuna döndürür.
 
 **Koşu geçmişi ve karşılaştırma:** Başlat'a basılan her koşu ayarları, tohumu, süresi, grafikleri, veri tablosu ve sonuç metniyle
 saklanır. **Deney → Koşu geçmişi ve karşılaştırma** (Ctrl+G) listeyi açar: bir koşuya dönülür, ya da aynı deneyin iki veya üç koşusu
@@ -141,7 +142,8 @@ least squares; the result comes with its error, χ², p-value and residuals. The
 
 **Interactive graphs:** the wheel zooms, dragging moves, a double click brings the whole graph back. Over a point the value in
 the data is read; a clicked point goes into the measurement table from the menu of the right button. The same menu makes an axis
-logarithmic or linear; the graph says how many zero and negative values a logarithmic axis cannot show.
+logarithmic or linear; the graph says how many zero and negative values a logarithmic axis cannot show. The □ button in the corner
+enlarges a graph; the same button or Esc brings it back.
 
 **Run history and comparison:** every run started with Start is kept with its settings, seed, duration, graphs, data table and
 result text. **Experiment → Run history and comparison** (Ctrl+G) opens the list: go back to a run, or draw two or three runs of the

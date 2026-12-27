@@ -139,6 +139,8 @@ COMMON = {
     "gv_in": ("Yakınlaştır (tekerlek)", "Zoom in (wheel)"),
     "gv_out": ("Uzaklaştır (tekerlek)", "Zoom out (wheel)"),
     "gv_reset": ("Bütün grafik (çift tıklama)", "Whole graph (double click)"),
+    "gv_big": ("Grafiği büyüt", "Enlarge the graph"),
+    "gv_small": ("Eski boyuna döndür (Esc)", "Back to its size (Esc)"),
     "gv_tip_pan": ("Sürükle: kaydır · Shift/Ctrl + tekerlek: yalnız x / y", "Drag: move · Shift/Ctrl + wheel: only x / y"),
     "gv_tip_axis": ("Eksenin üstünde tekerlek: yalnız o eksen", "Wheel over an axis: only that axis"),
     "gv_tip_pick": ("Tıkla: noktayı seç, değeri ekranda kalır", "Click: pick a point, its value stays"),

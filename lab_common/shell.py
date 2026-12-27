@@ -248,11 +248,15 @@ class LabApp:
         right.pack(side="left", fill="both", expand=True)
         graphs = tk.Frame(right, bg=p["bg"])
         graphs.pack(side="bottom", fill="x", pady=(6, 0))
+        graphs.rowconfigure(0, weight=1)
+        self.graphs, self.big_graph = graphs, None
         self.plots = [Plot(graphs, p) for _ in range(3)]
         for i, g in enumerate(self.plots):
             g.grid(row=0, column=i, sticky="nsew", padx=(0 if i == 0 else 6, 0))
             graphs.columnconfigure(i, weight=1, uniform="g")
             g.lang, g.on_send = self.lang, lambda hit, g=g: self.guard(to_table, self, g, hit)
+            g.on_big = self.enlarge_graph
+        root.bind("<Escape>", lambda _e: self.enlarge_graph(None))
         bar = tk.Frame(right, bg=p["bg"])
         bar.pack(side="bottom", fill="x", pady=(4, 0))
         ttk.Button(bar, text=self.t("replay"), command=self.replay).pack(side="left")
@@ -280,8 +284,34 @@ class LabApp:
         self.page = None
         self.show_page(page)
 
+    def enlarge_graph(self, g):
+        """One graph in the place of the 3D view and of the other two, or (the same graph again, or None) all back as they were.
+        It is the same widget, so a running animation goes on in it and its zoom and picked point stay."""
+        if g is self.big_graph:
+            g = None
+        if g is None and self.big_graph is None:
+            return
+        self.big_graph = g
+        for i, q in enumerate(self.plots):
+            q.big = q is g
+            if g is None or q is g:
+                q.grid()
+            else:
+                q.grid_remove()
+            on = g is None or q is g
+            self.graphs.columnconfigure(i, weight=1 if on else 0, uniform="g" if g is None else "")
+            q.grid_configure(padx=(6 if g is None and i else 0, 0)) if on else None
+        if g is None:
+            self.graphs.pack_configure(fill="x", expand=False)
+            self.view.pack(fill="both", expand=True)
+        else:
+            self.view.pack_forget()
+            self.graphs.pack_configure(fill="both", expand=True)
+            g.redraw()
+
     def show_page(self, key):
         self.stop(quiet=True)
+        self.enlarge_graph(None)
         if self.page is not None:
             self.page.frame.pack_forget()
         self.page = self.pages[key]

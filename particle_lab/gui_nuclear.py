@@ -216,7 +216,7 @@ class NuclearPage(Page):
         ex = np.array([q.excess for q in iso])
         base = float(ex.min())
         ld = fz * N.M_H + (x.a - fz) * N.M_N - _drop_smooth(x.a, fz)
-        pl[2].show(t("g_isobar", a=x.a), [("line", fz, ld, C2, t("g_drop")), ("points", iz, ex, C1, ""), ("points", [x.z], [x.excess], C4, x.name)], "Z", "", ylim=(base - 3, max(float(ex.max()), base + 5) + 3), xlim=(iz.min() - 0.5, iz.max() + 0.5))
+        pl[2].show(t("g_isobar", a=x.a), [("line", fz, ld, C2, t("g_drop")), ("points", iz, ex, C1, ""), ("points", [x.z], [x.excess], C4, x.name)], "Z", "", ylim=(min(base, float(ld.min())) - 3, max(float(ex.max()), float(ld.max()), base + 5) + 3), xlim=(iz.min() - 0.5, iz.max() + 0.5))
         self.info(self.describe(x))
 
     def describe(self, x):

@@ -27,7 +27,8 @@ Shift ile yalnız x'i, Ctrl ile yalnız y'yi değiştirir. Sürüklemek kaydır�
 İşaretçi bir noktaya yaklaşınca kutuda verideki değer yazar (varsa ± belirsizliğiyle); tıklanan noktanın değeri ekranda kalır. Yakında
 nokta yoksa kutu işaretçinin eksenlerdeki yerini ≈ işaretiyle verir; bu bir hesap sonucu değildir.
 Sağ tıklama ya da köşedeki üç nokta menüyü açar: x ve y eksenini logaritmik ya da doğrusal yapma ve seçili noktayı ölçüm tablosuna
-(Ctrl+M) ekleme. Logaritmik olmanın anlamsız olduğu eksende (örneğin dB) seçenek kapalıdır.
+(Ctrl+M) ekleme. Üç noktanın solundaki □ düğmesi grafiği 3B görünümün ve öteki iki grafiğin yerine büyütür; aynı düğme ya da Esc
+eski boyuna döndürür. Koşu ve canlandırma bu sırada sürer. Logaritmik olmanın anlamsız olduğu eksende (örneğin dB) seçenek kapalıdır.
     ⚠ logaritmik eksende sıfır ve negatif değerlerin yeri yoktur: eğri alt kenara iner, x ≤ 0 olan noktalar çizilmez; sayıları başlığın altında yazar
 """, """## Graphs
 Every graph at the bottom of the window takes the mouse. The wheel zooms around the pointer; over an axis it changes only that axis,
@@ -35,7 +36,8 @@ with Shift only x, with Ctrl only y. Dragging moves the graph, a double click br
 Near a point the box shows the value in the data (with its ± uncertainty if it has one); a clicked point keeps its value on the
 screen. Where no point is near, the box gives the place of the pointer on the axes with the sign ≈; that is not a computed result.
 The right button or the three dots in the corner open the menu: a logarithmic or linear x and y axis, and adding the picked point to
-the measurement table (Ctrl+M). Where a logarithm makes no sense (dB, for example) the entry is off.
+the measurement table (Ctrl+M). The □ button left of the dots enlarges the graph over the place of the 3D view and of the other two;
+the same button or Esc brings it back. The run and its animation go on meanwhile. Where a logarithm makes no sense (dB, for example) the entry is off.
     ⚠ zero and negative values have no place on a logarithmic axis: the curve falls to the lower edge, points with x ≤ 0 are not drawn; the line under the title counts them
 """),
     ("""## Koşu geçmişi ve karşılaştırma

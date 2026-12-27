@@ -190,6 +190,8 @@ class PlotView:
     def init_view(self):
         self.lang = None                       # tr or en; None: the language of the program
         self.on_send = None                    # called with a Hit: "add the point to the measurement table"
+        self.on_big = None                     # called with the graph: "fill the window", or back to its place
+        self.big = False
         self._over = {"x": None, "y": None}    # the user's choice of a logarithmic axis, None: as the page drew it
         self._zoom = None                      # (a, b, c, d) in axis units (exponents on a logarithmic axis)
         self._full = None                      # the same for the whole graph
@@ -504,12 +506,24 @@ class PlotView:
         self.create_rectangle(w - 11, 2, w - 1, 20, fill=p["surface"], outline="", tags="dots")
         for i in range(3):                                 # in the margin right of the title: three dots open the menu
             self.create_oval(w - 7, 6 + 4 * i, w - 5, 8 + 4 * i, fill=col, outline=col, tags="dots")
+        if self.on_big is not None:                        # left of the dots: □ fills the window, the two squares bring it back
+            self.create_rectangle(w - 30, 2, w - 13, 20, fill=p["surface"], outline="", tags="big")
+            x = w - 26
+            if self.big:
+                self.create_line(x + 2, 8, x + 2, 6, x + 9, 6, x + 9, 13, x + 7, 13, fill=p["ink"], tags="big")
+                self.create_rectangle(x, 8, x + 7, 15, outline=p["ink"], tags="big")
+            else:
+                self.create_rectangle(x, 6, x + 9, 15, outline=p["muted"], tags="big")
         if self.pinned is not None:
             self._draw_point(self.pinned, "pin")
         self._draw_hover()
 
     def _on_dots(self, e) -> bool:
         return self.has_data() and e.x >= self.winfo_width() - 14 and e.y <= 20
+
+    def _on_big_button(self, e) -> bool:
+        w = self.winfo_width()
+        return self.on_big is not None and self.has_data() and w - 32 <= e.x < w - 14 and e.y <= 20
 
     def _box(self, lines, px, py, tag, colour):
         """A box with text beside a place, kept inside the canvas."""
@@ -566,7 +580,7 @@ class PlotView:
     # ------------------------------------------------------------------ mouse
     def _on_motion(self, e):
         self._pointer = (e.x, e.y)
-        self.configure(cursor="hand2" if self._on_dots(e) else "crosshair")
+        self.configure(cursor="hand2" if self._on_dots(e) or self._on_big_button(e) else "crosshair")
         self._draw_hover()
 
     def _on_leave(self, _e=None):
@@ -579,6 +593,9 @@ class PlotView:
             return None
         if self._on_dots(e):
             return self._on_menu(e)
+        if self._on_big_button(e):
+            self._on_leave()
+            return self.on_big(self)
         self._press = {"at": (e.x, e.y), "window": self._zoom or self._full, "moved": False}
         return None
 
@@ -604,8 +621,10 @@ class PlotView:
         self.pinned = None if same else h
         self.redraw()
 
-    def _on_double(self, _e):
+    def _on_double(self, e):
         self._press = None
+        if self._on_big_button(e):                         # the second of two quick clicks on the button
+            return
         self.reset_view()
 
     def _on_wheel(self, e, steps=None):
@@ -636,6 +655,8 @@ class PlotView:
         at = self._pointer if self._pointer and t and t["x0"] <= self._pointer[0] <= t["x1"] and t["y0"] <= self._pointer[1] <= t["y1"] else mid
         out += [("command", self.tr("gv_in"), True, lambda: self.zoom_at(*at, 1.6)), ("command", self.tr("gv_out"), True, lambda: self.zoom_at(*at, 1 / 1.6)),
                 ("command", self.tr("gv_reset"), self._zoom is not None or self.pinned is not None, self.reset_view), ("line", "", True, None)]
+        if self.on_big is not None:
+            out += [("command", self.tr("gv_small" if self.big else "gv_big"), True, lambda: self.on_big(self)), ("line", "", True, None)]
         out += [("note", self.tr(k), False, None) for k in ("gv_tip_pan", "gv_tip_axis", "gv_tip_pick")]
         return out
 

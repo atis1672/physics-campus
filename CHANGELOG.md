@@ -15,6 +15,14 @@ table and guided experiments at three levels in every laboratory, research mode 
 tab no longer needs ase. **An error of v1.0.0 is fixed:** photon results in the Matter tab were wrong (pls-12 below); recompute with
 this version any result taken from photon beams in v1.0.0. The "pls-N" label on each line is the number of the patch.*
 
+- **Grafiği büyütme düğmesi (pls-39):** pencerenin altındaki üç grafiğin sağ üst köşesinde □ düğmesi var: grafik, 3B görünümün ve öteki iki
+  grafiğin yerini alır; aynı düğme ya da Esc eski boyuna döndürür. Koşu, yakınlaştırma ve seçili nokta korunur. Çekirdekler sekmesindeki
+  izobar grafiğinde sıvı damla eğrisinin altı artık kesilmez (292 kütle sayısının 106'sında kesiliyordu; değerler doğruydu).
+  Test: `tests/test_enlarge.py`. /
+  *A button that enlarges a graph (pls-39): the three graphs at the bottom of the window have a □ button in the upper right corner. The
+  graph takes the place of the 3D view and of the other two; the same button or Esc brings it back. The run, the zoom and the picked
+  point stay. In the isobar graph of the nuclei tab the lower part of the liquid-drop curve is no longer cut (it was for 106 of 292 mass
+  numbers; the values were right).*
 - **Yazar mührü ve Yardım penceresinin işaretçisi (pls-38):** yalnız yazarların bildiği bir cümlenin SHA-256 özeti `lab_common/version.py`,
   README ve Yardım penceresinin "Programın kullanımı" konusunda durur; programda işlevi yoktur. Yardım penceresinde ↔ işaretçisi ayırma çizgisinden çıkınca
   kalmaz. Test: `tests/test_help.py`, `tests/test_packaging.py`. /
