@@ -104,7 +104,7 @@ Ctrl+Space basılı tutularak konuşulur.
 
 Kod MIT lisanslıdır (`LICENSE`). Kullanılan veri ve kütüphaneler: `THIRD_PARTY_LICENSES.md`. Atıf bilgisi: `CITATION.cff`.
 DOI (bütün sürümler, hep en yenisine gider): [10.5281/zenodo.25613115](https://doi.org/10.5281/zenodo.25613115);
-yalnız v1.0.0: [10.5281/zenodo.25613116](https://doi.org/10.5281/zenodo.25613116). Bir çalışmada hangi sürümü kullandıysanız onun DOI'sini yazın.
+v1.1.0: [10.5281/zenodo.25696249](https://doi.org/10.5281/zenodo.25696249); v1.0.0: [10.5281/zenodo.25613116](https://doi.org/10.5281/zenodo.25613116). Bir çalışmada hangi sürümü kullandıysanız onun DOI'sini yazın.
 v1.0.0'da Maddeden geçiş sekmesinin foton sonuçları hatalıdır (zayıflamanın kısımlara ayrılması); 1.1.0'da düzeltildi, ayrıntı `CHANGELOG.md`'de.
 
 ## English
@@ -209,7 +209,7 @@ laboratory, hold Ctrl+Space and speak.
 
 Code under the MIT licence (`LICENSE`). Data and libraries used: `THIRD_PARTY_LICENSES.md`. How to cite: `CITATION.cff`.
 DOI (all versions, always resolves to the latest): [10.5281/zenodo.25613115](https://doi.org/10.5281/zenodo.25613115);
-v1.0.0 only: [10.5281/zenodo.25613116](https://doi.org/10.5281/zenodo.25613116). In a paper, give the DOI of the version you used.
+v1.1.0: [10.5281/zenodo.25696249](https://doi.org/10.5281/zenodo.25696249); v1.0.0: [10.5281/zenodo.25613116](https://doi.org/10.5281/zenodo.25613116). In a paper, give the DOI of the version you used.
 In v1.0.0 the photon results of the Matter tab are wrong (the split of the attenuation into its parts); fixed in 1.1.0, details in `CHANGELOG.md`.
 Authors: Serdar Önen, Emre Genc.
 
