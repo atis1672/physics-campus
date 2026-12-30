@@ -13,6 +13,7 @@ from tkinter import ttk
 
 from lab_common import theme
 from lab_common.help_program import SECTIONS as PROGRAM
+from lab_common.textsize import fnt
 
 TEXTS = {
     "hw_title": ("Yardım: fizik, matematik ve komutlar", "Help: physics, mathematics and commands"),
@@ -77,20 +78,20 @@ class HelpWindow:
         w.geometry(f"{min(app.px(1040), w.winfo_screenwidth() - 24)}x{min(app.px(600), w.winfo_screenheight() - 90)}")    # never wider than a small screen
         top = tk.Frame(w, bg=p["bg"], padx=10, pady=8)
         top.pack(fill="x")
-        self.lbl_search = tk.Label(top, bg=p["bg"], fg=p["ink"], font=(theme.FONT, 9, "bold"))
+        self.lbl_search = tk.Label(top, bg=p["bg"], fg=p["ink"], font=fnt(theme.FONT, 9, "bold"))
         self.lbl_search.pack(side="left")
         self.q = tk.StringVar(master=w)
         self.entry = ttk.Entry(top, textvariable=self.q, width=28)
         self.entry.pack(side="left", padx=(6, 6))
         self.next_btn = ttk.Button(top, command=self.next_hit)
         self.next_btn.pack(side="left")
-        self.hits_lbl = tk.Label(top, text="", bg=p["bg"], fg=p["muted"], font=(theme.FONT, 9))
+        self.hits_lbl = tk.Label(top, text="", bg=p["bg"], fg=p["muted"], font=fnt(theme.FONT, 9))
         self.hits_lbl.pack(side="left", padx=(8, 0))
         self.lang_box = ttk.Combobox(top, values=["Türkçe", "English"], state="readonly", width=9)
         self.lang_box.current(0 if self.lang == "tr" else 1)
         self.lang_box.pack(side="right")
         self.lang_box.bind("<<ComboboxSelected>>", lambda _e: self.set_lang("tr" if self.lang_box.current() == 0 else "en"))
-        self.lbl_lang = tk.Label(top, bg=p["bg"], fg=p["muted"], font=(theme.FONT, 9))
+        self.lbl_lang = tk.Label(top, bg=p["bg"], fg=p["muted"], font=fnt(theme.FONT, 9))
         self.lbl_lang.pack(side="right", padx=(0, 6))
         body = tk.PanedWindow(w, orient="horizontal", bg=p["line"], sashwidth=4, bd=0)
         body.pack(fill="both", expand=True, padx=10, pady=(0, 10))
@@ -105,7 +106,7 @@ class HelpWindow:
         self.tree.bind("<<TreeviewSelect>>", lambda _e: self.picked())
         right = tk.Frame(body, bg=p["surface"], cursor="arrow")
         self.text = tk.Text(right, bg=p["surface"], fg=p["ink"], relief="flat", wrap="word", padx=14, pady=10, highlightthickness=0,
-                            font=(theme.FONT, 10), spacing1=1, spacing3=2, insertwidth=0)
+                            font=fnt(theme.FONT, 10), spacing1=1, spacing3=2, insertwidth=0)
         sb = ttk.Scrollbar(right, orient="vertical", command=self.text.yview)
         self.text.configure(yscrollcommand=sb.set)
         sb.pack(side="right", fill="y")
@@ -147,15 +148,15 @@ class HelpWindow:
     def style(self):
         p, t = self.pal, self.text
         dark = theme.effective() == "dark"
-        t.tag_configure("h1", font=(theme.FONT, 14, "bold"), foreground=p["accent"] if dark else p["accent_dk"], spacing1=4, spacing3=8)
-        t.tag_configure("h2", font=(theme.FONT, 12, "bold"), foreground=p["ink"], spacing1=14, spacing3=4)
-        t.tag_configure("h3", font=(theme.FONT, 10, "bold"), foreground=p["accent"] if dark else p["accent_dk"], spacing1=8, spacing3=2)
+        t.tag_configure("h1", font=fnt(theme.FONT, 14, "bold"), foreground=p["accent"] if dark else p["accent_dk"], spacing1=4, spacing3=8)
+        t.tag_configure("h2", font=fnt(theme.FONT, 12, "bold"), foreground=p["ink"], spacing1=14, spacing3=4)
+        t.tag_configure("h3", font=fnt(theme.FONT, 10, "bold"), foreground=p["accent"] if dark else p["accent_dk"], spacing1=8, spacing3=2)
         t.tag_configure("eq", font=("DejaVu Sans Mono" if not theme.FONT.startswith("Segoe") else "Cambria Math", 10), background=p["hover"],
                         lmargin1=28, lmargin2=28, rmargin=12, spacing1=2, spacing3=2)
-        t.tag_configure("lim", font=(theme.FONT, 9, "italic"), foreground=p["ink"], background=p["amber_bg"], lmargin1=28, lmargin2=44, rmargin=12,
+        t.tag_configure("lim", font=fnt(theme.FONT, 9, "italic"), foreground=p["ink"], background=p["amber_bg"], lmargin1=28, lmargin2=44, rmargin=12,
                         spacing1=1, spacing3=3)
-        t.tag_configure("intro", foreground=p["muted"], font=(theme.FONT, 9))
-        t.tag_configure("pre", font=("TkFixedFont", 9), wrap="word")
+        t.tag_configure("intro", foreground=p["muted"], font=fnt(theme.FONT, 9))
+        t.tag_configure("pre", font=fnt("TkFixedFont", 9), wrap="word")
         t.tag_configure("hit", background=p["amber_bg"], foreground=p["ink"])
         t.tag_configure("cur", background="#F5C542", foreground="#000000")
         t.tag_raise("hit")

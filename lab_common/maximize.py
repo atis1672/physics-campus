@@ -73,3 +73,14 @@ def _key(e):
 
 def install(root) -> None:
     root.bind_all("<F11>", _key)
+
+
+def is_full(win) -> bool:
+    try:
+        if sys.platform.startswith("win"):
+            return win.state() == "zoomed"
+        if str(win.tk.call("tk", "windowingsystem")) == "aqua":
+            return bool(int(win.attributes("-fullscreen")))
+    except Exception:
+        return False
+    return getattr(win, "_before_full", None) is not None

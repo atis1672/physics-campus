@@ -9,6 +9,7 @@ from tkinter import filedialog, ttk
 
 from lab_common import fluka as F
 from lab_common import theme
+from lab_common.textsize import fnt
 
 TEXTS = {
     "fk_menu": ("FLUKA (isteğe bağlı)", "FLUKA (optional)"),
@@ -70,7 +71,7 @@ class FlukaWindow:
         top = tk.Frame(w, bg=p["bg"], padx=12, pady=10)
         top.pack(fill="both", expand=True)
         self.intro = tk.Label(top, text=tr("fk_intro", self.lang) + " " + F.READER_STATUS[0 if self.lang == "tr" else 1], bg=p["bg"], fg=p["muted"],
-                              justify="left", anchor="w", font=(theme.FONT, 9), wraplength=app.px(680))
+                              justify="left", anchor="w", font=fnt(theme.FONT, 9), wraplength=app.px(680))
         self.intro.pack(fill="x")
         row = tk.Frame(top, bg=p["bg"])
         row.pack(fill="x", pady=(8, 4))
@@ -96,12 +97,12 @@ class FlukaWindow:
         from lab_common.view3d import Plot
         self.plot = Plot(top, p)
         self.plot.pack(fill="both", expand=True, pady=(4, 4))
-        self.text = tk.Text(top, height=6, bg=p["surface"], fg=p["ink"], relief="flat", wrap="word", font=(theme.FONT, 9), highlightthickness=0)
+        self.text = tk.Text(top, height=6, bg=p["surface"], fg=p["ink"], relief="flat", wrap="word", font=fnt(theme.FONT, 9), highlightthickness=0)
         self.text.pack(fill="x")
         self.skipped = 0
-        self.zeros = tk.Label(top, text="", bg=p["bg"], fg=p["muted"], anchor="w", font=(theme.FONT, 9))
+        self.zeros = tk.Label(top, text="", bg=p["bg"], fg=p["muted"], anchor="w", font=fnt(theme.FONT, 9))
         self.zeros.pack(fill="x", pady=(4, 0))
-        self.status = tk.Label(top, text="", bg=p["bg"], fg=p["muted"], anchor="w", font=(theme.FONT, 9))
+        self.status = tk.Label(top, text="", bg=p["bg"], fg=p["muted"], anchor="w", font=fnt(theme.FONT, 9))
         self.status.pack(fill="x", pady=(4, 0))
         w.protocol("WM_DELETE_WINDOW", self.close)
 

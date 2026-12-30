@@ -13,6 +13,8 @@ import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageTk
 
 from lab_common.plotview import PlotView, fine_log_ticks, tick_text
+from lab_common import textsize
+from lab_common.textsize import fnt
 
 BG = (9, 11, 18)
 
@@ -290,11 +292,22 @@ class Plot(PlotView, tk.Canvas):
         self.pal, self.spec = pal, None
         self.init_view()
         self.bind("<Configure>", lambda _e: self.redraw())
+        self.bind("<<TextSize>>", lambda _e: self.after_idle(self.redraw), add="+")
 
     def show(self, title, series=(), xlabel="", ylabel="", logx=False, logy=False, xlim=None, ylim=None, marks=(), note="", xticks=None):
         """series: (kind, x, y, colour, name[, error]) with kind bars | line | points | scatter; bars take edges as x."""
         self.spec = dict(title=title, series=list(series), xlabel=xlabel, ylabel=ylabel, logx=logx, logy=logy, xlim=xlim, ylim=ylim, marks=marks, note=note, xticks=xticks)
         self.new_spec()
+        self.redraw()
+
+    def follow(self, swap: dict):
+        """The theme changed: the frame, and the curves drawn in the theme's own colours (swap: old colour -> new one)."""
+        self.configure(bg=self.pal["surface"], highlightbackground=self.pal["line"])
+        s = self.spec
+        if s is not None:
+            new = lambda c: swap.get(c.lower(), c) if isinstance(c, str) else c  # noqa: E731
+            s["series"] = [(*q[:3], new(q[3]), *q[4:]) for q in s["series"]]
+            s["marks"] = [(m[0], new(m[1]), *m[2:]) for m in s["marks"]]
         self.redraw()
 
     def blank(self):
@@ -306,13 +319,24 @@ class Plot(PlotView, tk.Canvas):
         self._draw()
         self.after_draw()
 
+    def seen(self, colour):
+        """A colour of the page, lighter on a dark ground where it would be hard to see (blue on dark grey)."""
+        if not isinstance(colour, str) or len(colour) != 7 or colour[0] != "#":
+            return colour
+        light = lambda c: sum(k * int(c[i:i + 2], 16) for k, i in ((0.299, 1), (0.587, 3), (0.114, 5)))  # noqa: E731
+        if light(self.pal["surface"]) > 128 or light(colour) > 135:
+            return colour
+        from lab_common.icons import mix
+        return mix(colour, "#ffffff", min(0.45, (150 - light(colour)) / (255 - light(colour))))
+
     def _draw(self):
         self.delete("all")
         w, h, p, s = self.winfo_width(), self.winfo_height(), self.pal, self.effective()
         if s is None or w < 80 or h < 60:
             return
-        small = ("TkDefaultFont", 8)
-        title, bold = self._fit(s["title"], ("TkDefaultFont", 9, "bold"), w - (21 if self.on_big is None else 40))
+        grow = min(1, textsize.step())                   # the text size of the program; a graph has room for one step more
+        small = ("TkDefaultFont", 8 + grow)
+        title, bold = self._fit(s["title"], ("TkDefaultFont", 9 + grow, "bold"), w - (21 if self.on_big is None else 40))
         self.title_box = self.bbox(self.create_text(8, 11, anchor="w", text=title, fill=p["ink"], font=bold))
         self.tick_boxes = []                             # the labels of the y axis (tests check that none touches the title)
         x0, x1, y0, y1 = 46, w - 10, 24 + (13 if s["note"] else 0), h - 30
@@ -328,9 +352,10 @@ class Plot(PlotView, tk.Canvas):
         legend_top = y0
         mark_top = y0 + strip
         y0 += strip + mstrip
-        ylab_y = 11                                      # the unit goes under the title when both do not fit on one line
-        if s["ylabel"] and self._text_width(title, bold) + self._text_width(s["ylabel"], small) + 24 > w:
-            ylab_y = y0 + 2
+        # the unit stands left of the buttons at the right end of the title, or under the title when both do not fit on one line
+        ylab_x, ylab_y = (x1 if self.on_big is None else w - 34), 11
+        if s["ylabel"] and self._text_width(title, bold) + self._text_width(s["ylabel"], small) + 16 + (w - ylab_x) > w:
+            ylab_x, ylab_y = x1, y0 + 2
             y0 += 13
         fx = np.log10 if s["logx"] else (lambda v: np.asarray(v, float))
         fy = np.log10 if s["logy"] else (lambda v: np.asarray(v, float))
@@ -371,7 +396,7 @@ class Plot(PlotView, tk.Canvas):
                 self.move(item, -over, 0)
         try:                                             # a label of the top tick must not run into the title above it
             from tkinter import font as tkfont
-            lab_min = 11 + int(tkfont.Font(root=self, font=("TkDefaultFont", 9, "bold")).metrics("linespace")) / 2 \
+            lab_min = 11 + int(tkfont.Font(root=self, font=("TkDefaultFont", 9 + grow, "bold")).metrics("linespace")) / 2 \
                 + int(tkfont.Font(root=self, font=small).metrics("linespace")) / 2 + 1
         except Exception:
             lab_min = 26
@@ -379,12 +404,12 @@ class Plot(PlotView, tk.Canvas):
             y = y1 - (v - c) / (d - c) * (y1 - y0)
             self.create_line(x0, y, x1, y, fill=p["line"])
             self.tick_boxes.append(self.bbox(self.create_text(x0 - 4, max(y, lab_min), anchor="e", text=lab, fill=p["muted"], font=small)))
-        for text, y in ((s["xlabel"], h - 8), (s["ylabel"], ylab_y)):
+        for text, x, y in ((s["xlabel"], x1, h - 8), (s["ylabel"], ylab_x, ylab_y)):
             text, font = self._fit(text, small, x1 - 2)
-            self.create_text(x1, y, anchor="e", text=text, fill=p["muted"], font=font)
+            self.create_text(x, y, anchor="e", text=text, fill=p["muted"], font=font)
         with np.errstate(divide="ignore", invalid="ignore"):
             for q in s["series"]:
-                kind, x, y, col = q[0], np.asarray(q[1], float), np.asarray(q[2], float), q[3]
+                kind, x, y, col = q[0], np.asarray(q[1], float), np.asarray(q[2], float), self.seen(q[3])
                 if not len(y):
                     continue
                 if kind == "bars":
@@ -428,7 +453,7 @@ class Plot(PlotView, tk.Canvas):
         strip_rows: list[list] = []                 # (left, right) of the labels already in each row of the mark strip
         for v, col, text in sorted(s["marks"], key=lambda m: m[0]):
             if inside(v):
-                x = float(X(v))
+                x, col = float(X(v)), self.seen(col)
                 text = self._fit(text, small, w - 12, sizes=())[0]
                 wide = self._text_width(text, small) + 4
                 if mstrip:                          # all labels above the plot, a row each where two would touch
@@ -475,7 +500,7 @@ class Plot(PlotView, tk.Canvas):
             s["_mstrip"] = lh * max(1, min(n, 3)) + 2
             self._draw()
             return
-        names = [(q[3], line) for q in s["series"] if q[4] for line in self._wrap(q[4], small, x1 - 8)]
+        names = [(self.seen(q[3]), line) for q in s["series"] if q[4] for line in self._wrap(q[4], small, x1 - 8)]
         stacked = len(names) > sum(1 for q in s["series"] if q[4])       # a name longer than the graph goes on in the next row
         self.legend_boxes = []                           # where the legend was drawn (tests check that no curve runs through it)
         if names:                                        # the legend goes in a corner that no curve crosses, else in a strip above the plot

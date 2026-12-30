@@ -11,6 +11,7 @@ from tkinter import filedialog, ttk
 
 from lab_common import research as R
 from lab_common.version import __version__
+from lab_common.textsize import fnt
 
 
 class ResearchWindow:
@@ -31,7 +32,7 @@ class ResearchWindow:
         wrap = app.px(470)
         tk.Label(f, text=self.t("rs_note"), bg=p["bg"], fg=p["muted"], justify="left", wraplength=wrap).grid(row=0, column=0, columnspan=4, sticky="w", pady=(0, 6))
         exp = app.t(f"k_{self.key[1]}") if self.key[1] else ""
-        tk.Label(f, text=self.t("rs_experiment", p=app.t(pg.key), e=exp).rstrip(" ·"), bg=p["bg"], fg=p["ink"], font=("TkDefaultFont", 10, "bold"),
+        tk.Label(f, text=self.t("rs_experiment", p=app.t(pg.key), e=exp).rstrip(" ·"), bg=p["bg"], fg=p["ink"], font=fnt("TkDefaultFont", 10, "bold"),
                  justify="left", wraplength=wrap).grid(row=1, column=0, columnspan=4, sticky="w", pady=(0, 6))
         if self.study is None:
             tk.Label(f, text=self.t("rs_no_study"), bg=p["bg"], fg=p["warn"], justify="left", wraplength=wrap).grid(row=2, column=0, columnspan=4, sticky="w")
@@ -93,7 +94,7 @@ class ResearchWindow:
         self.msg = tk.Label(f, text="", bg=p["bg"], fg=p["ink"], justify="left", wraplength=wrap)
         self.msg.grid(row=r, column=0, columnspan=4, sticky="w")
         r += 1
-        self.out = tk.Text(f, height=6, width=60, bg=p["surface"], fg=p["ink"], relief="flat", wrap="word", padx=8, pady=6, font=("TkDefaultFont", 9))
+        self.out = tk.Text(f, height=6, width=60, bg=p["surface"], fg=p["ink"], relief="flat", wrap="word", padx=8, pady=6, font=fnt("TkDefaultFont", 9))
         self.out.grid(row=r, column=0, columnspan=4, sticky="nsew", pady=(4, 0))
         self.out.configure(state="disabled")
         f.rowconfigure(r, weight=1)

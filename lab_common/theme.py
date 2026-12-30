@@ -12,7 +12,8 @@ from __future__ import annotations
 
 import sys
 
-from lab_common import clipboard, maximize, settings, timers
+from lab_common import clipboard, edit_actions, maximize, settings, timers
+from lab_common.textsize import fnt, install as textsize_install, install_keys as textsize_keys, row_height
 
 MODES = ("light", "dark", "system")
 FOLLOW_ERROR = None                         # an error while installing the window helpers (see install_auto_follow)
@@ -23,24 +24,24 @@ FOLLOW_ERROR = None                         # an error while installing the wind
 LIGHT = {
     "bg": "#F4F5F7", "surface": "#FFFFFF", "ink": "#1B2430", "muted": "#5A6575", "line": "#D9DEE5",
     "accent": "#2459D6", "accent_dk": "#1D4AB3", "ok": "#1E8E5A", "err": "#C0392B", "sel": "#E3EBFB",
-    "hover": "#EEF1F5", "shadow": "#DCE1E8", "warn": "#B7791F", "hint": "#EEF3FD", "field": "#FFFFFF",
+    "hover": "#EEF1F5", "sash": "#DCE1E8", "shadow": "#DCE1E8", "warn": "#B7791F", "hint": "#EEF3FD", "hint_ink": "#1F4CB6", "field": "#FFFFFF",
     "teal_bg": "#E7F5F1", "teal_line": "#A7D8CB", "teal_ink": "#2A8C7A",
     "indigo_bg": "#ECEEF8", "indigo_line": "#B9C0E3", "indigo_ink": "#4A55A2",
     "sky_bg": "#E8F2FB", "sky_line": "#ADCDEB", "sky_ink": "#2F7CC0",
     "amber_bg": "#FDF3E1", "amber_line": "#EBCB8F", "amber_ink": "#B7791F",
     "badge_bg": "#E3EBFB", "badge_ink": "#1D4AB3", "run_bg": "#1E8E5A", "run_dk": "#176F46",
-    "stop_bg": "#C0392B", "stop_dk": "#9E2E22",
+    "stop_bg": "#C0392B", "stop_dk": "#9E2E22", "tip_bg": "#FFFBE6", "tip_ink": "#1B2430", "tip_line": "#B9AE7C",
 }
 DARK = {
     "bg": "#1E222A", "surface": "#262B35", "ink": "#E6EDF3", "muted": "#9AA4B2", "line": "#3A4150",
     "accent": "#4C7DF0", "accent_dk": "#3B6AD8", "ok": "#3FB97A", "err": "#E06C5F", "sel": "#2B4C7E",
-    "hover": "#303746", "shadow": "#15181E", "warn": "#E8B45A", "hint": "#24304A", "field": "#2C323D",
+    "hover": "#303746", "sash": "#3A414E", "shadow": "#15181E", "warn": "#E8B45A", "hint": "#24304A", "hint_ink": "#A9C1FA", "field": "#2C323D",
     "teal_bg": "#1F3833", "teal_line": "#2F6B5E", "teal_ink": "#5CC8B2",
     "indigo_bg": "#272B45", "indigo_line": "#4A5290", "indigo_ink": "#9AA3E8",
     "sky_bg": "#1F3247", "sky_line": "#2F5A85", "sky_ink": "#6FB0EA",
     "amber_bg": "#3A2F1C", "amber_line": "#7A5E2A", "amber_ink": "#E8B45A",
     "badge_bg": "#2B4C7E", "badge_ink": "#DCE7FF", "run_bg": "#2E9E66", "run_dk": "#257F52",
-    "stop_bg": "#C94A3C", "stop_dk": "#A83C30",
+    "stop_bg": "#C94A3C", "stop_dk": "#A83C30", "tip_bg": "#3A4252", "tip_ink": "#F2F5F9", "tip_line": "#6B778C",
 }
 
 FONT = "Segoe UI" if sys.platform.startswith("win") else "DejaVu Sans"
@@ -91,6 +92,7 @@ def apply_ttk(root, pal: dict | None = None) -> None:
     import tkinter as tk
     from tkinter import ttk
 
+    textsize_install(root)                      # the named fonts first: the styles below use them
     install_auto_follow(root)
 
     p = pal or palette()
@@ -103,34 +105,38 @@ def apply_ttk(root, pal: dict | None = None) -> None:
         root.configure(bg=p["bg"])
     except tk.TclError:
         pass
-    st.configure(".", font=(FONT, 9), background=p["bg"], foreground=p["ink"], fieldbackground=p["field"])
+    st.configure(".", font=fnt(FONT, 9), background=p["bg"], foreground=p["ink"], fieldbackground=p["field"])
     for name in ("TFrame", "TPanedwindow"):
         st.configure(name, background=p["bg"])
     st.configure("TLabel", background=p["bg"], foreground=p["ink"])
     st.configure("Muted.TLabel", background=p["bg"], foreground=p["muted"])
+    st.configure("Title.TLabel", background=p["bg"], foreground=p["accent"], font=fnt(FONT, 10, "bold"))
+    for name in ("TMenubutton", "Tool.TMenubutton"):                # the frame and the arrow of a menu button in the theme's colours
+        st.configure(name, background=p["surface"], foreground=p["ink"], arrowcolor=p["ink"], bordercolor=p["line"],
+                     lightcolor=p["surface"], darkcolor=p["surface"])
     st.configure("TCheckbutton", background=p["bg"], foreground=p["ink"])
     st.map("TCheckbutton", background=[("active", p["bg"])])
     st.configure("TRadiobutton", background=p["bg"], foreground=p["ink"])
     st.map("TRadiobutton", background=[("active", p["bg"])])
     st.configure("TLabelframe", background=p["bg"], bordercolor=p["line"])
-    st.configure("TLabelframe.Label", background=p["bg"], foreground=p["muted"], font=(FONT, 9, "bold"))
+    st.configure("TLabelframe.Label", background=p["bg"], foreground=p["muted"], font=fnt(FONT, 9, "bold"))
     st.configure("TNotebook", background=p["bg"], bordercolor=p["line"])
-    st.configure("TNotebook.Tab", padding=(12, 6), font=(FONT, 9), background=p["bg"], foreground=p["muted"])
+    st.configure("TNotebook.Tab", padding=(12, 6), font=fnt(FONT, 9), background=p["bg"], foreground=p["muted"])
     st.map("TNotebook.Tab", background=[("selected", p["surface"])], foreground=[("selected", p["ink"])])
     st.configure("TButton", padding=(10, 5), background=p["surface"], foreground=p["ink"], bordercolor=p["line"], relief="flat")
     st.map("TButton", background=[("active", p["hover"]), ("disabled", p["bg"])], foreground=[("disabled", p["muted"])],
                   relief=[("disabled", "solid")], bordercolor=[("disabled", p["line"])])   # disabled: framed, not a bare label
     st.configure("Accent.TButton", padding=(12, 5), background=p["accent"], foreground="#FFFFFF", bordercolor=p["accent"],
-                 font=(FONT, 9, "bold"))
+                 font=fnt(FONT, 9, "bold"))
     st.map("Accent.TButton", background=[("active", p["accent_dk"]), ("disabled", p["bg"])], foreground=[("disabled", p["muted"])])
     st.configure("Run.TButton", padding=(12, 5), background=p["run_bg"], foreground="#FFFFFF", bordercolor=p["run_bg"],
-                 font=(FONT, 9, "bold"))
+                 font=fnt(FONT, 9, "bold"))
     st.map("Run.TButton", background=[("disabled", p["bg"]), ("active", p["run_dk"])], foreground=[("disabled", p["muted"])],
            relief=[("disabled", "solid")], bordercolor=[("disabled", p["line"])])
-    st.configure("Treeview", font=(FONT, 9), rowheight=26, background=p["surface"], foreground=p["ink"],
+    st.configure("Treeview", font=fnt(FONT, 9), rowheight=row_height(), background=p["surface"], foreground=p["ink"],
                  fieldbackground=p["surface"], bordercolor=p["line"], lightcolor=p["line"], darkcolor=p["line"])
     st.map("Treeview", background=[("selected", p["sel"])], foreground=[("selected", p["ink"])])
-    st.configure("Treeview.Heading", background=p["bg"], foreground=p["ink"], font=(FONT, 9, "bold"),
+    st.configure("Treeview.Heading", background=p["bg"], foreground=p["ink"], font=fnt(FONT, 9, "bold"),
                  bordercolor=p["line"], lightcolor=p["bg"], darkcolor=p["line"])      # no light frame around headings
     st.configure("Horizontal.TProgressbar", troughcolor=p["line"], background=p["accent"], bordercolor=p["line"],
                  lightcolor=p["accent"], darkcolor=p["accent"])
@@ -153,6 +159,11 @@ def apply_ttk(root, pal: dict | None = None) -> None:
     st.configure("TSpinbox", fieldbackground=p["field"], foreground=p["ink"], bordercolor=p["line"], arrowcolor=p["muted"])
     for name in ("TEntry", "TCombobox", "TSpinbox"):      # clam's inner bevel is white: use the theme's line colour
         st.configure(name, lightcolor=p["line"], darkcolor=p["line"])
+    from lab_common import skin
+    skin.apply(root, p)                         # rounded buttons, boxes, tabs, tick boxes and scrollbars
+    for k, v in (("background", "surface"), ("foreground", "ink"), ("activeBackground", "sel"), ("activeForeground", "ink"), ("selectColor", "ink"),
+                 ("borderWidth", None), ("activeBorderWidth", None), ("relief", None)):      # menus of Tk's own drawing (Windows draws its bar itself)
+        root.option_add(f"*Menu.{k}", p[v] if v else ("flat" if k == "relief" else 0), "startupFile")
     combobox_lists(root, p)
 
 
@@ -197,9 +208,9 @@ def keep(widget):
     return widget
 
 
-_BG_KEYS = ("bg", "surface", "line", "sel", "hover", "hint", "field", "shadow", "badge_bg",
+_BG_KEYS = ("bg", "surface", "line", "sel", "hover", "hint", "field", "shadow", "badge_bg", "sash",
             "teal_bg", "teal_line", "indigo_bg", "indigo_line", "sky_bg", "sky_line", "amber_bg", "amber_line")
-_FG_KEYS = ("ink", "muted", "teal_ink", "indigo_ink", "sky_ink", "amber_ink", "badge_ink")
+_FG_KEYS = ("ink", "muted", "teal_ink", "indigo_ink", "sky_ink", "amber_ink", "badge_ink", "hint_ink")
 # Tk / Windows default colours and plain whites and blacks of the older windows, read as light-theme colours.
 _LEGACY_BG = {"#ffffff": "surface", "white": "surface", "#f4f6f9": "bg", "#f0f0f0": "bg", "#d9d9d9": "bg",
               "systembuttonface": "bg", "systemwindow": "surface", "#fafbfc": "surface", "#f4f4f4": "surface",
@@ -339,6 +350,8 @@ def install_auto_follow(root) -> None:
         timers.install_timer_sweep(root)        # no timers left over from closed windows
         maximize.install(root)                  # F11: whole screen
         clipboard.install(root)                 # copy, select all and the right-click menu in every window
+        textsize_keys(root)                     # Ctrl++ / Ctrl+- / Ctrl+0: larger, smaller, normal text
+        edit_actions.install(root)              # undo, redo, cut, copy, paste: keys and icons
 
         def _on_map(event):
             w = event.widget

@@ -18,6 +18,8 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from lab_common.textsize import fnt
+
 MAX_ZOOM = 1e4                       # the narrowest window: this fraction of the whole axis
 AUTO_DECADES = 16                    # a logarithmic axis chosen by a page shows at most this many decades under its top (rounding noise is below)
 USER_DECADES = 8                     # the same for an axis that the user switched to logarithmic (the wheel shows the rest)
@@ -506,14 +508,12 @@ class PlotView:
         self.create_rectangle(w - 11, 2, w - 1, 20, fill=p["surface"], outline="", tags="dots")
         for i in range(3):                                 # in the margin right of the title: three dots open the menu
             self.create_oval(w - 7, 6 + 4 * i, w - 5, 8 + 4 * i, fill=col, outline=col, tags="dots")
-        if self.on_big is not None:                        # left of the dots: □ fills the window, the two squares bring it back
+        if self.on_big is not None:                        # left of the dots: two arrows apart fill the window, two towards each other bring it back
+            from lab_common import icons
             self.create_rectangle(w - 30, 2, w - 13, 20, fill=p["surface"], outline="", tags="big")
-            x = w - 26
-            if self.big:
-                self.create_line(x + 2, 8, x + 2, 6, x + 9, 6, x + 9, 13, x + 7, 13, fill=p["ink"], tags="big")
-                self.create_rectangle(x, 8, x + 7, 15, outline=p["ink"], tags="big")
-            else:
-                self.create_rectangle(x, 6, x + 9, 15, outline=p["muted"], tags="big")
+            pic = icons.photo(self, "shrink" if self.big else "grow", p["ink"] if self.big else p["muted"], 15)
+            if pic is not None:
+                self.create_image(w - 22, 11, image=pic, tags="big")
         if self.pinned is not None:
             self._draw_point(self.pinned, "pin")
         self._draw_hover()
@@ -528,7 +528,7 @@ class PlotView:
     def _box(self, lines, px, py, tag, colour):
         """A box with text beside a place, kept inside the canvas."""
         p, w, h = self.pal, self.winfo_width(), self.winfo_height()
-        item = self.create_text(0, 0, anchor="nw", text="\n".join(lines), fill=p["ink"], font=("TkDefaultFont", 8), tags=tag)
+        item = self.create_text(0, 0, anchor="nw", text="\n".join(lines), fill=p["ink"], font=fnt("TkDefaultFont", 8), tags=tag)
         x0, y0, x1, y1 = self.bbox(item)
         if x1 - x0 + 12 > w:                               # a long axis name on a narrow graph: the value on a line of its own
             self.itemconfigure(item, text="\n".join(s.replace(": ", ":\n  ").replace(" ≈ ", " ≈\n  ") for s in lines))
@@ -562,7 +562,10 @@ class PlotView:
         if self._pointer is None or self._tf is None or not self.has_data():
             return
         px, py = self._pointer
-        t, p = self._tf, self.pal
+        t, p, w = self._tf, self.pal, self.winfo_width()
+        if py <= 20 and px >= w - 14 or self.on_big is not None and py <= 20 and w - 32 <= px < w - 14:
+            self._box([self.tr("gv_tip_dots") if px >= w - 14 else self.tr("gv_tip_small" if self.big else "gv_tip_big")], w - 60, 12, "hover", p["line"])
+            return
         if not (t["x0"] <= px <= t["x1"] and t["y0"] <= py <= t["y1"]):
             return
         h = self.hit = self.nearest(px, py)
@@ -667,7 +670,7 @@ class PlotView:
         p = self.pal
         if self._menu is not None:
             self._menu.destroy()
-        m = self._menu = tk.Menu(self, tearoff=False, bg=p["surface"], fg=p["ink"], activebackground=p["accent"], activeforeground="#ffffff",
+        m = self._menu = tk.Menu(self, tearoff=False, bg=p["surface"], fg=p["ink"], activebackground=p["sel"], activeforeground=p["ink"],
                                  disabledforeground=p["muted"], selectcolor=p["ink"])
         self._checks = []
         for kind, text, on, act in self.menu_items(h):

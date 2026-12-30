@@ -43,13 +43,18 @@ class Page:
         gc.collect()
 
     # ------------------------------------------------------------- small form
+    def new_var(self, name) -> tk.StringVar:
+        """The value of a field; the undo steps of the tab hear of every change."""
+        var = self.vars[name] = tk.StringVar(master=self.frame)
+        var.trace_add("write", self.app.undo.look)
+        return var
+
     def field(self, name, label, value, choices=None):
         """An entry, or a list when choices ({value: shown text}) are given; the value is read with get()."""
         p = self.app.pal
         wide = choices is not None and max(len(v) for v in choices.values()) > 22
         tk.Label(self.frame, text=self.t(label), bg=p["bg"], fg=p["ink"], anchor="w").grid(row=self._row, column=0, sticky="w", pady=2, columnspan=2 if wide else 1)
-        var = tk.StringVar(master=self.frame)
-        self.vars[name] = var
+        var = self.new_var(name)
         self.labels[name] = label
         if choices is not None:
             self.maps[name] = choices
@@ -74,7 +79,7 @@ class Page:
         box = tk.Frame(self.frame, bg=p["bg"])
         box.grid(row=self._row, column=1, sticky="ew", pady=2, padx=(6, 0))
         for i, (name, value) in enumerate(fields):
-            self.vars[name] = tk.StringVar(master=self.frame)
+            self.new_var(name)
             self.labels[name] = (label, i + 1, len(fields))
             w = ttk.Entry(box, textvariable=self.vars[name], width=6)
             w.bind("<Return>", lambda _e: self.app.start())
@@ -87,7 +92,7 @@ class Page:
         """An entry over the whole width, below its label (for lists of elements or layers)."""
         p = self.app.pal
         tk.Label(self.frame, text=self.t(label), bg=p["bg"], fg=p["ink"], anchor="w").grid(row=self._row, column=0, columnspan=2, sticky="w", pady=(2, 0))
-        self.vars[name] = tk.StringVar(master=self.frame)
+        self.new_var(name)
         self.labels[name] = label
         w = ttk.Entry(self.frame, textvariable=self.vars[name])
         w.bind("<Return>", lambda _e: self.app.start())
@@ -117,7 +122,7 @@ class Page:
                         need = max(need, max(box_font.measure(v) for v in vals) + self.app.px(30))
             if not need:
                 return
-            limit = max(self.app.px(290) - need - self.app.px(14), self.app.px(100))
+            limit = max(self.app.side_width() - need - self.app.px(14), self.app.px(100))
             for w in self.frame.grid_slaves(column=0):
                 if w.winfo_class() == "Label" and int(w.grid_info().get("columnspan", 1)) == 1:
                     if tkfont.Font(root=self.frame, font=w.cget("font")).measure(w.cget("text")) > limit:
