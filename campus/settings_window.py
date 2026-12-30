@@ -9,7 +9,8 @@ import tkinter as tk
 from tkinter import ttk
 
 from campus.texts import text
-from lab_common import settings, theme
+from lab_common import settings, textsize, theme
+from lab_common.textsize import fnt
 from lab_common.voice import models as VM
 
 
@@ -36,24 +37,32 @@ class SettingsWindow:
         w.configure(bg=p["bg"])
         f = ttk.Frame(w, padding=16)
         f.pack(fill="both", expand=True)
+        f.columnconfigure(0, pad=12)
         r = 0
-        ttk.Label(f, text=self.t("s_lang"), font=(theme.FONT, 9, "bold")).grid(row=r, column=0, sticky="w", pady=4)
+        ttk.Label(f, text=self.t("s_lang"), font=fnt(theme.FONT, 9, "bold")).grid(row=r, column=0, sticky="w", pady=4)
         self.lang_var = tk.StringVar(value=settings.shared_language())
         box = ttk.Frame(f)
         box.grid(row=r, column=1, sticky="w")
         for code, label in (("tr", "Türkçe"), ("en", "English")):
             ttk.Radiobutton(box, text=label, value=code, variable=self.lang_var, command=self.set_language).pack(side="left", padx=(0, 10))
         r += 1
-        ttk.Label(f, text=self.t("s_theme"), font=(theme.FONT, 9, "bold")).grid(row=r, column=0, sticky="w", pady=4)
+        ttk.Label(f, text=self.t("s_theme"), font=fnt(theme.FONT, 9, "bold")).grid(row=r, column=0, sticky="w", pady=4)
         self.theme_var = tk.StringVar(value=theme.get_mode())
         box = ttk.Frame(f)
         box.grid(row=r, column=1, sticky="w")
         for code in settings.THEMES:
             ttk.Radiobutton(box, text=self.t(code), value=code, variable=self.theme_var, command=self.set_theme).pack(side="left", padx=(0, 10))
         r += 1
+        ttk.Label(f, text=self.t("s_text"), font=fnt(theme.FONT, 9, "bold")).grid(row=r, column=0, sticky="w", pady=4)
+        self.text_var = tk.IntVar(value=textsize.step())
+        box = ttk.Frame(f)
+        box.grid(row=r, column=1, sticky="w")
+        for step in textsize.STEPS:
+            ttk.Radiobutton(box, text=self.t(f"s_text{step}"), value=step, variable=self.text_var, command=self.set_text).pack(side="left", padx=(0, 10))
+        r += 1
         ttk.Separator(f).grid(row=r, column=0, columnspan=2, sticky="ew", pady=8)
         r += 1
-        ttk.Label(f, text=self.t("s_voice"), font=(theme.FONT, 9, "bold")).grid(row=r, column=0, sticky="nw", pady=4)
+        ttk.Label(f, text=self.t("s_voice"), font=fnt(theme.FONT, 9, "bold")).grid(row=r, column=0, sticky="nw", pady=4)
         if getattr(sys, "frozen", False):                  # the installed program is built without the voice packages
             self.voice_status = ttk.Label(f, text=self.t("v_frozen"), style="Muted.TLabel", wraplength=300, justify="left")
             self.voice_status.grid(row=r, column=1, sticky="w", pady=4)
@@ -99,6 +108,9 @@ class SettingsWindow:
         theme.apply_ttk(self.win, theme.palette())
         self.build()
         theme.set_titlebar_dark(self.win)
+
+    def set_text(self):
+        textsize.set_step(self.win, self.text_var.get())         # the start screen and every text of this window follow by themselves
 
     # -------------------------------------------------------------- voice
     def set_voice(self):
