@@ -14,6 +14,7 @@ EXAMPLES = {"focus": "100; f50; 120", "expander": "60; f-50; 150; f200; 200", "r
 
 class BeamPage(OpticsPage):
     key, kinds, seconds = "beam", ("path", "cavity"), 5.0
+    advanced = ("m2", "power")
 
     def form(self, kind):
         if kind == "path":

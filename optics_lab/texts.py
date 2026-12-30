@@ -21,7 +21,7 @@ T = {
     "len_mm": ("Kristal boyu (mm)", "Crystal length (mm)"), "analyser": ("Analizör açısı (°)", "Analyser angle (°)"), "look": ("Görünüm", "View"), "v_wave": ("dalga", "wave"), "v_sphere": ("Poincaré küresi", "Poincaré sphere"),
     "bias": ("Ön faz (°)", "Bias phase (°)"), "split": ("Birinci kola giden (%)", "Into the first arm (%)"), "drive": ("Sürüş", "Drive"), "d_both": ("iki kol", "both arms"), "d_one": ("tek kol", "one arm"), "depth": ("Faz kipleme derinliği (rad)", "Phase modulation (rad)"),
     "n12": ("Kırılma indisi n₁, n₂", "Index n₁, n₂"), "incidence": ("Geliş açısı (°)", "Angle of incidence (°)"),
-    "size_mm": ("Açıklık boyu (mm)", "Opening size (mm)"), "size_g": ("Demet yarıçapı w (mm)", "Beam radius w (mm)"), "gap_s": ("Yarık aralığı (mm)", "Slit distance (mm)"), "count": ("Yarık sayısı", "Number of slits"),
+    "size_mm": ("Açıklık boyutu (mm)", "Opening size (mm)"), "size_g": ("Demet yarıçapı w (mm)", "Beam radius w (mm)"), "gap_s": ("Yarık aralığı (mm)", "Slit distance (mm)"), "count": ("Yarık sayısı", "Number of slits"),
     "place": ("Ekran", "Screen"), "near": ("belli uzaklıkta", "at a distance"), "far": ("mercek odağında", "in a lens focus"), "z_m": ("Uzaklık / odak (m)", "Distance / focus (m)"), "window": ("Hesap penceresi (mm)", "Window (mm)"),
     "path": ("Yol farkı (µm)", "Path difference (µm)"), "width_nm": ("Çizgi genişliği (nm)", "Line width (nm)"), "refl": ("Ayna yansıtması (%)", "Mirror reflectivity (%)"), "gap_fp": ("Ayna aralığı (mm)", "Mirror gap (mm)"), "index": ("Aradaki indis", "Index between"),
     "stack": ("Katmanlar (nm; q: λ₀/4, h: λ₀/2)", "Layers (nm; q: λ₀/4, h: λ₀/2)"), "around": ("Ön ortam, taban", "Front, substrate"), "lam0": ("Tasarım λ₀ (nm)", "Design λ₀ (nm)"), "range": ("Çizim aralığı (nm)", "Plot range (nm)"), "pol": ("Polarizasyon", "Polarisation"), "pol_u": ("polarize değil", "unpolarised"),
@@ -181,6 +181,61 @@ WHAT IS REAL AND WHAT IS SIMPLIFIED?
 • Photonics: weakly guiding fibre (LP modes), planar guides, 2D photonic crystals; no confinement from the sides, no bending loss.
 • No 3D Maxwell solver and no laser safety class. Do not use this program to choose goggles or a safe distance.
 """)
+
+# the fields that stand behind one name in the experiment files, each with a row, a name and a unit of its own in the form
+T.update({
+    "around.1": ("Ön ortam", "Medium in front"), "around.2": ("Taban", "Substrate"),
+    "range.1": ("Çizimin başı (nm)", "Plot from (nm)"), "range.2": ("Çizimin sonu (nm)", "Plot to (nm)"),
+    "n12.1": ("Kırılma indisi n₁", "Index n₁"), "n12.2": ("Kırılma indisi n₂", "Index n₂"),
+    "light.1": ("Gelen ışık, yön ψ (°)", "Incoming light, angle ψ (°)"),
+    "light.2": ("Gelen ışık, eliptiklik χ (°)", "Incoming light, ellipticity χ (°)"),
+    "cell.1": ("Hücre boyu (mm)", "Cell length (mm)"), "cell.2": ("Elektrot aralığı (mm)", "Electrode gap (mm)"),
+    "radii.1": ("1. ayna yarıçapı R₁ (mm)", "Mirror 1 radius R₁ (mm)"), "radii.2": ("2. ayna yarıçapı R₂ (mm)", "Mirror 2 radius R₂ (mm)"),
+    "crystal2.1": ("Kristal boyu (mm)", "Crystal length (mm)"), "crystal2.2": ("Kavite boyu (mm)", "Cavity length (mm)"),
+    "loss2.1": ("Çıkış aynası geçirgenliği (%)", "Output mirror transmission (%)"), "loss2.2": ("Öbür kayıplar (%)", "Other losses (%)"),
+    "absorber.1": ("Soğurucu kesit oranı", "Absorber cross-section ratio"),
+    "absorber.2": ("Uyarılmış hal soğurması (%)", "Excited-state absorption (%)"),
+    "core2.1": ("Çekirdek çapı (µm)", "Core diameter (µm)"), "core2.2": ("İndis farkı Δ (%)", "Index difference Δ (%)"),
+    "joint.1": ("Ekte kayma (µm)", "Offset at the joint (µm)"), "joint.2": ("Ekte boşluk (µm)", "Gap at the joint (µm)"),
+    "n3.1": ("Çekirdek indisi", "Core index"), "n3.2": ("Alt ortamın indisi", "Index below"),
+    "n2c.1": ("Çekirdek indisi", "Core index"), "n2c.2": ("Kılıf indisi", "Cladding index"),
+    "size2.1": ("Kılavuz genişliği (nm)", "Guide width (nm)"), "size2.2": ("Kılavuzlar arası (nm)", "Gap between guides (nm)"),
+    "ring2.1": ("Halka yarıçapı (µm)", "Ring radius (µm)"), "ring2.2": ("Grup indisi n_g", "Group index n_g"),
+    "kk.1": ("Girişte bağlaşma K₁ (%)", "Coupling at the input K₁ (%)"), "kk.2": ("Çıkışta bağlaşma K₂ (%)", "Coupling at the drop K₂ (%)"),
+    "ld2.1": ("Eşik akımı (mA)", "Threshold current (mA)"), "ld2.2": ("Karakteristik sıcaklık T₀ (K)", "Characteristic temperature T₀ (K)"),
+    "rb.1": ("Yük direnci (Ω)", "Load resistance (Ω)"), "rb.2": ("Karanlık akım (nA)", "Dark current (nA)"),
+    "apd.1": ("Çığ kazancı M", "Avalanche gain M"), "apd.2": ("Fazla gürültü üssü x", "Excess noise exponent x"),
+    "nn.1": ("Yüksek indis", "High index"), "nn.2": ("Düşük indis", "Low index"),
+})
+
+# what a field means, shown under the mouse beside its unit and the values it takes
+T.update({
+    "m2.tip": ("1 ideal Gauss demetidir; M² kat hızlı açılır", "1 is the ideal Gaussian beam; it spreads M² times faster"),
+    "at.tip": ("yarıçapın ve şiddetin okunduğu yer", "where the radius and the intensity are read"),
+    "light.1.tip": ("polarizasyon elipsinin büyük ekseninin yönü", "direction of the long axis of the polarisation ellipse"),
+    "light.2.tip": ("0 doğrusal, ±45 dairesel", "0 is linear, ±45 circular"),
+    "delta.tip": ("90 çeyrek dalga, 180 yarım dalga plakası", "90 is a quarter-wave plate, 180 a half-wave plate"),
+    "ratio.tip": ("ışığın kristalde aldığı yol bölü elektrotların aralığı", "path of the light in the crystal over the distance of the electrodes"),
+    "bias.tip": ("gerilim sıfırken iki kol arasındaki faz", "phase between the arms at zero voltage"),
+    "depth.tip": ("sürüş sinyalinin verdiği en büyük faz", "largest phase given by the drive signal"),
+    "window.tip": ("hesaplanan alanın kenarı; küçükse desen kesilir, büyükse çözünürlük düşer",
+        "edge of the area calculated; too small cuts the pattern, too large loses resolution"),
+    "index.tip": ("aynaların arasındaki ortamın kırılma indisi", "refractive index between the mirrors"),
+    "spot.tip": ("lazer kipinin kristaldeki yarıçapı; eşik gücü alanla artar", "radius of the laser mode in the crystal; the threshold grows with its area"),
+    "loss2.2.tip": ("ayna geçirgenliği dışında bir turdaki kayıp", "loss per round trip apart from the output mirror"),
+    "absorber.1.tip": ("doyabilen soğurucunun etkin kesitinin lazer ortamınınkine oranı", "effective cross-section of the saturable absorber over that of the laser medium"),
+    "absorber.2.tip": ("soğurucu doyduktan sonra kalan soğurma", "absorption that stays when the absorber is saturated"),
+    "deff.tip": ("kristalin etkin ikinci derece katsayısı; verim karesiyle artar", "effective second-order coefficient; the efficiency grows with its square"),
+    "tilt.tip": ("faz eşleme açısından sapma", "deviation from the phase-matching angle"),
+    "core2.2.tip": ("çekirdek ile kılıfın kırılma indisleri arasındaki bağıl fark", "relative difference of the indices of core and cladding"),
+    "joint.1.tip": ("iki fiber ekseninin yana kayması", "sideways shift of the two fibre axes"),
+    "ld2.2.tip": ("eşik akımı exp(T/T₀) ile artar; büyük T₀ sıcaklığa dayanıklıdır", "the threshold grows as exp(T/T₀); a large T₀ stands heat better"),
+    "apd.1.tip": ("1 kazançsız fotodiyottur", "1 is a photodiode without gain"),
+    "apd.2.tip": ("çığ gürültüsü F = M^x", "avalanche noise F = M^x"),
+    "band.tip": ("resimde alanı gösterilen bant", "the band whose field is drawn"),
+    "lock.tip": ("100: bütün modlar aynı fazda, 0: rastgele", "100: all modes in phase, 0: random"),
+    "hold.tip": ("anahtar açılmadan önce ortamın pompalandığı süre", "how long the medium is pumped before the switch opens"),
+})
 
 
 def text(lang: str, key: str, **kw) -> str:

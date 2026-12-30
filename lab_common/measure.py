@@ -294,8 +294,9 @@ def rounded(value: float, error: float) -> str:
     e = int(math.floor(math.log10(error))) - 1           # place of the second significant figure
     if e < 0:
         d = -e
-        if abs(value) >= 1e6 or (abs(value) < 1e-2 and value != 0):
-            sc = int(math.floor(math.log10(abs(value)))) if value else 0
+        big = max(abs(value), error)                     # a value of about zero is written on the scale of its error: 0.00 ± 0.12
+        if abs(value) >= 1e6 or big < 1e-2:
+            sc = int(math.floor(math.log10(big)))
             m = value / 10 ** sc
             de = error / 10 ** sc
             dd = max(0, -(int(math.floor(math.log10(de))) - 1))

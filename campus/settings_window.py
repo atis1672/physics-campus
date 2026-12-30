@@ -10,6 +10,7 @@ from tkinter import ttk
 
 from campus.texts import text
 from lab_common import settings, textsize, theme
+from lab_common.instructor_box import InstructorBox
 from lab_common.textsize import fnt
 from lab_common.voice import models as VM
 
@@ -60,7 +61,13 @@ class SettingsWindow:
         for step in textsize.STEPS:
             ttk.Radiobutton(box, text=self.t(f"s_text{step}"), value=step, variable=self.text_var, command=self.set_text).pack(side="left", padx=(0, 10))
         r += 1
-        ttk.Separator(f).grid(row=r, column=0, columnspan=2, sticky="ew", pady=8)
+        tk.Frame(f, bg=theme.palette()["line"], height=1).grid(row=r, column=0, columnspan=2, sticky="ew", pady=8)
+        r += 1
+        ttk.Label(f, text=self.t("s_instructor"), font=fnt(theme.FONT, 9, "bold")).grid(row=r, column=0, sticky="nw", pady=4)
+        self.instructor = InstructorBox(f, width=round(340 * float(w.tk.call("tk", "scaling")) / 1.3333))
+        self.instructor.grid(row=r, column=1, sticky="w", pady=4)
+        r += 1
+        tk.Frame(f, bg=theme.palette()["line"], height=1).grid(row=r, column=0, columnspan=2, sticky="ew", pady=8)
         r += 1
         ttk.Label(f, text=self.t("s_voice"), font=fnt(theme.FONT, 9, "bold")).grid(row=r, column=0, sticky="nw", pady=4)
         if getattr(sys, "frozen", False):                  # the installed program is built without the voice packages

@@ -60,6 +60,10 @@ tahminler ve öğrenci numarası saklanmaz. Araştırma modunun taramaları geç
 **Öğrenciye özel veri:** Eğitmen bir sınıf kodu verir; öğrenci **Deney → Öğrenci bilgisi**'ne kodu ve numarasını girer.
 Rehberli deneylerin ayarları ve rastgele tohum her öğrenciye ayrı olur; cevap eğitmende kalır. **Deney → Eğitmen: cevap
 anahtarı** sınıfın bütün numaraları için ayarları, tohumları ve programın beklediği sonuçları tek dosyaya yazar. Ad sorulmaz, saklanmaz.
+Bu komut yalnız **eğitmen modunda** görünür: **Görünüm → Eğitmen modu** ya da başlangıç ekranındaki ayarlar. Mod kapalı gelir, program
+kapanınca kapanır, istenirse PIN sorar (yalnız tuzlanmış özeti saklanır). Unutulan PIN: `.physics_campus/settings.json` dosyasından
+`instructor_pin` kaydını silin. Bu, anahtarın yanlışlıkla açılmasını önler; gerçek bir koruma değildir, çünkü kod açıktır ve anahtar
+sınıf kodu ile öğrenci numarasından yeniden hesaplanabilir.
 
 **Tekrarlanabilirlik:** Rastgele sayı kullanan her deney tohumunu gösterir; aynı tohum ve aynı ayarlar aynı sonucu verir.
 Pencerenin üstündeki **Dosya** menüsü: Yeni deney (Ctrl+N), Aç (Ctrl+O), Son dosyalar, Kaydet (Ctrl+S), Farklı
@@ -164,7 +168,11 @@ their own export.
 **Data for each student:** the instructor gives a class code; the student enters it and their number in **Experiment →
 Student data**. The settings of the guided experiments and the random seed become each student's own, and the answer
 stays with the instructor. **Experiment → Instructor: answer key** writes the settings, seeds and the results the program
-expects for every number of the class into one file. No name is asked for or kept.
+expects for every number of the class into one file. No name is asked for or kept. The command is there only in **instructor mode**:
+**View → Instructor mode**, or the settings of the start screen. The mode is off at first, goes off when the program closes and can ask
+for a PIN (only its salted hash is stored). A forgotten PIN: delete the `instructor_pin` entry in `.physics_campus/settings.json`. This
+keeps the key from being opened by accident; it is no real protection, because the code is open and the key can be calculated again from
+the class code and the student numbers.
 
 **Reproducibility:** every experiment that draws random numbers shows its seed; the same seed and settings give the same
 result. The **File** menu at the top of the window: New experiment (Ctrl+N), Open (Ctrl+O), Recent files, Save (Ctrl+S),

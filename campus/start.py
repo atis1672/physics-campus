@@ -148,10 +148,26 @@ class StartWindow:
         desc = tk.Label(card, text=lab.desc[0 if self.lang == "tr" else 1], bg=p["surface"], fg=p["muted"], font=fnt(theme.FONT, st["text_pt"]),
                         justify="left", anchor="w", wraplength=self.wrap)
         desc.pack(fill="x", anchor="w")
-        btn = ttk.Button(card, text=self.t("open"), style="Accent.TButton", command=lambda k=lab.key: self.open_lab(k))
+        btn = icon_button(card, "next", lambda k=lab.key: self.open_lab(k), text=self.t("open"), role="accent", style="OnCard.Tool.TButton")
+        btn._icon_side = "right"                                  # "Open >": the arrow after the word, also after a change of theme
+        btn.configure(compound="right")
         btn.pack(anchor="e", side="bottom", pady=(6, 0) if not small else (2, 0))
         for w in (card, top, icon, name, desc):
             w.bind("<Button-1>", lambda _e, k=lab.key: self.open_lab(k))
+        # the whole card is the button: its frame answers the pointer and the keyboard (Tab, then Enter or Space)
+        look = lambda on: card.configure(highlightbackground=p["accent" if on else "line"])  # noqa: E731
+        card.bind("<Enter>", lambda _e: look(True))
+
+        def left(e):
+            """Going onto a word of the card also leaves its frame: only a pointer that is no longer over the card does count.
+            (Not e.detail, which only the newest Python versions have.)"""
+            at = card.winfo_containing(e.x_root, e.y_root)
+            look((at is not None and (str(at) + ".").startswith(str(card) + ".")) or card.focus_get() is btn)
+
+        card.bind("<Leave>", left)
+        btn.bind("<FocusIn>", lambda _e: look(True))
+        btn.bind("<FocusOut>", lambda _e: look(False))
+        btn.bind("<Return>", lambda _e: (btn.invoke(), "break")[1])
         card._parts = {"icon": icon, "name": name, "desc": desc, "button": btn}
 
         # wrap the words to the card's real width (any scaling, any window size), from an idle call and only when it changes

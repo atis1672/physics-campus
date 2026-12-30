@@ -8,7 +8,7 @@ T = {
     "sc_kind": ("Deney", "Experiment"), "k_mott": ("Mott saçılması ve form faktörü", "Mott scattering and form factor"),
     "k_sizes": ("Çekirdeklerin boyu: R = r₀ A^(1/3)", "Sizes of nuclei: R = r₀ A^(1/3)"),
     "sc_target": ("Hedef çekirdek", "Target nucleus"), "sc_energy": ("Elektron enerjisi (MeV)", "Electron energy (MeV)"),
-    "sc_model": ("Yük dağılımı", "Charge distribution"), "sc_auto": ("kendiliğinden (hafifte HO, ağırda Fermi)", "automatic (HO if light, Fermi if heavy)"),
+    "sc_model": ("Yük dağılımı", "Charge distribution"), "sc_auto": ("otomatik (hafif HO, ağır Fermi)", "automatic (light HO, heavy Fermi)"),
     "sc_sphere": ("düzgün küre", "uniform sphere"), "sc_fermi": ("Fermi (2 parametre)", "Fermi (2 parameters)"), "sc_ho": ("harmonik osilatör", "harmonic oscillator"),
     "sc_point": ("nokta", "point"), "sc_angles": ("Açı aralığı (°)", "Angle range (°)"),
     "sc_fit_set": ("Uydurulan çekirdekler", "Nuclei fitted"), "sc_all": ("hepsi (C-12 … Pb-208)", "all (C-12 … Pb-208)"), "sc_heavy": ("A ≥ 40", "A ≥ 40"),

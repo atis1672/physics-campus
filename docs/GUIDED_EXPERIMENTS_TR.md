@@ -834,7 +834,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 ## Eğitmen notu
 
-Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğitmen: cevap anahtarı (sınıf kodu ve numara aralığı ile).
+Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: eğitmen modunda Deney → Eğitmen: cevap anahtarı (sınıf kodu ve numara aralığı ile). Mod: Görünüm → Eğitmen modu.
 
 ### Nükleer ve Parçacık Fiziği Laboratuvarı
 

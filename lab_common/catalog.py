@@ -13,6 +13,8 @@ import tkinter.font as tkfont
 from dataclasses import dataclass, field
 from tkinter import ttk
 
+from lab_common.widgets import icon_button
+
 TEXTS = {
     "c_title": ("Katalog", "Catalogue"),
     "c_search": ("Ara:", "Search:"),
@@ -143,8 +145,8 @@ class CatalogWindow:
         self.use_button = ttk.Button(low, text=tr("c_use", lang), command=self.use)
         self.use_button.pack(side="left")
         if app.OWN_MATERIALS:
-            ttk.Button(low, text=tr("c_add", lang), command=self.add).pack(side="left", padx=6)
-            self.remove_button = ttk.Button(low, text=tr("c_remove", lang), command=self.remove)
+            icon_button(low, "plus", self.add, text=tr("c_add", lang), style="TButton").pack(side="left", padx=6)
+            self.remove_button = icon_button(low, "delete", self.remove, text=tr("c_remove", lang), style="TButton")
             self.remove_button.pack(side="left")
         ttk.Button(low, text=tr("c_close", lang), command=w.destroy).pack(side="right")
         self.query.trace_add("write", lambda *_: self.fill())

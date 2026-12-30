@@ -38,6 +38,7 @@ def runs(ok):
 
 class LinacPage(KindPage):
     key, kinds, seconds, kind_label = "linac", ("rf", "chicane", "irfel"), 7.0, "la_kind"
+    advanced = ("sigma_ps", "spread_kev", "count", "lb", "d1", "d2")
 
     def uses_seed(self):
         return self.kind != "irfel"

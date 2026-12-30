@@ -25,7 +25,7 @@ from lab_common.settings import read_settings, save_language, shared_language, w
 from lab_common.textsize import fnt
 from lab_common.undo import FormUndo
 from lab_common.view3d import Plot, View3D
-from lab_common.widgets import Tooltip, icon_button
+from lab_common.widgets import FormScroll, Tooltip, icon_button
 
 
 class LabApp:
@@ -80,11 +80,13 @@ class LabApp:
         for v in (self.seed_var, self.seed_auto):
             v.trace_add("write", lambda *_a: self.undo.look())
         self.undo = FormUndo(self)                         # the settings of each tab, step by step (Edit → Undo)
+        self.more_open: dict = {}                          # tab -> its rarely used settings are shown
         self.palette = None                                # the open command palette
         self.last_seed = None                              # the seed of the last run, for the data file
         self.guide = None                                  # the open GuidedWindow
         self.current_file = None                           # the experiment file last opened or saved (File → Save writes it again)
         self.catalog = None                                # the open CatalogWindow
+        self.saved_rows: dict = {}                         # page -> its readings as they are in a file
         self.tables = {}                                   # page -> lab_common.measure.Table, the student's readings
         self.predictions = {}                              # guided key -> {"text", "at"}: written before the result was shown
         self.student = None                                # lab_common.student.Student, or None
@@ -100,8 +102,8 @@ class LabApp:
             pass
         root.minsize(900, 600)
         w, h = min(1320, root.winfo_screenwidth() - 40), min(840, root.winfo_screenheight() - 90)
-        root.geometry(f"{w}x{h}+15+10")
-        root.protocol("WM_DELETE_WINDOW", self.close)
+        root.geometry(self.place_before() or f"{w}x{h}+15+10")
+        root.protocol("WM_DELETE_WINDOW", self.ask_close)
         root.bind("<<TextSize>>", lambda _e: self._text_size(), add="+")
         root.bind("<Control-space>", lambda _e: (self.listen(), "break")[1])
         root.bind("<F1>", lambda _e: (self.help(), "break")[1])
@@ -112,12 +114,12 @@ class LabApp:
         root.bind("<Control-s>", lambda _e: (self.save(), "break")[1])
         root.bind("<Control-Shift-S>", lambda _e: (self.save_experiment(), "break")[1])
         root.bind("<Control-o>", lambda _e: (self.open_experiment(), "break")[1])
-        root.bind("<Control-n>", lambda _e: (self.new_experiment(), "break")[1])
+        root.bind("<Control-n>", lambda _e: (self.ask_new(), "break")[1])
         for k in ("m", "M"):
             root.bind(f"<Control-{k}>", lambda _e: (self.open_measure(), "break")[1])
         for k in ("g", "G"):
             root.bind(f"<Control-{k}>", lambda _e: (self.open_history(), "break")[1])
-        for k, f in (("S", self.save), ("O", self.open_experiment), ("N", self.new_experiment)):     # the same with Caps Lock on
+        for k, f in (("S", self.save), ("O", self.open_experiment), ("N", self.ask_new)):     # the same with Caps Lock on
             root.bind(f"<Control-{k}>", lambda _e, f=f: (f(), "break")[1])
         palette.install(self)
         edit_actions.provide(root, self.undo)
@@ -149,15 +151,17 @@ class LabApp:
         self.side = tk.Frame(body, bg=p["bg"], width=self.side_width())
         self.side.pack(side="left", fill="y", padx=(0, 8))
         self.side.pack_propagate(False)
-        self.seed_row = tk.Frame(self.side, bg=p["bg"])
-        tk.Label(self.seed_row, text=self.t("seed"), bg=p["bg"], fg=p["ink"], anchor="w").grid(row=0, column=0, sticky="w")
-        self.seed_entry = ttk.Entry(self.seed_row, textvariable=self.seed_var, width=12)
+        self.form = FormScroll(self.side, p["bg"], room=lambda: textsize.px(self.px(132)))
+        self.form.pack(fill="x")
+        self.seed_row = tk.Frame(self.form.body, bg=p["bg"])
+        tk.Label(self.seed_row, text=self.t("seed_short"), bg=p["bg"], fg=p["ink"], anchor="w").grid(row=0, column=0, sticky="w", padx=(2, 0))
+        self.seed_entry = ttk.Entry(self.seed_row, textvariable=self.seed_var, width=7)
         self.seed_entry.grid(row=0, column=1, sticky="ew", padx=(6, 0))
         self.seed_entry.bind("<Key>", lambda _e: self.seed_auto.set(False) if _e.char.isdigit() else None)
         Tooltip(self.seed_entry, self.t("tip_seed"))
-        ttk.Checkbutton(self.seed_row, text=self.t("seed_new"), variable=self.seed_auto).grid(row=1, column=0, columnspan=2, sticky="w")
+        ttk.Checkbutton(self.seed_row, text=self.t("seed_new"), variable=self.seed_auto).grid(row=0, column=2, sticky="e", padx=(8, 0))
         self.seed_row.columnconfigure(1, weight=1)
-        self.left = tk.Frame(self.side, bg=p["bg"])
+        self.left = tk.Frame(self.form.body, bg=p["bg"])
         self.left.pack(fill="x")
         # a text box, so that long results can be scrolled with the wheel and copied
         self.info_box = tk.Text(self.side, bg=p["surface"], fg=p["ink"], wrap="word", width=1, height=1, padx=8, pady=6, bd=0, relief="flat", font="TkDefaultFont", cursor="arrow",
@@ -231,8 +235,12 @@ class LabApp:
         self.enlarge_graph(None)
         if self.page is not None:
             self.page.frame.pack_forget()
+            self.page.show_safety(False)
         self.page = self.pages[key]
+        self.page.show_safety(True)
         self.page.frame.pack(fill="x")
+        self.form.canvas.yview_moveto(0)
+        self.page.ask_fit()      # the text size may have changed while another tab was open
         window.show_tab(self, key)
         for g in self.plots:
             g.spec = None
@@ -287,7 +295,8 @@ class LabApp:
 
     def _text_size(self) -> None:
         self.side.configure(width=self.side_width())
-        self.page.frame.after_idle(self.page.fit_lists)
+        self.page.ask_fit()
+        self.root.after(60, lambda: self.root.winfo_exists() and self.page.ask_fit())      # once Tk has measured the lists in the new size
 
     def busy(self) -> bool:
         """Something is running that Stop would stop: a calculation, or an animation of the tab."""
@@ -406,7 +415,65 @@ class LabApp:
             msg = self.t("f_recent_gone", f=Path(path).name)
             self.say(msg, error=True)
             return msg
-        return self.open_experiment(path)
+        return self.open_experiment(path, user=True)
+
+    # ---------------------------------------------------------- nothing measured is lost without a question
+    @staticmethod
+    def _rows(table) -> str:
+        return repr(table.rows) if table is not None else "[]"
+
+    def unsaved(self) -> list:
+        """The tabs whose measurement table has readings that are in no file."""
+        return [k for k, tab in self.tables.items() if tab.rows and self._rows(tab) != self.saved_rows.get(k)]
+
+    def may_drop(self, pages) -> bool:
+        """Before readings of these tabs go: save them, let them go, or stay (False)."""
+        left = [k for k in self.unsaved() if k in pages]
+        if not left:
+            return True
+        n = sum(len(self.tables[k].rows) for k in left)
+        ans = messagebox.askyesnocancel(self.t("us_title"), self.t("us_text", n=n, p=", ".join(self.t(k) for k in left)), parent=self.root)
+        if ans is None:
+            return False
+        if ans:
+            for k in left:
+                if self.page.key != k:
+                    self.show_page(k)
+                if self.save_experiment() is None:
+                    return False
+        return True
+
+    def ask_new(self):
+        return self.new_experiment() if self.may_drop([self.page.key]) else None
+
+    def ask_close(self):
+        """The close button and File → Close."""
+        if self.may_drop(list(self.PAGES)):
+            self.remember_place()
+            self.close()
+
+    def remember_place(self):
+        from lab_common import maximize
+        full = maximize.is_full(self.root)
+        place = read_settings().get("window_" + self.KEY)
+        old = place.get("at", "") if isinstance(place, dict) else ""
+        write_settings(**{"window_" + self.KEY: {"at": old if full else self.root.geometry(), "full": full}})
+
+    def place_before(self) -> str:
+        """Size and place of the window when it was last closed, if that still fits on the screen."""
+        import re
+        d = read_settings().get("window_" + self.KEY)
+        m = re.fullmatch(r"(\d+)x(\d+)\+(-?\d+)\+(-?\d+)", str(d.get("at", ""))) if isinstance(d, dict) else None
+        if isinstance(d, dict) and d.get("full"):
+            from lab_common import maximize
+            self.root.after(50, lambda: self.root.winfo_exists() and not maximize.is_full(self.root) and maximize.toggle(self.root))
+        if m is None:
+            return ""
+        w, h, x, y = map(int, m.groups())
+        sw, sh = self.root.winfo_screenwidth(), self.root.winfo_screenheight()
+        if not (900 <= w <= sw and 600 <= h <= sh and -20 <= x <= sw - 200 and -20 <= y <= sh - 200):
+            return ""
+        return f"{w}x{h}+{x}+{y}"
 
     def new_experiment(self) -> str:
         """The tab as it opens, with no file: File → New experiment."""
@@ -498,13 +565,14 @@ class LabApp:
         except OSError as exc:
             self.say(self.t("error", e=exc), error=True)
             return None
+        self.saved_rows[self.page.key] = self._rows(self.tables.get(self.page.key))
         self.current_file = str(path)
         self.show_title()
         self.remember(path)
         self.say(self.t("exp_saved", f=path))
         return path
 
-    def open_experiment(self, path=None):
+    def open_experiment(self, path=None, user=False):
         """Read an experiment file and set the page as it was, without starting it. Returns the message shown, or None."""
         ask = path is None
         path = path or filedialog.askopenfilename(parent=self.root, filetypes=[(self.t("exp_files"), "*" + EX.EXT), ("*", "*")])
@@ -513,7 +581,10 @@ class LabApp:
         name = Path(path).name
         try:
             d = EX.read(path, self.KEY, self._lab_names())
+            if (ask or user) and not self.may_drop([d["page"]]):
+                return None
             msg = self._restore(d, name)
+            self.saved_rows[d["page"]] = self._rows(self.tables.get(d["page"]))
         except EX.ExperimentError as exc:
             msg = self.t(exc.key, **exc.kw)
             self.say(msg, error=True)
@@ -590,6 +661,7 @@ class LabApp:
             m.y_var.set(m.table.y_name)
             m.model_box.current(m.models.index(m.table.model))
             m.refresh()
+            m.steps.reset()
 
     def add_prediction(self, key, text):
         from datetime import datetime
@@ -656,8 +728,29 @@ class LabApp:
         return self._dialog("st_title", self._student_body)
 
     def open_answer_key(self):
-        """Experiment → Instructor: answer key."""
+        """Experiment → Instructor: answer key (only in instructor mode)."""
+        from lab_common import instructor
+        if not instructor.on():
+            self.say(self.t("in_off"), error=True)
+            return None
         return self._dialog("key_title", self._key_body)
+
+    def open_instructor(self):
+        """View → Instructor mode: on, off, PIN."""
+        return self._dialog("in_title", self._instructor_body)
+
+    def _instructor_body(self, w, f):
+        from lab_common.instructor_box import InstructorBox
+        w.box = InstructorBox(f, self.instructor_changed, self.px(380))
+        w.box.pack(fill="both", expand=True)
+        ttk.Button(f, text=self.t("gd_close"), command=w.destroy).pack(anchor="e", pady=(10, 0))
+
+    def instructor_changed(self):
+        """The mode was switched: the menus are made again (the key appears or goes), the line at the bottom says so."""
+        old = self.menu_bar
+        window.menus(self, before=old)
+        old.destroy()
+        window.look_status(self)
 
     def _dialog(self, title, body):
         if self.dialog is not None:
@@ -744,6 +837,10 @@ class LabApp:
 
     def write_answer_key(self, code, numbers, path):
         from lab_common import answer_key as AK
+        from lab_common import instructor
+        if not instructor.on():
+            self.say(self.t("in_off"), error=True)
+            return None
         try:
             AK.write(self, code, numbers, path)
         except OSError as exc:
@@ -1041,7 +1138,7 @@ class LabApp:
             self.page.changed()
             self.view.draw()
         do = {"run": self.start, "stop": self.stop, "replay": self.replay, "fit": self.view.fit, "help": self.help, "save_picture": self.save_picture, "save_data": self.save_data,
-              "save_animation": self.save_animation, "save_report": self.save_report, "new": self.new_experiment, "spin": lambda: self.spin_var.set(not self.spin_var.get())}
+              "save_animation": self.save_animation, "save_report": self.save_report, "new": self.ask_new, "spin": lambda: self.spin_var.set(not self.spin_var.get())}
         for act, val in acts:
             if act in do:
                 do[act]()

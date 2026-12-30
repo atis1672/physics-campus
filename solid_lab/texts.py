@@ -139,6 +139,26 @@ WHAT IS REAL AND WHAT IS SIMPLIFIED?
 • SSH: the hoppings are chosen by hand; in polyacetylene they come from the lattice's own distortion.
 """)
 
+# the fields that stand behind one name in the experiment files, each with a row, a name and a unit of its own in the form
+T.update({
+    "p_pair_km.1": ("Yay sabiti K (N/m)", "Spring constant K (N/m)"), "p_pair_km.2": ("Kütle M (u)", "Mass M (u)"),
+    "p_pair_mm.1": ("Kütle M₁ (u)", "Mass M₁ (u)"), "p_pair_mm.2": ("Kütle M₂ (u)", "Mass M₂ (u)"),
+    "p_pair_ka.1": ("Yay sabiti K (N/m)", "Spring constant K (N/m)"), "p_pair_ka.2": ("Hücre boyu a (nm)", "Cell length a (nm)"),
+    "p_pair_nj.1": ("Atom sayısı n", "Number of atoms n"), "p_pair_nj.2": ("Kip numarası j", "Mode number j"),
+    "e_pair_ab.1": ("Dönem a (nm)", "Period a (nm)"), "e_pair_ab.2": ("Engel genişliği b (nm)", "Barrier width b (nm)"),
+    "e_pair_vm.1": ("Engel yüksekliği V₀ (eV)", "Barrier height V₀ (eV)"), "e_pair_vm.2": ("Kütle m (mₑ)", "Mass m (mₑ)"),
+    "e_pair_t.1": ("Atlama t (eV)", "Hopping t (eV)"), "e_pair_t.2": ("Bağ boyu a_CC (nm)", "Bond length a_CC (nm)"),
+    "e_pair_ssh.1": ("Hücre içi atlama t₁", "Hopping in the cell t₁"), "e_pair_ssh.2": ("Hücreler arası t₂", "Between cells t₂"),
+})
+
+# what a field means, shown under the mouse beside its unit and the values it takes
+T.update({
+    "p_kf.tip": ("resimde gösterilen dalganın sayısı; 1 bölge sınırıdır", "wavevector of the wave in the picture; 1 is the zone boundary"),
+    "e_pair_t.1.tip": ("komşu atomlar arasında elektronun atlama enerjisi", "energy of an electron hopping between neighbouring atoms"),
+    "e_pair_ssh.1.tip": ("t₁ < t₂ iken uçlarda durum belirir", "end states appear when t₁ < t₂"),
+    "p_pair_nj.2.tip": ("1 en uzun dalga boylu kiptir", "1 is the mode with the longest wave"),
+})
+
 
 def text(lang: str, key: str, **kw) -> str:
     s = T[key][0 if lang == "tr" else 1]

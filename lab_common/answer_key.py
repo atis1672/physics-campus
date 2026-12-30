@@ -36,7 +36,10 @@ def _cell(s) -> str:
 
 
 def build(app, code: str, numbers: list[str]) -> str:
-    """The key for the laboratory window app (a LabApp)."""
+    """The key for the laboratory window app (a LabApp); only while instructor mode is on, whoever asks for it."""
+    from lab_common import instructor
+    if not instructor.on():
+        raise instructor.InstructorError("in_off")
     from lab_common.version import __version__
     lang = app.lang
     out = [f"# {tr('k_title', lang, lab=app.NAME, c=code)}", "", tr("k_intro", lang, v=__version__, d=f"{datetime.now():%Y-%m-%d}", c=code), ""]

@@ -4,9 +4,9 @@ from __future__ import annotations
 T = {
     "decay": ("Bozunma", "Decays"), "decay_d": ("Beta spektrumu, Kurie çizimi ve ft; gama geçişleri ve Weisskopf tahmini.",
                                                 "Beta spectrum, Kurie plot and ft; gamma transitions and the Weisskopf estimate."),
-    "dk_kind": ("Deney", "Experiment"), "k_beta": ("Beta spektrumu (ölçüm benzetimi)", "Beta spectrum (simulated measurement)"),
-    "k_own": ("Kendi beta spektrumun (dosyadan)", "Your own beta spectrum (from a file)"), "k_gamma": ("Gama geçişi: Weisskopf", "Gamma transition: Weisskopf"),
-    "k_gspec": ("Gama spektrumu: NaI ve HPGe", "Gamma spectrum: NaI and HPGe"), "k_gown": ("Kendi gama spektrumun (dosyadan)", "Your own gamma spectrum (from a file)"),
+    "dk_kind": ("Deney", "Experiment"), "k_beta": ("Beta spektrumu (ölçüm benzetimi)", "Beta spectrum (simulated)"),
+    "k_own": ("Kendi beta spektrumun (dosyadan)", "Your own beta spectrum (from file)"), "k_gamma": ("Gama geçişi: Weisskopf", "Gamma transition: Weisskopf"),
+    "k_gspec": ("Gama spektrumu: NaI ve HPGe", "Gamma spectrum: NaI and HPGe"), "k_gown": ("Kendi gama spektrumun (dosyadan)", "Your own gamma spectrum (from file)"),
     "dk_gsource": ("Kaynak", "Source"), "dk_det": ("Dedektör", "Detector"), "dk_dist": ("Uzaklık (cm), etkinlik (kBq)", "Distance (cm), activity (kBq)"),
     "dk_live": ("Ölçüm süresi (s)", "Live time (s)"), "dk_yscale": ("Sayım ekseni", "Counts axis"), "dk_log": ("logaritmik", "logarithmic"), "dk_lin": ("doğrusal", "linear"),
     "dk_file_g": ("Spektrum dosyası (keV ve sayım ya da sayım)", "Spectrum file (keV and counts, or counts)"),

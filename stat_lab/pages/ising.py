@@ -50,6 +50,7 @@ def peaked(x, y, col, label, top):
 
 class IsingPage(KindPage):
     key, kinds, seconds, repeats = "ising", ("lattice", "scan", "exact", "chain"), 8.0, False
+    advanced = ("steps", "algo")
 
     def form(self, kind):
         if kind == "lattice":

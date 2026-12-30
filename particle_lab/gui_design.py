@@ -26,6 +26,7 @@ def fmt_p(p: float) -> str:
 
 class DesignPage(KindPage):
     key, kinds, seconds, kind_label = "design", ("tracking", "calorimetry", "timing"), 6.0, "dz_kind"
+    advanced = ("x_layer", "n_strip", "r_out")
 
     def uses_seed(self):
         return False

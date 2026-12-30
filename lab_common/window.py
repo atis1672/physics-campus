@@ -5,7 +5,7 @@ from __future__ import annotations
 import sys
 import tkinter as tk
 
-from lab_common import edit_actions, family, icons, textsize, theme
+from lab_common import edit_actions, family, icons, instructor, textsize, theme
 from lab_common.edit_actions import EditStrip
 from lab_common.textsize import fnt
 from lab_common.widgets import FlowFrame, Tooltip, icon_button
@@ -15,16 +15,16 @@ SIZES = (("larger", "Ctrl++"), ("smaller", "Ctrl+-"), ("normal", "Ctrl+0"))
 
 
 # ------------------------------------------------------------------------------------------------ menus
-def menus(app) -> None:
+def menus(app, before=None) -> None:
     """File, Edit, Experiment, Laboratory, View, Help: every command of the window is here, with its key."""
     t, bar = app.t, tk.Frame(app.root, bg=app.pal["bg"])
-    bar.pack(fill="x", padx=8, pady=(4, 0))
+    bar.pack(fill="x", padx=8, pady=(4, 0), **({"before": before} if before is not None else {}))
     app.menu_bar = bar
     app.file_button, app.file_menu = _top(app, "file")
     fm = app.file_menu
     app.recent_menu, app.export_menu = app._menu(fm), app._menu(fm)
     app.recent_menu._recent = True                            # the palette lists recent files by itself
-    _add(fm, t("f_new"), app.new_experiment, "Ctrl+N")
+    _add(fm, t("f_new"), app.ask_new, "Ctrl+N")
     _add(fm, t("f_open"), app.open_experiment, "Ctrl+O")
     fm.add_cascade(label=t("f_recent"), menu=app.recent_menu)
     fm.add_separator()
@@ -41,7 +41,7 @@ def menus(app) -> None:
         _add(app.fluka_menu, fk("fk_write", app.lang), lambda: app.open_fluka(write=True))
         _add(app.fluka_menu, fk("fk_read", app.lang), lambda: app.open_fluka(read=True))
     fm.add_separator()
-    _add(fm, t("f_close"), app.close)
+    _add(fm, t("f_close"), app.ask_close)
     app.fill_recent()
 
     app.edit_button, m = _top(app, "edit")
@@ -70,7 +70,8 @@ def menus(app) -> None:
     if app.GUIDED:
         m.add_separator()
         _add(m, t("st_menu"), app.open_student)
-        _add(m, t("key_menu"), app.open_answer_key)
+        if instructor.on():
+            _add(m, t("key_menu"), app.open_answer_key)
 
     app.lab_button, m = _top(app, "labs")
     app.lab_menu = m
@@ -108,6 +109,9 @@ def menus(app) -> None:
     m.add_checkbutton(label=t("spin"), variable=app.spin_var)
     if sys.platform.startswith("win"):
         m.add_checkbutton(label=t("sound"), variable=app.sound_var)
+    if app.GUIDED:
+        m.add_separator()
+        _add(m, t("in_menu"), app.open_instructor)
     m.configure(postcommand=lambda: app.full_var.set(maximize.is_full(app.root)))
     glow = m.index(t("glow"))                                 # a menu has no tooltips: the line at the bottom explains it
 
@@ -162,13 +166,13 @@ def bar(app) -> None:
     def button(icon, word, command, tip, gap=2, role="ink", **kw):
         b = icon_button(row, icon, command, text=t(word) if word else "", role=role, tip=tip)
         return row.add(b, gap=gap, **kw)
-    app.btn_new = button("page", "", app.new_experiment, t("f_new") + "  (Ctrl+N)", 0)
+    app.btn_new = button("page", "", app.ask_new, t("f_new") + "  (Ctrl+N)", 0)
     app.btn_open = button("open", "", app.open_experiment, t("f_open") + "  (Ctrl+O)", 0)
     app.btn_save = button("save", "", app.save, t("tb_save") + "  (Ctrl+S)", 0)
     row.add_line()
     app.edit_strip = row.add(EditStrip(row, ("undo", "redo")), gap=0)
     row.add_line()
-    app.btn_run = button("play", "run_word", app.start, t("tb_run") + "  (F5)", role="accent")
+    app.btn_run = button("play", "run_word", app.start, t("tb_run") + "  (F5)", role="ok")
     app.btn_stop = button("stop", "stop_word", app.stop, lambda: t("tb_stop" if app.busy() else "tb_idle") + "  (Shift+F5)")
     row.add_line()
     app.btn_measure = button("table", "tb_measure", app.open_measure, t("tip_measure") + "  (Ctrl+M)")
@@ -258,6 +262,8 @@ def status_line(app) -> None:
     app.seed_word = tk.Label(line, bg=p["bg"], fg=p["muted"], padx=12, font=fnt(theme.FONT, 9))
     app.seed_word.pack(side="right")
     Tooltip(app.seed_word, lambda: app.t("tip_seed"))
+    app.badge = tk.Label(line, bg=p["bg"], fg=p["warn"], padx=8, font=fnt(theme.FONT, 9, "bold"))
+    app.badge.pack(side="right")
     app.status = tk.Label(line, text=app.t("hint_start", e=app.t("cmd_hint")), bg=p["bg"], fg=p["muted"], anchor="w", padx=2, font=fnt(theme.FONT, 9))
     app.status.pack(side="left", fill="x", expand=True)
     Tooltip(app.status, lambda: app.status.cget("text") if app.status.winfo_reqwidth() > app.status.winfo_width() + 1 else "")
@@ -269,6 +275,7 @@ def look_status(app) -> None:
     for code, w in app.lang_words.items():
         on = code == app.lang
         w.configure(fg=p["ink"] if on else p["muted"], bg=p["bg"], font=fnt(theme.FONT, 9, "bold" if on else ""))
+    app.badge.configure(text=app.t("in_badge") if instructor.on() else "", bg=p["bg"], fg=p["warn"])
     seen = bool(app.USES_SEED and app.page is not None and app.page.uses_seed())
     s = app.seed_var.get().strip()
     app.seed_word.configure(text=app.t("seed_word", s=s if s else app.t("seed_free")) if seen else "", fg=p["muted"], bg=p["bg"])

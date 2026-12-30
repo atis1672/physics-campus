@@ -11,6 +11,7 @@ from optics_lab.pages.base import OpticsPage, box
 
 class ShgPage(OpticsPage):
     key, kinds, seconds = "shg", M.CRYSTALS, 5.0
+    advanced = ("deff", "tilt")
     kind_label = "crystal"
 
     def form(self, kind):

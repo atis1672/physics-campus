@@ -12,6 +12,7 @@ from tkinter import filedialog, ttk
 from lab_common import research as R
 from lab_common.version import __version__
 from lab_common.textsize import fnt
+from lab_common.widgets import icon_button
 
 
 class ResearchWindow:
@@ -78,7 +79,7 @@ class ResearchWindow:
         r += 1
         label("rs_folder", r)
         ttk.Entry(f, textvariable=self.v["folder"], width=24).grid(row=r, column=1, columnspan=2, sticky="ew", padx=(8, 0), pady=2)
-        ttk.Button(f, text=self.t("rs_browse"), command=self.browse).grid(row=r, column=3, sticky="ew", padx=(4, 0), pady=2)
+        icon_button(f, "folder", self.browse, text=self.t("rs_browse"), style="TButton").grid(row=r, column=3, sticky="ew", padx=(4, 0), pady=2)
         f.columnconfigure(1, weight=1)
         f.columnconfigure(2, weight=1)
         r += 1
@@ -101,10 +102,10 @@ class ResearchWindow:
         r += 1
         row = tk.Frame(f, bg=p["bg"])
         row.grid(row=r, column=0, columnspan=4, sticky="ew", pady=(10, 0))
-        ttk.Button(row, text=self.t("rs_open"), command=self.open_input).pack(side="left")
-        ttk.Button(row, text=self.t("rs_save"), command=self.save_input).pack(side="left", padx=6)
+        icon_button(row, "open", self.open_input, text=self.t("rs_open"), style="TButton").pack(side="left")
+        icon_button(row, "save", self.save_input, text=self.t("rs_save"), style="TButton").pack(side="left", padx=6)
         ttk.Button(row, text=self.t("gd_close"), command=self.close).pack(side="right")
-        self.run_btn = ttk.Button(row, text=self.t("rs_run"), command=self.toggle)
+        self.run_btn = icon_button(row, "play", self.toggle, text=self.t("rs_run"), style="Accent.TButton")
         self.run_btn.pack(side="right", padx=6)
         for var in self.v.values():
             var.trace_add("write", lambda *_a: self.refresh())

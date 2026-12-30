@@ -13,6 +13,7 @@ from lab_common import theme
 from lab_common.page import C1, C2, C3
 from lab_common.view3d import Plot
 from lab_common.textsize import fnt
+from lab_common.widgets import icon_button
 
 LETTERS = "ABC"
 COLOURS = (C1, C2, C3)
@@ -39,11 +40,11 @@ class HistoryWindow:
 
         bottom = tk.Frame(w, bg=p["bg"])
         bottom.pack(side="bottom", fill="x", padx=10, pady=(4, 10))
-        self.back_btn = ttk.Button(bottom, text=t("hs_back_btn"), command=lambda: app.guard(self.back))
+        self.back_btn = icon_button(bottom, "undo", lambda: app.guard(self.back), text=t("hs_back_btn"), style="TButton")
         self.back_btn.pack(side="left")
-        self.csv_btn = ttk.Button(bottom, text=t("hs_csv"), command=lambda: app.guard(self.save_csv))
+        self.csv_btn = icon_button(bottom, "save", lambda: app.guard(self.save_csv), text=t("hs_csv"), style="TButton")
         self.csv_btn.pack(side="left", padx=6)
-        self.del_btn = ttk.Button(bottom, text=t("hs_delete"), command=lambda: app.guard(self.delete))
+        self.del_btn = icon_button(bottom, "delete", lambda: app.guard(self.delete), text=t("hs_delete"), style="TButton")
         self.del_btn.pack(side="left")
         ttk.Button(bottom, text=t("gd_close"), command=self.close).pack(side="right")
         self.note = tk.Label(w, bg=p["bg"], fg=p["muted"], anchor="w", justify="left", font=fnt(theme.FONT, 9))

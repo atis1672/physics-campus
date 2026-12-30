@@ -374,7 +374,7 @@ def _paint(b) -> None:
         on = "#FFFFFF" if str(b.cget("style")).replace("OnCard.", "") in _ON_COLOUR else p[role]
         a, d = photo(b, name, on, size), photo(b, name, off, size)
         if a is not None:
-            b.configure(image=(a, "disabled", d), compound="left" if str(b.cget("text")) and not getattr(b, "_folded", False) else "image")
+            b.configure(image=(a, "disabled", d), compound=getattr(b, "_icon_side", "left") if str(b.cget("text")) and not getattr(b, "_folded", False) else "image")
     else:
         a = photo(b, name, p[role], size)
         if a is not None:

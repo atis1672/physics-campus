@@ -88,11 +88,11 @@ def fmt(v) -> str:
 HEAD = {"tr": ("Rehberli deneyler", "Öğrenci föyü", "Eğitmen notu", "Deneyi programda açmak için: ilgili sekmede Deney menüsü → Rehberli deney → Deneyi kur.",
                "Önce tahmininizi yazın, sonra deneyi çalıştırın. Eğitmeniniz sınıf kodu verdiyse Deney → Öğrenci bilgisi'ne sınıf kodunu ve numaranızı girin: "
                "ayarlarınız ve rastgele tohumunuz size özel olur, föydeki sayılar örnek ayarlardır. Ölçümlerinizi Deney → Ölçüm tablosu'na yazın.",
-               "Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: Deney → Eğitmen: cevap anahtarı (sınıf kodu ve numara aralığı ile)."),
+               "Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: eğitmen modunda Deney → Eğitmen: cevap anahtarı (sınıf kodu ve numara aralığı ile). Mod: Görünüm → Eğitmen modu."),
         "en": ("Guided experiments", "Student sheet", "Instructor note", "To open an experiment in the program: on its tab, Experiment menu → Guided experiment → Set up the experiment.",
                "Write your prediction first, then run the experiment. If your instructor gave you a class code, enter it and your number in Experiment → Student data: "
                "your settings and random seed become your own, and the numbers on this sheet are example settings. Write your measurements into Experiment → Measurement table.",
-               "The settings and expected results of each student: Experiment → Instructor: answer key (with the class code and a range of numbers).")}
+               "The settings and expected results of each student: in instructor mode, Experiment → Instructor: answer key (with the class code and a range of numbers). The mode: View → Instructor mode.")}
 NAMES = {"tr": {"goal": "Amaç", "settings": "Ayarlar", "predict": "Tahmininiz (deneyden önce)", "observe": "Ne göreceksiniz", "question": "Soru (1. düzey, lisans)",
                 "deeper": "Derinleştirme (2. düzey, yüksek lisans)", "research": "Araştırma (3. düzey, doktora)", "answer": "Cevap (1. düzey)",
                 "limits": "Modelin sınırı"},
