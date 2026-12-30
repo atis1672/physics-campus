@@ -112,6 +112,7 @@ def phase_image(x, v, L, vmax=2.5):
 
 class WavesPage(KindPage):
     key, kinds, seconds, repeats = "waves", ("debye", "cold", "twostream"), 8.0, True
+    advanced = ("np", "ng", "tend")
 
     def form(self, kind):
         if kind == "debye":
