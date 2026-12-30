@@ -156,6 +156,23 @@ WHAT IS REAL AND WHAT IS SIMPLIFIED?
 • Wave packet: the grid has walls at its ends; the calculation ends before the packet reaches them.
 """)
 
+# the fields that stand behind one name in the experiment files, each with a row, a name and a unit of its own in the form
+T.update({
+    "t_pair_b.1": ("Engel yüksekliği V₀ (eV)", "Barrier height V₀ (eV)"), "t_pair_b.2": ("Engel genişliği a (nm)", "Barrier width a (nm)"),
+    "t_pair_d.1": ("Engel yüksekliği V₀ (eV)", "Barrier height V₀ (eV)"), "t_pair_d.2": ("Engel genişliği a (nm)", "Barrier width a (nm)"),
+    "t_pair_d.3": ("Kuyu genişliği w (nm)", "Well width w (nm)"),
+    "t_pair_p.1": ("Ortalama enerji E₀ (eV)", "Mean energy E₀ (eV)"), "t_pair_p.2": ("Paket genişliği σ (nm)", "Packet width σ (nm)"),
+    "b_pair_finite.1": ("Genişlik a (nm)", "Width a (nm)"), "b_pair_finite.2": ("Derinlik V₀ (eV)", "Depth V₀ (eV)"),
+    "b_pair_double.1": ("Engel V₀ (eV)", "Barrier V₀ (eV)"), "b_pair_double.2": ("Çukurların yeri ±b (nm)", "Place of the wells ±b (nm)"),
+    "b_pair_morse.1": ("Derinlik D (eV)", "Depth D (eV)"), "b_pair_morse.2": ("Diklik α (1/nm)", "Steepness α (1/nm)"),
+})
+
+# what a field means, shown under the mouse beside its unit and the values it takes
+T.update({
+    "b_m.tip": ("elektron kütlesi birimiyle; yarıiletkende etkin kütle (GaAs: 0,067)", "in electron masses; the effective mass in a semiconductor (GaAs: 0.067)"),
+    "t_pair_p.2.tip": ("geniş paket daha dar enerji dağılımı demektir", "a wide packet means a narrow spread of energies"),
+})
+
 
 def text(lang: str, key: str, **kw) -> str:
     s = T[key][0 if lang == "tr" else 1]
