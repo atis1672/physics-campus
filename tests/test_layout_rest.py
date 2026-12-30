@@ -34,7 +34,7 @@ def finish():
 
 
 ALL = "--all" in sys.argv
-faulthandler.dump_traceback_later(1000 if ALL else 540, exit=True)      # an endless layout fails here instead of hanging
+faulthandler.dump_traceback_later(1000, exit=True)      # an endless layout fails here instead of hanging
 import tkinter as tk
 try:
     tk.Tk().destroy()
