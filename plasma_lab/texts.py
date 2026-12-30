@@ -63,7 +63,7 @@ T = {
     "i_cone": ("Kayıp konisi {a:.2f}°: kuramda {s}, benzetimde {n}", "Loss cone {a:.2f}°: {s} by theory, {n} in the run"),
     "i_trapped": ("tutuldu", "trapped"), "i_lost": ("kaçtı", "escaped"),
     "i_bounce": ("Zıplama {n:.5g} s (kuram {e:.5g}); dönüş z = {z:.5g} m (kuram {w:.5g})", "Bounce {n:.5g} s (theory {e:.5g}); turn at z = {z:.5g} m (theory {w:.5g})"),
-    "i_mu": ("μ'nün en büyük bağıl değişimi {d:.1e} (adyabatik değişmez)", "Largest relative change of μ {d:.1e} (an adiabatic invariant)"),
+    "i_mu": ("Değişmez μ: bağıl değişim ≤ {d:.1e}", "Invariant μ: relative change ≤ {d:.1e}"),
     # tab 2: waves and collective effects
     "waves": ("Dalgalar ve perdeleme", "Waves and shielding"),
     "waves_d": ("Topluca davranış: Debye perdelemesi, soğuk mıknatıslı plazmada dalgalar, iki akım kararsızlığı.",
@@ -154,6 +154,28 @@ WHAT IS REAL AND WHAT IS SIMPLIFIED?
 • Cold plasma: electrons only, no temperature and no collisions; ions matter at low frequency (lower hybrid, Alfvén waves).
 • PIC: one dimension, electrostatic, ions at rest; far fewer particles than a real plasma, hence the noise.
 """)
+
+# the fields that stand behind one name in the experiment files, each with a row, a name and a unit of its own in the form
+T.update({
+    "o_pair_wb.1": ("Enerji W (eV)", "Energy W (eV)"), "o_pair_wb.2": ("Manyetik alan B (T)", "Magnetic field B (T)"),
+    "o_pair_as.1": ("Eğim açısı (°)", "Pitch angle (°)"), "o_pair_as.2": ("Tur başına adım", "Steps per turn"),
+    "o_pair_lr.1": ("Ayna uzunluğu L (m)", "Mirror length L (m)"), "o_pair_lr.2": ("Ayna oranı R_m", "Mirror ratio R_m"),
+    "w_pair_nt.1": ("Yoğunluk n₀ (m⁻³)", "Density n₀ (m⁻³)"), "w_pair_nt.2": ("Sıcaklık kT (eV)", "Temperature kT (eV)"),
+    "w_pair_nb.1": ("Elektron yoğunluğu n_e (m⁻³)", "Electron density n_e (m⁻³)"), "w_pair_nb.2": ("Manyetik alan B (T)", "Magnetic field B (T)"),
+    "w_pair_tw.1": ("B ile açı θ (°)", "Angle to B θ (°)"), "w_pair_tw.2": ("Frekans ω/ω_p", "Frequency ω/ω_p"),
+    "w_pair_kn.1": ("Dalga sayısı kv₀/ω_p", "Wavevector kv₀/ω_p"), "w_pair_kn.2": ("Demet başına parçacık", "Particles per beam"),
+    "w_pair_gt.1": ("Hücre sayısı", "Number of cells"), "w_pair_gt.2": ("Süre (1/ω_p)", "Time (1/ω_p)"),
+})
+
+# what a field means, shown under the mouse beside its unit and the values it takes
+T.update({
+    "o_pair_as.1.tip": ("hız ile manyetik alan arasındaki açı", "angle between the velocity and the magnetic field"),
+    "o_pair_as.2.tip": ("küçük adım hatayı N⁻² ile küçültür", "smaller steps make the error smaller as N⁻²"),
+    "o_pair_lr.2.tip": ("uçtaki alanın ortadakine oranı; kayıp konisini belirler", "field at the ends over the field in the middle; it sets the loss cone"),
+    "w_pair_kn.1.tip": ("iki akım kararsızlığı kv₀/ω_p < 1 iken büyür", "the two-stream instability grows for kv₀/ω_p < 1"),
+    "w_pair_kn.2.tip": ("çok parçacık gürültüyü azaltır", "more particles make less noise"),
+    "w_pair_gt.1.tip": ("alanın çözüldüğü ızgara noktaları", "grid points on which the field is solved"),
+})
 
 
 def text(lang: str, key: str, **kw) -> str:
