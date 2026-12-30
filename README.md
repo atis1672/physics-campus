@@ -26,6 +26,10 @@ yürür. Sonuçlar yayımlanmış değerlerle otomatik olarak sınanır (`tests/
 | **Katıhal Fiziği Laboratuvarı** | Fononlar (tek ve iki atomlu zincirin dağınımı dinamik matrisle kapalı formülün yanında, durum yoğunluğu, ısı sığası ve 1B Debye, sonlu zincirin kipleri); elektron bantları (Kronig–Penney düzlem dalgalarla kesin koşulun yanında, bant aralıkları ve neredeyse serbest kestirim, grafende Dirac konisi, Fermi hızı ve durum yoğunluğu, iki atlamalı zincirde uç durumları); araştırma modu |
 | **Plazma Fiziği Laboratuvarı** | Yörüngeler (göreli Boris itici: düzgün alanda dönme kesin sarmalın yanında, E×B ve ∇B sürüklenmeleri, manyetik şişede zıplama ve kayıp konisi); dalgalar ve perdeleme (Debye perdelemesi Gouy–Chapman ve Grahame ile, soğuk mıknatıslı plazmada iki dalga Appleton–Hartree ile, iki akım kararsızlığı bir boyutlu PIC ile doğrusal kuramın yanında); araştırma modu |
 
+**Pencere:** altı menü (Dosya, Düzen, Deney, Laboratuvar, Görünüm, Yardım) ve tek satır düğme. Ayarlar geri ve ileri alınır (Ctrl+Z, Ctrl+Y);
+ölçümler ve süren hesap bundan etkilenmez. **Ctrl+K** komut paletini açar: komutu, sekmeyi ya da deneyi birkaç harfle bulur, "kurşuna 5 GeV
+elektron gönder" gibi cümleleri de uygular. Dil, tema, yazı boyutu ve tam ekran **Görünüm** menüsündedir.
+
 **Rehberli deneyler:** Her sekmede en az bir hazır deney (amaç, ayarlar, ne görüleceği, soru, cevap, modelin sınırı);
 pencerenin üstündeki **Deney** menüsü → Rehberli deney; föyler de bu menüden açılır. Öğrenci föyü ve eğitmen notu: [`docs/GUIDED_EXPERIMENTS_TR.md`](docs/GUIDED_EXPERIMENTS_TR.md).
 Öğrenci önce tahminini yazar; ne göreceği ve soru ondan sonra açılır (föyde tahmin için yer var, ne görüleceği eğitmen notunda).
@@ -44,8 +48,8 @@ gösterilir. Tablo deney dosyasına ve rapora girer.
 
 **Etkileşimli grafikler:** tekerlek yakınlaştırır, sürükleme kaydırır, çift tıklama bütün grafiğe döner. Fare bir noktanın
 üstündeyken verideki değer okunur; tıklanan nokta sağ tık menüsünden ölçüm tablosuna eklenir. Aynı menü eksenleri logaritmik
-ya da doğrusal yapar; logaritmik eksenin gösteremediği sıfır ve negatif değerleri grafik sayıyla bildirir. Köşedeki □ düğmesi
-grafiği büyütür, aynı düğme ya da Esc eski boyuna döndürür.
+ya da doğrusal yapar; logaritmik eksenin gösteremediği sıfır ve negatif değerleri grafik sayıyla bildirir. Köşedeki ⤢ düğmesi
+grafiği büyütür, aynı düğme ya da Esc eski boyutuna döndürür.
 
 **Koşu geçmişi ve karşılaştırma:** Başlat'a basılan her koşu ayarları, tohumu, süresi, grafikleri, veri tablosu ve sonuç metniyle
 saklanır. **Deney → Koşu geçmişi ve karşılaştırma** (Ctrl+G) listeyi açar: bir koşuya dönülür, ya da aynı deneyin iki veya üç koşusu
@@ -64,7 +68,7 @@ yeniden üretmek için. **Dosya → Dışa aktar**: resim (PNG), animasyon (GIF)
 sürümü, bütün ayarlar, tohum, sonuçlar, o sekmenin veri kaynakları, sınırı ve atıf metni; makaleye, teze ya da ödeve eklenir.
 **Yardım** menüsünde her sekmenin fizik ve matematik altyapısı (F1: model, denklemler, türetme, sayısal yöntem ve hata, geçerlilik sınırı, kaynaklar; aranabilir), komutlar, föyler ve atıf metnini panoya kopyalama var.
 
-**Katalog** (menü satırında, Ctrl+K): programın kullandığı veriler tek pencerede aranır: Nükleer ve Parçacık Fiziği Laboratuvarı'nda maddeler,
+**Katalog** (Laboratuvar menüsünde, Ctrl+Shift+K): programın kullandığı veriler tek pencerede aranır: Nükleer ve Parçacık Fiziği Laboratuvarı'nda maddeler,
 parçacıklar, NUBASE2020'nin bütün çekirdekleri ve metaller; Optik Lab'de optik malzemeler, kristaller, metaller, lazer
 ortamları, SMF-28 fiber ve TGG. Her kaydın değeri, kaynağı ve geçerli aralığı gösterilir; programda ya da kaynağında
 olmayan bir kaynak ya da aralık "belirtilmemiş" diye yazılır. **Deneyde kullan** ilgili sekmeyi o kayıtla kurar. Optik
@@ -97,8 +101,8 @@ komut yoktur; sesli komut için aşağıdaki kaynak kurulumunu kullanın.
 
 Linux ve macOS: `bash install.sh`, sonra `./Physics_Campus.sh` (macOS'ta `Physics_Campus.command`).
 
-Dil, tema (açık, koyu, Windows'a uy; Linux ve macOS'ta Sisteme uy) ve sesli komut başlangıç ekranındaki **Ayarlar**'dadır. Sesli komut: laboratuvarda
-Ctrl+Space basılı tutularak konuşulur.
+Dil, tema (açık, koyu, Windows'a uy; Linux ve macOS'ta Sisteme uy), yazı boyutu ve sesli komut başlangıç ekranındaki **Ayarlar**'dadır. Sesli komut:
+laboratuvarda mikrofona ya da Ctrl+Space'e basıp konuşun.
 
 ### Atıf ve lisans
 
@@ -122,6 +126,11 @@ laboratory; a click opens that laboratory in its own window. Experiments run liv
 | **Solid State Physics Laboratory** | Phonons (dispersion of the monatomic and the diatomic chain from the dynamical matrix next to the closed formula, density of states, heat capacity and 1D Debye, modes of a finite chain); electron bands (Kronig–Penney by plane waves next to the exact condition, band gaps and the nearly free estimate, the Dirac cone, Fermi velocity and density of states of graphene, end states of a chain with two hoppings); research mode |
 | **Plasma Physics Laboratory** | Particle orbits (relativistic Boris push: gyration in a uniform field next to the exact helix, the E×B and grad-B drifts, bouncing and the loss cone in a magnetic bottle); waves and shielding (Debye shielding against Gouy–Chapman and Grahame, the two waves of a cold magnetised plasma against Appleton–Hartree, the two-stream instability in a one-dimensional PIC code next to linear theory); research mode |
 
+**Window:** six menus (File, Edit, Experiment, Laboratory, View, Help) and one row of buttons. Settings can be undone and redone (Ctrl+Z,
+Ctrl+Y); measurements and a running calculation are not touched. **Ctrl+K** opens the command palette: it finds a command, a tab or an
+experiment by a few letters and also does sentences such as "send 5 GeV electrons into lead". Language, theme, text size and full screen
+are in the **View** menu.
+
 **Guided experiments:** at least one prepared experiment per tab (goal, settings, what you will see, question, answer, limits of
 the model); the **Experiment** menu at the top of the window → Guided experiment; the worksheets also open there. Student sheet and instructor note:
 [`docs/GUIDED_EXPERIMENTS_EN.md`](docs/GUIDED_EXPERIMENTS_EN.md).
@@ -142,7 +151,7 @@ least squares; the result comes with its error, χ², p-value and residuals. The
 
 **Interactive graphs:** the wheel zooms, dragging moves, a double click brings the whole graph back. Over a point the value in
 the data is read; a clicked point goes into the measurement table from the menu of the right button. The same menu makes an axis
-logarithmic or linear; the graph says how many zero and negative values a logarithmic axis cannot show. The □ button in the corner
+logarithmic or linear; the graph says how many zero and negative values a logarithmic axis cannot show. The ⤢ button in the corner
 enlarges a graph; the same button or Esc brings it back.
 
 **Run history and comparison:** every run started with Start is kept with its settings, seed, duration, graphs, data table and
@@ -164,7 +173,7 @@ reproduce a result. **File → Export**: picture (PNG), animation (GIF), data (C
 program version, every setting, the seed, the results, the data sources and the limit of the tab, and the text to cite;
 for a paper, a thesis or homework. The **Help** menu has the physics and mathematics of every tab (F1: model, equations, derivation, numerical method and error, limits, sources; searchable), the commands, the worksheets and a copy of the citation.
 
-**Catalogue** (in the menu row, Ctrl+K): the data the program uses, searchable in one window: materials, particles, every
+**Catalogue** (in the Laboratory menu, Ctrl+Shift+K): the data the program uses, searchable in one window: materials, particles, every
 nuclide of NUBASE2020 and the metals in the Nuclear and Particle Physics Laboratory; optical materials, crystals, metals, laser media, the SMF-28
 fibre and TGG in the Optics and Laser Laboratory. Each entry shows its value, its source and its valid range; a source or range that neither
 the program nor its reference gives is written as "not given". **Use in experiment** sets the tab up with the entry. In
@@ -198,8 +207,8 @@ no voice commands; for those use the installation from the source below.
 
 Linux and macOS: `bash install.sh`, then `./Physics_Campus.sh` (`Physics_Campus.command` on macOS).
 
-Language, theme (light, dark, follow Windows; follow system on Linux and macOS) and voice commands are in **Settings** on the start screen. Voice: in a
-laboratory, hold Ctrl+Space and speak.
+Language, theme (light, dark, follow Windows; follow system on Linux and macOS), text size and voice commands are in **Settings** on the start screen.
+Voice: in a laboratory press the microphone or Ctrl+Space and speak.
 
 ### Tests
 
