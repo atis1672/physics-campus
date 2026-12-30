@@ -88,7 +88,7 @@ T = {
     "k_walk": ("Yürüyücüler: ⟨r²⟩ ve D", "Walkers: ⟨r²⟩ and D"), "k_return": ("Başlangıca dönüş (Pólya)", "Return to the origin (Pólya)"),
     "k_diffusion": ("Difüzyon denklemi", "Diffusion equation"),
     "w_dim": ("Boyut d", "Dimension d"), "w_d1": ("1B", "1D"), "w_d2": ("2B", "2D"), "w_d3": ("3B", "3D"),
-    "w_step": ("Adım", "Step"), "w_lattice": ("örgüde birim adım", "unit step on a lattice"), "w_gauss": ("Gauss adım (her bileşen σ = 1)", "Gaussian step (each component σ = 1)"),
+    "w_step": ("Adım", "Step"), "w_lattice": ("örgüde birim adım", "unit step on a lattice"), "w_gauss": ("Gauss adım (her bileşen σ = 1)", "Gaussian step (σ = 1 per axis)"),
     "w_steps": ("Adım sayısı n", "Number of steps n"), "w_walkers": ("Yürüyücü sayısı", "Number of walkers"),
     "w_bc": ("Uçlar", "Ends"), "w_absorbing": ("soğuran (u = 0)", "absorbing (u = 0)"), "w_reflecting": ("yansıtan (∂u/∂x = 0)", "reflecting (∂u/∂x = 0)"),
     "w_start": ("Başlangıç", "Start"), "w_peak": ("ortada dar tepe", "narrow peak in the middle"), "w_stepfn": ("sol yarı dolu (basamak)", "left half full (step)"),
@@ -406,6 +406,28 @@ WHAT IS REAL AND WHAT IS SIMPLIFIED?
 • Black body: a perfect absorber; real surfaces have an emissivity below 1 that depends on the wavelength. The colour picture
   is approximate.
 """)
+
+# the fields that stand behind one name in the experiment files, each with a row, a name and a unit of its own in the form
+T.update({
+    "h_deg.1": ("Alt düzey katlılığı g₀", "Lower degeneracy g₀"), "h_deg.2": ("Üst düzey katlılığı g₁", "Upper degeneracy g₁"),
+    "t_from.1": ("İlk sıcaklık T (J/k_B)", "First temperature T (J/k_B)"), "t_from.2": ("Son sıcaklık T (J/k_B)", "Last temperature T (J/k_B)"),
+})
+
+# what a field means, shown under the mouse beside its unit and the values it takes
+T.update({
+    "size_L.tip": ("örgü L×L spindir; süre L² ile artar", "the lattice has L×L spins; the time grows with L²"),
+    "temp.tip": ("kritik sıcaklık 2,269'dur (Onsager)", "the critical temperature is 2.269 (Onsager)"),
+    "sweeps.tip": ("çok tarama hatayı küçültür; bir tarama her spini bir kez dener", "more sweeps make the error smaller; one sweep tries every spin once"),
+    "w_walkers.tip": ("çok yürüyücü istatistik hatayı küçültür", "more walkers make the statistical error smaller"),
+    "w_points.tip": ("sık ızgara konum hatasını küçültür", "a finer grid makes the error in space smaller"),
+    "w_dt.tip": ("küçük adım zaman hatasını küçültür; Crank–Nicolson her adımda kararlıdır",
+        "a small step makes the error in time smaller; Crank–Nicolson is stable for any step"),
+    "q_t.tip": ("T_F: Fermi sıcaklığı", "T_F: the Fermi temperature"),
+    "h_tfit.tip": ("bu sıcaklığın altındaki noktalar γ + βT² doğrusuna uydurulur", "points below this temperature are fitted to γ + βT²"),
+    "h_gamma.tip": ("elektronların ısı sığası katsayısı", "coefficient of the electronic heat capacity"),
+    "g_eta.tip": ("disklerin kapladığı alanın payı", "share of the area covered by the disks"),
+    "g_per.tip": ("ölçümden önce ve sırasında disk başına ortalama çarpışma", "mean number of collisions per disk"),
+})
 
 
 def text(lang: str, key: str, **kw) -> str:
