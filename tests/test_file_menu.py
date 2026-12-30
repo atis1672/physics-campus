@@ -131,8 +131,8 @@ for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"),
         check(f"{lab}: shortcut {seq}", bool(root.bind(seq)))
     check(f"{lab}: shortcut <Control-g> opens the run history", bool(root.bind("<Control-g>")))
     exp = app.exp_button.nametowidget(app.exp_button.cget("menu"))
-    check(f"{lab}: the Experiment menu: start and stop, the guided experiment and the worksheets, the measurement table, the run history, student data and the answer key",
-          labels(exp) == [COMMON[k][i] for k in ("run_word", "stop_word", "replay_word", "guided", "f_worksheet", "m_menu", "hs_menu") + (("rs_menu",) if App.STUDIES else ()) + ("st_menu", "key_menu")], labels(exp))
+    check(f"{lab}: the Experiment menu: start and stop, the guided experiment and the worksheets, the measurement table, the run history and student data; the answer key is not there (instructor mode is off)",
+          labels(exp) == [COMMON[k][i] for k in ("run_word", "stop_word", "replay_word", "guided", "f_worksheet", "m_menu", "hs_menu") + (("rs_menu",) if App.STUDIES else ()) + ("st_menu",)], labels(exp))
     check(f"{lab}: no save buttons left under the picture (they are in File → Export)", not any(
         w.winfo_class() == "TButton" and w.cget("text") in (COMMON["save_picture"][i], COMMON["save_data"][i]) for w in all_widgets(root)))
     p = app.pal
@@ -352,6 +352,9 @@ for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"),
                 if k is not None:
                     pg.choose(k)
                 root.update()
+                if pg._more_button is not None and not pg.more_shown:
+                    pg.toggle_more()                    # the folded settings too
+                    root.update()
                 for w in pg.frame.winfo_children():
                     if w.winfo_class() == "TCombobox":
                         vals = root.tk.splitlist(w.cget("values"))

@@ -23,6 +23,7 @@ os.environ["PHYSICS_CAMPUS_LANG"] = "tr"
 import numpy as np  # noqa: E402
 
 from lab_common import experiment as EX  # noqa: E402
+from lab_common import instructor  # noqa: E402
 from lab_common import measure as M  # noqa: E402
 from lab_common.guided import changed, expected, personal  # noqa: E402
 from lab_common.student import Student, StudentError, parse_numbers  # noqa: E402
@@ -320,8 +321,8 @@ for lab, mod, guided in (("particle", "particle_lab.gui", PARTICLE), ("optics", 
     i = 0
     menu = app.exp_menu
     labels = [menu.entrycget(k, "label") for k in range((menu.index("end") or 0) + 1) if menu.type(k) == "command"]
-    check(f"{lab}: the Experiment menu offers the table, student data and the answer key",
-          all(COMMON[k][i] in labels for k in ("m_menu", "st_menu", "key_menu")), labels)
+    check(f"{lab}: the Experiment menu offers the table and student data, and no answer key", all(COMMON[k][i] in labels for k in ("m_menu", "st_menu"))
+          and COMMON["key_menu"][i] not in labels and app.open_answer_key() is None, labels)
 
     # every student's settings are accepted by the tab (strict: a guided set-up refuses any field the tab does not have)
     for st in class_[:10]:
@@ -447,7 +448,8 @@ for lab, mod, guided in (("particle", "particle_lab.gui", PARTICLE), ("optics", 
           and app.student == Student.make("FIZ501-2027", "18") and len(mw.tree.get_children()) == 5 and mw.x_var.get() == "λ (nm)")
     mw.close()
 
-    # the answer key
+    # the answer key: only in instructor mode (tests/test_instructor.py)
+    instructor.turn_on()
     kd = app.open_answer_key()
     root.update()
     kd.nums.set("1-5, 9")
@@ -473,6 +475,7 @@ for lab, mod, guided in (("particle", "particle_lab.gui", PARTICLE), ("optics", 
     kd2.nums.set("5-1")
     check(f"{lab}: a bad range is refused and says so", kd2.write(str(tmp / "never.md")) is None and kd2.msg.cget("text") == COMMON["st_bad_range"][i].format(r="5-1"))
     kd2.destroy()
+    instructor.turn_off()
 
     # English and the dark theme build the same windows
     app.set_language("en")

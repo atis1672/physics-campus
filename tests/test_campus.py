@@ -265,6 +265,16 @@ if root is not None:
     w.cards["optics"]._parts["desc"].event_generate("<Button-1>")
     root.update()
     check("start screen: the button and a click on the card start their laboratory", started == [labs.command("particle"), labs.command("optics")], started)
+    card = w.cards["stat"]
+    btn = card._parts["button"]
+    btn.focus_force()
+    root.update()
+    lit = str(card.cget("highlightbackground")).lower() == w.pal["accent"].lower()
+    btn.event_generate("<Return>")
+    root.update()
+    check("start screen: a card is reached with Tab, shows it by its frame and opens with Enter", lit and str(btn.cget("takefocus")) != "0" and started[-1:] == [labs.command("stat")], (lit, started[-1:]))
+    w.cards["optics"]._parts["desc"].event_generate("<Button-1>")
+    root.update()
     check("start screen: says what it opened", "Optics" in w.status.cget("text") or "Optik" in w.status.cget("text"), w.status.cget("text"))
 
     settings.write_settings(theme="light", language="tr")
