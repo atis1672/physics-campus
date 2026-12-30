@@ -273,6 +273,30 @@ if root is not None:
     btn.event_generate("<Return>")
     root.update()
     check("start screen: a card is reached with Tab, shows it by its frame and opens with Enter", lit and str(btn.cget("takefocus")) != "0" and started[-1:] == [labs.command("stat")], (lit, started[-1:]))
+    card = w.cards["quantum"]
+    word = card._parts["desc"]
+    colour = lambda: str(card.cget("highlightbackground")).lower()  # noqa: E731
+    seen = []
+    old_substitute = tk.Misc._substitute
+
+    def older_python(self, *args):                       # Event.detail is in the newest Python versions only
+        out = old_substitute(self, *args)
+        for e in out:
+            if isinstance(e, tk.Event):
+                e.__dict__.pop("detail", None)
+        return out
+
+    tk.Misc._substitute = older_python
+    try:
+        card.event_generate("<Enter>"); seen.append(colour())
+        at = (word.winfo_rootx() + 5, word.winfo_rooty() + 5)
+        if root.winfo_containing(*at) is word:            # not behind another window
+            card.event_generate("<Leave>", rootx=at[0], rooty=at[1]); seen.append(colour())
+        card.event_generate("<Leave>", rootx=root.winfo_rootx() + 2, rooty=root.winfo_rooty() + 2); seen.append(colour())
+    finally:
+        tk.Misc._substitute = old_substitute
+    check("start screen: the frame of a card is lit while the pointer is on the card or its words, and goes out after it",
+          set(seen[:-1]) == {w.pal["accent"].lower()} and seen[-1] == w.pal["line"].lower(), (seen, w.pal["accent"], w.pal["line"]))
     w.cards["optics"]._parts["desc"].event_generate("<Button-1>")
     root.update()
     check("start screen: says what it opened", "Optics" in w.status.cget("text") or "Optik" in w.status.cget("text"), w.status.cget("text"))

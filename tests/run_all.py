@@ -66,6 +66,8 @@ def main(argv) -> int:
         for ln in fails[:10]:
             print("       " + ln[:160])
         if not ok and not fails:
+            for ln in r.stdout.strip().splitlines()[-3:]:       # how far it came
+                print("       " + ln[:160])
             print("       " + (r.stderr.strip()[-600:] or "no output"))
     missing = sorted(p.name for p in (ROOT / "tests").glob("test_*.py") if p.name not in TESTS)
     if missing:

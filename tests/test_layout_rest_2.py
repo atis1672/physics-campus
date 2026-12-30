@@ -4,5 +4,6 @@ import runpy
 import sys
 from pathlib import Path
 
-sys.argv = [sys.argv[0], *(sys.argv[1:] or ["optics", "stat", "quantum"])]
+if not [a for a in sys.argv[1:] if a != "--all"]:
+    sys.argv += ["optics", "stat", "quantum"]
 runpy.run_path(str(Path(__file__).with_name("test_layout_rest.py")), run_name="__main__")

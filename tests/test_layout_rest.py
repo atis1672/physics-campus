@@ -1,6 +1,11 @@
 """The settings at the left come to rest (pls-43): whatever the height of the window, the text size, the scaling, the language, the tab and
 its experiment, the layout is finished after a few updates and then stays as it is. A form that moved its lists because the scroll bar
-came, and lost the scroll bar because the lists had moved, froze the window for good."""
+came, and lost the scroll bar because the lists had moved, froze the window for good.
+
+    python tests/test_layout_rest.py [--all] [laboratory ...]
+
+Every form is looked at with every scaling. The window is pulled to its five heights at 125 % with the normal and the largest text; --all
+does so at every scaling and text size (about 10 000 sizes of the window, which Windows needs more than 20 minutes for)."""
 import faulthandler
 import json
 import os
@@ -28,7 +33,8 @@ def finish():
     sys.exit(0 if all(results) else 1)
 
 
-faulthandler.dump_traceback_later(1000, exit=True)      # an endless layout fails here instead of hanging
+ALL = "--all" in sys.argv
+faulthandler.dump_traceback_later(1000 if ALL else 540, exit=True)      # an endless layout fails here instead of hanging
 import tkinter as tk
 try:
     tk.Tk().destroy()
@@ -135,12 +141,15 @@ def heights():
 
 
 STEPS = textsize.STEPS
-only = sys.argv[1:] or ["particle", "solid", "plasma"]      # laboratories to look at; the others are in test_layout_rest_2.py
+only = [a for a in sys.argv[1:] if a != "--all"] or ["particle", "solid", "plasma"]      # laboratories to look at; the others are in test_layout_rest_2.py
 for lab in LABS:
     key = lab.key
     if key not in only:
         continue
     for scaling, lang, start in [(z, g, b) for z in (96 / 72, 120 / 72, 144 / 72) for g in ("tr", "en") for b in (0, STEPS[-1])]:
+        pull = ALL or scaling == 120 / 72
+        if not pull and start == 0:                  # the largest text is the hard case
+            continue
         # started at the normal size and changed while the window is open, and started at the largest size: a few notes keep the width they
         # were made with, so the two are not the same form
         count[0], where[0] = 0, (key, lang, "opening")
@@ -150,8 +159,8 @@ for lab in LABS:
         root.minsize(1, 1)
         app.work = app.guard = lambda *_a: None      # only the layout is looked at: nothing is calculated meanwhile
         app.view.master.pack_forget()                # and nothing is drawn: the picture and the graphs have no part in it
-        restless, follows, states = [], [], 0
-        for step in (STEPS if start == 0 else (start,)):
+        restless, follows, states, forms = [], [], 0, 0
+        for step in ((STEPS if ALL else (0, STEPS[-1])) if start == 0 else (start,)):
             textsize.set_step(root, step)
             pump(0.12)
             for k, pg in app.pages.items():
@@ -166,9 +175,10 @@ for lab in LABS:
                         where[0], count[0] = (k, kind, f"text {step}", "Advanced open" if on else ""), 0
                         root.update()
                         shown, hidden = with_and_without_bar(pg)
+                        forms += 1
                         if shown != hidden:
                             follows.append(where[0])
-                        for h in heights():
+                        for h in (heights() if pull else ()):
                             where[0], count[0] = (k, kind, f"text {step}", f"height {h}", "Advanced open" if on else ""), 0
                             root.geometry(f"1366x{h}")
                             for _ in range(5):
@@ -177,7 +187,7 @@ for lab in LABS:
                             if moves():
                                 restless.append(where[0])
         what = f"{key}/{lang} at {round(scaling * 75)} %{', opened at the largest text' if start else ''}"
-        check(f"{what}: no layout goes round in circles ({states} states)", not endless, endless[:4])
+        check(f"{what}: no layout goes round in circles ({forms} forms, {states} heights)", not endless, endless[:4])
         check(f"{what}: names and lists stand the same with and without the scroll bar", not follows, (len(follows), follows[:4]))
         check(f"{what}: every form is at rest after a few updates", not restless, restless[:4])
         check(f"{what}: no error", not errors, errors)

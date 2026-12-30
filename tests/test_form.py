@@ -200,7 +200,7 @@ app.ask_close()
 check("once saved, nothing is asked", len(asked) == 3 and closed == [1, 1], len(asked))
 app.close = real
 place = json.loads((TMP / "settings.json").read_text(encoding="utf-8")).get("window_" + app.KEY, {})
-check("the place and size of the window are kept", place.get("at", "").startswith("1320x740"), place)
+check("the place and size of the window are kept", place.get("at") == root.geometry(), (place, root.geometry()))    # Windows makes it no wider than its screen
 app.close()
 (TMP / "settings.json").write_text(json.dumps({"language": "tr", "theme": "light", "window_" + app.KEY: {"at": "940x650+20+10", "full": False}}), encoding="utf-8")
 root = tk.Tk(); errors = []
