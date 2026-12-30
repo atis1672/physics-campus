@@ -2,6 +2,7 @@
 
 ## Yayımlanmadı / Unreleased
 
+- **Açık listede Ctrl+A / Ctrl+C (pls-44):** açılır bir liste açıkken bu tuşlar hata veriyordu; deneyleri etkilemiyordu. Yeni sınama `tests/test_every_widget.py` bütün laboratuvarların sekme ve pencerelerinde tekerleği, tuşları, tıklamaları, düğmeleri ve listeleri dener. / Ctrl+A and Ctrl+C in the open list of a combo box reported an error; no experiment was affected. A new test goes over every widget of the laboratories with the wheel, keys, clicks, buttons and lists.
 - **Ayarlar, açıklamalar, eğitmen modu, her programda olması gerekenler (pls-43):** soldaki her ayar kendi satırında; birimi kutunun sağında ayrı
   bir sütunda, %125 ölçekte ve en büyük yazıda da alta düşmez. Kutunun yanına sığmayan liste adının altına geçer, uzun adı hep bütün görünür. Üzerine gelince ne olduğu, birimi, kabul edilen aralık ve ilk değeri yazar. Seyrek
   değişen ayarlar "Gelişmiş" altında katlı; ilk değerinden farklı olan varsa düğme sayısını söyler. Kısa ekranda ayarlar kayar, sonuçlara hep yer
