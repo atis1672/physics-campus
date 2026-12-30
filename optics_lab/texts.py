@@ -124,7 +124,7 @@ T = {
     "s_plane": ("Düzlem dalga hesabı: odaklama ve ısınma yok.", "Plane waves: no focusing, no heating."), "s_none": ("{c}: {l:.5g} nm için bu tipte faz eşleme yok", "{c}: no phase matching of this type at {l:.5g} nm"), "s_none2": ("Başka bir dalga boyu, tip ya da kristal deneyin.", "Try another wavelength, type or crystal."), "s_cap": ("Dönüşüm %{e:.3g}", "Conversion {e:.3g} %"),
 }
 
-HELP = ("""KOMUTLAR (yazın ya da 🎤 / Ctrl+Boşluk ile söyleyin)
+HELP = ("""KOMUTLAR (Ctrl+K kutusuna yazın ya da 🎤 / Ctrl+Boşluk ile söyleyin)
 
   çift yarık başlat            532 nm            uzaklık 2 m
   rezonatör                    mercek            Pockels 3 kV
@@ -152,7 +152,7 @@ NE GERÇEK, NE YALINLAŞTIRILMIŞ?
 • İkinci harmonik: düzlem dalgalar; odaklama ve ısınma yoktur.
 • Fotonik: zayıf kılavuzlayan fiber (LP modları), düzlemsel kılavuz, 2B fotonik kristal; yandan sınırlama ve bükülme kaybı yoktur.
 • 3B Maxwell çözümü ve lazer güvenlik sınıfı yoktur. Gözlük ya da güvenli uzaklık için bu programı kullanmayın.
-""", """COMMANDS (type them, or say them with 🎤 / Ctrl+Space)
+""", """COMMANDS (type them in the Ctrl+K box, or say them with 🎤 / Ctrl+Space)
 
   double slit start            532 nm            distance 2 m
   resonator                    lens              Pockels 3 kV
