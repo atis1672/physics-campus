@@ -157,7 +157,14 @@ class StartWindow:
         # the whole card is the button: its frame answers the pointer and the keyboard (Tab, then Enter or Space)
         look = lambda on: card.configure(highlightbackground=p["accent" if on else "line"])  # noqa: E731
         card.bind("<Enter>", lambda _e: look(True))
-        card.bind("<Leave>", lambda e: look(e.detail.endswith("Inferior") or card.focus_get() is btn))
+
+        def left(e):
+            """Going onto a word of the card also leaves its frame: only a pointer that is no longer over the card does count.
+            (Not e.detail, which only the newest Python versions have.)"""
+            at = card.winfo_containing(e.x_root, e.y_root)
+            look((at is not None and (str(at) + ".").startswith(str(card) + ".")) or card.focus_get() is btn)
+
+        card.bind("<Leave>", left)
         btn.bind("<FocusIn>", lambda _e: look(True))
         btn.bind("<FocusOut>", lambda _e: look(False))
         btn.bind("<Return>", lambda _e: (btn.invoke(), "break")[1])
