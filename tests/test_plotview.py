@@ -340,7 +340,7 @@ if window:
     check("a page's own logarithmic axis: three values of each series cannot be shown and the graph says so", "6 points ≤ 0" in e["note2"], e["note2"])
     tri = [it for it in g.find_all() if g.type(it) == "polygon"]
     check("markers of zero and negative values are triangles at the lower edge", len(tri) == 3 and all(abs(max(g.coords(it)[1::2]) - g._tf["y1"]) < 1e-6 for it in tri), len(tri))
-    lines = [g.coords(it) for it in g.find_all() if g.type(it) == "line" and g.itemcget(it, "fill") == "#2563eb"]
+    lines = [g.coords(it) for it in g.find_all() if g.type(it) == "line" and g.itemcget(it, "fill") == g.seen("#2563eb")]
     low = g._tf["y1"] + 0.02 * (g._tf["y1"] - g._tf["y0"])
     check("the curve leaves the picture where the value is zero and is not joined over it", len(lines) == 4 and all(max(c[1::2]) >= low - 0.5 for c in lines), [len(c) // 2 for c in lines])
     px, py = g.pixels(x[1], y[1])
