@@ -2,6 +2,22 @@
 
 ## Yayımlanmadı / Unreleased
 
+- **Ayarlar, açıklamalar, eğitmen modu, her programda olması gerekenler (pls-43):** soldaki her ayar kendi satırında; birimi kutunun sağında ayrı
+  bir sütunda, %125 ölçekte ve en büyük yazıda da alta düşmez. Kutunun yanına sığmayan liste adının altına geçer, uzun adı hep bütün görünür. Üzerine gelince ne olduğu, birimi, kabul edilen aralık ve ilk değeri yazar. Seyrek
+  değişen ayarlar "Gelişmiş" altında katlı; ilk değerinden farklı olan varsa düğme sayısını söyler. Kısa ekranda ayarlar kayar, sonuçlara hep yer
+  kalır. Cevap anahtarı yalnız **eğitmen modunda** görünür (Görünüm → Eğitmen modu; kapalı gelir, program kapanınca kapanır, isteğe bağlı PIN).
+  Tohum tek satırda; güvenlik uyarısı ayarlar kayarken de görünür. Başlat simgesi yeşil. Başlangıç ekranında kartın tamamı düğmedir (Tab ve Enter ile de).
+  Kaydedilmemiş ölçümler varken kapatma, yeni deney ve dosya açma önce sorar. Ölçüm tablosunda geri al ve ileri al. Pencerenin yeri ve boyutu
+  hatırlanır. Ayarların dizilişi kaydırma çubuğunun gelip gitmesine bağlı değildir; bağlı olsaydı pencere bazı yazı tiplerinde donardı. Sonucu sıfıra çok yakın uydurmalarda belirsizlik okunur yazılır: "(9 ± 1200000000000000)e-16" yerine "0.00 ± 0.12". Hesaplar
+  değişmedi. Test: `tests/test_form.py`, `tests/test_layout_rest.py`, `tests/test_instructor.py`. /
+  *Settings, explanations, instructor mode and what every program has (pls-43): each setting at the left has a row of its own, with its unit in a
+  column right of the box that never drops below it, at 125 % and with the largest text too. A list without room beside its name goes below it, so its longest entry is always whole. Resting on it tells what it is, its unit, the accepted
+  range and its first value. Rarely changed settings are folded under "Advanced", which says how many differ from their first value. On a low screen
+  the settings scroll and the results keep their room. The answer key is there only in instructor mode (View → Instructor mode; off at first, off when
+  the program closes, optional PIN). The seed takes one row; the safety line stays in sight while the settings scroll. The Start icon is green. On the
+  start screen the whole card is the button (Tab and Enter work too). Closing, a new experiment and opening a file ask first when there are unsaved measurements. Undo and redo in the
+  measurement table. The place and size of the window are remembered. The layout of the settings does not depend on the scroll bar coming and going; if it did, the window would freeze with some fonts. A fitted value of about zero is written legibly with its uncertainty: "0.00 ± 0.12"
+  instead of "(9 ± 1200000000000000)e-16". The calculations are unchanged.*
 - **Yeni pencere: menüler, tek satır düğme, geri alma, komut paleti (pls-42):** her laboratuvarda altı menü (Dosya, Düzen, Deney, Laboratuvar,
   Görünüm, Yardım) ve çizilmiş simgelerle tek satır düğme: yeni, aç, kaydet, geri al, ileri al, Başlat (F5), Durdur (Shift+F5), Ölçüm,
   Geçmiş, Araştırma, mikrofon, komut arama; her düğmenin açıklaması ve tuşu üzerine gelince görünür. Ayarlarda geri ve ileri alma
