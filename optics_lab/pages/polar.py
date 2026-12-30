@@ -12,6 +12,7 @@ from optics_lab.pages.base import OpticsPage, box, disc
 
 class PolarPage(OpticsPage):
     key, kinds, seconds = "polar", ("plate", "pockels", "kerr", "faraday", "mzm", "surface"), 4.0
+    advanced = ("split", "drive", "depth")
 
     def form(self, kind):
         self.field("lam", "lam", 632.8 if kind != "mzm" else 1550)

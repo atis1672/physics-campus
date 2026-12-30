@@ -28,6 +28,7 @@ def picture(a: np.ndarray):
 
 class PhotonPage(OpticsPage):
     key, kinds, seconds = "photon", ("fiber", "guide", "coupler", "ring", "source", "detector", "crystal"), 6.0
+    advanced = ("offset", "gap", "res", "dark", "gain", "excess", "period", "band")
 
     def form(self, kind):
         f = self.field

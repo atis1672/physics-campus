@@ -20,6 +20,7 @@ def eng(v: float, unit: str) -> str:
 
 class LaserPage(OpticsPage):
     key, kinds, seconds, repeats = "laser", ("on", "active", "passive", "locked"), 7.0, False
+    advanced = ("spot", "loss", "cross", "esa")
 
     def form(self, kind):
         self.field("medium", "medium", "Nd:YAG" if kind != "locked" else "Ti:Al2O3", {k: self.t("l_" + k) for k in LASERS})

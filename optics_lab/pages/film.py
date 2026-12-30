@@ -16,6 +16,7 @@ COLOURS = [(255, 170, 90), (110, 180, 255), (140, 230, 160), (230, 130, 230), (2
 
 class FilmPage(OpticsPage):
     key, kinds, seconds = "film", ("ar", "ar2", "mirror", "filter", "gold", "own"), 5.0
+    advanced = ("from", "to", "pol")
 
     def build(self):
         self.stack, self.loaded = STACKS["ar"], []
