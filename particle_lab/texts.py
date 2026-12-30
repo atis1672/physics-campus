@@ -90,7 +90,7 @@ T = {
     "c_nrt": ("NRT kestirimi: {n:.2g} çift (E_d = {d} eV)", "NRT estimate: {n:.2g} pairs (E_d = {d} eV)"), "c_atoms": ("{n} atom", "{n} atoms"),
     "l_hot": ("hızlı atom", "fast atom"), "l_vac": ("boş örgü noktası", "empty site"), "l_int": ("ara yerdeki atom", "atom sharing a site"),
 }
-HELP = ("""KOMUTLAR (yazın ya da 🎤 / Ctrl+Boşluk ile söyleyin)
+HELP = ("""KOMUTLAR (Ctrl+K kutusuna yazın ya da 🎤 / Ctrl+Boşluk ile söyleyin)
 
 @C  kurşuna 5 GeV elektron gönder
   suya 150 MeV proton gönder          "yüz elli mega" da olur
@@ -117,7 +117,7 @@ NE GERÇEK, NE YALINLAŞTIRILMIŞ?
 @K• Kristale çarpma: EMT potansiyeli, çok yakın atomlarda ZBL itmesi. Elektronlara giden enerji yoktur; eşik değeri
   kabaca 10 eV içinde güvenilirdir.
 • Saat gerçek laboratuvar zamanını gösterir; oynatma hızı ise boş aralıklarda kendiliğinden artar.
-""", """COMMANDS (type them, or say them with 🎤 / Ctrl+Space)
+""", """COMMANDS (type them in the Ctrl+K box, or say them with 🎤 / Ctrl+Space)
 
 @C  send 5 GeV electrons into lead
   150 MeV protons into water, start          "one hundred fifty mega" works too
