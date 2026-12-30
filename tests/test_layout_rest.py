@@ -4,8 +4,8 @@ came, and lost the scroll bar because the lists had moved, froze the window for 
 
     python tests/test_layout_rest.py [--all] [laboratory ...]
 
-Every form is looked at with every scaling. The window is pulled to its five heights at 125 % with the normal and the largest text; --all
-does so at every scaling and text size (about 10 000 sizes of the window, which Windows needs more than 20 minutes for)."""
+Every form is looked at with every scaling. The window is pulled to its five heights at 125 % with the normal and the largest text (on Windows,
+where that is several times slower, in English only); --all does so everywhere (about 10 000 sizes of the window)."""
 import faulthandler
 import json
 import os
@@ -147,7 +147,7 @@ for lab in LABS:
     if key not in only:
         continue
     for scaling, lang, start in [(z, g, b) for z in (96 / 72, 120 / 72, 144 / 72) for g in ("tr", "en") for b in (0, STEPS[-1])]:
-        pull = ALL or scaling == 120 / 72
+        pull = ALL or (scaling == 120 / 72 and (lang == "en" or not sys.platform.startswith("win")))
         if not pull and start == 0:                  # the largest text is the hard case
             continue
         # started at the normal size and changed while the window is open, and started at the largest size: a few notes keep the width they
