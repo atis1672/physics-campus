@@ -32,6 +32,7 @@ def fmt_t(s: float) -> str:
 
 class DecayPage(KindPage):
     key, kinds, seconds, kind_label = "decay", ("beta", "own", "gamma", "gspec", "gown"), 6.0, "dk_kind"
+    advanced = ("events", "fwhm", "threshold", "lo", "hi", "fermi", "alpha", "gbranch", "cal_a", "cal_b")
 
     def uses_seed(self):
         return self.kind in ("beta", "gspec")

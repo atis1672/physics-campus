@@ -5,7 +5,7 @@ T = {
     "light": ("Işık kaynakları", "Light sources"), "light_d": ("Elektronlardan ışık: dipolden lazere.", "Light from electrons: from dipole to laser."),
     "kind": ("Kaynak", "Source"), "k_bend": ("Dipol mıknatıs (1. ve 2. nesil)", "Bending magnet (1st and 2nd gen.)"), "k_undulator": ("Ondülatör (3. nesil)", "Undulator (3rd generation)"), "k_mba": ("MBA halkası (4. nesil)", "MBA ring (4th generation)"),
     "k_fel": ("Serbest elektron lazeri (4. nesil)", "Free-electron laser (4th generation)"), "k_plasma": ("Plazma hızlandırıcı (sonrası)", "Plasma accelerator (what follows)"),
-    "e_gev": ("Elektron (GeV)", "Electrons (GeV)"), "b_t": ("Dipol alanı (T)", "Dipole field (T)"), "ma": ("Akım (mA)", "Current (mA)"), "kev": ("Foton enerjisi (keV)", "Photon energy (keV)"),
+    "e_gev": ("Elektron enerjisi (GeV)", "Electron energy (GeV)"), "b_t": ("Dipol alanı (T)", "Dipole field (T)"), "ma": ("Akım (mA)", "Current (mA)"), "kev": ("Foton enerjisi (keV)", "Photon energy (keV)"),
     "und2": ("Periyot (mm), K", "Period (mm), K"), "per2": ("Adet, harmonik", "Number, harmonic"), "emit2": ("Emitans x, y (pm)", "Emittance x, y (pm)"), "betas": ("β x, y (m)", "β x, y (m)"), "spread": ("Enerji yayılımı (%)", "Energy spread (%)"),
     "mba2": ("Akromat, dipol", "Achromats, dipoles"), "ucell": ("Hücre, dipol (m)", "Cell, dipole (m)"), "tunes": ("Faz/2π: x, y", "Phase/2π: x, y"), "circ": ("Çevre (m)", "Circumference (m)"), "ph2": ("Foton keV, ε_y pm", "Photon keV, ε_y pm"),
     "ka": ("Tepe akımı (kA)", "Peak current (kA)"), "emit_n": ("Norm. emitans (µm)", "Norm. emittance (µm)"), "beta": ("β (m)", "β (m)"),

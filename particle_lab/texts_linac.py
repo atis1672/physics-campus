@@ -8,10 +8,10 @@ T = {
     "k_irfel": ("Kızılötesi FEL dalgaboyu", "Infrared FEL wavelength"),
     "la_tarla": ("TARLA değerleri", "TARLA values"),
     # fields
-    "la_w_inj": ("Giriş (MeV)", "In (MeV)"), "la_cav3": ("Kovuk, MV/m, φ°", "Cav., MV/m, φ°"),
+    "la_w_inj": ("Giriş enerjisi (MeV)", "Injection energy (MeV)"), "la_cav3": ("Kovuk, MV/m, φ°", "Cav., MV/m, φ°"),
     "la_bunch2": ("σt ps, σE keV", "σt ps, σE keV"), "la_count": ("Makroparçacık", "Macroparticles"),
     "la_energy3": ("E, ΔE MeV; φ°", "E, ΔE MeV; φ°"), "la_q": ("Yük (pC)", "Charge (pC)"), "la_geom4": ("θ°; Lb, d1, d2 m", "θ°; Lb, d1, d2 m"),
-"la_e": ("Elektron (MeV)", "Electron MeV"), "la_und": ("Ondülatör", "Undulator"), "la_own": ("kendi değerlerim", "my own values"),
+"la_e": ("Elektron enerjisi (MeV)", "Electron energy (MeV)"), "la_und": ("Ondülatör", "Undulator"), "la_own": ("kendi değerlerim", "my own values"),
     "la_und2": ("Periyot mm, K", "Period mm, K"), "la_periods": ("Periyot sayısı", "Periods"),
     # graphs
     "la_p_phase": ("Bir kovukta kazanç", "Gain in one cavity"), "la_p_along": ("Linak boyunca enerji", "Energy along the linac"), "la_p_long": ("Çıkışta boyuna faz uzayı", "Longitudinal phase space out"),

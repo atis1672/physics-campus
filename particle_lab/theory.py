@@ -357,7 +357,7 @@ G. Gilmore (2008) bölüm 6.
 The beta spectrum and the ft value, Weisskopf estimates of gamma transitions, gamma spectra in NaI and HPGe detectors; your own spectrum
 files. Electron energy T in keV; inside the formulas the total energy W = 1 + T/mc² and the momentum p = √(W² − 1), in units of mc² and mc.
 
-## Beta spectrum (simulated measurement)
+## Beta spectrum (simulated)
 ### Model and assumptions
 Allowed and first-forbidden unique transitions; the relativistic Fermi function, nuclear radius R = 1.2 A^{1/3} fm. The measurement: events
 drawn from the spectrum, a Gaussian resolution, a threshold and Poisson counts.
@@ -381,7 +381,7 @@ backscattering from the detector.
 E. Fermi, Z. Phys. 88, 161 (1934); P. Huber, Phys. Rev. C 84, 024617 (2011); H. Behrens, J. Jänecke, Landolt-Börnstein I/4 (1969);
 D. H. Wilkinson, Nucl. Phys. A 377, 474 (1982); K. S. Krane (1988) ch. 9.
 
-## Your own beta spectrum (from a file)
+## Your own beta spectrum (from file)
 ### Model and assumptions
 A measured spectrum in a file (energy in keV, counts); Z, A and the kind of transition are your choice.
 ### Equations
@@ -444,7 +444,7 @@ resolutions are typical data-sheet values.
 O. Klein, Y. Nishina, Z. Phys. 52, 853 (1929); H. Kahn, RAND AECU-3259 (1954); G. F. Knoll, Radiation Detection and Measurement, 4th ed.
 (Wiley, 2010); G. Gilmore, Practical Gamma-ray Spectrometry, 2nd ed. (Wiley, 2008); NIST XCOM; IEEE Std 325-1996.
 
-## Your own gamma spectrum (from a file)
+## Your own gamma spectrum (from file)
 ### Model and assumptions
 A measured spectrum in a file (energy and counts, or channel counts alone); peaks are searched for and fitted.
 ### Equations
@@ -918,7 +918,7 @@ Particle Data Group, "Particle detectors at accelerators"; W. Blum, W. Riegler, 
 TURNA: öğretim için yapılmış genel amaçlı çarpıştırıcı dedektörü başvuru tasarımı (4 piksel + 6 şerit katmanı, 80 ps uçuş süresi, PbWO₄
 EM kalorimetre, 2 T bobin, çelik/sintilatör hadron kalorimetre, müon istasyonları). Tasarım programın seçimidir; ondan çıkanlar hesaptır.
 
-## İzleyici: momentum ve çarpma parametresi
+## İzleyici: momentum ve d₀
 ### Model ve varsayımlar
 Varil katmanları, her birinin yarıçapı, kalınlığı (X₀) ve nokta çözünürlüğü; izin her katmandan geçişi. Çoklu saçılma her katmanda,
 birbirine bağıntılı.
@@ -984,7 +984,7 @@ TURNA: a reference design of a general-purpose collider detector made for teachi
 EM calorimeter, 2 T coil, steel/scintillator hadron calorimeter, muon stations). The design is the program's choice; what follows from it
 is calculation.
 
-## Tracker: momentum and impact parameter
+## Tracker: momentum and d₀
 ### Model and assumptions
 Barrel layers, each with its radius, thickness (in X₀) and point resolution; the track crosses every layer. Multiple scattering in each
 layer, correlated between them.
@@ -1030,7 +1030,7 @@ The lateral spread (Molière radius) as information only; no dead material and n
 Particle Data Group (2024); W. Heitler, The Quantum Theory of Radiation (1954); T. Carli et al., arXiv:1604.01415; J. Stachel, Detectors in
 Nuclear and Particle Physics (Heidelberg, 2015).
 
-## Time of flight: telling particles apart
+## Time of flight: particle type
 ### Model and assumptions
 A TOF layer at radius r; the path is the length of the helix in the solenoid; time resolution σ_t (80 ps).
 ### Equations

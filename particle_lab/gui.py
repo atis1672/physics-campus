@@ -35,6 +35,7 @@ MAX_PIECES = 60000
 
 class MatterPage(Page):
     key = "matter"
+    advanced = ("second", "thickness2", "repeat", "spread", "width", "n_show")
 
     def uses_seed(self):
         return True
@@ -337,7 +338,7 @@ class EventsPage(Page):
         self.field("process", "process", "z_mumu", {k: p.label for k, p in V.PROCESSES.items()})
         self.field("field", "field", 2)
         self.field("n_events", "n_events", 20000)
-        tk.Label(self.frame, text=self.t("e_note"), bg=self.app.pal["bg"], fg=self.app.pal["muted"], wraplength=self.app.px(250), justify="left").grid(row=self._row, column=0, columnspan=2, sticky="w", pady=6)
+        tk.Label(self.frame, text=self.t("e_note"), bg=self.app.pal["bg"], fg=self.app.pal["muted"], wraplength=self.app.px(250), justify="left").grid(row=self._row, column=0, columnspan=3, sticky="w", pady=6)
         self._row += 1
         self.hold_button = self.button("ro_hold", self.toggle_hold)
         self.run, self.lines, self.age = None, None, 0.0
@@ -583,6 +584,7 @@ class EventsPage(Page):
 
 class RingPage(Page):
     key = "ring"
+    advanced = ("accel", "sext", "sext_d", "radiate", "offset", "n_total")
 
     def uses_seed(self):
         return True
@@ -599,7 +601,7 @@ class RingPage(Page):
         self.pair("beam2", ("emit", 1), ("dp", 0.1))
         self.pair("volt2", ("volt", 1), ("accel", 0))
         self.pair("sext2", ("sext", 0), ("sext_d", 0))
-        ttk.Button(self.frame, text=self.t("r_correct"), command=lambda: self.app.guard(self.correct)).grid(row=self._row, column=0, columnspan=2, sticky="ew", pady=2)
+        ttk.Button(self.frame, text=self.t("r_correct"), command=lambda: self.app.guard(self.correct)).grid(row=self._row, column=0, columnspan=3, sticky="ew", pady=2)
         self._row += 1
         self.field("radiate", "radiate", "yes", {"yes": self.t("on"), "no": self.t("off")})
         self.field("offset", "offset", 4)
@@ -753,6 +755,7 @@ class RingPage(Page):
 
 class CrystalPage(Page):
     key = "crystal"
+    advanced = ("size", "time_ps")
 
     def uses_seed(self):
         return True
@@ -771,13 +774,13 @@ class CrystalPage(Page):
         self.field("size", "size", 8)
         self.field("temperature", "temperature", 10)
         self.field("time_ps", "time_ps", 1.0)
-        ttk.Button(self.frame, text=t("threshold"), command=lambda: self.app.guard(self.scan)).grid(row=self._row, column=0, columnspan=2, sticky="ew", pady=(8, 4))
+        ttk.Button(self.frame, text=t("threshold"), command=lambda: self.app.guard(self.scan)).grid(row=self._row, column=0, columnspan=3, sticky="ew", pady=(8, 4))
         self._row += 1
         self.field("beam", "beam", "e-", {k: t("b_" + k) for k in BEAMS})
         self.field("beam_mev", "energy", "1 MeV")
         p = self.app.pal
         self.note = tk.Label(self.frame, bg=p["bg"], fg=p["muted"], wraplength=self.app.px(250), justify="left")
-        self.note.grid(row=self._row, column=0, columnspan=2, sticky="w", pady=2)
+        self.note.grid(row=self._row, column=0, columnspan=3, sticky="w", pady=2)
         for k in ("metal", "beam", "beam_mev"):
             self.vars[k].trace_add("write", lambda *_a: self.knock())
         self.frames, self.result, self.at, self.playing, self.scan_pts = [], None, 0, False, []

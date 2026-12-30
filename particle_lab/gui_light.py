@@ -20,6 +20,7 @@ def big(v: float) -> str:
 
 class LightPage(KindPage):
     key, kinds, seconds = "light", ("bend", "undulator", "mba", "fel", "plasma"), 8.0
+    advanced = ("ex", "ey", "bx", "by", "spread", "beta", "tune_x", "tune_y", "circ", "kev")
 
     def form(self, kind):
         f, p = self.field, self.pair

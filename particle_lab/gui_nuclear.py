@@ -111,12 +111,12 @@ class NuclearPage(Page):
             self.field("target", "target", "Au-197")
             self.field("e_lab", "e_lab", 5)
             self.field("count", "n_show", 60)
-        ttk.Button(self.frame, text=t("news"), command=self.news).grid(row=self._row, column=0, columnspan=2, sticky="ew", pady=(10, 2))
+        ttk.Button(self.frame, text=t("news"), command=self.news).grid(row=self._row, column=0, columnspan=3, sticky="ew", pady=(10, 2))
         self._row += 1
 
     def hint(self, key):
         p = self.app.pal
-        tk.Label(self.frame, text=self.t(key), bg=p["bg"], fg=p["muted"], wraplength=self.app.px(270), justify="left").grid(row=self._row, column=0, columnspan=2, sticky="w")
+        tk.Label(self.frame, text=self.t(key), bg=p["bg"], fg=p["muted"], wraplength=self.app.px(270), justify="left").grid(row=self._row, column=0, columnspan=3, sticky="w")
         self._row += 1
 
     def set_topic(self, k):

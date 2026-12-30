@@ -23,6 +23,7 @@ def fmt_e(gev: float) -> str:
 
 class NeutrinoPage(KindPage):
     key, kinds, seconds, kind_label = "neutrino", ("three", "two"), 7.0, "nu_kind"
+    advanced = ("rho", "width")
 
     def form(self, kind):
         f, p, t = self.field, self.pair, self.t
