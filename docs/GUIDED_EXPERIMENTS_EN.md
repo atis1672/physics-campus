@@ -834,7 +834,7 @@ This file is written from the program's list of experiments (`python tools/make_
 
 ## Instructor note
 
-The settings and expected results of each student: Experiment → Instructor: answer key (with the class code and a range of numbers).
+The settings and expected results of each student: in instructor mode, Experiment → Instructor: answer key (with the class code and a range of numbers). The mode: View → Instructor mode.
 
 ### Nuclear and Particle Physics Laboratory
 
