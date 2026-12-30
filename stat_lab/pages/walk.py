@@ -62,6 +62,7 @@ def field_image(u, k, top):
 
 class WalkPage(KindPage):
     key, kinds, seconds, repeats = "walk", ("walk", "return", "diffusion"), 6.0, False
+    advanced = ("points", "dt")
 
     def form(self, kind):
         dims = {"1": self.t("w_d1"), "2": self.t("w_d2"), "3": self.t("w_d3")}
