@@ -86,6 +86,8 @@ def copy_rows(tree) -> None:
 
 
 def select_all(w):
+    if isinstance(w, str):                                     # the open list of a combo box: nothing to select, tkinter has no object for it
+        return None
     c = w.winfo_class()
     if c == "Treeview":
         if str(w["selectmode"]) == "extended":
@@ -172,6 +174,8 @@ def _popup(e):
 
 def _ctrl_c(e):
     w = e.widget
+    if isinstance(w, str):                                     # the open list of a combo box
+        return None
     if _own(w, "<Control-c>"):
         return None
     copy_rows(w) if w.winfo_class() == "Treeview" else put(w, _list_text(w, False))
