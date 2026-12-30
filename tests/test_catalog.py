@@ -115,8 +115,8 @@ for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"),
     # ---------------------------------------------------------------- the window
     w = app.open_catalog()
     root.update()
-    check(f"{lab}: Ctrl+K and the menu row open the catalogue, one window at a time", w.alive() and app.open_catalog() is w and bool(root.bind("<Control-k>"))
-          and app.catalog_button.cget("text") == COMMON["catalog"][0])
+    check(f"{lab}: Ctrl+Shift+K and the Laboratory menu open the catalogue, one window at a time", w.alive() and app.open_catalog() is w and bool(root.bind("<Control-Shift-K>"))
+          and any(app.lab_menu.type(i) == "command" and app.lab_menu.entrycget(i, "label") == COMMON["catalog_menu"][0] for i in range(app.lab_menu.index("end") + 1)))
     check(f"{lab}: the catalogue shows every entry at first", len(w.tree.get_children()) == len(es))
     p = app.pal
     check(f"{lab}: the catalogue in the colours of the theme", root.winfo_rgb(w.win.cget("bg")) == root.winfo_rgb(p["bg"]) and root.winfo_rgb(w.info.cget("bg")) == root.winfo_rgb(p["surface"]))

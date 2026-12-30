@@ -14,19 +14,23 @@ from tkinter import filedialog, messagebox, ttk
 
 import numpy as np
 
+from lab_common import edit_actions, palette
 from lab_common import experiment as EX
 from lab_common import report as RP
-from lab_common import theme
+from lab_common import textsize, theme, window
 from lab_common.history import table_text
 from lab_common.plotview import to_table
 from lab_common.runlog import RunLog
 from lab_common.settings import read_settings, save_language, shared_language, write_settings
+from lab_common.textsize import fnt
+from lab_common.undo import FormUndo
 from lab_common.view3d import Plot, View3D
+from lab_common.widgets import Tooltip, icon_button
 
 
 class LabApp:
-    """The window of a laboratory: tabs, a form and results on the left, the picture, three graphs and a command line.
-    A laboratory gives the names below, its texts and its command words."""
+    """The window of a laboratory: menus, one row of buttons, tabs, a form and results on the left, the picture and three graphs
+    (the parts around the experiment are in lab_common.window). A laboratory gives the names below, its texts and its command words."""
     NAME = "Laboratory"                       # in the title of saved files and of error messages
     ICON = "physics-campus"                   # assets/icons/<ICON>-icon-*.png and <ICON>.ico
     FILES = "lab_"                            # start of the names of saved files
@@ -68,8 +72,15 @@ class LabApp:
         self.lang = shared_language()
         self.page = None
         self._after = None
-        self.seed_var = tk.StringVar(master=root)          # kept through a change of language, which builds the window again
+        # these are kept through a change of language, which builds the window again
+        self.seed_var = tk.StringVar(master=root)
         self.seed_auto = tk.BooleanVar(master=root, value=True)
+        self.glow_var, self.spin_var, self.sound_var, self.full_var = (tk.BooleanVar(master=root, value=v) for v in (True, False, False, False))
+        self.lang_var, self.theme_var, self.lab_var = (tk.StringVar(master=root) for _ in range(3))
+        for v in (self.seed_var, self.seed_auto):
+            v.trace_add("write", lambda *_a: self.undo.look())
+        self.undo = FormUndo(self)                         # the settings of each tab, step by step (Edit → Undo)
+        self.palette = None                                # the open command palette
         self.last_seed = None                              # the seed of the last run, for the data file
         self.guide = None                                  # the open GuidedWindow
         self.current_file = None                           # the experiment file last opened or saved (File → Save writes it again)
@@ -91,10 +102,13 @@ class LabApp:
         w, h = min(1320, root.winfo_screenwidth() - 40), min(840, root.winfo_screenheight() - 90)
         root.geometry(f"{w}x{h}+15+10")
         root.protocol("WM_DELETE_WINDOW", self.close)
+        root.bind("<<TextSize>>", lambda _e: self._text_size(), add="+")
         root.bind("<Control-space>", lambda _e: (self.listen(), "break")[1])
         root.bind("<F1>", lambda _e: (self.help(), "break")[1])
-        for k in ("k", "K"):
-            root.bind(f"<Control-{k}>", lambda _e: (self.open_catalog(), "break")[1])
+        for seq in ("<Control-Shift-K>", "<Control-Shift-k>"):
+            root.bind(seq, lambda _e: (self.open_catalog(), "break")[1])
+        root.bind("<F5>", lambda _e: (self.start(), "break")[1])
+        root.bind("<Shift-F5>", lambda _e: (self.stop(), "break")[1])
         root.bind("<Control-s>", lambda _e: (self.save(), "break")[1])
         root.bind("<Control-Shift-S>", lambda _e: (self.save_experiment(), "break")[1])
         root.bind("<Control-o>", lambda _e: (self.open_experiment(), "break")[1])
@@ -105,6 +119,8 @@ class LabApp:
             root.bind(f"<Control-{k}>", lambda _e: (self.open_history(), "break")[1])
         for k, f in (("S", self.save), ("O", self.open_experiment), ("N", self.new_experiment)):     # the same with Caps Lock on
             root.bind(f"<Control-{k}>", lambda _e, f=f: (f(), "break")[1])
+        palette.install(self)
+        edit_actions.provide(root, self.undo)
         self.build(page if page in self.PAGES else next(iter(self.PAGES)))
         self._last = time.time()
         self.loop()
@@ -117,124 +133,28 @@ class LabApp:
         root = self.root
         for w in root.winfo_children():
             w.destroy()
-        self.pal = p = theme.palette()
+        self.pal = p = dict(theme.palette())
         theme.apply_ttk(root, p)
         root.configure(bg=p["bg"])
         self.show_title()
         self.ui = max(1.0, float(root.tk.call("tk", "scaling")) / 1.3333)    # 1 at 100 %, 1.25 at 125 %: fixed widths follow the scaling
-        # the menu row, where every other program has it: File, Experiment, Help (tk.Menubutton: flat, no arrow, theme colours)
-        bar = tk.Frame(root, bg=p["bg"])
-        bar.pack(fill="x", padx=8, pady=(4, 0))
-        self.menu_bar = bar
-        self.file_button = self._menubutton(bar, "file")
-        self.file_menu = self._menu(self.file_button)
-        self.recent_menu = self._menu(self.file_menu)
-        self.export_menu = self._menu(self.file_menu)
-        fm = self.file_menu
-        fm.add_command(label=self.t("f_new"), accelerator="Ctrl+N", command=self.new_experiment)
-        fm.add_command(label=self.t("f_open"), accelerator="Ctrl+O", command=self.open_experiment)
-        fm.add_cascade(label=self.t("f_recent"), menu=self.recent_menu)
-        fm.add_separator()
-        fm.add_command(label=self.t("f_save"), accelerator="Ctrl+S", command=self.save)
-        fm.add_command(label=self.t("f_save_as"), accelerator="Ctrl+Shift+S", command=self.save_experiment)
-        fm.add_separator()
-        fm.add_cascade(label=self.t("f_export"), menu=self.export_menu)
-        for k, f in (("f_report", self.save_report), ("f_picture", self.save_picture), ("f_animation", self.save_animation), ("f_data", self.save_data)):
-            self.export_menu.add_command(label=self.t(k), command=f)
-        if self.FLUKA:                             # the optional bridge to FLUKA (lab_common.fluka): only where a tab can describe its setup
-            from lab_common.fluka_window import tr as fk
-            self.fluka_menu = self._menu(fm)
-            fm.add_cascade(label=fk("fk_menu", self.lang), menu=self.fluka_menu)
-            self.fluka_menu.add_command(label=fk("fk_write", self.lang), command=lambda: self.open_fluka(write=True))
-            self.fluka_menu.add_command(label=fk("fk_read", self.lang), command=lambda: self.open_fluka(read=True))
-        fm.add_separator()
-        fm.add_command(label=self.t("f_close"), command=self.close)
-        self.file_button["menu"] = fm
-        self.fill_recent()
-        self.exp_button = self._menubutton(bar, "exp")
-        menu = self._menu(self.exp_button)
-        if self.GUIDED:
-            menu.add_command(label=self.t("guided"), command=self.open_guided)
-            menu.add_command(label=self.t("f_worksheet"), command=self.open_worksheet)
-            menu.add_separator()
-        menu.add_command(label=self.t("m_menu"), accelerator="Ctrl+M", command=self.open_measure)
-        menu.add_command(label=self.t("hs_menu"), accelerator="Ctrl+G", command=self.open_history)
-        if self.STUDIES:
-            menu.add_command(label=self.t("rs_menu"), command=self.open_research)
-        if self.GUIDED:
-            menu.add_separator()
-            menu.add_command(label=self.t("st_menu"), command=self.open_student)
-            menu.add_command(label=self.t("key_menu"), command=self.open_answer_key)
-        self.exp_button["menu"] = menu
-        self.exp_menu = menu
-        if self.CATALOG is not None:
-            self.catalog_button = tk.Button(bar, text=self.t("catalog"), relief="flat", bd=0, padx=10, pady=3, cursor="hand2", bg=p["bg"], fg=p["ink"],
-                                            activebackground=p["surface"], activeforeground=p["ink"], highlightthickness=0, font=(theme.FONT, 9), command=self.open_catalog)
-            self.catalog_button.pack(side="left")
-        self.help_button = self._menubutton(bar, "help")
-        hm = self._menu(self.help_button)
-        hm.add_command(label=self.t("h_theory"), accelerator="F1", command=self.help)
-        hm.add_command(label=self.t("h_commands"), command=lambda: self.help(commands=True))
-        if self.GUIDED:
-            hm.add_command(label=self.t("f_worksheet"), command=self.open_worksheet)
-        hm.add_separator()
-        hm.add_command(label=self.t("h_cite"), command=self.copy_citation)
-        self.help_button["menu"] = hm
-        self.help_menu = hm
-
-        top = tk.Frame(root, bg=p["surface"], highlightbackground=p["line"], highlightthickness=1, padx=10, pady=6)
-        top.pack(fill="x", padx=8, pady=(2, 4))
-        self.tab_bar = top
-        self.tabs, self.group_buttons, self.group = {}, {}, None
-        for g, keys in self.GROUPS:                    # a row of groups, a line, then the tabs of the open group
-            b = tk.Button(top, text=self.t(g), relief="flat", bd=0, padx=8, pady=6, cursor="hand2", font=(theme.FONT, 9),
-                          command=lambda keys=keys: self.show_page(self.last_in.get(keys, keys[0])))
-            b.pack(side="left", padx=(0, 2))
-            self.group_buttons[g] = b
-        if self.GROUPS:
-            self.group_line = tk.Frame(top, bg=p["line"], width=1)
-            self.group_line.pack(side="left", fill="y", padx=(6, 10))
-        for k in self.PAGES:
-            b = tk.Button(top, text=self.t(k), relief="flat", bd=0, padx=12, pady=6, cursor="hand2", font=(theme.FONT, 10, "bold"), command=lambda k=k: self.show_page(k))
-            if not self.GROUPS:
-                b.pack(side="left", padx=(0, 4))
-            self.tabs[k] = b
-        self.lang_box = ttk.Combobox(top, values=["TR", "EN"], width=4, state="readonly")
-        self.lang_box.set(self.lang.upper())
-        self.lang_box.bind("<<ComboboxSelected>>", lambda _e: self.set_language(self.lang_box.get().lower()))
-        self.lang_box.pack(side="right")
-
-        cmd = tk.Frame(root, bg=p["surface"], highlightbackground=p["line"], highlightthickness=1, padx=10, pady=6)
-        cmd.pack(side="bottom", fill="x", padx=8, pady=(4, 8))
-        self.cmd_bar = cmd
-        tk.Label(cmd, text=self.t("cmd"), bg=p["surface"], fg=p["ink"]).pack(side="left")
-        self.cmd_var = tk.StringVar(master=root)
-        self.cmd_entry = ttk.Entry(cmd, textvariable=self.cmd_var, width=44)
-        self.cmd_entry.pack(side="left", padx=6)
-        self.cmd_entry.bind("<Return>", lambda _e: self.command(self.cmd_var.get()))
-        ttk.Button(cmd, text=self.t("cmd_go"), command=lambda: self.command(self.cmd_var.get())).pack(side="left")
-        self.mic = ttk.Button(cmd, text=self.t("mic"), command=self.listen)
-        self.mic.pack(side="left", padx=6)
-        self.status = tk.Label(cmd, text=self.t("cmd_hint"), bg=p["surface"], fg=p["muted"], anchor="w")
-        self.status.pack(side="left", fill="x", expand=True, padx=6)
+        self.page = None
+        window.menus(self)
+        window.bar(self)
+        window.tabs(self)
+        window.status_line(self)
 
         body = tk.Frame(root, bg=p["bg"])
         body.pack(fill="both", expand=True, padx=8)
-        self.side = tk.Frame(body, bg=p["bg"], width=self.px(290))
+        self.side = tk.Frame(body, bg=p["bg"], width=self.side_width())
         self.side.pack(side="left", fill="y", padx=(0, 8))
         self.side.pack_propagate(False)
-        buttons = tk.Frame(self.side, bg=p["bg"])
-        buttons.pack(fill="x", pady=(2, 6))
-        self.btn_run = tk.Button(buttons, text=self.t("run"), bg=p["run_bg"], fg="#ffffff", activebackground=p["run_dk"], activeforeground="#ffffff", relief="flat", bd=0, pady=7,
-                                 font=(theme.FONT, 10, "bold"), cursor="hand2", command=self.start)
-        self.btn_run.pack(side="left", fill="x", expand=True, padx=(0, 6))
-        self.btn_stop = ttk.Button(buttons, text=self.t("stop"), command=self.stop)
-        self.btn_stop.pack(side="left", fill="y")
         self.seed_row = tk.Frame(self.side, bg=p["bg"])
         tk.Label(self.seed_row, text=self.t("seed"), bg=p["bg"], fg=p["ink"], anchor="w").grid(row=0, column=0, sticky="w")
         self.seed_entry = ttk.Entry(self.seed_row, textvariable=self.seed_var, width=12)
         self.seed_entry.grid(row=0, column=1, sticky="ew", padx=(6, 0))
         self.seed_entry.bind("<Key>", lambda _e: self.seed_auto.set(False) if _e.char.isdigit() else None)
+        Tooltip(self.seed_entry, self.t("tip_seed"))
         ttk.Checkbutton(self.seed_row, text=self.t("seed_new"), variable=self.seed_auto).grid(row=1, column=0, columnspan=2, sticky="w")
         self.seed_row.columnconfigure(1, weight=1)
         self.left = tk.Frame(self.side, bg=p["bg"])
@@ -259,29 +179,26 @@ class LabApp:
         root.bind("<Escape>", lambda _e: self.enlarge_graph(None))
         bar = tk.Frame(right, bg=p["bg"])
         bar.pack(side="bottom", fill="x", pady=(4, 0))
-        ttk.Button(bar, text=self.t("replay"), command=self.replay).pack(side="left")
+        self.play_bar = bar
+        icon_button(bar, "rotate", self.replay, text=self.t("replay"), tip=self.t("tip_replay")).pack(side="left")
         self.slider = tk.Scale(bar, from_=0, to=1000, orient="horizontal", showvalue=0, bg=p["accent"], troughcolor=p["line"], activebackground=p["accent"], highlightthickness=0, bd=0,
                                sliderrelief="flat", sliderlength=16, width=11)
         self.slider.pack(side="left", fill="x", expand=True, padx=8)
+        Tooltip(self.slider, self.t("tip_slider"))
         for ev in ("<ButtonPress-1>", "<B1-Motion>"):
             self.slider.bind(ev, self._slide)
         tk.Label(bar, text=self.t("speed"), bg=p["bg"], fg=p["muted"]).pack(side="left")
         self.speed_box = ttk.Combobox(bar, values=["¼×", "½×", "1×", "2×", "4×", "10×", "50×"], width=4, state="readonly")
         self.speed_box.pack(side="left", padx=4)
         self.speed_box.bind("<<ComboboxSelected>>", lambda _e: self.set_speed([0.25, 0.5, 1, 2, 4, 10, 50][self.speed_box.current()]))
-        self.glow_var, self.spin_var, self.sound_var = (tk.BooleanVar(master=root, value=v) for v in (True, False, False))
-        ttk.Checkbutton(bar, text=self.t("glow"), variable=self.glow_var, command=self._glow).pack(side="left", padx=3)
-        ttk.Checkbutton(bar, text=self.t("spin"), variable=self.spin_var).pack(side="left", padx=3)
-        snd = ttk.Checkbutton(bar, text=self.t("sound"), variable=self.sound_var)
-        if sys.platform.startswith("win"):
-            snd.pack(side="left", padx=3)
-        ttk.Button(bar, text=self.t("fit"), command=lambda: self.view.fit()).pack(side="left", padx=(4, 0))   # saving is in the File menu
+        icon_button(bar, "fit", lambda: self.view.fit(), text=self.t("fit"), tip=self.t("tip_fit")).pack(side="left", padx=(4, 0))
         self.view = View3D(right)
         self.view.on_pick = lambda x, y: self.page.pick(x, y)
         self.view.pack(fill="both", expand=True)
+        self.view.glow = self.glow_var.get()
         self.set_speed(self.speed)
         self.pages = {k: c(self) for k, c in self.PAGES.items()}
-        self.page = None
+        self.undo.built()
         self.show_page(page)
 
     def enlarge_graph(self, g):
@@ -316,23 +233,7 @@ class LabApp:
             self.page.frame.pack_forget()
         self.page = self.pages[key]
         self.page.frame.pack(fill="x")
-        p = self.pal
-        group = next(((g, keys) for g, keys in self.GROUPS if key in keys), None)
-        if group is not None:
-            self.last_in[group[1]] = key
-            if group[0] != self.group:
-                self.group = group[0]
-                for b in self.tabs.values():
-                    b.pack_forget()
-                for k in group[1]:
-                    self.tabs[k].pack(side="left", padx=(0, 4))
-            for g, b in self.group_buttons.items():
-                on = g == self.group
-                b.configure(bg=p["hover"] if on else p["surface"], fg=p["ink"] if on else p["muted"], font=(theme.FONT, 9, "bold" if on else "normal"),
-                            activebackground=p["hover"], activeforeground=p["ink"])
-        for k, b in self.tabs.items():
-            on = k == key
-            b.configure(bg=p["accent"] if on else p["surface"], fg="#ffffff" if on else p["ink"], activebackground=p["accent_dk"] if on else p["hover"], activeforeground="#ffffff" if on else p["ink"])
+        window.show_tab(self, key)
         for g in self.plots:
             g.spec = None
             g.delete("all")
@@ -344,6 +245,7 @@ class LabApp:
             self.say(self.t("gd_hint"))                  # the results of the page soon fill the info box; the status line keeps it
         self.seed_shown()
         self.view.draw()
+        self.undo.opened(key)
 
     # ------------------------------------------------------------ random seed
     def seed_shown(self):
@@ -353,6 +255,7 @@ class LabApp:
             self.seed_row.pack(fill="x", pady=(0, 6), before=self.left)
         elif not want and self.seed_row.winfo_manager():
             self.seed_row.pack_forget()
+        window.look_status(self)
 
     def take_seed(self) -> int:
         """The seed of the run that is starting: a new one when "new seed at every start" is ticked (and shown, so that the run
@@ -365,23 +268,53 @@ class LabApp:
             if s is None:
                 raise ValueError(self.t("bad_seed"))
         self.last_seed = s
+        window.look_status(self)
         return s
 
     def _menu(self, parent):
         p = self.pal
-        return tk.Menu(parent, tearoff=False, bg=p["surface"], fg=p["ink"], activebackground=p["accent"], activeforeground="#ffffff", disabledforeground=p["muted"],
-                       font=(theme.FONT, 9))
+        m = tk.Menu(parent, tearoff=False, bg=p["surface"], fg=p["ink"], activebackground=p["sel"], activeforeground=p["ink"], disabledforeground=p["muted"], selectcolor=p["ink"],
+                    bd=0, activeborderwidth=0, relief="flat", font=fnt(theme.FONT, 9))
+        return m
 
     def px(self, n) -> int:
         """A width in pixels at 100 %, for the scaling of this screen (125 %: 1.25 times)."""
         return int(round(n * getattr(self, "ui", 1.0)))
 
-    def _menubutton(self, parent, key):
-        p = self.pal
-        b = tk.Menubutton(parent, text=self.t(key), relief="flat", bd=0, padx=10, pady=3, indicatoron=False, cursor="hand2", bg=p["bg"], fg=p["ink"],
-                          activebackground=p["surface"], activeforeground=p["ink"], highlightthickness=0, font=(theme.FONT, 9), takefocus=True)
-        b.pack(side="left")
-        return b
+    def side_width(self) -> int:
+        """The column of settings and results: wider with larger text."""
+        return textsize.px(self.px(290))
+
+    def _text_size(self) -> None:
+        self.side.configure(width=self.side_width())
+        self.page.frame.after_idle(self.page.fit_lists)
+
+    def busy(self) -> bool:
+        """Something is running that Stop would stop: a calculation, or an animation of the tab."""
+        pg = self.page
+        if self.worker is not None:
+            return True
+        if pg is None:
+            return False
+        playing = getattr(pg, "playing", None)
+        return bool(pg.live() or (pg.running if playing is None else playing))
+
+    def open_program(self, key) -> None:
+        """Laboratory menu: another laboratory or the start screen, as a program of its own; this window stays."""
+        from lab_common import family
+        name = family.name(key, self.lang)
+        self.lab_var.set(self.KEY)
+        if key == self.KEY:
+            return
+        try:
+            family.start(key)
+            self.say(self.t("lab_opening", n=name))
+        except Exception as exc:
+            self.say(self.t("lab_failed", n=name, e=exc), error=True)
+
+    def open_palette(self):
+        """Ctrl+K: find a command, a tab or a laboratory, or type what the laboratory should do."""
+        return palette.show(self)
 
     # ------------------------------------------------------------- catalogue
     def catalog_entries(self) -> list:
@@ -397,7 +330,7 @@ class LabApp:
     def remove_own_material(self, entry): ...
 
     def open_catalog(self):
-        """The Catalogue window (Ctrl+K): not modal, one at a time."""
+        """The Catalogue window (Ctrl+Shift+K): not modal, one at a time."""
         if self.CATALOG is None:
             return None
         from lab_common.catalog import CatalogWindow
@@ -878,10 +811,30 @@ class LabApp:
         return msg
 
     def set_language(self, lang):
+        """The window in the other language. What was typed in the tabs stays; a result that has to be calculated does not."""
+        kept, had = {k: self.undo.state(pg) for k, pg in self.pages.items()}, self.page is not None and self.has_result()
         save_language(lang)
         self.stop(quiet=True)
         self.lang = lang
+        self.undo.keep = kept
         self.build(self.page.key if self.page else None)
+        if had and not self.has_result():
+            self.say(self.t("lang_done"))
+
+    def set_theme(self, mode):
+        """Light, dark or as the system, in every window of the laboratory; nothing is built again, a run goes on."""
+        old = dict(self.pal)
+        theme.set_mode(mode)
+        self.pal.clear()
+        self.pal.update(theme.palette())
+        self.theme_var.set(mode)
+        theme.apply(self.root, old=old)
+        swap = {v.lower(): self.pal[k] for k, v in old.items() if isinstance(v, str) and k in ("ink", "muted")}
+        for g in self.plots:
+            g.follow(swap)
+        window.show_tab(self, self.page.key)
+        window.look_status(self)
+        theme.update_titlebars(self.root)
 
     def set_info(self, s):
         box = self.info_box
@@ -1006,6 +959,7 @@ class LabApp:
         if self.spin_var.get():
             self.view.draw()
         self.slider.set(int(1000 * (self.page.progress() or 0)))
+        window.look_stop(self)
         self._poll_voice()
         self._after = self.root.after(max(12, int(1000 * (time.time() - t0) * 0.6)), self.loop)
 
@@ -1045,6 +999,26 @@ class LabApp:
         return time.time() - t0
 
     # ---------------------------------------------------------------- commands
+    ACT_WORDS = {"run": "run_word", "stop": "stop_word", "replay": "replay_word", "fit": "v_fit", "help": "help", "save_picture": "f_picture", "save_data": "f_data",
+                 "save_animation": "f_animation", "save_report": "f_report", "new": "f_new", "spin": "spin", "sound": "sound", "speed": "speed", "zoom": "act_zoom", "turn": "act_turn"}
+
+    def told(self, acts, pg) -> str:
+        """What a sentence would do, in the words of the form of tab pg (for the palette)."""
+        out = [] if pg is self.page else [self.t(pg.key)]
+        for act, val in acts:
+            if act == "page":
+                continue
+            if act in pg.vars:
+                shown = pg.maps[act].get(val, val) if act in pg.maps else self.describe(act, val).rpartition("=")[2]
+                out.append(f"{pg.label_of(act)}: {shown}")
+            elif act == "kind" and getattr(pg, "kinds", ()) and val in pg.kinds:
+                out.append(self.t(f"k_{val}"))
+            elif act in self.ACT_WORDS:
+                out.append(self.t(self.ACT_WORDS[act]).rstrip("…"))
+            else:
+                out.append(self.describe(act, val))
+        return " · ".join(out) or self.t(pg.key)
+
     def command(self, sentence: str) -> list:
         """Do what a typed or spoken sentence asks; returns the understood actions."""
         acts = self.commands.parse(sentence)
@@ -1081,7 +1055,6 @@ class LabApp:
                 self.sound_var.set(val)
             else:
                 self.also(act, val)
-        self.cmd_var.set("")
         return acts
 
     # ------------------------------------------------------------------- voice
@@ -1109,12 +1082,19 @@ class LabApp:
             self.recorder = None
             self.say(self.t("error", e=exc), error=True)
             return
-        self.mic.configure(text=self.t("mic_on"))
+        self._mic_look()
+        self.say(self.t("mic_on"))
+
+    def _mic_look(self):
+        """Red while the microphone listens."""
+        from lab_common import icons
+        icons.put(self.mic, "mic", "ink" if self.recorder is None else "err")
 
     def _poll_voice(self):
         if self.recorder is not None and self.recorder.finished.is_set():
             pcm, self.recorder = self.recorder.stop(), None
-            self.mic.configure(text=self.t("mic"))
+            self._mic_look()
+            self.say("")
             threading.Thread(target=self._recognise, args=(pcm, self.lang), daemon=True).start()
         if self._rec is not None:
             (kind, s), self._rec = self._rec, None
@@ -1127,7 +1107,6 @@ class LabApp:
         if not s.strip():
             self.say(self.t("voice_none"), error=True)
             return []
-        self.cmd_var.set(s)
         return self.command(s)
 
     def _recognise(self, pcm, lang):

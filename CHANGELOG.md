@@ -1,5 +1,28 @@
 # Değişiklikler / Changelog
 
+## Yayımlanmadı / Unreleased
+
+- **Yeni pencere: menüler, tek satır düğme, geri alma, komut paleti (pls-42):** her laboratuvarda altı menü (Dosya, Düzen, Deney, Laboratuvar,
+  Görünüm, Yardım) ve çizilmiş simgelerle tek satır düğme: yeni, aç, kaydet, geri al, ileri al, Başlat (F5), Durdur (Shift+F5), Ölçüm,
+  Geçmiş, Araştırma, mikrofon, komut arama; her düğmenin açıklaması ve tuşu üzerine gelince görünür. Ayarlarda geri ve ileri alma
+  (Ctrl+Z, Ctrl+Y) her sekmede ayrı çalışır; ölçüm tablosuna, koşu geçmişine, dosyalara ve süren hesaba dokunmaz. Kes, kopyala, yapıştır
+  Düzen menüsünde. Alttaki komut satırının yerini **komut paleti** aldı (Ctrl+K, Ctrl+Shift+P): menü komutlarını, sekmeleri ve deneyleri
+  Türkçe ya da İngilizce adıyla bulur, yazılan cümleleri eskisi gibi uygular; sesli komut aynı. Kataloğun tuşu Ctrl+Shift+K oldu. Laboratuvar
+  menüsü öbür laboratuvarları açar. Dil, tema, yazı boyutu ve tam ekran Görünüm menüsünde; dil değişince yazılan ayarlar kalır, tema koşuyu
+  durdurmaz. Alt satırda durum, tohum ve TR | EN. "Işıma" görüntü seçeneğinin adı "Parlama efekti" oldu (yalnız görüntü). Grafik büyütme düğmesi
+  ⤢ simgesiyle çizilir; koyu temada mavi eğriler açıldı; eksen birimi büyütme düğmesinin altında kalmaz. Hesaplar değişmedi.
+  Test: `tests/test_window.py`. /
+  *The new window: menus, one row of buttons, undo, command palette (pls-42): every laboratory has six menus (File, Edit, Experiment,
+  Laboratory, View, Help) and one row of buttons with drawn icons: new, open, save, undo, redo, Start (F5), Stop (Shift+F5), Measure, History,
+  Research, microphone, command search; each button explains itself, with its key, under the mouse. Undo and redo of the settings (Ctrl+Z,
+  Ctrl+Y) work in every tab by itself and leave the measurement table, the run history, files and a running calculation alone. Cut, copy
+  and paste are in the Edit menu. The **command palette** (Ctrl+K, Ctrl+Shift+P) takes the place of the command line at the bottom: it finds the commands of
+  the menus, the tabs and the experiments by their Turkish or English name and does typed sentences as before; voice commands are unchanged.
+  The catalogue's key is now Ctrl+Shift+K. The Laboratory menu opens the other laboratories. Language, theme, text size and full screen are
+  in the View menu; a change of language keeps what was typed, a change of theme does not stop a run. The bottom line shows the state, the seed
+  and TR | EN. The display option "glow" is now "Glow effect" (display only). The button that enlarges a graph has the icon ⤢; blue curves are
+  lighter in the dark theme; the unit of an axis no longer lies under that button. No calculation changed.*
+
 ## 1.1.0 (2026-12-27)
 
 **Özet / Summary.** 1.1.0, Physics Campus'un eğitim ve araştırma sürümüdür. Dört yeni laboratuvar (İstatistiksel Fizik ve

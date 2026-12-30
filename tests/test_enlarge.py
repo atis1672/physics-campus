@@ -1,4 +1,4 @@
-"""The □ button of the graphs (pls-39), in every tab of the six laboratories: a graph takes the place of the 3D view and of the
+"""The ⤢ button of the graphs (pls-39), in every tab of the six laboratories: a graph takes the place of the 3D view and of the
 other two and comes back to where it was; and the isobar graph of the nuclei tab shows the whole liquid-drop curve."""
 import json
 import os

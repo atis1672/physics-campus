@@ -21,6 +21,7 @@ from __future__ import annotations
 import tkinter as tk
 from dataclasses import dataclass, field
 from tkinter import ttk
+from lab_common.textsize import fnt
 from typing import Callable
 
 PARTS = ("goal", "settings", "observe", "question", "deeper", "research", "answer", "limits")
@@ -153,7 +154,7 @@ class GuidedWindow:
         ttk.Button(bar, text=t("gd_close"), command=self.close).pack(side="right")
         # the prediction: a box and a button between the sheet and the buttons, until it is saved
         self.pred = tk.Frame(w, bg=p["bg"])
-        self.pred_label = tk.Label(self.pred, bg=p["bg"], fg=p["ink"], anchor="w", justify="left", font=("TkDefaultFont", 9, "bold"))
+        self.pred_label = tk.Label(self.pred, bg=p["bg"], fg=p["ink"], anchor="w", justify="left", font=fnt("TkDefaultFont", 9, "bold"))
         self.pred_label.pack(fill="x")
         self.pred_box = tk.Text(self.pred, height=3, wrap="word", bg=p["surface"], fg=p["ink"], insertbackground=p["ink"], relief="flat", bd=0, padx=8, pady=4,
                                 highlightbackground=p["line"], highlightcolor=p["accent"], highlightthickness=1, font="TkDefaultFont", width=1)
@@ -175,11 +176,11 @@ class GuidedWindow:
         self.box = tk.Text(w, bg=p["surface"], fg=p["ink"], wrap="word", padx=12, pady=10, bd=0, relief="flat", font="TkDefaultFont", cursor="arrow",
                            highlightbackground=p["line"], highlightthickness=1, width=1, height=1)
         self.box.pack(fill="both", expand=True, padx=10, pady=(10, 4))
-        self.box.tag_configure("title", font=("TkDefaultFont", 12, "bold"), spacing3=6)
-        self.box.tag_configure("head", font=("TkDefaultFont", 10, "bold"), foreground=p["accent"], spacing1=8)
+        self.box.tag_configure("title", font=fnt("TkDefaultFont", 12, "bold"), spacing3=6)
+        self.box.tag_configure("head", font=fnt("TkDefaultFont", 10, "bold"), foreground=p["accent"], spacing1=8)
         self.box.tag_configure("answer", foreground=p["ok"])
         self.box.tag_configure("muted", foreground=p["muted"])
-        self.box.tag_configure("mine", foreground=p["ink"], font=("TkDefaultFont", 9, "italic"))
+        self.box.tag_configure("mine", foreground=p["ink"], font=fnt("TkDefaultFont", 9, "italic"))
         w.bind("<Escape>", lambda _e: self.close())
         self.fill()
 

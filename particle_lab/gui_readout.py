@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import tkinter as tk
 from tkinter import ttk
+from lab_common.textsize import fnt
 
 import numpy as np
 
@@ -32,7 +33,7 @@ class ReadoutWindow:
         ww, wh = app.px(480), min(app.px(640), w.winfo_screenheight() - y - 60)
         w.geometry(f"{ww}x{wh}+{max(app.root.winfo_rootx(), 0)}+{y}")
         w.minsize(app.px(400), app.px(420))
-        self.head = tk.Label(w, bg=p["bg"], fg=p["ink"], anchor="w", justify="left", font=("TkDefaultFont", 10, "bold"))
+        self.head = tk.Label(w, bg=p["bg"], fg=p["ink"], anchor="w", justify="left", font=fnt("TkDefaultFont", 10, "bold"))
         self.head.pack(fill="x", padx=10, pady=(10, 0))
         self.met = tk.Label(w, bg=p["bg"], fg=p["muted"], anchor="w", justify="left")
         self.met.pack(fill="x", padx=10)

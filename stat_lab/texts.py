@@ -323,7 +323,7 @@ T = {
     "cap_chain": ("1B zincir, T = {t:.4g}, H = {h:.3g}", "1D chain, T = {t:.4g}, H = {h:.3g}"),
 }
 
-HELP = ("""KOMUTLAR (yazın ya da 🎤 / Ctrl+Boşluk ile söyleyin)
+HELP = ("""KOMUTLAR (Ctrl+K kutusuna yazın ya da 🎤 / Ctrl+Boşluk ile söyleyin)
 
   Ising başlat                 sıcaklık 2,3        tarama
   tam sayım                    zincir              Wolff, Swendsen Wang
@@ -362,7 +362,7 @@ NE GERÇEK, NE YALINLAŞTIRILMIŞ?
 • Çevrimler: tersinir, sürtünmesiz, 1 mol ideal gaz, sabit ısı sığası; gerçek motorda yanma, ısı kaybı ve hızlı süreçler verimi
   düşürür.
 • Kara cisim: ideal soğurucu; gerçek yüzeylerin yayınırlığı 1'den küçüktür ve dalgaboyuna bağlıdır. Renk resmi yaklaşıktır.
-""", """COMMANDS (type them, or say them with 🎤 / Ctrl+Space)
+""", """COMMANDS (type them in the Ctrl+K box, or say them with 🎤 / Ctrl+Space)
 
   Ising start                  temperature 2.3     scan
   every state                  chain               Wolff, Swendsen Wang

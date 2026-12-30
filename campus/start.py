@@ -9,7 +9,9 @@ from campus import labs
 from campus.texts import text
 from lab_common import settings, theme
 from lab_common.icon import apply_app_icon, icon_png
+from lab_common.textsize import fnt
 from lab_common.version import __version__
+from lab_common.widgets import icon_button
 from lab_common.wrapfit import WrapFitter
 
 CARD_W = 460                                   # width of a card, px at 100 %; the window grows with the number of cards in a row
@@ -41,6 +43,7 @@ class StartWindow:
         self.level = 0
         apply_app_icon(root, "physics-campus")
         root.minsize(560, 340)
+        root.bind("<<TextSize>>", lambda e: self.build_to_fit() if e.widget is root else None, add="+")      # Ctrl++ / Ctrl+-
         self.fitter = WrapFitter(root)          # wraps the texts to their real width without a resize loop (see lab_common.wrapfit)
         self.build_to_fit()
 
@@ -90,11 +93,11 @@ class StartWindow:
             tk.Label(head, image=logo, bg=p["bg"]).pack(side="left", padx=(0, 12))
         words = tk.Frame(head, bg=p["bg"])
         words.pack(side="left", fill="x", expand=True)
-        tk.Label(words, text=self.t("title"), bg=p["bg"], fg=p["ink"], font=(theme.FONT, title_pt, "bold"), anchor="w").pack(anchor="w")
-        self.tagline = tk.Label(words, text=self.t("tagline"), bg=p["bg"], fg=p["muted"], font=(theme.FONT, tag_pt), justify="left", anchor="w",
+        tk.Label(words, text=self.t("title"), bg=p["bg"], fg=p["ink"], font=fnt(theme.FONT, title_pt, "bold"), anchor="w").pack(anchor="w")
+        self.tagline = tk.Label(words, text=self.t("tagline"), bg=p["bg"], fg=p["muted"], font=fnt(theme.FONT, tag_pt), justify="left", anchor="w",
                                 wraplength=(line_w - 120) if not self.level else line_w - 200 - logo_px // logo_sub)
         self.tagline.pack(anchor="w", pady=(2, 0))
-        self.settings_btn = ttk.Button(head, text=self.t("settings"), command=self.open_settings)
+        self.settings_btn = icon_button(head, "gear", self.open_settings, text=self.t("settings"), tip=self.t("settings_tip"))
         self.settings_btn.pack(side="right", anchor="n")
 
         row = tk.Frame(outer, bg=p["bg"])
@@ -108,12 +111,12 @@ class StartWindow:
 
         foot = tk.Frame(outer, bg=p["bg"])
         foot.pack(fill="x")
-        self.status = tk.Label(foot, text="", bg=p["bg"], fg=p["muted"], font=(theme.FONT, tag_pt), anchor="w")
+        self.status = tk.Label(foot, text="", bg=p["bg"], fg=p["muted"], font=fnt(theme.FONT, tag_pt), anchor="w")
         self.status.pack(fill="x")
-        self.limits = tk.Label(foot, text=self.t("limits"), bg=p["bg"], fg=p["muted"], font=(theme.FONT, 8), justify="left", anchor="w",
+        self.limits = tk.Label(foot, text=self.t("limits"), bg=p["bg"], fg=p["muted"], font=fnt(theme.FONT, 8), justify="left", anchor="w",
                                wraplength=line_w - 40 - (0 if not self.level else 80))
         self.limits.pack(side="left", fill="x", expand=True)
-        tk.Label(foot, text=self.t("version", v=__version__), bg=p["bg"], fg=p["muted"], font=(theme.FONT, 8)).pack(side="right")
+        tk.Label(foot, text=self.t("version", v=__version__), bg=p["bg"], fg=p["muted"], font=fnt(theme.FONT, 8)).pack(side="right")
         self.fitter.add(outer, lambda w: max(w - self.settings_btn.winfo_reqwidth() - 120, 200), self.tagline)
         self.fitter.add(outer, lambda w: max(w - 120, 200), self.limits)
 
@@ -138,11 +141,11 @@ class StartWindow:
         side = st["icon_px"] // st["icon_sub"]
         icon = tk.Label(top, image=img, bg=p["surface"]) if img is not None else tk.Frame(top, bg=lab.accent, width=side, height=side)
         icon.pack(side="left", padx=(0, 12 if not small else 8))
-        name = tk.Label(top, text=lab.name[0 if self.lang == "tr" else 1], bg=p["surface"], fg=p["ink"], font=(theme.FONT, st["name_pt"], "bold"),
+        name = tk.Label(top, text=lab.name[0 if self.lang == "tr" else 1], bg=p["surface"], fg=p["ink"], font=fnt(theme.FONT, st["name_pt"], "bold"),
                         justify="left", anchor="w", wraplength=self.wrap - side - 12)
         name.pack(side="left", fill="x", expand=True)
         tk.Frame(card, bg=lab.accent, height=3).pack(fill="x", pady=(8, 6) if not small else (4, 3))
-        desc = tk.Label(card, text=lab.desc[0 if self.lang == "tr" else 1], bg=p["surface"], fg=p["muted"], font=(theme.FONT, st["text_pt"]),
+        desc = tk.Label(card, text=lab.desc[0 if self.lang == "tr" else 1], bg=p["surface"], fg=p["muted"], font=fnt(theme.FONT, st["text_pt"]),
                         justify="left", anchor="w", wraplength=self.wrap)
         desc.pack(fill="x", anchor="w")
         btn = ttk.Button(card, text=self.t("open"), style="Accent.TButton", command=lambda k=lab.key: self.open_lab(k))

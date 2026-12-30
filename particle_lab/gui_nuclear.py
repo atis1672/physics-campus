@@ -8,6 +8,7 @@ from tkinter import ttk
 import numpy as np
 
 from lab_common.page import C1, C2, C3, C4, Page
+from lab_common.textsize import fnt
 from particle_lab import nuclear as N
 from particle_lab.news import CHECKED, NEWS
 
@@ -708,11 +709,11 @@ class NuclearPage(Page):
         frm = tk.Frame(win, bg=p["bg"])
         frm.pack(fill="both", expand=True, padx=8, pady=8)
         bar = ttk.Scrollbar(frm)
-        box = tk.Text(frm, width=96, height=30, bg=p["surface"], fg=p["ink"], relief="flat", padx=14, pady=10, wrap="word", yscrollcommand=bar.set, font=("TkDefaultFont", 10), spacing1=1, spacing3=3)
+        box = tk.Text(frm, width=96, height=30, bg=p["surface"], fg=p["ink"], relief="flat", padx=14, pady=10, wrap="word", yscrollcommand=bar.set, font=fnt("TkDefaultFont", 10), spacing1=1, spacing3=3)
         bar.configure(command=box.yview)
         bar.pack(side="right", fill="y")
         box.pack(side="left", fill="both", expand=True)
-        box.tag_configure("h", font=("TkDefaultFont", 11, "bold"), spacing1=10)
+        box.tag_configure("h", font=fnt("TkDefaultFont", 11, "bold"), spacing1=10)
         for title, body, links in NEWS:
             box.insert("end", title[i] + "\n", "h")
             box.insert("end", body[i] + "\n")

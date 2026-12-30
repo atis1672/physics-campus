@@ -12,6 +12,7 @@ from lab_common import history as H
 from lab_common import theme
 from lab_common.page import C1, C2, C3
 from lab_common.view3d import Plot
+from lab_common.textsize import fnt
 
 LETTERS = "ABC"
 COLOURS = (C1, C2, C3)
@@ -45,7 +46,7 @@ class HistoryWindow:
         self.del_btn = ttk.Button(bottom, text=t("hs_delete"), command=lambda: app.guard(self.delete))
         self.del_btn.pack(side="left")
         ttk.Button(bottom, text=t("gd_close"), command=self.close).pack(side="right")
-        self.note = tk.Label(w, bg=p["bg"], fg=p["muted"], anchor="w", justify="left", font=(theme.FONT, 9))
+        self.note = tk.Label(w, bg=p["bg"], fg=p["muted"], anchor="w", justify="left", font=fnt(theme.FONT, 9))
         self.note.pack(side="bottom", fill="x", padx=10)
         self.note.bind("<Configure>", lambda e: self.note.configure(wraplength=max(e.width - 4, 100)))
 
@@ -54,7 +55,7 @@ class HistoryWindow:
         self.only = tk.BooleanVar(master=w, value=True)
         for v, k in ((True, "hs_this_tab"), (False, "hs_all_tabs")):
             ttk.Radiobutton(top, text=t(k), variable=self.only, value=v, command=self.refresh).pack(side="left", padx=(0, 10))
-        self.hint = tk.Label(top, text=t("hs_hint"), bg=p["bg"], fg=p["muted"], anchor="e", font=(theme.FONT, 9))
+        self.hint = tk.Label(top, text=t("hs_hint"), bg=p["bg"], fg=p["muted"], anchor="e", font=fnt(theme.FONT, 9))
         self.hint.pack(side="right")
 
         box = tk.Frame(w, bg=p["bg"])

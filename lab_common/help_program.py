@@ -12,14 +12,47 @@ ya da bölüm seçilebilir. Her deneyin altı bölümü vardır: model ve varsay
 geçerlilik sınırı, kaynaklar. Denklemler programın hesapladıklarıdır.
     ⚠ ile başlayan sarı satır: modelin bilerek konmuş bir sınırı; o denklemin nerede geçerli olmadığını söyler
 Arama kutusu bütün konularda arar; Enter ya da F3 sıradaki eşleşmeye gider. Dil seçimi programın dilinden bağımsızdır.
-Yardım → Komutlar ve kullanım komut satırının sözdizimini ve izin verilen değer aralıklarını listeler.
+Yardım → Komutlar ve kullanım yazılı ve sesli komutların sözdizimini ve izin verilen değer aralıklarını listeler.
 """, """## Help window
 F1 (Help → Physics and mathematics) opens the window at the topic of the open tab and the chosen kind of experiment; another topic
 or section can be picked in the list on the left. Every experiment has six parts: model and assumptions, equations, derivation,
 numerical method and error, limits of validity, sources. The equations are the ones the program computes.
     ⚠ a yellow line that starts like this: a deliberate limit of the model; it says where that equation does not hold
 The search box searches all topics; Enter or F3 goes to the next match. The language choice is independent of the
-program's language. Help → Commands and use lists the syntax of the command line and the allowed ranges of the values.
+program's language. Help → Commands and use lists the syntax of the typed and spoken commands and the allowed ranges of the values.
+"""),
+    ("""## Pencere ve menüler
+Altı menü her komutu konusuna göre tutar: Dosya, Düzen, Deney, Laboratuvar, Görünüm, Yardım. Laboratuvar menüsü öbür laboratuvarları ve
+başlangıç ekranını kendi pencerelerinde açar; katalog da oradadır (Ctrl+Shift+K). Dil, tema, yazı boyutu (Ctrl++, Ctrl+-, Ctrl+0), tam ekran
+(F11) ve parlama efekti Görünüm menüsündedir; parlama efekti yalnız görüntüdür, hesabı değiştirmez.
+Menülerin altındaki tek satırda: yeni, aç, kaydet; geri al, ileri al; Başlat (F5), Durdur (Shift+F5); Ölçüm, Geçmiş, Araştırma; sağda
+mikrofon ve komut arama. Durdur yalnız süren bir şey varken açıktır. En alttaki satır durumu, tohumu ve dili gösterir.
+""", """## Window and menus
+Six menus keep every command by its subject: File, Edit, Experiment, Laboratory, View, Help. The Laboratory menu opens the other laboratories
+and the start screen in windows of their own; the catalogue is there too (Ctrl+Shift+K). Language, theme, text size (Ctrl++, Ctrl+-, Ctrl+0),
+full screen (F11) and the glow effect are in the View menu; the glow is display only and does not change the calculation.
+The single row below the menus has: new, open, save; undo, redo; Start (F5), Stop (Shift+F5); Measure, History, Research; at the right the
+microphone and the command search. Stop is on only while something runs. The line at the bottom shows the state, the seed and the language.
+"""),
+    ("""## Geri alma
+Ctrl+Z ayarlardaki son değişikliği geri alır, Ctrl+Y ileri alır: yazılan bir değer, listeden bir seçim, başka bir deney, açılan bir dosya ya da
+birkaç alanı birden değiştiren bir komut birer adımdır. Her sekmenin adımları ayrıdır. Yazı kutularında ve notlarda aynı tuşlar yazıyı geri alır.
+    ⚠ geri alma yalnız ayarlara dokunur: ölçüm tablosu, tahminler, koşu geçmişi ve dosyalar olduğu gibi kalır; süren hesap başladığı ayarlarla sürer
+""", """## Undo
+Ctrl+Z takes back the last change of the settings, Ctrl+Y brings it back: a value typed, a choice in a list, another experiment, a file opened or a
+command that set several fields at once are one step each. Every tab has steps of its own. In text boxes and notes the same keys undo the text.
+    ⚠ undo touches the settings only: the measurement table, predictions, run history and files stay as they are; a calculation that is running goes on with the settings it was started with
+"""),
+    ("""## Komut paleti
+Ctrl+K (ya da Ctrl+Shift+P) bir kutu açar: birkaç harf yazınca menülerdeki komutlar, sekmeler, her sekmenin deneyleri ve son dosyalar süzülür;
+Türkçe ve İngilizce adlar ikisi de bulunur. Aynı kutuya cümle de yazılır ("kurşuna 5 GeV elektron gönder", "çift yarık başlat 532 nm"):
+laboratuvar anlarsa ilk satırda ne yapacağını yazar, Enter uygular. Eskiden alt satıra yazılan bütün komutlar burada geçerlidir; mikrofonla
+(Ctrl+Space) da söylenir. Soluk satır şu anda kullanılamaz; nedeni altta yazar.
+""", """## Command palette
+Ctrl+K (or Ctrl+Shift+P) opens a box: a few letters filter the commands of the menus, the tabs, the experiments of every tab and the recent files;
+Turkish and English names both work. A sentence can be typed there too ("send 5 GeV electrons into lead", "double slit start 532 nm"): when the
+laboratory understands it, the first line says what it will do and Enter does it. Every command that used to be typed in the bottom line works
+here; it can also be spoken (Ctrl+Space). A pale line cannot run now; the reason is written below.
 """),
     ("""## Grafikler
 Pencerenin altındaki her grafik fareyle kullanılır. Tekerlek işaretçinin çevresinde yakınlaştırır; bir eksenin üstünde yalnız o ekseni,
@@ -27,8 +60,8 @@ Shift ile yalnız x'i, Ctrl ile yalnız y'yi değiştirir. Sürüklemek kaydır�
 İşaretçi bir noktaya yaklaşınca kutuda verideki değer yazar (varsa ± belirsizliğiyle); tıklanan noktanın değeri ekranda kalır. Yakında
 nokta yoksa kutu işaretçinin eksenlerdeki yerini ≈ işaretiyle verir; bu bir hesap sonucu değildir.
 Sağ tıklama ya da köşedeki üç nokta menüyü açar: x ve y eksenini logaritmik ya da doğrusal yapma ve seçili noktayı ölçüm tablosuna
-(Ctrl+M) ekleme. Üç noktanın solundaki □ düğmesi grafiği 3B görünümün ve öteki iki grafiğin yerine büyütür; aynı düğme ya da Esc
-eski boyuna döndürür. Koşu ve canlandırma bu sırada sürer. Logaritmik olmanın anlamsız olduğu eksende (örneğin dB) seçenek kapalıdır.
+(Ctrl+M) ekleme. Üç noktanın solundaki ⤢ düğmesi grafiği 3B görünümün ve öteki iki grafiğin yerine büyütür; aynı düğme ya da Esc
+eski boyutuna döndürür. Koşu ve canlandırma bu sırada sürer. Logaritmik olmanın anlamsız olduğu eksende (örneğin dB) seçenek kapalıdır.
     ⚠ logaritmik eksende sıfır ve negatif değerlerin yeri yoktur: eğri alt kenara iner, x ≤ 0 olan noktalar çizilmez; sayıları başlığın altında yazar
 """, """## Graphs
 Every graph at the bottom of the window takes the mouse. The wheel zooms around the pointer; over an axis it changes only that axis,
@@ -36,7 +69,7 @@ with Shift only x, with Ctrl only y. Dragging moves the graph, a double click br
 Near a point the box shows the value in the data (with its ± uncertainty if it has one); a clicked point keeps its value on the
 screen. Where no point is near, the box gives the place of the pointer on the axes with the sign ≈; that is not a computed result.
 The right button or the three dots in the corner open the menu: a logarithmic or linear x and y axis, and adding the picked point to
-the measurement table (Ctrl+M). The □ button left of the dots enlarges the graph over the place of the 3D view and of the other two;
+the measurement table (Ctrl+M). The ⤢ button left of the dots enlarges the graph over the place of the 3D view and of the other two;
 the same button or Esc brings it back. The run and its animation go on meanwhile. Where a logarithm makes no sense (dB, for example) the entry is off.
     ⚠ zero and negative values have no place on a logarithmic axis: the curve falls to the lower edge, points with x ≤ 0 are not drawn; the line under the title counts them
 """),

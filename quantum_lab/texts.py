@@ -113,7 +113,7 @@ T = {
              "Group velocity {v:.3g} nm/fs; {s} steps, Δt = {dt:.3g} fs; {g} points, h = {h:.3g} nm"),
 }
 
-HELP = ("""KOMUTLAR (yazın ya da 🎤 / Ctrl+Boşluk ile söyleyin)
+HELP = ("""KOMUTLAR (Ctrl+K kutusuna yazın ya da 🎤 / Ctrl+Boşluk ile söyleyin)
 
   bağlı durumlar               sonsuz kuyu           sonlu kuyu, derinlik 2, genişlik 1
   harmonik, ħω 0,5             çift kuyu             morse, doğrusal
@@ -133,7 +133,7 @@ NE GERÇEK, NE YALINLAŞTIRILMIŞ?
 • Tünelleme: potansiyel parça parça sabittir; gerçek bir yarıiletken yapıda (GaAs/AlGaAs) etkin kütle engelde başkadır,
   sınırlar keskin değildir ve elektronlar saçılır; uygulanan gerilim potansiyeli eğer.
 • Dalga paketi: ızgaranın uçlarında duvar vardır; paket o duvarlara varmadan hesap biter.
-""", """COMMANDS (type them, or say them with 🎤 / Ctrl+Space)
+""", """COMMANDS (type them in the Ctrl+K box, or say them with 🎤 / Ctrl+Space)
 
   bound states                 infinite well         finite well, depth 2, width 1
   harmonic, ħω 0.5             double well           morse, linear

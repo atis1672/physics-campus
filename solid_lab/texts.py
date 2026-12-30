@@ -102,7 +102,7 @@ T = {
     "i_ssh_trivial": ("t₁ ≥ t₂: uç durumu yok, E = 0 aralığın ortasında boş.", "t₁ ≥ t₂: no end states, E = 0 stays empty in the middle of the gap."),
 }
 
-HELP = ("""KOMUTLAR (yazın ya da 🎤 / Ctrl+Boşluk ile söyleyin)
+HELP = ("""KOMUTLAR (Ctrl+K kutusuna yazın ya da 🎤 / Ctrl+Boşluk ile söyleyin)
 
   fononlar                     tek atomlu zincir     iki atomlu zincir, optik, akustik
   sonlu zincir, kip 3          yay 10, kütle 40      dalga sayısı 0,5
@@ -119,7 +119,7 @@ NE GERÇEK, NE YALINLAŞTIRILMIŞ?
 • Kronig–Penney: tek elektron, kare engeller; gerçek kristal potansiyeli yumuşaktır ve elektronlar etkileşir.
 • Grafen: yalnız en yakın komşu atlaması t = 2,8 eV; ikinci komşular elektron–boşluk simetrisini biraz bozar.
 • SSH: atlamalar elle seçilir; poliasetilende bunlar örgünün kendi bozulmasından gelir.
-""", """COMMANDS (type them, or say them with 🎤 / Ctrl+Space)
+""", """COMMANDS (type them in the Ctrl+K box, or say them with 🎤 / Ctrl+Space)
 
   phonons                      monatomic chain       diatomic chain, optical, acoustic
   finite chain, mode 3         spring 10, mass 40    wavevector 0.5

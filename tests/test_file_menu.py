@@ -1,6 +1,6 @@
 """File menu of the laboratory windows (pls-5): New, Open, Recent files, Save, Save as, Export (report, picture,
 animation, data), Close; the experiment report; the Experiment menu keeps the guided experiments and the worksheets;
-the command bar fits at 1536x864 with 125 % scaling in both languages and in the dark theme."""
+the row of buttons and the tabs fit at 1536x864 with 125 % scaling in both languages and in the dark theme."""
 import json
 import os
 import sys
@@ -114,8 +114,8 @@ for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"),
         want.insert(6, FK["fk_menu"][i])
     check(f"{lab}: the FLUKA bridge only in the Nuclear and Particle Physics lab", App.FLUKA == (lab == "particle"))
     row = app.menu_bar
-    check(f"{lab}: File, Experiment and Help in the menu row at the top left, above the tabs",
-          [w.cget("text") for w in row.pack_slaves()] == [COMMON[k][i] for k in ("file", "exp", "catalog", "help")] and all(w.winfo_ismapped() for w in row.pack_slaves())
+    check(f"{lab}: six menus in the menu row at the top left, above the tabs",
+          [w.cget("text") for w in row.pack_slaves()] == [COMMON[k][i] for k in ("file", "edit", "exp", "labs", "view", "help")] and all(w.winfo_ismapped() for w in row.pack_slaves())
           and row.winfo_y() < app.tab_bar.winfo_y() and app.file_button.winfo_x() < app.exp_button.winfo_x() < app.help_button.winfo_x())
     check(f"{lab}: the menu buttons are flat, without an arrow, in the colours of the theme", all(
         (w.winfo_class() == "Button" or w.cget("indicatoron") in (0, "0", False)) and w.cget("relief") == "flat" and same(root, w.cget("bg"), app.pal["bg"]) and same(root, w.cget("fg"), app.pal["ink"])
@@ -131,8 +131,8 @@ for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"),
         check(f"{lab}: shortcut {seq}", bool(root.bind(seq)))
     check(f"{lab}: shortcut <Control-g> opens the run history", bool(root.bind("<Control-g>")))
     exp = app.exp_button.nametowidget(app.exp_button.cget("menu"))
-    check(f"{lab}: the Experiment menu keeps the guided experiment and the worksheets, then the measurement table, the run history, student data and the answer key",
-          labels(exp) == [COMMON[k][i] for k in ("guided", "f_worksheet", "m_menu", "hs_menu") + (("rs_menu",) if App.STUDIES else ()) + ("st_menu", "key_menu")], labels(exp))
+    check(f"{lab}: the Experiment menu: start and stop, the guided experiment and the worksheets, the measurement table, the run history, student data and the answer key",
+          labels(exp) == [COMMON[k][i] for k in ("run_word", "stop_word", "replay_word", "guided", "f_worksheet", "m_menu", "hs_menu") + (("rs_menu",) if App.STUDIES else ()) + ("st_menu", "key_menu")], labels(exp))
     check(f"{lab}: no save buttons left under the picture (they are in File → Export)", not any(
         w.winfo_class() == "TButton" and w.cget("text") in (COMMON["save_picture"][i], COMMON["save_data"][i]) for w in all_widgets(root)))
     p = app.pal
@@ -333,8 +333,9 @@ for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"),
             app.show_page(keys[0])
             root.update()
             tkids = [w for w in tabs.winfo_children() if w.winfo_ismapped()]
+            tkids.remove(app.tab_mark)                  # the line under the open tab
             tneed = sum(w.winfo_reqwidth() + 8 for w in tkids) + 20
-            check(f"{lab} {lang} 125 %: every tab{' of ' + _g if _g else ''} and the language list fit on 1536 x 864", tneed <= 1320 - 2 * (8 + 10 + 1),
+            check(f"{lab} {lang} 125 %: every tab{' of ' + _g if _g else ''} fits on 1536 x 864", tneed <= 1320 - 2 * (8 + 10 + 1),
                   (tneed, [(w.cget("text") if w.winfo_class() == "Button" else "", w.winfo_reqwidth()) for w in tkids]))
         if App.GROUPS:
             check(f"{lab} {lang}: every tab is in exactly one group", sorted(k for _g, ks in App.GROUPS for k in ks) == sorted(App.PAGES))
@@ -357,21 +358,9 @@ for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"),
                         if max(box_font.measure(v) for v in vals) + 24 > w.winfo_width():
                             cut.append((key, k, max(vals, key=box_font.measure), w.winfo_width()))
         check(f"{lab} {lang} 125 %: every list on every tab shows its longest entry whole", not cut, cut)
-        bar = app.cmd_bar
-        kids = [w for w in bar.winfo_children() if w.winfo_ismapped() and w is not app.status]
-
-        def pad(w):
-            px = w.pack_info().get("padx", 0)
-            px = [int(v) for v in (px if isinstance(px, (tuple, list)) else str(px).split())]
-            return sum(px) if len(px) == 2 else 2 * px[0]
-        need = sum(w.winfo_reqwidth() + pad(w) for w in kids) + 100            # and 100 px of status line
-        # the window on a 1536 x 864 screen at 125 %: 1320 wide (LabApp), less the margins of the bar (8 + 10 on each side, 1 px border)
-        avail = 1320 - 2 * (8 + 10 + 1)
-        check(f"{lab} {lang} 125 %: the command bar fits on 1536 x 864, with room for the status line", need <= avail,
-              (need, avail, [(w.winfo_class(), w.winfo_reqwidth()) for w in kids]))
+        check(f"{lab} {lang} 125 %: the row of buttons keeps one row, nothing in it is cut", app.bar.rows() == 1
+              and all(w.winfo_x() >= 0 and w.winfo_x() + w.winfo_width() <= app.bar.winfo_width() for w, _g in app.bar.items))
         if root.winfo_screenwidth() >= 1536:
-            right = max(w.winfo_x() + w.winfo_width() for w in kids)
-            check(f"{lab} {lang} 125 %: nothing in the command bar is cut", all(w.winfo_width() >= w.winfo_reqwidth() for w in kids) and right <= bar.winfo_width())
             hint = COMMON["gd_hint"][0 if lang == "tr" else 1]
             room = app.status.winfo_width()
             check(f"{lab} {lang} 125 %: the hint about the guided experiment fits in the status line",

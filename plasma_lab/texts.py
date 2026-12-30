@@ -119,7 +119,7 @@ T = {
     "i_energy": ("Toplam enerjinin bağıl değişimi {e:.1e}; alana geçen en çok {f:.3f}", "Relative change of the total energy {e:.1e}; most given to the field {f:.3f}"),
 }
 
-HELP = ("""KOMUTLAR (yazın ya da 🎤 / Ctrl+Boşluk ile söyleyin)
+HELP = ("""KOMUTLAR (Ctrl+K kutusuna yazın ya da 🎤 / Ctrl+Boşluk ile söyleyin)
 
   yörüngeler, dönme              elektron, proton, döteron, alfa      enerji 1000, alan 0,01
   E×B, elektrik 10000            grad B, eğim uzunluğu 1               manyetik ayna, oran 4, açı 60
@@ -136,7 +136,7 @@ NE GERÇEK, NE YALINLAŞTIRILMIŞ?
 • Debye perdelemesi: iki tür de Boltzmann dağılımında ve aynı sıcaklıkta, çarpışma yok, bir boyut (düz plaka).
 • Soğuk plazma: yalnız elektronlar, sıcaklık ve çarpışma yok; iyonlar düşük frekansta önemlidir (alt hibrit, Alfvén dalgaları).
 • PIC: bir boyut, elektrostatik, iyonlar hareketsiz; parçacık sayısı gerçekten çok azdır, gürültü bu yüzdendir.
-""", """COMMANDS (type them, or say them with 🎤 / Ctrl+Space)
+""", """COMMANDS (type them in the Ctrl+K box, or say them with 🎤 / Ctrl+Space)
 
   orbits, gyration               electron, proton, deuteron, alpha     energy 1000, field 0.01
   E×B, electric 10000            grad B, gradient length 1             magnetic mirror, ratio 4, angle 60
