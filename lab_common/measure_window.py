@@ -12,7 +12,10 @@ from tkinter import ttk
 import numpy as np
 
 from lab_common import measure as M
+from lab_common import textsize
+from lab_common.edit_actions import EditStrip, History, HistoryProvider, provide, touch
 from lab_common.view3d import Plot
+from lab_common.widgets import Tooltip, icon_button
 
 
 class MeasureWindow:
@@ -45,7 +48,7 @@ class MeasureWindow:
 
         body = tk.Frame(w, bg=p["bg"])
         body.pack(fill="both", expand=True, padx=10)
-        left = tk.Frame(body, bg=p["bg"], width=app.px(300))
+        left = tk.Frame(body, bg=p["bg"], width=textsize.px(app.px(350)))
         left.pack(side="left", fill="y")
         left.pack_propagate(False)
         right = tk.Frame(body, bg=p["bg"])
@@ -54,18 +57,20 @@ class MeasureWindow:
         # the readings
         add = tk.Frame(left, bg=p["bg"])
         add.pack(side="bottom", fill="x", pady=(4, 0))
-        self.e_x, self.e_y, self.e_s = (ttk.Entry(add, width=8) for _ in range(3))
+        self.e_x, self.e_y, self.e_s = (ttk.Entry(add, width=7) for _ in range(3))
         for i, (lab, e) in enumerate(((t("m_x"), self.e_x), (t("m_y"), self.e_y), (t("m_s"), self.e_s))):
             tk.Label(add, text=lab, bg=p["bg"], fg=p["muted"]).grid(row=0, column=i, sticky="w")
             e.grid(row=1, column=i, sticky="ew", padx=(0, 4))
             e.bind("<Return>", lambda _e: self.add())
-            add.columnconfigure(i, weight=1)
-        ttk.Button(add, text=t("m_add"), command=self.add).grid(row=1, column=3, sticky="ew")
+            add.columnconfigure(i, weight=1, uniform="xy")
+        Tooltip(self.e_s, t("m_s_tip"))
+        icon_button(add, "plus", self.add, text=t("m_add"), style="TButton").grid(row=1, column=3, sticky="ew")
         tools = tk.Frame(left, bg=p["bg"])
-        tools.pack(side="bottom", fill="x", pady=(4, 0))
-        ttk.Button(tools, text=t("m_delete"), command=self.delete).pack(side="left")
-        ttk.Button(tools, text=t("m_paste"), command=self.paste).pack(side="left", padx=4)
-        ttk.Button(tools, text=t("m_clear"), command=self.clear).pack(side="left")
+        tools.pack(side="top", fill="x", pady=(0, 4))
+        EditStrip(tools, ("undo", "redo")).pack(side="left", padx=(0, 8))
+        icon_button(tools, "delete", self.delete, tip=t("m_delete") + "  (Del)").pack(side="left")
+        icon_button(tools, "paste", self.paste, text=t("m_paste"), tip=t("m_paste_tip")).pack(side="left")
+        icon_button(tools, "close", self.clear, text=t("m_clear")).pack(side="right")
         self.tree = ttk.Treeview(left, columns=("n", "x", "y", "s"), show="headings", selectmode="extended", height=8)
         for c, lab, wd in (("n", "#", 34), ("x", "x", 80), ("y", "y", 80), ("s", "σy", 70)):
             self.tree.heading(c, text=lab)
@@ -82,7 +87,7 @@ class MeasureWindow:
         self.model_box.current(self.models.index(self.table.model))
         self.model_box.bind("<<ComboboxSelected>>", lambda _e: self._model())
         self.model_box.pack(side="left", padx=6)
-        ttk.Button(row, text=t("m_fit"), command=self.fit).pack(side="left")
+        ttk.Button(row, text=t("m_fit"), command=self.fit, style="Accent.TButton").pack(side="left")
         self.out = tk.Text(right, height=6, bg=p["surface"], fg=p["ink"], wrap="word", bd=0, relief="flat", padx=8, pady=6, font="TkDefaultFont",
                            highlightbackground=p["line"], highlightthickness=1, width=1, state="disabled")
         self.out.pack(side="top", fill="x", pady=(6, 6))
@@ -94,6 +99,13 @@ class MeasureWindow:
         self.res_plot = Plot(plots, p)
         self.res_plot.configure(height=app.px(110))
         self.res_plot.pack(side="top", fill="x", pady=(6, 0))
+        # undo here is for the readings of this table: a deleted or cleared row comes back
+        self.steps = History(lambda: {"rows": [tuple(r) for r in self.table.rows]}, self._put_rows, on_change=lambda: touch(w))
+        provide(w, HistoryProvider(self.steps, lambda _what: t("m_rows"), self.app.say, owns=False))
+        self.refresh()
+
+    def _put_rows(self, state):
+        self.table.rows[:] = [tuple(r) for r in state["rows"]]
         self.refresh()
 
     # ------------------------------------------------------------------ title and table
@@ -108,6 +120,7 @@ class MeasureWindow:
         for i, (x, y, s) in enumerate(self.table.rows):
             self.tree.insert("", "end", iid=str(i), values=(i + 1, f"{x:.6g}", f"{y:.6g}", "" if s is None else f"{s:.3g}"))
         self.fit(quiet=True)
+        self.steps.note()
 
     def _names(self):
         self.table.x_name, self.table.y_name = self.x_var.get().strip()[:60] or "x", self.y_var.get().strip()[:60] or "y"

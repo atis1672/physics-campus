@@ -54,6 +54,30 @@ Turkish and English names both work. A sentence can be typed there too ("send 5 
 laboratory understands it, the first line says what it will do and Enter does it. Every command that used to be typed in the bottom line works
 here; it can also be spoken (Ctrl+Space). A pale line cannot run now; the reason is written below.
 """),
+    ("""## Ayarlar
+Soldaki her ayarın adı, kutusu ve birimi ayrı sütundadır. Adın ya da kutunun üstünde durunca ne olduğu, birimi, kabul edilen aralık ve ilk değeri
+yazar. Seyrek değişen ayarlar "Gelişmiş" altında katlıdır; içlerinden biri ilk değerinden farklıysa düğmenin yanında kaç ayarın değişik olduğu
+yazar, üzerine gelince hepsinin değeri görünür. Kısa ekranda ayarlar kendi içinde kayar (tekerlek, çubuk, Tab), sonuçlar hep görünür kalır.
+    ⚠ tekerlek açılır listelerin değerini değiştirmez; değer yalnız listeden seçerek değişir
+""", """## Settings
+Each setting at the left has its name, its box and its unit in columns of their own. Resting the pointer on the name or the box tells what it is, its
+unit, the accepted range and its first value. Rarely changed settings are folded under "Advanced"; when one of them differs from its first value,
+the button says how many are changed, and resting on it lists them all. On a low screen the settings scroll (wheel, bar, Tab) and the results stay in sight.
+    ⚠ the wheel does not change the value of a drop-down list; only choosing from the list does
+"""),
+    ("""## Eğitmen modu
+Cevap anahtarı (Deney → Eğitmen: cevap anahtarı) yalnız bu mod açıkken menüde ve komut paletinde bulunur. Görünüm → Eğitmen modu ya da
+başlangıç ekranındaki ayarlar açıp kapatır; mod kapalı gelir ve program kapanınca kapanır. Başlangıç ekranından açılan laboratuvarlar onunla açılır.
+İstenirse 4 ile 32 karakterlik bir PIN konur; dosyaya yalnız tuzlanmış özeti yazılır. Unutulan PIN'i kaldırmak için kullanıcı klasöründeki
+.physics_campus/settings.json dosyasından "instructor_pin" kaydını silin.
+    ⚠ yanlışlıkla açılmayı önler, gerçek bir koruma değildir: programın kodu açıktır, anahtar sınıf kodu ile öğrenci numarasından yeniden hesaplanabilir
+""", """## Instructor mode
+The answer key (Experiment → Instructor: answer key) is in the menu and in the command palette only while this mode is on. View → Instructor mode, or
+the settings of the start screen, switch it; it is off at first and goes off when the program closes. Laboratories opened from the start screen share it.
+A PIN of 4 to 32 characters can be set; only its salted hash is written to disk. To remove a forgotten PIN, delete the "instructor_pin" entry in
+.physics_campus/settings.json in the user folder.
+    ⚠ it keeps the key from being opened by accident and is no real protection: the program's code is open, and the key can be calculated again from the class code and the student numbers
+"""),
     ("""## Grafikler
 Pencerenin altındaki her grafik fareyle kullanılır. Tekerlek işaretçinin çevresinde yakınlaştırır; bir eksenin üstünde yalnız o ekseni,
 Shift ile yalnız x'i, Ctrl ile yalnız y'yi değiştirir. Sürüklemek kaydırır, çift tıklamak bütün grafiği geri getirir.

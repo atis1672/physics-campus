@@ -249,3 +249,87 @@ class FlowFrame(tk.Frame):
         total = y + row_h
         if int(self.cget("height") or 0) != total:
             self.configure(height=total)
+
+
+class FormScroll(tk.Frame):
+    """The settings at the left: as high as they are, but never so high that the results below lose their ``room``; what does
+    not fit is scrolled with the wheel, the bar or the Tab key. Children go into ``body``."""
+
+    def __init__(self, master, bg: str, room=lambda: 130):
+        super().__init__(master, bg=bg)
+        self.room, self.asked = room, False
+        self.foot = tk.Frame(self, bg=bg)                 # below the settings and never scrolled: the safety line of a tab
+        self.foot.pack(side="bottom", fill="x")
+        tk.Frame(self.foot, bg=bg, width=1, height=1).pack()      # with it an empty foot shrinks to nothing again
+        self.canvas = tk.Canvas(self, bg=bg, highlightthickness=0, bd=0, width=1, height=1, takefocus=0)
+        self.canvas.pack(side="left", fill="both", expand=True)
+        self.bar = ttk.Scrollbar(self, command=self.canvas.yview)
+        self.canvas.configure(yscrollcommand=self.bar.set)
+        self.body = tk.Frame(self.canvas, bg=bg)
+        self.win = self.canvas.create_window(0, 0, anchor="nw", window=self.body)
+        self.body.bind("<Configure>", self.ask)
+        self.foot.bind("<Configure>", self.ask)
+        # the fields stretch with the canvas; nothing else may follow its width, because the scroll bar changes it (see inner_width)
+        self.canvas.bind("<Configure>", lambda e: self.canvas.itemconfigure(self.win, width=e.width))
+        master.bind("<Configure>", self.ask, add="+")
+        top = self.winfo_toplevel()
+        for ev in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
+            top.bind(ev, self.wheel, add="+")
+            top.unbind_class("TCombobox", ev)            # the wheel moves the form; it never changes a list it passes over
+        top.bind("<FocusIn>", self.focused, add="+")
+
+    def inner_width(self, column: int) -> int:
+        """The width that names and lists are laid out for in a column of this width: always without the place of the scroll bar, shown or
+        not. A layout that followed the bar could go round for ever: with the bar a list moves below its name, the form gets another
+        height, the bar goes, the list moves back, the bar comes."""
+        return column - self.bar.winfo_reqwidth() - 4
+
+    def ask(self, _e=None) -> None:
+        if not self.asked:
+            self.asked = True
+            self.after_idle(self.fit)
+
+    def fit(self) -> None:
+        self.asked = False
+        if not self.winfo_exists():
+            return
+        need, whole = self.body.winfo_reqheight(), self.master.winfo_height()
+        most = max(whole - self.room() - self.foot.winfo_reqheight(), 60) if whole > 1 else need
+        high = min(need, most)
+        self.canvas.configure(scrollregion=(0, 0, 1, need))
+        if int(float(self.canvas.cget("height"))) != high:
+            self.canvas.configure(height=high)
+        if self.scrolls() != bool(self.bar.winfo_manager()):
+            if self.scrolls():
+                self.bar.pack(side="right", fill="y", before=self.canvas, padx=(4, 0))
+            else:
+                self.bar.pack_forget()
+                self.canvas.yview_moveto(0)
+
+    def scrolls(self) -> bool:
+        return self.body.winfo_reqheight() > int(float(self.canvas.cget("height")))
+
+    def holds(self, w) -> bool:
+        return str(w).startswith(str(self.canvas))
+
+    def wheel(self, e):
+        if self.scrolls() and self.holds(e.widget):
+            up = e.num == 4 or getattr(e, "delta", 0) > 0
+            self.canvas.yview_scroll(-1 if up else 1, "units")
+
+    def focused(self, e) -> None:
+        if self.holds(e.widget) and e.widget is not self.canvas and self.scrolls():
+            self.see(e.widget)
+
+    def see(self, w, top: bool = False) -> None:
+        """Bring a field into sight (``top``: to the top of the form)."""
+        self.update_idletasks()
+        self.fit()
+        if not self.scrolls():
+            return
+        y, h = w.winfo_rooty() - self.body.winfo_rooty(), w.winfo_height()
+        a, need, high = self.canvas.canvasy(0), self.body.winfo_reqheight(), self.canvas.winfo_height()
+        if top or y < a:
+            self.canvas.yview_moveto(y / need)
+        elif y + h > a + high:
+            self.canvas.yview_moveto((y + h - high + 4) / need)
