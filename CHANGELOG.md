@@ -2,6 +2,19 @@
 
 ## Yayımlanmadı / Unreleased
 
+- **Türkçede ondalık virgül, tek yazımlı terimler (pls-46):** programın Türkçe gösterdiği bütün sayılar virgüllü: açıklamalar, formül satırları, bilgi
+  kutusu, grafikler, 3B görünümün yazıları, tablolar, katalog, deney raporu, yöntem metni ve cevap anahtarı (0,5; listelerde "0,5; 1,0"). Hepsi tek
+  yerden geçer: `lab_common/decimals.py`. Ayar kutularında 0,5 de 0.5 de okunur; araştırma modunun seri değerleri noktalı virgülle ayrılır.
+  CSV, JSON ve .inp dosyaları, sürüm numaraları ve DOI'ler noktalı kaldı; İngilizce değişmedi. "kutuplanma" ("polarizasyon" yerine), "salınıcı" ("osilatör"
+  yerine; aramada eskileri de bulunur), "yayıcılık" (emissivity), "alttaş" (substrate), "fisyon", "aktiflik" (kBq), "merkezî limit", 1 keV'e; hesaplanan sayıya gelen yanlış ekler
+  ("55.9'ten") kalktı. İmla sınaması artık Türkçe cümlede ondalık noktayı ve bu ekleri de yakalar. Ising deneyinin sınır notu düzeltildi: sonsuz iki boyutlu
+  örgüde mıknatıslanma T_c'de sıçramaz, sürekli olarak sıfıra iner. Hesaplar değişmedi.
+  Test: `tests/test_decimals.py`. /
+  *Decimal comma in Turkish, terms in one spelling (pls-46): every number the program shows in Turkish has a comma: explanations, formula lines, the
+  information box, graphs, the words of the 3D view, tables, the catalogue, the experiment report, the methods text and the answer key. All go through
+  `lab_common/decimals.py`. The setting boxes read 0,5 and 0.5; the series values of research mode are separated by semicolons in Turkish (in
+  English by commas, as before). CSV, JSON and .inp files, version numbers and DOIs keep the point, and English texts do not change, except the note of the Ising experiment:
+  the magnetisation of the infinite two-dimensional lattice falls continuously to zero at T_c and does not jump. The calculations are unchanged.*
 - **İmla ve basit gramer sınaması (pls-45):** `tests/test_language.py` laboratuvarların gösterdiği bütün Türkçe ve İngilizce metinleri okur (Rusça
   eklenince onu da): bilinmeyen sözcükte, ayrı/bitişik yazım, ek uyumu, sen/siz, "boy" yerine "boyut", yinelenen sözcük gibi yanlışlarda durur; dosyayı,
   satırı ve metni yazar. Terimler `tests/language/` içindeki listelerdedir. Sözlükler (hunspell) yalnız sınama makinesine kurulur, programa girmez. İlk

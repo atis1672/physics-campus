@@ -26,6 +26,7 @@ os.environ["PHYSICS_CAMPUS_LANG"] = "tr"
 import numpy as np  # noqa: E402
 from scipy.integrate import quad  # noqa: E402
 
+from lab_common.decimals import shown  # noqa: E402
 from particle_lab import design as D  # noqa: E402
 from particle_lab import readout as RO  # noqa: E402
 from particle_lab.commands import parse  # noqa: E402
@@ -207,7 +208,7 @@ if window:
                 app.start()
                 pump(0.5)
                 info = app.info_box.get("1.0", "end")
-                check(f"{lang}: at 1 T the resolution at 100 GeV/c doubles to 5.41 %", "5.41" in info and not errors, info[:400])
+                check(f"{lang}: at 1 T the resolution at 100 GeV/c doubles to 5.41 %", shown("5.41", lang) in info and not errors, info[:400])
                 tbl = app.page.table()
                 check(f"{lang}: the table has a row for each momentum", tbl is not None and len(tbl[1]) == 90 and len(tbl[0]) == 3)
             app.close()

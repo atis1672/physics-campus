@@ -1024,7 +1024,7 @@ The settings and expected results of each student: in instructor mode, Experimen
 
 **Answer (level 1):** The errors grow by about √10 ≈ 3 (the error goes as 1/√N). On the 4×4 lattice the correlation length is larger than the lattice; the whole lattice turns together and |m| stays large. A finite lattice has no real phase transition; its curves are smooth.
 
-**Where the model departs from reality:** The exact values hold only for this small lattice; the behaviour of the infinite lattice (the jump at T_c, a diverging c) shows only at large L.
+**Where the model departs from reality:** The exact values hold only for this small lattice; the behaviour of the infinite lattice (the magnetisation falling continuously to zero at T_c, a diverging c) shows only at large L.
 
 #### 3. Where does diffusion come from? How walkers spread
 

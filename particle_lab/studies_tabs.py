@@ -682,7 +682,7 @@ def _analyse_ring(spec, rows, lang):
         g, _n, off = ring_of(fields(r))
         full = _exact_ring(fields(r), "emit") + off * off / (2 * g.twiss()[0])
         lines.append((f"emitansın formülü aşması, kaydırılmış demetin kromatiklikle karışmasındandır (offset = 0 ile kaybolur); tam karışmada ε + x₀²/2β = {full:.4g}, "
-                      f"{sw} = {r['x']:g}'de ölçülen {r['emit']:.4g} ± {r['emit_err']:.2g} mm mrad" if tr else
+                      f"{sw} = {r['x']:g} için ölçülen {r['emit']:.4g} ± {r['emit_err']:.2g} mm mrad" if tr else
                       f"where the emittance is above the formula, the displaced beam has filamented through the chromaticity (it goes away with offset = 0); fully filamented "
                       f"ε + x₀²/2β = {full:.4g}, measured at {sw} = {r['x']:g}: {r['emit']:.4g} ± {r['emit_err']:.2g} mm mrad"))
     if spec["sweep"]["field"] == "p_gev":

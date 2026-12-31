@@ -8,12 +8,15 @@ that the program calculates (for example an index at 632.8 nm from a dispersion 
 A laboratory lists its entries in its own catalog.py (entries(lang) -> list of Entry)."""
 from __future__ import annotations
 
+import re
 import tkinter as tk
 import tkinter.font as tkfont
 from dataclasses import dataclass, field
 from tkinter import ttk
 
+from lab_common.decimals import shown
 from lab_common.widgets import icon_button
+from lab_common.words import other_words
 
 TEXTS = {
     "c_title": ("Katalog", "Catalogue"),
@@ -60,7 +63,8 @@ class Entry:
     def text(self, lang) -> str:
         """Everything a search looks in."""
         g = self.group[0 if lang == "tr" else 1]
-        return " ".join([self.key, self.name, g, self.main, self.source or ""] + [str(_l(v, lang)) for _, v, _ in self.rows]).lower()
+        s = " ".join([self.key, self.name, g, self.main, self.source or ""] + [str(_l(v, lang)) for _, v, _ in self.rows])
+        return f"{s} {other_words(s)}".lower()
 
 
 def _l(x, lang):
@@ -77,12 +81,13 @@ def details(e: Entry, lang: str) -> str:
     out += ["", f"{tr('c_source', lang)}: {e.source or tr('c_missing', lang)}", f"{tr('c_valid', lang)}: {_l(e.valid, lang) or tr('c_missing', lang)}"]
     if e.own:
         out += ["", tr("c_own_note", lang)]
-    return "\n".join(out)
+    return shown("\n".join(out), lang)
 
 
 def find(entries, text: str, group: str | None, lang: str) -> list:
     words = text.lower().split()
-    hits = [e for e in entries if (group is None or e.group[0 if lang == "tr" else 1] == group) and all(w in e.text(lang) for w in words)]
+    plain = lambda s: re.sub(r"(?<=\d),(?=\d)", ".", s)  # noqa: E731    0,5 and 0.5 are the same search
+    hits = [e for e in entries if (group is None or e.group[0 if lang == "tr" else 1] == group) and all(w in e.text(lang) or plain(w) in e.text(lang) for w in words)]
     q = text.strip().lower()
     return sorted(hits, key=lambda e: 0 if e.name.lower() == q else 1 if e.name.lower().startswith(q) else 2) if q else hits   # U-238, then U-..., then the rest
 
@@ -173,7 +178,7 @@ class CatalogWindow:
         rows = self.shown()
         self._by = {}
         for e in rows:
-            iid = self.tree.insert("", "end", values=(e.name, e.group[0 if lang == "tr" else 1], e.main, e.source or tr("c_missing", lang)))
+            iid = self.tree.insert("", "end", values=(e.name, e.group[0 if lang == "tr" else 1], shown(e.main, lang), e.source or tr("c_missing", lang)))
             self._by[iid] = e
         self.count.configure(text=tr("c_count", lang, n=len(rows)))
         kids = self.tree.get_children()

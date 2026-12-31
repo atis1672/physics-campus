@@ -21,6 +21,7 @@ os.environ["PHYSICS_CAMPUS_LANG"] = "tr"
 import numpy as np  # noqa: E402
 from scipy.special import gammaln  # noqa: E402
 
+from lab_common.decimals import shown  # noqa: E402
 from stat_lab import walk as W  # noqa: E402
 from stat_lab.commands import parse  # noqa: E402
 
@@ -265,7 +266,7 @@ if window:
         settle()
         check(f"{lang}: the same seed repeats the walk exactly", [r[1] for r in pg.table()[1][1:40]] == first)
         line = next(x for x in pg.info_lines if x.startswith("D ="))
-        check(f"{lang}: the D line names the exact 1/(2d)", "0.50000" in line, line)
+        check(f"{lang}: the D line names the exact 1/(2d)", shown("0.50000", lang) in line, line)
         pg.put("walkers", "1000000")
         pg.put("steps", "1000")
         app.start()

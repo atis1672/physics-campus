@@ -307,11 +307,11 @@ _GUIDED = (
            ("Ondülatör: hangi enerjide ışık verir?", "Undulator: at what energy does it shine?"),
            ("Ondülatörün ilk harmonik enerjisini hesaplamak ve K parametresinin rengi nasıl değiştirdiğini görmek.",
             "Calculate the energy of the first harmonic of an undulator and see how the parameter K changes its colour."),
-           ("Kaynak: ondülatör; elektron enerjisi 3 GeV, periyot 18 mm, K = 1.8; öbür alanlar varsayılan (MAX IV benzeri).",
+           ("Kaynak: ondülatör; elektron enerjisi 3 GeV, periyot 18 mm, K = 1,8; öbür alanlar varsayılan (MAX IV benzeri).",
             "Light source: undulator; electron energy 3 GeV, period 18 mm, K = 1.8; the other fields at their default (like MAX IV)."),
            ("Spektrumda tek sayılı harmonikler görünür. İlk harmonik λ1 = λu (1 + K²/2) / 2γ² = 0,684 nm, yani 1,81 keV.",
             "The spectrum shows the odd harmonics. The first harmonic λ1 = λu (1 + K²/2) / 2γ² = 0.684 nm, that is 1.81 keV."),
-           ("K'yı 1.0'a indirin (mıknatıs aralığını açmak gibi). İlk harmonik enerjisi kaç keV olur?",
+           ("K'yı 1,0'a indirin (mıknatıs aralığını açmak gibi). İlk harmonik enerjisi kaç keV olur?",
             "Lower K to 1.0 (like opening the magnet gap). What is the energy of the first harmonic now?"),
            ("3,17 keV: enerji 1 / (1 + K²/2) ile orantılı, 1,81 × 2,62 / 1,5. Işın hatlarında enerji böyle ayarlanır.",
             "3.17 keV: the energy goes with 1 / (1 + K²/2), 1.81 × 2.62 / 1.5. This is how beamlines tune their energy."),
@@ -369,7 +369,7 @@ _GUIDED = (
            ("121,78 keV'lik E2 geçişinin ölçülen kısmi γ yarı ömrünü tek parçacık (Weisskopf) tahminiyle karşılaştırmak ve B(E2)'yi Weisskopf biriminde bulmak.",
             "Compare the measured partial γ half-life of the 121.78 keV E2 transition with the single-particle (Weisskopf) estimate and find B(E2) in "
             "Weisskopf units."),
-           ("Tür: gama geçişi; örnek Sm-152, A = 152, E = 121.78 keV, çok kutupluluk E2, düzeyin yarı ömrü 1.403 ns, iç dönüşüm katsayısı 1.145, γ dalı %100.",
+           ("Tür: gama geçişi; örnek Sm-152, A = 152, E = 121,78 keV, çok kutupluluk E2, düzeyin yarı ömrü 1,403 ns, iç dönüşüm katsayısı 1,145, γ dalı %100.",
             "Kind: gamma transition; case Sm-152, A = 152, E = 121.78 keV, multipolarity E2, half-life of the level 1.403 ns, internal conversion "
             "coefficient 1.145, γ branch 100 %."),
            ("Weisskopf tahmini T½(γ) ≈ 438 ns verir. Düzey 1,403 ns'de bozunur ve bozunmaların yarısından fazlası iç dönüşüm elektronudur; fotonun kısmi "
@@ -378,7 +378,7 @@ _GUIDED = (
             "The Weisskopf estimate gives T½(γ) ≈ 438 ns. The level decays in 1.403 ns and more than half of the decays are internal conversion electrons; "
             "the partial half-life of the photon is 3.01 ns. The ratio is 0.0069: the transition is about 146 times faster than the single-particle "
             "estimate (ENSDF B(E2) = 144 W.u.). This is the mark of a deformed, rotating nucleus in which many nucleons move together."),
-           ("Örneği Fe-57'ye (14.4 keV, M1) çevirin. Bu geçiş tahminden hızlı mı, yavaş mı? Fotonların yüzde kaçı çıkar?",
+           ("Örneği Fe-57'ye (14,4 keV, M1) çevirin. Bu geçiş tahminden hızlı mı, yavaş mı? Fotonların yüzde kaçı çıkar?",
             "Switch the case to Fe-57 (14.4 keV, M1). Is this transition faster or slower than the estimate? What percentage of the decays give a photon?"),
            ("Yaklaşık 230 kat yavaş (B ≈ 0,0044 W.u.): ölçülen M1 geçişleri çoğu zaman tek parçacık tahmininden yavaştır, çünkü düzeylerin dalga "
             "fonksiyonları tek bir nükleonun basit geçişi değildir. Düzey çoğunlukla iç dönüşümle bozunur (α = 8,56): bozunmaların yalnız 1/(1 + α) ≈ %10'u "
@@ -396,7 +396,7 @@ _GUIDED = (
            ("Cs-137'nin 662 keV çizgisini bir NaI(Tl) ve bir HPGe dedektörle ölçmek; tepe, Compton kenarı, çözünürlük ve tam enerji verimini karşılaştırmak.",
             "Measure the 662 keV line of Cs-137 with a NaI(Tl) and an HPGe detector; compare the peak, the Compton edge, the resolution and the full-energy "
             "efficiency."),
-           ("Tür: gama spektrumu; kaynak Cs-137, dedektör NaI(Tl) 3″×3″, uzaklık 10 cm, etkinlik 37 kBq, süre 600 s, logaritmik eksen; tohum 2026.",
+           ("Tür: gama spektrumu; kaynak Cs-137, dedektör NaI(Tl) 3″×3″, uzaklık 10 cm, aktiflik 37 kBq, süre 600 s, logaritmik eksen; tohum 2026.",
             "Kind: gamma spectrum; source Cs-137, detector NaI(Tl) 3″×3″, distance 10 cm, activity 37 kBq, live time 600 s, logarithmic axis; seed 2026."),
            ("662 keV'de bir tepe (FWHM yaklaşık 46 keV, %7), altında düz bir Compton sürekliliği ve 477 keV'de Compton kenarı; 32 keV'de baryum X-ışınları. "
             "Tam enerji verimi yaklaşık 1,1·10⁻²: kristale giren 662 keV fotonlarının üçte birinden fazlası bütün enerjisini bırakır.",
@@ -423,7 +423,7 @@ _GUIDED = (
             "nereye koyduğunu görmek.",
             "See how the cross section of 420 MeV electrons scattered by carbon nuclei falls with angle, and where the size of the nucleus puts the "
             "diffraction minimum."),
-           ("Tür: Mott saçılması ve form faktörü; hedef C-12, 420 MeV, yük dağılımı kendiliğinden (harmonik osilatör), açılar 20°–120°.",
+           ("Tür: Mott saçılması ve form faktörü; hedef C-12, 420 MeV, yük dağılımı kendiliğinden (harmonik salınıcı), açılar 20°–120°.",
             "Kind: Mott scattering and form factor; target C-12, 420 MeV, charge distribution automatic (harmonic oscillator), angles 20°–120°."),
            ("Tesir kesiti 20°'den 120°'ye on mertebe düşer; Mott eğrisinden ayrılıp yaklaşık 50°'de bir çukur yapar (q = 1,79 fm⁻¹). 60°'de "
             "σ/σ_Mott = |F|² yaklaşık 3·10⁻⁴: elektronların gördüğü yük noktasal değil, 2,47 fm'lik bir buluttur.",
@@ -450,7 +450,7 @@ _GUIDED = (
             "sıralamasının bu olasılığı nasıl değiştirdiğini görmek.",
             "Find how many of the muon neutrinos show up as electron neutrinos in a detector 1300 km away; see how matter and the mass ordering change "
             "that probability."),
-           ("Tür: üç tat (NuFIT 6.0); düzen DUNE, başlangıç tadı müon, nötrino, normal sıralama, δ = 177°, 1300 km, 2.5 GeV, yoğunluk 2.848 g/cm³, "
+           ("Tür: üç tat (NuFIT 6.0); düzen DUNE, başlangıç tadı müon, nötrino, normal sıralama, δ = 177°, 1300 km, 2,5 GeV, yoğunluk 2,848 g/cm³, "
             "çözünürlük 0.",
             "Kind: three flavours (NuFIT 6.0); set-up DUNE, initial flavour muon, neutrino, normal ordering, δ = 177°, 1300 km, 2.5 GeV, density "
             "2.848 g/cm³, resolution 0."),

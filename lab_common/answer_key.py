@@ -7,6 +7,7 @@ from datetime import datetime
 from pathlib import Path
 
 from lab_common.guided import changed, expected, fmt, personal
+from lab_common.decimals import shown
 from lab_common.student import Student
 
 TEXTS = {
@@ -60,7 +61,7 @@ def build(app, code: str, numbers: list[str]) -> str:
             if heads is None:
                 heads = [f"{lab[0 if lang == 'tr' else 1]}" + (f" ({unit})" if unit else "") for lab, _v, unit in exp]
             mine = "; ".join(f"{pg.label_of(k)} = {v}" for k, v in changed(g, fields).items()) or tr("k_same", lang)
-            rows.append([st.number, mine] + ([str(seed)] if seed is not None else []) + [fmt(v) for _lab, v, _u in exp])
+            rows.append([st.number, shown(mine, lang)] + ([str(seed)] if seed is not None else []) + [shown(fmt(v), lang) for _lab, v, _u in exp])
         cols = [tr("k_no", lang), tr("k_settings", lang)] + ([tr("k_seed", lang)] if g.seed is not None else []) + (heads or [])
         out += ["| " + " | ".join(_cell(c) for c in cols) + " |", "|" + "---|" * len(cols)]
         out += ["| " + " | ".join(_cell(c) for c in r) + " |" for r in rows]

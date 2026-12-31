@@ -152,7 +152,7 @@ def _analyse_lattice(spec, rows, lang):
     lines, charts = [], []
     cr = crossings(rows)
     for a, b, t, e in cr:
-        lines.append((f"U₄ eğrileri L = {a:g} ve {b:g} için T* = {t:.4f} ± {e:.4f}'te kesişir ({(t - I.TC) / e if e > 0 else 0:+.1f} σ, T_c = {I.TC:.4f})" if tr else
+        lines.append((f"U₄ eğrileri L = {a:g} ve {b:g} için T* = {t:.4f} ± {e:.4f} noktasında kesişir ({(t - I.TC) / e if e > 0 else 0:+.1f} σ, T_c = {I.TC:.4f})" if tr else
                       f"The U₄ curves of L = {a:g} and {b:g} cross at T* = {t:.4f} ± {e:.4f} ({(t - I.TC) / e if e > 0 else 0:+.1f} σ from T_c = {I.TC:.4f})"))
     if not cr:
         lines.append("U₄ eğrileri taranan aralıkta kesişmiyor; aralığı T_c çevresine alın." if tr else

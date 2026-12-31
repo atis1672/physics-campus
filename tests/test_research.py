@@ -303,7 +303,7 @@ if window:
             w.v["values"].set("9")
             w.v["repeats"].set("3")
             app.page.put("sweeps", "1000")
-            check("open input file: brings the study and the fields back", w.open_input(str(TMP / "win_input.json")) == "ok" and w.v["values"].get() == "4, 8"
+            check("open input file: brings the study and the fields back", w.open_input(str(TMP / "win_input.json")) == "ok" and w.v["values"].get() == "4; 8"
                   and w.v["repeats"].get() == "1" and app.page.get("sweeps") == "400")
             other = TMP / "other.json"
             other.write_text(json.dumps({**json.loads(Path(saved).read_text(encoding="utf-8")), "experiment": "chain"}), encoding="utf-8")

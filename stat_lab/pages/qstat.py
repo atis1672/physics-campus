@@ -37,9 +37,11 @@ def levels_image(stat, t, mu, n0=0.0):
     """Equally spaced levels with ten dots for one particle of mean occupation at (μ, T); a level that holds more than a row
     ends in an arrow and its ⟨n⟩. The dashed red line is μ. For bosons below T_c the ground level gets a bar whose length is
     the condensed fraction N₀/N of all atoms."""
-    from PIL import Image, ImageDraw
+    from PIL import Image
+
+    from lab_common.decimals import pen
     img = Image.new("RGB", (SIZE, SIZE), BG)
-    dr = ImageDraw.Draw(img)
+    dr = pen(img)
     font = _font(15)
     nlev, top, pad = 14, 3.0, 30            # energies in units of kT_F
     span = SIZE - 2 * pad
@@ -90,9 +92,11 @@ def cloud_image(n0, t, tc):
 
 def body_image(temp):
     """A disc in the colour of a black body at temp (CIE fit, a picture); only the halo around it grows with the brightness."""
-    from PIL import Image, ImageDraw
+    from PIL import Image
+
+    from lab_common.decimals import pen
     img = Image.new("RGB", (SIZE, SIZE), (10, 12, 18))
-    dr = ImageDraw.Draw(img)
+    dr = pen(img)
     c = Q.colour(temp)
     glow = min(1.0, (temp / 6000.0) ** 2)
     for r, f in ((205, 0.10 * glow), (180, 0.25 * glow)):

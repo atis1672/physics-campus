@@ -18,7 +18,7 @@ WORDS = [
     ("particle in a box", "kind", "infinite"), ("kutu", "kind", "infinite"), ("box", "kind", "infinite"),
     ("sonlu kuyu", "kind", "finite"), ("finite well", "kind", "finite"), ("kare kuyu", "kind", "finite"), ("square well", "kind", "finite"),
     ("harmonik salinici", "kind", "harmonic"), ("harmonic oscillator", "kind", "harmonic"), ("harmonik", "kind", "harmonic"),
-    ("harmonic", "kind", "harmonic"), ("salinici", "kind", "harmonic"), ("oscillator", "kind", "harmonic"),
+    ("harmonic", "kind", "harmonic"), ("salinici", "kind", "harmonic"), ("osilator", "kind", "harmonic"), ("oscillator", "kind", "harmonic"),
     ("cift kuyu", "kind", "double"), ("double well", "kind", "double"), ("iki kuyu", "kind", "double"),
     ("morse", "kind", "morse"), ("hidrojen molekulu", "kind", "morse"), ("hydrogen molecule", "kind", "morse"),
     ("dogrusal potansiyel", "kind", "linear"), ("linear potential", "kind", "linear"), ("dogrusal", "kind", "linear"), ("linear", "kind", "linear"),
@@ -61,7 +61,7 @@ def parse(text: str) -> list[tuple]:
 def vocabulary(lang: str) -> list[str]:
     """Words for the speech recogniser."""
     tr = ["başlat", "çalıştır", "durdur", "tekrar", "yakınlaş", "uzaklaş", "sığdır", "yavaş", "hızlan", "yardım", "bağlı durumlar", "sonsuz kuyu",
-          "kutu", "sonlu kuyu", "kare kuyu", "harmonik", "salınıcı", "çift kuyu", "morse", "doğrusal", "üçgen kuyu", "tünelleme", "engel",
+          "kutu", "sonlu kuyu", "kare kuyu", "harmonik", "salınıcı", "osilatör", "çift kuyu", "morse", "doğrusal", "üçgen kuyu", "tünelleme", "engel",
           "çift engel", "rezonans", "dalga paketi", "paket", "genişlik", "derinlik", "yükseklik", "kütle", "enerji", "eğim", "sigma", "alfa",
           "kuyu genişliği", "resim kaydet", "veri kaydet", "animasyon kaydet", "sıfır", "bir", "iki", "üç", "dört", "beş", "altı", "yedi",
           "sekiz", "dokuz", "on", "yirmi", "otuz", "kırk", "elli", "yüz", "bin", "buçuk", "nokta", "virgül"]

@@ -19,6 +19,7 @@ os.environ["PHYSICS_CAMPUS_SETTINGS_DIR"] = tempfile.mkdtemp()
 
 import numpy as np  # noqa: E402
 
+from lab_common.decimals import shown  # noqa: E402
 from lab_common import plotview as PV  # noqa: E402
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -162,7 +163,7 @@ def try_graph(app, g, errors):
         # where a curve crosses the top of a bar the bar may be read, and its middle lies further away than a point of the curve
         if h is None or not in_data(g.effective(), h) or (h.kind != "bars" and math.hypot(h.px - X, h.py - Y) > 1.5):
             bad.append(f"{s['title']}/{q[4]}: read {h}")
-        elif not any(str(PV.value_text(h.y)) in g.itemcget(it, "text") for it in g.find_withtag("hover") if g.type(it) == "text"):
+        elif not any(shown(PV.value_text(h.y), g.lang) in g.itemcget(it, "text") for it in g.find_withtag("hover") if g.type(it) == "text"):
             bad.append(f"{s['title']}/{q[4]}: the value is not on the screen")
     # zoom with the wheel around a place, move, back
     X, Y = int(0.6 * t["x0"] + 0.4 * t["x1"]), int(0.5 * (t["y0"] + t["y1"]))
@@ -230,7 +231,7 @@ def try_graph(app, g, errors):
                 h = g.nearest(float(qx[k]), float(qy[k]))
                 break
         item = g.menu_items(h)[0]
-        if h is None or not item[2] or PV.value_text(h.y) not in item[1]:
+        if h is None or not item[2] or shown(PV.value_text(h.y), g.lang) not in item[1]:
             bad.append(f"{s['title']}: the menu does not offer the point {h}")
         else:
             item[3]()

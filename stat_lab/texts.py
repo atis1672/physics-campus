@@ -1,6 +1,7 @@
 """Texts of the Statistical Physics and Thermodynamics Laboratory window, Turkish and English."""
 from __future__ import annotations
 
+from lab_common.decimals import shown
 from lab_common.texts import COMMON
 
 T = {
@@ -106,7 +107,7 @@ T = {
     "i_msd": ("n = {n} adımdan sonra ⟨r²⟩ = {v:.5g} ± {dv:.3g}; kesin {x:.5g}", "After n = {n} steps ⟨r²⟩ = {v:.5g} ± {dv:.3g}; exact {x:.5g}"),
     "i_D": ("D = ⟨r²⟩/(2dn) = {v:.5f} ± {dv:.5f}; kesin {x:.5f} ({z:+.1f} σ; Einstein 1905, adım başına birim zaman)",
             "D = ⟨r²⟩/(2dn) = {v:.5f} ± {dv:.5f}; exact {x:.5f} ({z:+.1f} σ; Einstein 1905, one step per unit time)"),
-    "i_kurt": ("Bir koordinatın ⟨x⁴⟩/⟨x²⟩² = {v:.4f} ± {dv:.4f}; kesin {x:.4f} (Gauss dağılımında 3: merkezi limit teoremi)",
+    "i_kurt": ("Bir koordinatın ⟨x⁴⟩/⟨x²⟩² = {v:.4f} ± {dv:.4f}; kesin {x:.4f} (Gauss dağılımında 3: merkezî limit teoremi)",
                "⟨x⁴⟩/⟨x²⟩² of one coordinate = {v:.4f} ± {dv:.4f}; exact {x:.4f} (3 for a Gaussian: the central limit theorem)"),
     "i_note_return": ("Hesap: her yürüyücünün başlangıca ilk dönüş adımı, Monte Carlo (hata ikiterimli); kesin eğri u_2m'den yenileme "
                       "denklemiyle (Feller). Gösterim: sekiz örnek yol (3B'de x–y izdüşümü), daire başlangıç.",
@@ -137,7 +138,7 @@ T = {
     "step_ax": ("adım", "step"), "time_ax": ("t", "t"),
     "l_kesin": ("kesin", "exact"), "l_exact_msd": ("kesin ⟨r²⟩", "exact ⟨r²⟩"), "l_walkers": ("yürüyücüler", "walkers"),
     "l_walkers_d": ("yürüyücüler, {d}B", "walkers, {d}D"), "l_dexact": ("kesin, {d}B", "exact, {d}D"),
-    "l_binomial": ("ikiterimli (kesin)", "binomial (exact)"), "l_gauss": ("Gauss (merkezi limit)", "Gaussian (central limit)"),
+    "l_binomial": ("ikiterimli (kesin)", "binomial (exact)"), "l_gauss": ("Gauss (merkezî limit)", "Gaussian (central limit)"),
     "l_cn": ("Crank–Nicolson", "Crank–Nicolson"), "l_start": ("başlangıç", "start"),
     "l_walkers_bins": ("yürüyücüler (aralıklı)", "walkers (binned)"), "l_l2": ("L2", "L2"),
     "cap_walk": ("{d}B, {a}", "{d}D, {a}"), "cap_walkers": ("{m} yürüyücü", "{m} walkers"), "cap_step": ("adım {k}/{n}", "step {k}/{n}"),
@@ -258,7 +259,7 @@ T = {
                         "Gösterim: 40 parçacık iki düzeye ortalama nüfuslarına göre dağıtılır.",
                         "Calculation: two levels with spacing Δ and degeneracies g₀ and g₁; C, the level populations and the entropy in closed "
                         "form, the peak by numerical maximisation. Picture: 40 particles shared between the levels by their mean populations."),
-    "i_sch_peak": ("Schottky tepesi T = {tp:.4g} K'de (Δ/k'nin {r:.4f}'i), C/Nk = {c:.4f}", "Schottky peak at T = {tp:.4g} K ({r:.4f} of Δ/k), C/Nk = {c:.4f}"),
+    "i_sch_peak": ("Schottky tepesi T = {tp:.4g} K'de ({r:.4f} Δ/k), C/Nk = {c:.4f}", "Schottky peak at T = {tp:.4g} K ({r:.4f} of Δ/k), C/Nk = {c:.4f}"),
     "i_sch_now": ("T = {T:g} K: C/Nk = {c:.5f}, üst düzeyde {f:.4f}", "T = {T:g} K: C/Nk = {c:.5f}, {f:.4f} in the upper level"),
     "i_sch_s": ("Entropi S/Nk = {s:.5f}; soğukta ln g₀ = {a:.5f}, sıcakta ln(g₀ + g₁) = {b:.5f}, artış ln(1 + g₁/g₀) = {d:.5f}",
                 "Entropy S/Nk = {s:.5f}; cold ln g₀ = {a:.5f}, hot ln(g₀ + g₁) = {b:.5f}, rise ln(1 + g₁/g₀) = {d:.5f}"),
@@ -291,7 +292,7 @@ T = {
     "g_long": ("Çok uzun: N × disk başına çarpışma en çok {n} olabilir.", "Too long: N × collisions per disk can be at most {n}."),
     "g_dense": ("Bu kadar yoğun gaz ızgaraya yerleştirilemiyor: η'yı düşürün ya da N'yi değiştirin.", "A gas this dense cannot be placed on the starting grid: lower η or change N."),
     "g_err_t": ("Sıcak T soğuk T'den büyük olmalı.", "The hot T must be above the cold T."),
-    "g_err_carnot": ("Bu sıcaklıklarda Carnot çevrimi için hacim oranı {a:.4g}'ten büyük olmalı (iki adyabat tek başına bu oranı ister).",
+    "g_err_carnot": ("Bu sıcaklıklarda Carnot çevrimi için hacim oranı {a:.4g} değerinden büyük olmalı (iki adyabat tek başına bu oranı ister).",
                      "For a Carnot cycle at these temperatures the volume ratio must be above {a:.4g} (the two adiabats alone take that much)."),
     "g_err_hot": ("Sıcak T, sıkıştırmadan sonraki sıcaklıktan ({t2:.4g} K) büyük olmalı.", "The hot T must be above the temperature after compression ({t2:.4g} K)."),
     "g_err_cutoff": ("Bu hacim oranında sıcak T çok yüksek: sabit basınçta ısıtma V_max'ı aşar.", "The hot T is too high for this volume ratio: heating at constant pressure would pass V_max."),
@@ -361,7 +362,7 @@ NE GERÇEK, NE YALINLAŞTIRILMIŞ?
   η = 0,3'te yaklaşık %12). Bu seçim duvar ve virial basıncını birbirine eşit yapar.
 • Çevrimler: tersinir, sürtünmesiz, 1 mol ideal gaz, sabit ısı sığası; gerçek motorda yanma, ısı kaybı ve hızlı süreçler verimi
   düşürür.
-• Kara cisim: ideal soğurucu; gerçek yüzeylerin yayınırlığı 1'den küçüktür ve dalga boyuna bağlıdır. Renk resmi yaklaşıktır.
+• Kara cisim: ideal soğurucu; gerçek yüzeylerin yayıcılığı 1'den küçüktür ve dalga boyuna bağlıdır. Renk resmi yaklaşıktır.
 """, """COMMANDS (type them in the Ctrl+K box, or say them with 🎤 / Ctrl+Space)
 
   Ising start                  temperature 2.3     scan
@@ -432,4 +433,4 @@ T.update({
 
 def text(lang: str, key: str, **kw) -> str:
     s = T[key][0 if lang == "tr" else 1]
-    return s.format(**kw) if kw else s
+    return shown(s.format(**kw), lang) if kw else s

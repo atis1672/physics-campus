@@ -10,7 +10,7 @@ Kenarları dolanan (periyodik) L×L kare örgü, sᵢ = ±1, dış alan H. Kanon
 ### Denklemler
     E = −J Σ_⟨ij⟩ sᵢsⱼ − H Σᵢ sᵢ,   e = ⟨E⟩/N,   m = ⟨|M|⟩/N
     c = (⟨E²⟩ − ⟨E⟩²)/(N T²),   χ = (⟨M²⟩ − ⟨|M|⟩²)/(N T),   U₄ = 1 − ⟨M⁴⟩/(3⟨M²⟩²)
-    T_c = 2/ln(1 + √2) = 2.269185;  Onsager: e(T) = −coth(2K)[1 + (2/π)(2tanh²(2K) − 1) K₁(κ)],  κ = 2 sinh(2K)/cosh²(2K),  K = J/T
+    T_c = 2/ln(1 + √2) = 2,269185;  Onsager: e(T) = −coth(2K)[1 + (2/π)(2tanh²(2K) − 1) K₁(κ)],  κ = 2 sinh(2K)/cosh²(2K),  K = J/T
     Yang: m = (1 − sinh⁻⁴(2K))^{1/8} (T < T_c), 0 üstünde
     Metropolis kabul olasılığı min(1, e^{−ΔE/T});  Wolff/Swendsen–Wang bağ olasılığı p = 1 − e^{−2J/T}
     özilinti süresi τ = ½ + Σ_t ρ(t);  ortalamanın hatası √(2τ var/n)
@@ -222,7 +222,7 @@ bölüm III, XIV.
 ### Denklemler
     u₂ₘ (2m adımda başlangıçta olma): 1B C(2m, m)/4ᵐ;  2B [C(2m, m)/4ᵐ]²;  3B C(2m, m)/36ᵐ · Σₖ C(m, k)² C(2k, k)
     yenileme denklemi uₙ = Σₖ fₖ uₙ₋ₖ  (fₖ ilk dönüş olasılığı)
-    dönme olasılığı F = 1 − 1/u(1):  1B ve 2B'de 1,  3B'de 0.340537  (Watson: u(1) = 1.516386059)
+    dönme olasılığı F = 1 − 1/u(1):  1B ve 2B'de 1,  3B'de 0,340537  (Watson: u(1) = 1,516386059)
     1B'de 2m adım içinde dönmüş olma: 1 − C(2m, m)/4ᵐ
     ⚠ sınır: F sonsuz sayıda adımın limitidir; sonlu benzetim 2B'de F'yi düşük bulur (yakınsama logaritmik)
 ### Türetme
@@ -344,7 +344,7 @@ Etkileşmeyen kuantum parçacıkları: kutuda Fermi, Bose ve klasik gaz; harmoni
     fermiyon: f_{3/2}(η) = (4/(3√π))(T_F/T)^{3/2};  E/NkT = (3/2) f_{5/2}/f_{3/2};  P/nkT = f_{5/2}/f_{3/2}
               C/Nk = (15/4) f_{5/2}/f_{3/2} − (9/4) f_{3/2}/f_{1/2}
     bozon: T > T_c'de g_{3/2}(η) = ζ(3/2)(T_c/T)^{3/2};  T < T_c'de η = 0, N₀/N = 1 − (T/T_c)^{3/2},
-           C/Nk = (15/4)(ζ(5/2)/ζ(3/2))(T/T_c)^{3/2}  (T_c'de 1.9257);  T_c/T_F = 4π/(6π²ζ(3/2))^{2/3}
+           C/Nk = (15/4)(ζ(5/2)/ζ(3/2))(T/T_c)^{3/2}  (T_c'de 1,9257);  T_c/T_F = 4π/(6π²ζ(3/2))^{2/3}
     Sommerfeld: μ/E_F = 1 − (π²/12)t² − (π⁴/80)t⁴,  C/Nk = (π²/2)t,  t = T/T_F;  her T'de PV = (2/3)E
     ⚠ sınır: etkileşmesiz gaz, kutuda sürekli durum yoğunluğu; gerçek gazlarda etkileşme T_c'yi kaydırır
 ### Türetme
@@ -368,7 +368,7 @@ kanonik topluluk.
 ### Denklemler
     Z₁(β) = (1 − e^{−β})^{−3},   Z_N = (1/N) Σₖ Z₁(kβ) Z_{N−k}   (Borrmann–Franke)
     ⟨N₀⟩ = Σₖ Z_{N−k}/Z_N
-    termodinamik limit: kT_c = ħω (N/ζ(3))^{1/3},  N₀/N = 1 − t³;  sonlu N düzeltmesi −(3ζ(2)/(2ζ(3)^{2/3})) t² N^{−1/3} = −2.1825 t² N^{−1/3}
+    termodinamik limit: kT_c = ħω (N/ζ(3))^{1/3},  N₀/N = 1 − t³;  sonlu N düzeltmesi −(3ζ(2)/(2ζ(3)^{2/3})) t² N^{−1/3} = −2,1825 t² N^{−1/3}
     C/Nk limiti: 12(ζ(4)/ζ(3)) t³ (T < T_c);  T_c'de 9ζ(3)/ζ(2) sıçrama
     ⚠ sınır: etkileşmesiz atomlar, izotrop tuzak; gerçek yoğuşukta etkileşme yoğuşuk kesrini düşürür
 ### Türetme
@@ -389,9 +389,9 @@ N. J. van Druten, Phys. Rev. A 54, 656 (1996); M. H. Anderson ve ark., Science 2
 T sıcaklığında ısıl dengede foton gazı; mükemmel soğurucu yüzey.
 ### Denklemler
     B_λ = (2hc²/λ⁵) / (e^{hc/λkT} − 1),   B_ν = (2hν³/c²) / (e^{hν/kT} − 1)
-    tepeler: hc/(λ_max kT) = 5 + W(−5e^{−5}) = 4.9651,  hν_max/kT = 3 + W(−3e^{−3}) = 2.8214  (W: Lambert)
+    tepeler: hc/(λ_max kT) = 5 + W(−5e^{−5}) = 4,9651,  hν_max/kT = 3 + W(−3e^{−3}) = 2,8214  (W: Lambert)
     çıkış M = π∫B dν = σT⁴,  σ = 2π⁵k⁴/(15h³c²);  foton yoğunluğu n = (2ζ(3)/π²)(kT/ħc)³
-    ⚠ sınır: ideal kara cisim (soğurganlık 1); gerçek yüzeyin salımlılığı dalga boyuna bağlıdır
+    ⚠ sınır: ideal kara cisim (soğurganlık 1); gerçek yüzeyin yayıcılığı dalga boyuna bağlıdır
 ### Türetme
 Kovuktaki elektromanyetik kiplerin sayısı ν²dν ile artar; her kip Bose–Einstein ortalama enerjisi hν/(e^{hν/kT} − 1) taşır. Tepe
 koşulu dB/dλ = 0, (x − 5)eˣ + 5 = 0 denklemini verir; çözümü Lambert W ile kapalıdır.
@@ -538,7 +538,7 @@ Aralığı Δ (K biriminde), katlılıkları g₀ (alt) ve g₁ (üst) olan bağ
     Z = g₀ + g₁e^{−Δ/T},   E/N = Δ r/(1 + r),  r = (g₁/g₀)e^{−Δ/T}
     C/(Nk) = x² r/(1 + r)²,  x = Δ/T
     S/(Nk) = ln Z + E/(NkT):  soğukta ln g₀, sıcakta ln(g₀ + g₁);  ∫ C/T dT = ln(1 + g₁/g₀)
-    g₀ = g₁'de tepe x tanh(x/2) = 2 koşulunda: T ≈ 0.4168Δ, C_max ≈ 0.439 Nk
+    g₀ = g₁'de tepe x tanh(x/2) = 2 koşulunda: T ≈ 0,4168Δ, C_max ≈ 0,439 Nk
     ⚠ sınır: yalnız iki düzey; üst düzeyler ve düzeyler arası etkileşme yok
 ### Türetme
 Kanonik toplamdan E = −∂ln Z/∂β, C = dE/dT. Sıcakta iki düzey eşit dolar ve C sıfıra iner; soğukta üst düzeye çıkmak için yeterli
@@ -630,11 +630,11 @@ Birim kutuda N sert disk, sert duvarlar, çekim yok; m = 1, k = 1, kutu kenarı 
 ### Denklemler
     Z = PA/(NkT),  A = (1 − σ)² (disk merkezlerinin ulaşabildiği alan)
     duvar basıncı: P = Σ(2m|v⊥|)/(çevre × süre);  virial: Z = 1 + (1/(2NkT t)) Σ_çarpışma σ |Δp|
-    virial açılımı Z = 1 + 2η + 3.12802η² + 4.25785η³ + …  (B₂, B₃ kesin; B₄ Clisby–McCoy)
+    virial açılımı Z = 1 + 2η + 3,12802η² + 4,25785η³ + …  (B₂, B₃ kesin; B₄ Clisby–McCoy)
     Henderson: Z = (1 + η²/8)/(1 − η)²  (yaklaşık, ~%1)
     2B Maxwell: f(v) = (mv/kT) e^{−mv²/2kT},  ⟨v⁴⟩/⟨v²⟩² = 2
     Enskog çarpışma sıklığı: ν = 2σ n_A g(σ) √(πkT/m),  g(σ) = (Z − 1)/(2η)
-    ⚠ sınır: sert diskler: çekim yok; virial serisi yüksek yoğunlukta (η > 0.5) kırılır, katılaşma η ≈ 0.70'te
+    ⚠ sınır: sert diskler: çekim yok; virial serisi yüksek yoğunlukta (η > 0,5) kırılır, katılaşma η ≈ 0,70'te
 ### Türetme
 Duvara her çarpmada aktarılan momentumun zaman ortalaması basınçtır. Virial teoremi, çarpışmalarda aktarılan momentumu ideal gazdan
 sapmaya bağlar. Düşük yoğunlukta Z → 1 (ideal gaz yasası PA = NkT). Moleküler kaos varsayımı Enskog sıklığını, enerji eşbölüşümü

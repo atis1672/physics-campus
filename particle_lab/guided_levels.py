@@ -121,7 +121,7 @@ DEEPER = {
         "of the ordering and of the CP phase get mixed up. Systematic error: change the density by ±5 % and find how much P(νμ→νe) moves."),
     "carbon": (
         "Birinci Born yaklaşımında form faktörünün yük yoğunluğunun Fourier dönüşümü olduğunu türetin; düzgün küre için F(q) = 3(sin x − x cos x)/x³ "
-        "(x = qR) bağıntısını çıkarın ve küçük q'da F ≈ 1 − q²⟨r²⟩/6 olduğunu gösterin. Programın üç dağılımında (küre, Fermi, osilatör) C-12 için "
+        "(x = qR) bağıntısını çıkarın ve küçük q'da F ≈ 1 − q²⟨r²⟩/6 olduğunu gösterin. Programın üç dağılımında (küre, Fermi, salınıcı) C-12 için "
         "ilk sıfırı karşılaştırın; aynı rms yarıçapla neden farklı yerlere düştüklerini yüzey kalınlığıyla açıklayın. Sistematik hata: rms yarıçapı "
         "±0,0022 fm (ölçüm belirsizliği) değiştirip çukurun açısının ne kadar oynadığını bulun.",
         "Derive that in the first Born approximation the form factor is the Fourier transform of the charge density; work out F(q) = 3(sin x − x cos x)/x³ "

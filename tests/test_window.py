@@ -40,6 +40,8 @@ check("every icon can be drawn", all(icons.draw(n, 20, "#112233") is not None fo
 check("the words of the search belong to commands that exist", all(k in COMMON for k in WORDS), [k for k in WORDS if k not in COMMON])
 some = [Entry("a", "command", ("Ölçüm tablosu", "Measurement table")), Entry("b", "command", ("Koşu geçmişi", "Run history")), Entry("c", "command", ("Koyu", "Dark"), why_not="x")]
 check("search: marks, capitals, both languages, a wrong letter", [find(q, some)[0].key for q in ("olcum", "ÖLÇÜM", "measure", "gecmis", "histry", "dark")] == ["a", "a", "a", "b", "b", "c"])
+lab = [Entry("tab:polar", "tab", ("Kutuplanma", "Polarisation")), Entry("exp:harmonic", "tab", ("Harmonik salınıcı", "Harmonic oscillator"))]
+check("search: polarizasyon and osilatör find Kutuplanma and Harmonik salınıcı", [find(q, lab)[0].key for q in ("polarizasyon", "kutuplanma", "osilatör", "osilator")] == ["tab:polar", "tab:polar", "exp:harmonic", "exp:harmonic"])
 check("search: nothing fits", find("qqqq", some) == [])
 bad = [k for k, v in COMMON.items() if any("boyu " in s + " " and "boyunca" not in s for s in v[:1])]
 check("texts: size is 'boyut'", not bad, bad)

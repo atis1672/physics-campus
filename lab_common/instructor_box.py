@@ -5,13 +5,14 @@ import tkinter as tk
 from tkinter import ttk
 
 from lab_common import instructor as I
+from lab_common.decimals import shown
 from lab_common.settings import shared_language
 from lab_common.texts import COMMON
 
 
 def t(key: str, **kw) -> str:
     s = COMMON[key][0 if shared_language() == "tr" else 1]
-    return s.format(**kw) if kw else s
+    return shown(s.format(**kw)) if kw else s
 
 
 class InstructorBox(ttk.Frame):

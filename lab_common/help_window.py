@@ -12,8 +12,10 @@ import tkinter as tk
 from tkinter import ttk
 
 from lab_common import theme
+from lab_common.decimals import shown
 from lab_common.help_program import SECTIONS as PROGRAM
 from lab_common.textsize import fnt
+from lab_common.words import own_words
 
 TEXTS = {
     "hw_title": ("Yardım: fizik, matematik ve komutlar", "Help: physics, mathematics and commands"),
@@ -40,7 +42,7 @@ PARTS = {"tr": ("Model ve varsayımlar", "Denklemler", "Türetme", "Sayısal yö
 
 def tr(key, lang, **kw) -> str:
     s = TEXTS[key][0 if lang == "tr" else 1]
-    return s.format(**kw) if kw else s
+    return shown(s.format(**kw), lang) if kw else s
 
 
 def plain(text: str, lang: str) -> str:
@@ -269,6 +271,8 @@ class HelpWindow:
         t.tag_remove("cur", "1.0", "end")
         self.hit_list, self.hit = [], -1
         q = plain(q, self.lang).strip()
+        if self.lang == "tr":
+            q = shown(own_words(q), "tr")                      # polarizasyon and 0.5 find kutuplanma and 0,5
         self._qlen = len(q)
         if len(q) < 2:
             self.hits_lbl.configure(text="")

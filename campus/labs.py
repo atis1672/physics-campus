@@ -36,7 +36,7 @@ LABS: tuple = (
         ("nuclear", "decay", "scatter", "neutrino", "matter", "crystal", "events", "design", "ring", "linac", "light"), "#F28468"),
     Lab("optics", "optics_lab", "launch_optics_lab.py", "Optics Lab", "optics-laser-lab",
         ("Optik ve Lazer Laboratuvarı", "Optics and Laser Laboratory"),
-        ("Gauss demetleri, polarizasyon, kırınım ve girişim, ince filmler, lazer, ikinci harmonik ve fotonik.",
+        ("Gauss demetleri, kutuplanma, kırınım ve girişim, ince filmler, lazer, ikinci harmonik ve fotonik.",
          "Gaussian beams, polarisation, diffraction and interference, thin films, lasers, second harmonic and photonics."),
         ("beam", "polar", "waves", "film", "laser", "shg", "photon"), "#4DAFE8"),
     Lab("stat", "stat_lab", "launch_stat_lab.py", "Statistical Physics Lab", "stat-lab",

@@ -41,7 +41,7 @@ python launch_particle_lab.py --fluka-read sonuc_tab.lis --csv sonuc.csv
 - Sayım: `USRBIN` (katmanlar boyunca 100 dilimde enerji bırakımı, birim 21, ikili) ve `USRBDX` (son katmandan arka bölgeye geçen
   akı, logaritmik enerji, birim 22): demet parçacığı, fotonlar ve (elektron/foton demeti değilse) nötronlar.
 - `RANDOMIZ` laboratuvarın tohumuyla, `START` sekmedeki toplam parçacık sayısıyla.
-- Taşıma ve üretim eşikleri `DEFAULTS PRECISIO`'dan gelir; USRBDX tayfları 1 keV'a (nötronlarda 10⁻⁵ eV'a) iner, ama eşiklerin
+- Taşıma ve üretim eşikleri `DEFAULTS PRECISIO`'dan gelir; USRBDX tayfları 1 keV'e (nötronlarda 10⁻⁵ eV'a) iner, ama eşiklerin
   altındaki kanallar boş kalır. Düşük enerjiler için `EMFCUT` ve `PART-THR` ekleyin (dosyada bir `* NOTE:` satırı bunu söyler).
 - Yazılmayan bir şey dosyanın başında `* NOTE:` satırıyla söylenir: ¹²C demetinin enerji yayılımı (kılavuz `HEAVYION`'da WHAT(2)'nin
   nükleer kütle birimi başına olup olmadığını söylemiyor). Nükleon başına 125 MeV'in üstünde iyonlar için DPMJET ve RQMD'nin bağlı olması
@@ -53,7 +53,7 @@ python launch_particle_lab.py --fluka-read sonuc_tab.lis --csv sonuc.csv
 ## Okuyucunun durumu
 
 Okuyucu CERN FLUKA ders notlarındaki düzene (USRBDX, USRTRACK, USRYIELD çıktıları, `usxsuw`/`ustsuw`/`usysuw` ile) ve gerçek bir
-FLUKA çalıştırmasının `_sum.lis` dosyasından bir satıra (USRYIELD, 250 MeV proton, ×4π = 0.17268 nötron/proton) göre denendi.
+FLUKA çalıştırmasının `_sum.lis` dosyasından bir satıra (USRYIELD, 250 MeV proton, ×4π = 0,17268 nötron/proton) göre denendi.
 **Henüz bütün bir gerçek çıktı dosyasıyla denenmedi.** Okuyucu bir bloğun ilan edilen satır sayısını okunanla karşılaştırır ve
 farklıysa uyarır. Logaritmik eksende sıfır kanallar çizilmez; kaç tane olduğu grafiğin altında yazar. `usbsuw`'nun ikili `.bnn` dosyası okunmaz; Flair ya da `usbrea` ile metne çevirin.
 

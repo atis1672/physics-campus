@@ -11,7 +11,7 @@ T = {
     "ka": ("Tepe akımı (kA)", "Peak current (kA)"), "emit_n": ("Norm. emitans (µm)", "Norm. emittance (µm)"), "beta": ("β (m)", "β (m)"),
     "density": ("Yoğunluk (10¹⁸/cm³)", "Density (10¹⁸/cm³)"), "laser2": ("Lazer a₀, λ (nm)", "Laser a₀, λ (nm)"), "pulse": ("Darbe süresi (fs)", "Pulse length (fs)"), "inject": ("Giren elektron (MeV)", "Electron put in (MeV)"),
     # graphs
-    "p_flux": ("Foton/(s·mrad·%0,1)", "Photons/(s·mrad·0.1 %)"), "p_vert": ("Düşey açıya göre", "By vertical angle"), "in_plane": ("yatay polarize", "in the plane"), "across": ("düşey polarize", "across it"), "p_pulse": ("Gözlemcinin gördüğü darbe", "Pulse seen by the observer"),
+    "p_flux": ("Foton/(s·mrad·%0,1)", "Photons/(s·mrad·0.1 %)"), "p_vert": ("Düşey açıya göre", "By vertical angle"), "in_plane": ("yatay kutuplu", "in the plane"), "across": ("düşey kutuplu", "across it"), "p_pulse": ("Gözlemcinin gördüğü darbe", "Pulse seen by the observer"),
     "p_axis": ("Eksende tayf", "Spectrum on the axis"), "p_brill": ("Parlaklık (K azaldıkça)", "Brilliance (K going down)"), "p_div": ("Açısal dağılım", "Angular distribution"), "one_e": ("tek elektron", "one electron"),
     "p_cell": ("Birim hücrede β ve D", "β and D in a unit cell"), "p_scale": ("Emitans / E²", "Emittance / E²"), "dip_ax": ("halkadaki dipol sayısı", "dipoles in the ring"), "tme": ("en küçük (TME)", "minimum (TME)"), "dba": ("en küçük (DBA)", "minimum (DBA)"),
     "rings": ("gerçek halkalar", "real rings"), "this": ("bu halka", "this ring"), "p_coh": ("Eşevreli pay", "Coherent part"),

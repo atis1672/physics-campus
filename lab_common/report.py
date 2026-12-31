@@ -12,6 +12,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+from lab_common.decimals import shown
+
 ROOT = Path(__file__).resolve().parents[1]          # the source folder, or the folder of the installed program
 REPO = "https://github.com/atis1672/physics-campus"
 
@@ -55,7 +57,8 @@ TEXTS = {
 
 
 def tr(key: str, lang: str, **kw) -> str:
-    return TEXTS[key][0 if lang == "tr" else 1].format(**kw)
+    s = TEXTS[key][0 if lang == "tr" else 1]
+    return shown(s.format(**kw), lang) if kw else s
 
 
 def citation_meta(root: Path = ROOT) -> dict:
@@ -99,7 +102,7 @@ def report(app) -> str:
     out.append("")
     out += [f"## {tr('r_settings', lang)}", "", f"| {tr('r_field', lang)} | {tr('r_value', lang)} |", "|---|---|"]
     for name in pg.vars:
-        out.append(f"| {_cell(pg.label_of(name))} | {_cell(pg.vars[name].get())} |")
+        out.append(f"| {_cell(pg.label_of(name))} | {shown(_cell(pg.vars[name].get()), lang)} |")
     out.append("")
     out += [f"## {tr('r_seed', lang)}", ""]
     if not (app.USES_SEED and pg.uses_seed()):
@@ -111,14 +114,14 @@ def report(app) -> str:
     else:
         out.append(tr("r_seed_typed", lang, s=app.seed_var.get().strip()))
     out += ["", f"## {tr('r_results', lang)}", ""]
-    shown = app.info_text().strip()
-    if app.has_result() and shown:
-        out += [tr("r_results_note", lang), "", "```text", shown, "```"]
+    text = app.info_text().strip()
+    if app.has_result() and text:
+        out += [tr("r_results_note", lang), "", "```text", shown(text, lang), "```"]
     else:
         out.append(tr("r_no_results", lang))
     extra = pg.report_extra() if hasattr(pg, "report_extra") else []        # a tab's own notes, such as the detector model of event reading
     if extra:
-        out += [""] + list(extra)
+        out += [""] + [shown(s, lang) for s in extra]
     out += measured(app, lang)
     out += ["", f"## {tr('r_sources', lang)}", ""]
     sources = app.SOURCES.get(pg.key, ())
@@ -146,7 +149,7 @@ def measured(app, lang) -> list[str]:
     out += ["", f"## {tr('r_measure', lang)}", "", tr("r_measure_note", lang, r=len(table.rows), n=len(pts)), "",
             f"| {_cell(table.x_name)} | {_cell(table.y_name)} | σ | {tr('r_n', lang)} |", "|---|---|---|---|"]
     for q in pts:
-        out.append(f"| {q.x:.6g} | {q.y:.6g} | {'' if q.s is None else f'{q.s:.3g}'} | {q.n} |")
+        out.append(shown(f"| {q.x:.6g} | {q.y:.6g} | {'' if q.s is None else f'{q.s:.3g}'} | {q.n} |", lang))
     out += ["", f"### {tr('r_fit', lang)}", ""]
     try:
         f = M.fit(pts, table.model)

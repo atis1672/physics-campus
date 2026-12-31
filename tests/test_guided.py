@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT))
 os.environ["PHYSICS_CAMPUS_SETTINGS_DIR"] = tempfile.mkdtemp()
 os.environ["PHYSICS_CAMPUS_LANG"] = "tr"
 
+from lab_common.decimals import shown  # noqa: E402
 from lab_common.guided import PARTS  # noqa: E402
 from lab_common.texts import COMMON  # noqa: E402
 from optics_lab.guided import GUIDED as OPTICS  # noqa: E402
@@ -57,7 +58,7 @@ for lab, guided in (("particle", PARTICLE), ("optics", OPTICS), ("stat", STAT), 
         for k, v in g.fields.items():
             num = v.split()[0] if v and v[0].isdigit() else None
             if num:
-                check(f"{lab}/{g.key}: the settings text gives {k} = {num}", num in g.settings[0] and num in g.settings[1], g.settings)
+                check(f"{lab}/{g.key}: the settings text gives {k} = {num}", shown(num, "tr") in g.settings[0] and num in g.settings[1], g.settings)
         rows = g.check()
         check(f"{lab}/{g.key}: has checks", len(rows) >= 2, rows)
         for what, got, want, tol in rows:

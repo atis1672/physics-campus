@@ -8,6 +8,7 @@ from pathlib import Path
 from tkinter import filedialog, ttk
 
 from lab_common import fluka as F
+from lab_common.decimals import shown
 from lab_common import theme
 from lab_common.textsize import fnt
 
@@ -52,7 +53,7 @@ def block_name(title, lang) -> str:
 
 def tr(key, lang, **kw) -> str:
     s = TEXTS[key][0 if lang == "tr" else 1]
-    return s.format(**kw) if kw else s
+    return shown(s.format(**kw), lang) if kw else s
 
 
 class FlukaWindow:

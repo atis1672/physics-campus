@@ -331,7 +331,7 @@ COMMON = {
                 "every repeat and the joined results (CSV), an SVG chart for each quantity and a methods text."),
     "rs_experiment": ("Deney: {p} · {e}", "Experiment: {p} · {e}"),
     "rs_sweep": ("Taranan alan", "Swept field"), "rs_range": ("Baş, son, adım", "From, to, step"),
-    "rs_series": ("Seri (isteğe bağlı)", "Series (optional)"), "rs_values": ("Seri değerleri (virgülle)", "Series values (commas)"),
+    "rs_series": ("Seri (isteğe bağlı)", "Series (optional)"), "rs_values": ("Seri değerleri (noktalı virgülle)", "Series values (commas)"),
     "rs_repeats": ("Tekrar sayısı", "Repeats"), "rs_seed": ("İlk tohum", "First seed"), "rs_folder": ("Çıktı klasörü", "Output folder"),
     "rs_browse": ("Seç…", "Choose…"), "rs_open": ("Girdi dosyası aç…", "Open input file…"), "rs_save": ("Girdi dosyasını kaydet…", "Save input file…"),
     "rs_run": ("Çalıştır", "Run"), "rs_stop": ("Durdur", "Stop"), "rs_none": ("yok", "none"),

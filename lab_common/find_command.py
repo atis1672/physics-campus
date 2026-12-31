@@ -8,7 +8,7 @@ from __future__ import annotations
 import difflib
 from dataclasses import dataclass, field
 
-from lab_common.words import fold
+from lab_common.words import fold, other_words
 
 # other words people type, by the text key of the command
 WORDS = {
@@ -39,7 +39,7 @@ class Entry:
     def index(self) -> list:
         """(word, weight): the names count most, then the other words, then the menu."""
         if not self._index:
-            for text, weight in ((" ".join(self.names), 6), (self.words, 4), (" ".join(self.path), 2)):
+            for text, weight in ((" ".join(self.names), 6), (self.words + " " + other_words(" ".join(self.names)), 4), (" ".join(self.path), 2)):
                 self._index += [(w, weight) for w in fold(text).split()]
         return self._index
 

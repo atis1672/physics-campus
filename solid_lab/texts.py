@@ -1,6 +1,7 @@
 """Texts of the Solid State Physics Laboratory window, Turkish and English."""
 from __future__ import annotations
 
+from lab_common.decimals import shown
 from lab_common.texts import COMMON
 
 T = {
@@ -162,4 +163,4 @@ T.update({
 
 def text(lang: str, key: str, **kw) -> str:
     s = T[key][0 if lang == "tr" else 1]
-    return s.format(**kw) if kw else s
+    return shown(s.format(**kw), lang) if kw else s
