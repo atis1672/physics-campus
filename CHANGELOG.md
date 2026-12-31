@@ -2,6 +2,10 @@
 
 ## Yayımlanmadı / Unreleased
 
+- **README'de ekran görüntüleri, küçük tema düzeltmesi (pls-47):** nüklit haritası, grafen bantları, lazer ve çarpışma (`docs/images/`). Tema, geri al / kes /
+  kopyala simgeleri daha ekrana gelmeden değişirse simgelerin arkası eski temanın renginde kalıyordu; artık yeni temayı alır. /
+  *Screenshots in the README (pls-47): nuclide chart, bands of graphene, laser and collision. If the theme changed before the undo / cut / copy icons
+  first came on screen, they kept the background of the old theme; now they follow it.*
 - **Türkçede ondalık virgül, tek yazımlı terimler (pls-46):** programın Türkçe gösterdiği bütün sayılar virgüllü: açıklamalar, formül satırları, bilgi
   kutusu, grafikler, 3B görünümün yazıları, tablolar, katalog, deney raporu, yöntem metni ve cevap anahtarı (0,5; listelerde "0,5; 1,0"). Hepsi tek
   yerden geçer: `lab_common/decimals.py`. Ayar kutularında 0,5 de 0.5 de okunur; araştırma modunun seri değerleri noktalı virgülle ayrılır.
