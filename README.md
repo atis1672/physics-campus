@@ -19,7 +19,7 @@ yürür. Sonuçlar yayımlanmış değerlerle otomatik olarak sınanır (`tests/
 
 | Laboratuvar | Sayfalar |
 |---|---|
-| **Nükleer ve Parçacık Fiziği Laboratuvarı** | Çekirdek (NUBASE2020 ile kararlılık vadisi, bozunma zincirleri, füzyon, fisyon, Rutherford, kabuk modeli), beta ve gama bozunması (Kurie çizimi, log ft, kendi spektrumunuz, Weisskopf hızları, NaI ve HPGe gama spektrumları), elektron saçılması (Mott, form faktörü, çekirdeğin boyu), nötrino salınımı (iki ve üç tat, madde etkisi, NuFIT 6.0), maddeden geçiş, çarpışma ve bozunum, dedektör tasarımı (TURNA: iz çözünürlüğü, malzeme, sağanak sızması, uçuş süresi), FODO hızlandırıcısı, elektron linakı (TESLA kovuklarında izleme, şikanla sıkıştırma, kızılötesi FEL; TARLA ön ayarı), ışık kaynakları (ondülatör, MBA halkası, serbest elektron lazeri, plazma hızlandırıcı), kristale çarpma; beş sekmede araştırma modu (maddeden geçiş, dedektör tasarımı, hızlandırıcı, linak, ışık kaynakları); FLUKA'ya isteğe bağlı köprü (girdi yazar, sonuçlarını okur) |
+| **Nükleer ve Parçacık Fiziği Laboratuvarı** | Çekirdek (NUBASE2020 ile kararlılık vadisi, bozunma zincirleri, füzyon, fisyon, Rutherford, kabuk modeli), beta ve gama bozunması (Kurie çizimi, log ft, kendi spektrumunuz, Weisskopf hızları, NaI ve HPGe gama spektrumları), elektron saçılması (Mott, form faktörü, çekirdeğin boyutu), nötrino salınımı (iki ve üç tat, madde etkisi, NuFIT 6.0), maddeden geçiş, çarpışma ve bozunum, dedektör tasarımı (TURNA: iz çözünürlüğü, malzeme, sağanak sızması, uçuş süresi), FODO hızlandırıcısı, elektron linakı (TESLA kovuklarında izleme, şikanla sıkıştırma, kızılötesi FEL; TARLA ön ayarı), ışık kaynakları (ondülatör, MBA halkası, serbest elektron lazeri, plazma hızlandırıcı), kristale çarpma; beş sekmede araştırma modu (maddeden geçiş, dedektör tasarımı, hızlandırıcı, linak, ışık kaynakları); FLUKA'ya isteğe bağlı köprü (girdi yazar, sonuçlarını okur) |
 | **Optik ve Lazer Laboratuvarı** | Gauss demetleri ve rezonatörler, polarizasyon ve elektro-optik, kırınım ve girişim, ince filmler, lazer dinamiği, ikinci harmonik, fotonik (fiber, halka rezonatör, fotodiyot, fotonik kristal) |
 | **İstatistiksel Fizik ve Termodinamik Laboratuvarı** | Ising modeli (kare örgüde Metropolis, Wolff ve Swendsen–Wang Monte Carlo, sıcaklık taraması, Onsager ve Yang'ın kesin çözümleri, 4×4 örgüde bütün durumların sayımı, 1B zincirin aktarım matrisi); rastgele yürüyüş ve difüzyon (⟨r²⟩ ve D, Pólya'nın başlangıca dönüş olasılıkları, Crank–Nicolson ile difüzyon denklemi kesin çözümün yanında); kuantum dağılımları (Fermi, Bose ve klasik ideal gaz, Sommerfeld açılımı, tuzakta Bose–Einstein yoğuşması kesin kanonik hesapla, Planck yasası); ısı sığası (Debye, Einstein, elektronlar, kendi ölçümünüze θ_D ve γ uydurması, Schottky); ideal gaz (sert disklerin olaya dayalı kesin moleküler dinamiği: duvar ve virial basıncı, hal denklemi, Maxwell dağılımına durulma; Carnot, Otto, Diesel ve Stirling çevrimleri); araştırma modu (girdi dosyası, tarama, sonlu boyut ölçeklemesi, CSV, SVG ve yöntem metni) |
 | **Kuantum Fiziği Laboratuvarı** | Bağlı durumlar (sonsuz ve sonlu kuyu, harmonik salınıcı, çift kuyu, H₂ için Morse, doğrusal duvar: sonlu farklarla düzeyler ve dalga fonksiyonları kesin sonuçların yanında, iki düzeyin üst üste binmesinin zamanla salınımı Crank–Nicolson ile); tünelleme (dikdörtgen engel aktarım matrisiyle kapalı formülün yanında, çift engelde rezonans ve Breit–Wigner genişliği, zaman içinde Gauss dalga paketi ve geçen payın T(E) ortalamasıyla karşılaştırılması); araştırma modu |
@@ -76,7 +76,7 @@ sürümü, bütün ayarlar, tohum, sonuçlar, o sekmenin veri kaynakları, sın�
 parçacıklar, NUBASE2020'nin bütün çekirdekleri ve metaller; Optik Lab'de optik malzemeler, kristaller, metaller, lazer
 ortamları, SMF-28 fiber ve TGG. Her kaydın değeri, kaynağı ve geçerli aralığı gösterilir; programda ya da kaynağında
 olmayan bir kaynak ya da aralık "belirtilmemiş" diye yazılır. **Deneyde kullan** ilgili sekmeyi o kayıtla kurar. Optik
-Lab'de kendi n, k dosyanı ekleyebilirsin; kopyası ayar klasöründe tutulur ve İnce film sekmesinde adıyla kullanılır.
+Lab'de kendi n, k dosyanızı ekleyebilirsiniz; kopyası ayar klasöründe tutulur ve İnce film sekmesinde adıyla kullanılır.
 
 **Olay okuma** (Çarpışma ve bozunum sekmesi): **Olayı tut ve oku** ya da bir ize tıklayın. Pencerede her parçacığın dedektörün
 ölçtüğü değerleri belirsizlikleriyle görünür: yük, pT ve p, uçuş süresinden β, ayrı ölçülen p ve β'dan kütle, EM ve hadronik
@@ -221,6 +221,9 @@ Voice: in a laboratory press the microphone or Ctrl+Space and speak.
 ### Tests
 
     python tests/run_all.py
+
+`tests/test_language.py` checks the spelling of all texts with hunspell where it is installed (Ubuntu: `hunspell hunspell-tr hunspell-en-gb hunspell-ru`);
+it is not needed by the program and not part of the installer. A right word that no dictionary knows goes into `tests/language/words_*.txt`.
 
 ### Citation and licence
 

@@ -2,6 +2,14 @@
 
 ## Yayımlanmadı / Unreleased
 
+- **İmla ve basit gramer sınaması (pls-45):** `tests/test_language.py` laboratuvarların gösterdiği bütün Türkçe ve İngilizce metinleri okur (Rusça
+  eklenince onu da): bilinmeyen sözcükte, ayrı/bitişik yazım, ek uyumu, sen/siz, "boy" yerine "boyut", yinelenen sözcük gibi yanlışlarda durur; dosyayı,
+  satırı ve metni yazar. Terimler `tests/language/` içindeki listelerdedir. Sözlükler (hunspell) yalnız sınama makinesine kurulur, programa girmez. İlk
+  taramada bulunanlar düzeltildi: dalga boyu, yarı iletken, manyetik, MeV'de, iristen, dairesele, çekirdeğin boyutu, sonlu boyut etkileri. Hesaplar
+  değişmedi. /
+  *Spelling and simple grammar test (pls-45): reads every Turkish and English text the laboratories show (Russian once there is any) and stops on an
+  unknown word or a clear mistake, naming file, line and text. Terms are listed in `tests/language/`. The dictionaries (hunspell) are installed on the
+  test machine only. The mistakes of the first run are corrected. The calculations are unchanged.*
 - **Açık listede Ctrl+A / Ctrl+C (pls-44):** açılır bir liste açıkken bu tuşlar hata veriyordu; deneyleri etkilemiyordu. Yeni sınama `tests/test_every_widget.py` bütün laboratuvarların sekme ve pencerelerinde tekerleği, tuşları, tıklamaları, düğmeleri ve listeleri dener. / Ctrl+A and Ctrl+C in the open list of a combo box reported an error; no experiment was affected. A new test goes over every widget of the laboratories with the wheel, keys, clicks, buttons and lists.
 - **Ayarlar, açıklamalar, eğitmen modu, her programda olması gerekenler (pls-43):** soldaki her ayar kendi satırında; birimi kutunun sağında ayrı
   bir sütunda, %125 ölçekte ve en büyük yazıda da alta düşmez. Kutunun yanına sığmayan liste adının altına geçer, uzun adı hep bütün görünür. Üzerine gelince ne olduğu, birimi, kabul edilen aralık ve ilk değeri yazar. Seyrek
