@@ -36,7 +36,7 @@ C. Kittel, Introduction to Solid State Physics, 8. bs. (Wiley, 2005) bölüm 4�
 
 ## İki atomlu zincir
 ### Model ve varsayımlar
-Hücrede M₁ ve M₂ kütleli iki atom, aralarında hep aynı K yayı (örneğin NaCl zinciri: 22.99 u ve 35.45 u). Harmonik, en yakın komşu.
+Hücrede M₁ ve M₂ kütleli iki atom, aralarında hep aynı K yayı (örneğin NaCl zinciri: 22,99 u ve 35,45 u). Harmonik, en yakın komşu.
 ### Denklemler
     M₁ üₙ = K(vₙ + vₙ₋₁ − 2uₙ),   M₂ v̈ₙ = K(uₙ₊₁ + uₙ − 2vₙ)
     ω² = K(1/M₁ + 1/M₂) ∓ K √[(1/M₁ + 1/M₂)² − 4 sin²(ka/2)/(M₁M₂)]
@@ -149,7 +149,7 @@ Harmonic, undamped; in a real nanostructure the springs of the surface atoms dif
 A. P. French, Vibrations and Waves (Norton, 1971) ch. 5; C. Kittel (2005) ch. 4.
 """),
     "bands": ("""# Elektron bantları
-Periyodik potansiyelde bağımsız elektronlar: Bloch kuramı. Birimler: x nm, E eV, kütle elektron kütlesi; ħ²/(2mₑ) = 0.0380998 eV·nm²
+Periyodik potansiyelde bağımsız elektronlar: Bloch kuramı. Birimler: x nm, E eV, kütle elektron kütlesi; ħ²/(2mₑ) = 0,0380998 eV·nm²
 (CODATA 2018).
 
 ## Kronig–Penney zinciri
@@ -184,8 +184,8 @@ bölüm 7.
 
 ## Grafen (sıkı bağ)
 ### Model ve varsayımlar
-Bal peteği örgüsü, iki alt örgü (A, B), her C atomunda bir p_z orbitali, yalnız en yakın komşu atlaması t (varsayılan 2.8 eV),
-C–C uzaklığı a = 0.142 nm, örtüşme yok, spin ayrı sayılmaz.
+Bal peteği örgüsü, iki alt örgü (A, B), her C atomunda bir p_z orbitali, yalnız en yakın komşu atlaması t (varsayılan 2,8 eV),
+C–C uzaklığı a = 0,142 nm, örtüşme yok, spin ayrı sayılmaz.
 ### Denklemler
     H(k) = [[ε, −t f(k)], [−t f*(k), ε]],   f(k) = Σ_δ e^{ik·δ}  (üç komşu vektörü δ)
     E±(k) = ε ± t √(3 + 2cos(√3 k_y a) + 4cos(√3 k_y a/2) cos(3k_x a/2))
@@ -201,7 +201,7 @@ doğrusal dağınım durum yoğunluğunu |E| ile orantılı yapar.
 örgü hücresinde 600×600 ızgaradan histogram; |E| < t'de doğrusal yasayla karşılaştırılır, van Hove tekilliği E = ±t'de. Resim: E₊ ve E₋ yüzeyleri
 Brillouin bölgesinden biraz geniş bir diskte (kutupsal ızgara) 3B, fareyle döndürülür; Γ–M–K–Γ yolu yüzeylerin üstünde.
 ### Geçerlilik sınırı
-Yalnız en yakın komşu: elektron–deşik simetrisi tam; gerçekte ikinci komşu (t' ≈ 0.1 t) ve örtüşme bunu bozar. Spin–yörünge,
+Yalnız en yakın komşu: elektron–deşik simetrisi tam; gerçekte ikinci komşu (t' ≈ 0,1 t) ve örtüşme bunu bozar. Spin–yörünge,
 etkileşme ve alttaş etkisi yok.
 ### Kaynaklar
 P. R. Wallace, Phys. Rev. 71, 622 (1947); A. H. Castro Neto ve ark., Rev. Mod. Phys. 81, 109 (2009).
@@ -233,7 +233,7 @@ W. P. Su, J. R. Schrieffer, A. J. Heeger, Phys. Rev. Lett. 42, 1698 (1979); J. K
 Topological Insulators (Springer, 2016) bölüm 1.
 """, """# Electron bands
 Independent electrons in a periodic potential: Bloch theory. Units: x in nm, E in eV, mass in electron masses;
-ħ²/(2mₑ) = 0.0380998 eV·nm² (CODATA 2018).
+ħ²/(2mₑ) = 0,0380998 eV·nm² (CODATA 2018).
 
 ## Kronig–Penney chain
 ### Model and assumptions

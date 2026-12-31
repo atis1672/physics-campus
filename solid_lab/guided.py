@@ -68,7 +68,7 @@ _GUIDED = (
            ("Zincirde ses: dağınım bağıntısı", "Sound in a chain: the dispersion relation"),
            ("Tek atomlu zincirin dağınımını çıkarmak, ses hızını ve en yüksek frekansı bulmak.",
             "Get the dispersion of a monatomic chain, find the speed of sound and the highest frequency."),
-           ("Fononlar: tek atomlu zincir; K = 10 N/m, M = 40 u, a = 0.5 nm.", "Phonons: monatomic chain; K = 10 N/m, M = 40 u, a = 0.5 nm."),
+           ("Fononlar: tek atomlu zincir; K = 10 N/m, M = 40 u, a = 0,5 nm.", "Phonons: monatomic chain; K = 10 N/m, M = 40 u, a = 0.5 nm."),
            ("Küçük k'de ν doğru gibi artar: eğimi ses hızıdır, a√(K/M) = 6135 m/s. Bölge kenarında (k = π/a) eğri düzleşir ve en yüksek "
             "frekans 3,9057 THz'dir; orada grup hızı sıfırdır, dalga durur.",
             "At small k, ν rises along a straight line: its slope is the speed of sound, a√(K/M) = 6135 m/s. At the zone edge (k = π/a) "
@@ -88,7 +88,7 @@ _GUIDED = (
            ("İki atomlu zincirde optik dal ve aralık", "The optical branch and the gap of a diatomic chain"),
            ("Kütleleri farklı iki atomlu zincirin iki dalını ve aralarındaki frekans aralığını bulmak.",
             "Find the two branches of a chain with two different masses and the frequency gap between them."),
-           ("Fononlar: iki atomlu zincir; M₁ = 22.99 u (Na), M₂ = 35.45 u (Cl), K = 15 N/m, a = 0.564 nm.",
+           ("Fononlar: iki atomlu zincir; M₁ = 22,99 u (Na), M₂ = 35,45 u (Cl), K = 15 N/m, a = 0,564 nm.",
             "Phonons: diatomic chain; M₁ = 22.99 u (Na), M₂ = 35.45 u (Cl), K = 15 N/m, a = 0.564 nm."),
            ("İki dal var. Bölge kenarında akustik dal 3,5929 THz'de biter, optik dal 4,4616 THz'de başlar: arada hiçbir titreşimin olmadığı bir "
             "aralık vardır. Optik dal k = 0'da 5,7284 THz'dedir; orada iki atom birbirine karşı titreşir.",
@@ -109,7 +109,7 @@ _GUIDED = (
            ("Kare engellerden oluşan periyodik potansiyelde izinli bantları ve aralıkları bulmak, neredeyse serbest elektron kestirimiyle "
             "karşılaştırmak.",
             "Find the allowed bands and the gaps in a periodic potential of square barriers, and compare with the nearly free electron estimate."),
-           ("Elektron bantları: Kronig–Penney; a = 1 nm, b = 0.2 nm, V₀ = 2 eV, m = 1 mₑ.",
+           ("Elektron bantları: Kronig–Penney; a = 1 nm, b = 0,2 nm, V₀ = 2 eV, m = 1 mₑ.",
             "Electron bands: Kronig–Penney; a = 1 nm, b = 0.2 nm, V₀ = 2 eV, m = 1 mₑ."),
            ("İlk bant 0,2427 eV'ta başlar. Aralıklar 0,5778 ve 0,6412 eV'tur; düzlem dalgalar kesin köklerle aynı bantları verir. cos(ka) = f(E) "
             "grafiğinde |f| > 1 olan enerjilerde çözüm yoktur: aralıklar oralardır. Neredeyse serbest kestirim ilk aralık için 0,7484 eV verir.",
@@ -128,7 +128,7 @@ _GUIDED = (
            ("Grafende Dirac konisi", "The Dirac cone of graphene"),
            ("Grafenin iki bandının K noktasında birleştiğini görmek ve Fermi hızını eğimden ölçmek.",
             "See the two bands of graphene meet at the K point, and measure the Fermi velocity from the slope."),
-           ("Elektron bantları: grafen; t = 2.8 eV, a_CC = 0.142 nm.", "Electron bands: graphene; t = 2.8 eV, a_CC = 0.142 nm."),
+           ("Elektron bantları: grafen; t = 2,8 eV, a_CC = 0,142 nm.", "Electron bands: graphene; t = 2.8 eV, a_CC = 0.142 nm."),
            ("Bantlar Γ'da ±8,4 eV (±3t), M'de ±2,8 eV, K'da sıfırda birleşir. K çevresinde enerji |q| ile doğrusal artar: ħv_F = 0,5964 eV·nm, "
             "v_F = 9,061·10⁵ m/s, ışık hızının yaklaşık üç yüzde biri. Durum yoğunluğu sıfırın yakınında |E| ile doğrusaldır.",
             "The bands are at ±8.4 eV (±3t) at Γ, ±2.8 eV at M, and meet at zero at K. Around K the energy grows linearly with |q|: "
@@ -140,8 +140,8 @@ _GUIDED = (
             "t'nin seçimi bu yüzden kullanılan ölçüme bağlıdır.",
             "v_F is proportional to t: it becomes 9.708·10⁵ m/s and is closer to the measured value. The interaction between the electrons "
             "also adds to the measured v_F; the choice of t therefore depends on which measurement is used."),
-           ("Yalnız en yakın komşu atlaması; ikinci komşular elektron–boşluk simetrisini bozar, tek katman ve alt tabaka yok; gerçek örnekte "
-            "alt tabaka ve kusurlar K'daki konilere küçük aralıklar açabilir.",
+           ("Yalnız en yakın komşu atlaması; ikinci komşular elektron–boşluk simetrisini bozar, tek katman ve alttaş yok; gerçek örnekte "
+            "alttaş ve kusurlar K'daki konilere küçük aralıklar açabilir.",
             "Nearest-neighbour hopping only; second neighbours break the electron–hole symmetry, one layer and no substrate; in a real sample "
             "the substrate and defects can open small gaps at the cones."),
            check=_graphene),
