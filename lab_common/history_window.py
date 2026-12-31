@@ -9,6 +9,7 @@ from tkinter import filedialog, ttk
 import numpy as np
 
 from lab_common import history as H
+from lab_common.decimals import shown
 from lab_common import theme
 from lab_common.page import C1, C2, C3
 from lab_common.view3d import Plot
@@ -129,7 +130,7 @@ class HistoryWindow:
             d = H.when(r.created_at)
             sets = ", ".join(f"{r.labels[k][0]}: {r.labels[k][1]}" if k in r.labels else f"{k}: {r.fields()[k]}" for k in varies[r.group] if k in r.fields())
             name = r.title.split(" · ", 1)[-1] if self.only.get() else r.title       # the tab is known when only its runs are listed
-            self.tree.insert("", "end", iid=r.job_id, values=("", d.strftime("%d.%m. %H:%M:%S") if d else "", name, sets, "" if r.seed is None else r.seed,
+            self.tree.insert("", "end", iid=r.job_id, values=("", d.strftime("%d.%m. %H:%M:%S") if d else "", shown(name, self.app.lang), shown(sets, self.app.lang), "" if r.seed is None else r.seed,
                                                               self.seconds(r.duration_s), self.status(r)))
         note = [self.t("hs_kept", n=h.keep)] if self.rows else [self.t("hs_empty")]
         if h.unreadable:
@@ -161,7 +162,7 @@ class HistoryWindow:
     def fill_boxes(self):
         first = next((g for g in self.graphs if g is not None), None) or []
         self.index = [i for i, g in enumerate(first) if g is not None]
-        self.boxes["graph"].configure(values=[first[i]["title"] or self.t("hs_graph_n", n=i + 1) for i in self.index])
+        self.boxes["graph"].configure(values=[shown(first[i]["title"], self.app.lang) or self.t("hs_graph_n", n=i + 1) for i in self.index])
         self.boxes["ref"].configure(values=list(LETTERS[: len(self.picked)]) if 1 < len(self.picked) <= 3 else [])
         for k in ("graph", "ref"):
             if self.boxes[k].cget("values"):
@@ -172,7 +173,7 @@ class HistoryWindow:
 
     def fill_curves(self):
         g = self.graph_of(0)
-        names = [q[4] or self.t("hs_curve_n", n=i + 1) for i, q in enumerate(g["series"])] if g else []
+        names = [shown(q[4], self.app.lang) or self.t("hs_curve_n", n=i + 1) for i, q in enumerate(g["series"])] if g else []
         self.boxes["curve"].configure(values=names + [self.t("hs_all_curves")] if len(names) > 1 else names)
         if names:
             self.boxes["curve"].current(len(names) if len(self.picked) == 1 and len(names) > 1 else 0)     # one run: the graph as it was
@@ -194,6 +195,7 @@ class HistoryWindow:
         self.messages, self.error = lines, error
         self.out.configure(state="normal")
         self.out.delete("1.0", "end")
+        lines = [shown(s, self.app.lang) for s in lines]
         self.out.insert("1.0", "\n".join(lines), "warn" if error else ())
         self.out.configure(state="disabled")
 

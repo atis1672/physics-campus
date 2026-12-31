@@ -37,10 +37,12 @@ class Scene:
     """An energy diagram: x in nm across, energy in eV up."""
 
     def __init__(self, xlim, ylim, xlabel="x (nm)", ylabel="E (eV)"):
-        from PIL import Image, ImageDraw
+        from PIL import Image
+
+        from lab_common.decimals import pen
         self.xlim, self.ylim = xlim, ylim
         self.img = Image.new("RGB", (W, H), BG)
-        self.dr = ImageDraw.Draw(self.img)
+        self.dr = pen(self.img)
         self.font = _font(15)
         self.small = _font(13)
         d = self.dr

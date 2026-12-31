@@ -18,6 +18,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from lab_common.decimals import shown
 from lab_common.textsize import fnt
 
 MAX_ZOOM = 1e4                       # the narrowest window: this fraction of the whole axis
@@ -219,11 +220,17 @@ class PlotView:
         for b in ("<Button-3>", "<Button-2>") if self.tk.call("tk", "windowingsystem") == "aqua" else ("<Button-3>",):
             self.bind(b, self._on_menu)
 
+    def create_text(self, *a, **kw):
+        """Every word of the graph passes here: decimal commas where the language has them."""
+        if "text" in kw:
+            kw["text"] = shown(kw["text"], getattr(self, "lang", None))
+        return super().create_text(*a, **kw)
+
     def tr(self, key, **kw) -> str:
         from lab_common.settings import shared_language
         from lab_common.texts import COMMON
         s = COMMON[key][0 if (self.lang or shared_language()) == "tr" else 1]
-        return s.format(**kw) if kw else s
+        return shown(s.format(**kw), self.lang) if kw else s
 
     # ------------------------------------------------------------------ what is drawn
     def new_spec(self):
@@ -528,6 +535,7 @@ class PlotView:
     def _box(self, lines, px, py, tag, colour):
         """A box with text beside a place, kept inside the canvas."""
         p, w, h = self.pal, self.winfo_width(), self.winfo_height()
+        lines = [shown(s, self.lang) for s in lines]
         item = self.create_text(0, 0, anchor="nw", text="\n".join(lines), fill=p["ink"], font=fnt("TkDefaultFont", 8), tags=tag)
         x0, y0, x1, y1 = self.bbox(item)
         if x1 - x0 + 12 > w:                               # a long axis name on a narrow graph: the value on a line of its own

@@ -21,6 +21,7 @@ from __future__ import annotations
 import tkinter as tk
 from dataclasses import dataclass, field
 from tkinter import ttk
+from lab_common.decimals import shown
 from lab_common.textsize import fnt
 from typing import Callable
 
@@ -206,7 +207,7 @@ class GuidedWindow:
             if seed is not None:
                 mine.append(f"{app.t('seed').rstrip(':')} {seed}")
             box.insert("end", app.t("gd_yours", s=student.label()) + "\n", "head")
-            box.insert("end", ("; ".join(mine) if mine else app.t("gd_same")) + "\n", "mine")
+            box.insert("end", (shown("; ".join(mine), lang) if mine else app.t("gd_same")) + "\n", "mine")
         done = self.predicted()
         if g.predict[0]:
             box.insert("end", names["predict"] + "\n", "head")

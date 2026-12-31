@@ -12,6 +12,7 @@ from tkinter import ttk
 import numpy as np
 
 from lab_common import measure as M
+from lab_common.decimals import shown
 from lab_common import textsize
 from lab_common.edit_actions import EditStrip, History, HistoryProvider, provide, touch
 from lab_common.view3d import Plot
@@ -118,7 +119,7 @@ class MeasureWindow:
         self.tree.heading("y", text=self.table.y_name or "y")
         self.tree.delete(*self.tree.get_children())
         for i, (x, y, s) in enumerate(self.table.rows):
-            self.tree.insert("", "end", iid=str(i), values=(i + 1, f"{x:.6g}", f"{y:.6g}", "" if s is None else f"{s:.3g}"))
+            self.tree.insert("", "end", iid=str(i), values=(i + 1, *(shown(v, self.app.lang) for v in (f"{x:.6g}", f"{y:.6g}", "" if s is None else f"{s:.3g}"))))
         self.fit(quiet=True)
         self.steps.note()
 

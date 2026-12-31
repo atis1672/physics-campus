@@ -10,6 +10,7 @@ from pathlib import Path
 from tkinter import filedialog, ttk
 
 from lab_common import research as R
+from lab_common.decimals import COMMA, shown, typed_list
 from lab_common.version import __version__
 from lab_common.textsize import fnt
 from lab_common.widgets import icon_button
@@ -134,7 +135,7 @@ class ResearchWindow:
         fixed = {k: v for k, v in self.base_fields().items() if k not in (sw, se)}
         spec = {"lab": self.app.KEY, "page": self.key[0], "experiment": self.key[1], "fields": fixed, "sweep": sweep, "repeats": repeats, "seed": seed}
         if se is not None:
-            vals = [x.strip() for x in self.v["values"].get().replace(";", ",").split(",") if x.strip()]
+            vals = typed_list(self.v["values"].get(), self.app.lang)
             try:
                 spec["series"] = {"field": se, "values": [float(x) if "." in x else int(x) for x in vals]}
             except ValueError:
@@ -155,11 +156,11 @@ class ResearchWindow:
             self.fixed.configure(text="")
             return
         self.count.configure(text=self.t("rs_points", n=len(R.points(spec))), fg=self.app.pal["muted"])
-        shown = [f"{self.shown_label(k)} = {self.shown_value(k, v)}" for k, v in spec["fields"].items()]
+        shown_fields = [f"{self.shown_label(k)} = {self.shown_value(k, v)}" for k, v in spec["fields"].items()]
         extra = spec["sweep"].get("extra") or []
         if extra:
-            shown.append(self.t("rs_extra", f=self.shown_label(spec["sweep"]["field"]), x=", ".join(f"{float(v):.6g}" for v in extra)))
-        self.fixed.configure(text=", ".join(shown))
+            shown_fields.append(self.t("rs_extra", f=self.shown_label(spec["sweep"]["field"]), x=", ".join(f"{float(v):.6g}" for v in extra)))
+        self.fixed.configure(text=shown(", ".join(shown_fields), self.app.lang))
 
     def shown_label(self, k) -> str:
         lab = self.app.page.labels.get(k)
@@ -189,7 +190,7 @@ class ResearchWindow:
                 self.v[k].set(str(sw[k]))
         se = spec.get("series")
         self.v["series"].set(self.names.get(se["field"], se["field"]) if se else self.none)
-        self.v["values"].set(", ".join(str(x) for x in se["values"]) if se else "")
+        self.v["values"].set(shown(("; " if self.app.lang in COMMA else ", ").join(str(x) for x in se["values"]), self.app.lang) if se else "")
         self.v["repeats"].set(str(spec.get("repeats", 1)))
         self.v["seed"].set(str(spec.get("seed", 1)))
         self.refresh()

@@ -320,7 +320,8 @@ def summary(f: Fit, lang: str, units: tuple[str, str] = ("", "")) -> list[str]:
         out.append(("Belirsizlik girilmedi: ağırlıksız uydurma; hatalar noktaların saçılımından, χ² anlamsız."
                     if tr else "No uncertainties were entered: unweighted fit; the errors come from the scatter of the points, χ² means nothing."))
     out.append(f"{'artıkların RMS değeri' if tr else 'rms of the residuals'} = {f.rms:.3g}")
-    return out
+    from lab_common.decimals import shown
+    return [shown(s, lang) for s in out]
 
 
 def verdict(f: Fit, lang: str) -> str:

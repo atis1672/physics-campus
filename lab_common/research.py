@@ -27,6 +27,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
 
+from lab_common.decimals import shown, shown_svg
+
 FORMAT = 1
 
 
@@ -260,7 +262,7 @@ def svg_chart(title, xlabel, ylabel, lines, width=640, height=420) -> str:
         if er is None:
             if len(pts) > 1:
                 d = " ".join(f"{p:.1f},{q:.1f}" for p, q in pts)
-                dash = ' stroke-dasharray="5,4"' if dashed else ""
+                dash = ' stroke-dasharray="5.4"' if dashed else ""
                 out.append(f'<polyline points="{d}" fill="none" stroke="{col}" stroke-width="1.6"{dash}/>')
         else:
             if len(pts) > 1:
@@ -332,14 +334,14 @@ def write(folder, spec: dict, rows: list, study: Study, lang: str, meta: dict) -
                     lines.append((name if j == 0 else "", fine, ys, None, "#111827" if len(curves) == 1 else COLOURS[j % len(COLOURS)], True))
         svg = svg_chart(label[i], meta.get("sweep_label", sw), f"{label[i]}" + (f" ({unit})" if unit else ""), lines)
         p = folder / f"chart_{n + 1}_{key}.svg"
-        p.write_text(svg, encoding="utf-8")
+        p.write_text(shown_svg(svg, lang), encoding="utf-8")
         paths[f"chart_{key}"] = p
     lines_out = []
     if study.analyse is not None:
         lines_out, charts = study.analyse(spec, summary, lang)
         for name, svg in charts:
             p = folder / name
-            p.write_text(svg, encoding="utf-8")
+            p.write_text(shown_svg(svg, lang), encoding="utf-8")
             paths[name] = p
     p = folder / "methods.md"
     p.write_text(methods(spec, study, lang, meta, len(rows), lines_out), encoding="utf-8")
@@ -360,9 +362,11 @@ def methods(spec, study, lang, meta, n_rows, analysis) -> str:
     lines = [f"# {'Yöntem' if tr else 'Methods'}: {', '.join(x for x in (meta['lab'], meta['page'], meta['experiment']) if x)}", "",
              method[0 if tr else 1], ""]
     if tr:
-        lines += [f"- Taranan alan: {meta.get('sweep_label', sw['field'])}, {len(vals)} değer, {vals[0]:g} … {vals[-1]:g}"
+        lines = [shown(s, lang) for s in lines]
+        lines += [*(shown(s, lang) for s in [
+                      f"- Taranan alan: {meta.get('sweep_label', sw['field'])}, {len(vals)} değer, {vals[0]:g} … {vals[-1]:g}"
                   + (f" (çözümleme için ek: {', '.join(f'{float(v):.6g}' for v in sw['extra'])})" if sw.get("extra") else ""),
-                  *([f"- Seri: {meta.get('series_label', se['field'])} = {', '.join(_num(v) for v in se['values'])}"] if se else []),
+                  *([f"- Seri: {meta.get('series_label', se['field'])} = {', '.join(_num(v) for v in se['values'])}"] if se else [])]),
                   f"- Sabit alanlar: {json.dumps(spec.get('fields', {}), ensure_ascii=False)}",
                   f"- Tekrar: {spec.get('repeats', 1)}; tohum {spec.get('seed', 1)} ile başlar, her nokta bir artar (results.csv'de her noktanın tohumu)",
                   f"- Hata: tekrarların ortalamasının standart hatası ile koşuların kendi hatalarının birleşiminden (√Σσᵢ²/n) büyük olanı "
@@ -376,7 +380,7 @@ def methods(spec, study, lang, meta, n_rows, analysis) -> str:
                   f"- Errors: the larger of the standard error of the mean of the repeats and the runs' own errors joined (√Σσᵢ²/n) "
                   f"(with one repeat the run's own error); {n_rows} points"]
     if analysis:
-        lines += ["", "## " + ("Çözümleme" if tr else "Analysis"), ""] + [f"- {a}" for a in analysis]
+        lines += ["", "## " + ("Çözümleme" if tr else "Analysis"), ""] + [shown(f"- {a}", lang) for a in analysis]
     lines += ["", "## " + ("Program" if tr else "Software"), "",
               f"- {meta['program']} {meta['version']}, Python {platform.python_version()}, NumPy {numpy.__version__}, SciPy {scipy.__version__}",
               f"- {'Tarih' if tr else 'Date'}: {time.strftime('%Y-%m-%d')}",

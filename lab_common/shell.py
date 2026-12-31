@@ -15,6 +15,7 @@ from tkinter import filedialog, messagebox, ttk
 import numpy as np
 
 from lab_common import edit_actions, palette
+from lab_common.decimals import shown
 from lab_common import experiment as EX
 from lab_common import report as RP
 from lab_common import textsize, theme, window
@@ -934,6 +935,7 @@ class LabApp:
         theme.update_titlebars(self.root)
 
     def set_info(self, s):
+        s = shown(s, self.lang)
         box = self.info_box
         if box.get("1.0", "end-1c") == s:
             return
@@ -948,7 +950,7 @@ class LabApp:
         box.yview_moveto(top if same else 0)
 
     def say(self, s, error=False):
-        self.status.configure(text=s, fg=self.pal["err"] if error else self.pal["muted"])
+        self.status.configure(text=shown(s, self.lang), fg=self.pal["err"] if error else self.pal["muted"])
 
     def _glow(self):
         self.view.glow = self.glow_var.get()

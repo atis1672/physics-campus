@@ -12,6 +12,7 @@ import tkinter as tk
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageTk
 
+from lab_common.decimals import pen, shown
 from lab_common.plotview import PlotView, fine_log_ticks, tick_text
 from lab_common import textsize
 from lab_common.textsize import fnt
@@ -161,7 +162,7 @@ class View3D(tk.Canvas):
         if solid:                                         # opaque faces (a surface): far ones first, each with a darker edge
             quads = np.stack([np.asarray(f[0], float).reshape(-1, 3)[:4] for f in solid])
             x, y, d = self.project(quads, w, h)
-            dr = ImageDraw.Draw(img)
+            dr = pen(img)
             for i in np.argsort(d.mean(axis=1)).tolist():
                 c = tuple(int(v) for v in solid[i][1])
                 dr.polygon(list(zip(x[i].tolist(), y[i].tolist())), fill=c, outline=tuple(int(0.62 * v) for v in c))
@@ -172,7 +173,7 @@ class View3D(tk.Canvas):
             over = Image.new("L", (w, h), 0)
             ImageDraw.Draw(over).polygon(list(zip(x.tolist(), y.tolist())), fill=int(alpha * 255))
             img.paste(Image.new("RGB", (w, h), tuple(int(c) for c in col)), (0, 0), over)
-        dr = ImageDraw.Draw(img)
+        dr = pen(img)
         for pts, col, width, closed in self.frames:
             x, y, _d = self.project(pts, w, h)
             xy = list(zip(x.tolist(), y.tolist()))
@@ -226,7 +227,7 @@ class View3D(tk.Canvas):
             small = top.resize((max(1, w // s), max(1, h // s)), Image.BILINEAR if hasattr(Image, "BILINEAR") else 2)
             soft = small.filter(ImageFilter.GaussianBlur(1.6 * k)).resize((w, h), 2)
             img = ImageChops.add(img, soft if self.soft >= 1 else soft.point(lambda q, k=self.soft: int(q * k)))
-        dr = ImageDraw.Draw(img)
+        dr = pen(img)
         f = _font(int(13 * k))
         boxes = []                                       # labels already drawn: one that would cover another moves by a line
         for pt, text in self.labels:
@@ -243,7 +244,7 @@ class View3D(tk.Canvas):
                 dr.rectangle((x0 - 3 * k, y0 + dy - 2 * k, x1 + 3 * k, y1 + dy + 2 * k), fill=(14, 18, 27))   # readable over a bright surface
             dr.text(tuple(at), text, fill=(205, 212, 225), font=f)
         self.label_boxes = boxes                         # the tests check that no two labels cover each other
-        for i, text in enumerate(self.caption):
+        for i, text in enumerate(shown(s) for s in self.caption):
             at = (12 * k, (8 + 18 * i) * k)
             if hasattr(dr, "textbbox"):                      # a dark backing, so that a caption stays readable over a light picture
                 x0, y0, x1, y1 = dr.textbbox(at, text, font=f)
