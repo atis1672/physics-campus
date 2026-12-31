@@ -5,7 +5,7 @@ T = {
     "linac": ("Linak", "Linac"),
     "linac_d": ("Süperiletken elektron linakı: kovukta hızlanma, demet sıkıştırma, kızılötesi FEL.", "Superconducting electron linac: acceleration in the cavities, bunch compression, infrared FEL."),
     "la_kind": ("Deney", "Experiment"), "k_rf": ("RF kovukları: hızlanma ve faz", "RF cavities: acceleration and phase"), "k_chicane": ("Demet sıkıştırma (şikan)", "Bunch compression (chicane)"),
-    "k_irfel": ("Kızılötesi FEL dalgaboyu", "Infrared FEL wavelength"),
+    "k_irfel": ("Kızılötesi FEL dalga boyu", "Infrared FEL wavelength"),
     "la_tarla": ("TARLA değerleri", "TARLA values"),
     # fields
     "la_w_inj": ("Giriş enerjisi (MeV)", "Injection energy (MeV)"), "la_cav3": ("Kovuk, MV/m, φ°", "Cav., MV/m, φ°"),
@@ -16,7 +16,7 @@ T = {
     # graphs
     "la_p_phase": ("Bir kovukta kazanç", "Gain in one cavity"), "la_p_along": ("Linak boyunca enerji", "Energy along the linac"), "la_p_long": ("Çıkışta boyuna faz uzayı", "Longitudinal phase space out"),
     "la_p_zd": ("Faz uzayı: önce, sonra", "Phase space: before, after"), "la_p_cur": ("Akım profili", "Current profile"), "la_p_scan": ("Boy ve R56", "Length and R56"),
-    "la_p_band": ("Dalgaboyu aralığı", "Wavelength range"), "la_p_k": ("K ile ayar", "Tuning with K"), "la_p_line": ("Tek elektronun tayfı", "Spectrum of one electron"),
+    "la_p_band": ("Dalga boyu aralığı", "Wavelength range"), "la_p_k": ("K ile ayar", "Tuning with K"), "la_p_line": ("Tek elektronun tayfı", "Spectrum of one electron"),
     "la_x_phase": ("faz (°)", "phase (°)"), "la_x_cav": ("z (m)", "z (m)"),
     # legend
     "la_l_slow": ("bu giriş enerjisi", "this energy in"), "la_l_fast": ("β = 1", "β = 1"), "la_l_ref": ("referans elektron", "reference electron"), "la_l_bunch": ("demet", "bunch"),
@@ -62,7 +62,7 @@ T = {
     "la_fel_in": ("TARLA aralığında (5–350 µm)", "Inside TARLA's range (5–350 µm)"),
     "la_fel_out": ("TARLA aralığı dışında (5–350 µm)", "Outside TARLA's range (5–350 µm)"),
     "la_fel_note": ("Kazanç ve doyum hesaplanmıyor", "Gain and saturation are not calculated"),
-    "la_cap_fel": ("Elektron her periyotta bir dalgaboyu geride kalır", "The electron falls one wavelength behind in each period"),
+    "la_cap_fel": ("Elektron her periyotta bir dalga boyu geride kalır", "The electron falls one wavelength behind in each period"),
     "la_cap_fel2": ("λ = {l:.4g} µm", "λ = {l:.4g} µm"),
     "la_tarla_set": ("TARLA'nın yayımlanan değerleri yazıldı", "TARLA's published values were filled in"),
 }

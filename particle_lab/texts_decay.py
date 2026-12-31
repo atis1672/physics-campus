@@ -22,7 +22,7 @@ T = {
                   "Compton edge of {e:g} keV at {c:.1f} keV, backscatter {b:.1f} keV (the backscatter peak comes from a shield; there is none here)"),
     "dk_s_escape": ("{e:g} keV: tek kaçış {s:.1f} keV, çift kaçış {d:.1f} keV (çift oluşumu, 511 keV fotonların kaçması)",
                     "{e:g} keV: single escape {s:.1f} keV, double escape {d:.1f} keV (pair production, 511 keV photons escaping)"),
-    "dk_s_xesc": ("{e:g} keV: {n} K X-ışını ({x:g} keV) kaçarsa {r:.1f} keV'te kaçış tepesi", "{e:g} keV: if a K X-ray of {n} ({x:g} keV) escapes, an escape peak at {r:.1f} keV"),
+    "dk_s_xesc": ("{e:g} keV: {n} K X-ışını ({x:g} keV) kaçarsa {r:.1f} keV'de kaçış tepesi", "{e:g} keV: if a K X-ray of {n} ({x:g} keV) escapes, an escape peak at {r:.1f} keV"),
     "dk_s_sum": ("Toplam tepe {e:.1f} keV: net alan {a} (aynı bozunmanın iki fotonu birlikte; kaynak yaklaştıkça büyür)",
                  "Sum peak {e:.1f} keV: net area {a} (two photons of one decay together; grows as the source comes closer)"),
     "dk_s_nosum": ("Toplam tepe {e:.1f} keV: görünmüyor (kaynak uzak)", "Sum peak {e:.1f} keV: not seen (source far away)"),

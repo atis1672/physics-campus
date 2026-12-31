@@ -106,7 +106,7 @@ def entries(text, lang) -> list:
                      "B. Aune et al., Phys. Rev. ST Accel. Beams 3, 092001 (2000), table 2", None, ("linac", "rf", {})))
     for name, (per, n_per, (k0, k1)) in LI.UNDULATORS.items():
         rows = [(("Periyot", "Period"), f"{per:g} mm", False), (("Periyot sayısı", "Periods"), str(n_per), False), (("K aralığı", "Range of K"), f"{k0:g}–{k1:g}", False),
-                (("15–40 MeV'de dalgaboyu", "Wavelength at 15–40 MeV"), f"{1e6 * float(LI.fel_wavelength(40, per, k0)):.3g}–{1e6 * float(LI.fel_wavelength(15, per, k1)):.3g} µm", True)]
+                (("15–40 MeV'de dalga boyu", "Wavelength at 15–40 MeV"), f"{1e6 * float(LI.fel_wavelength(40, per, k0)):.3g}–{1e6 * float(LI.fel_wavelength(15, per, k1)):.3g} µm", True)]
         out.append(Entry(f"acc:{name.lower()}", G_ACC, f"{name} (TARLA)", f"λu = {per:g} mm", rows,
                          "H. Tugay, S. Özkorucuklu, SDU Journal of Science (E-Journal) 9, 95 (2014)",
                          ("K tepe değeri olarak okundu (makalenin 2,5–250 µm aralığıyla uyumlu)", "K read as the peak value (consistent with the paper's 2.5–250 µm range)"),

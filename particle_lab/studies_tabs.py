@@ -1175,13 +1175,13 @@ STUDIES_TABS = {
                 "tune_x": ("ν_x", "ν_x"), "tune_y": ("ν_y", "ν_y"), "circ": ("çevre (m)", "circumference (m)"), "kev": ("foton (keV)", "photon (keV)"), "ey": ("εy (pm)", "εy (pm)")},
         defaults={"field": "tune_x", "start": 0.2, "stop": 0.4, "step": 0.013, "repeats": 1}),
     ("light", "fel"): Study(
-        quantities=(("lam", ("Dalgaboyu", "Wavelength"), "Å"), ("rho", ("10⁴ × Pierce parametresi ρ", "10⁴ × Pierce parameter ρ"), ""), ("g1", ("1B kazanç uzunluğu (benzetim)", "1D gain length (simulated)"), "m"),
+        quantities=(("lam", ("Dalga boyu", "Wavelength"), "Å"), ("rho", ("10⁴ × Pierce parametresi ρ", "10⁴ × Pierce parameter ρ"), ""), ("g1", ("1B kazanç uzunluğu (benzetim)", "1D gain length (simulated)"), "m"),
                     ("gain", ("3B kazanç uzunluğu (Ming Xie)", "3D gain length (Ming Xie)"), "m"), ("sat", ("Doyum gücü", "Power at saturation"), "GW"), ("zsat", ("Doyum uzunluğu", "Saturation length"), "m")),
         measure=_measure_fel, exact=_exact_fel, analyse=_analyse_fel,
         method=("Tek frekanslı, bir boyutlu denklemler 4096 elektronla, verilen enerji yayılımıyla ve rezonansta RK4 ile çözülür (128 enerji × 32 faz, sessiz başlangıç); gücün üstel büyüdüğü bölgenin (10⁻⁶–10⁻², "
                 "Bonifacio birimi) eğiminden 1B kazanç uzunluğu, hatası iki yarının eğim farkı/2. Karşılaştırma: Gauss yayılımlı "
                 "doğrusallaştırılmış denklemlerin dağılım bağıntısı λ = ∫f(p)/(λ − p)²dp. 3B kazanç, doyum gücü ve uzunluğu Ming Xie'nin uydurmasından (Huang ve Kim 2007); "
-                "dalgaboyu 13,056λu[cm](1 + K²/2)/E² Å ile. SASE sivrileri ve inceltme (taper) yoktur.",
+                "dalga boyu 13,056λu[cm](1 + K²/2)/E² Å ile. SASE sivrileri ve inceltme (taper) yoktur.",
                 "The one-frequency, one-dimensional equations are solved with RK4 for 4096 electrons with the given energy spread at resonance (128 energies × 32 phases, a quiet start); the slope of the exponential part of the "
                 "power (10⁻⁶–10⁻² in Bonifacio's units) gives the 1D gain length, its error half the difference between the slopes of the two halves. "
                 "Comparison: the dispersion relation of the linearised equations with a Gaussian spread, λ = ∫f(p)/(λ − p)²dp. 3D gain, power and length of saturation from Ming "
@@ -1192,7 +1192,7 @@ STUDIES_TABS = {
         labels={"ka": ("I (kA)", "I (kA)"), "e_gev": ("E (GeV)", "E (GeV)"), "period": ("λu (mm)", "λu (mm)"), "k": ("K", "K"), "emit_n": ("εn (µm)", "εn (µm)"), "spread": ("σ_E (%)", "σ_E (%)"), "beta": ("β (m)", "β (m)")},
         defaults={"field": "ka", "start": 1, "stop": 6, "step": 0.5, "repeats": 1}),
     ("light", "plasma"): Study(
-        quantities=(("lamp", ("Plazma dalgaboyu", "Plasma wavelength"), "µm"), ("amp", ("Dalganın en büyük alanı", "Largest field of the wake"), "GV/m"), ("gain", ("Tek elektronun enerjisi (1B)", "Energy of the electron (1D)"), "GeV"),
+        quantities=(("lamp", ("Plazma dalga boyu", "Plasma wavelength"), "µm"), ("amp", ("Dalganın en büyük alanı", "Largest field of the wake"), "GV/m"), ("gain", ("Tek elektronun enerjisi (1B)", "Energy of the electron (1D)"), "GeV"),
                     ("way", ("O enerjiye kadar yol", "Way to that energy"), "cm"), ("lu", ("3B ölçekleme kazancı (Lu)", "Gain of the 3D scaling (Lu)"), "GeV"), ("drift", ("10³ × hareket sabitinin kayması", "10³ × drift of the constant of motion"), "")),
         measure=_measure_plasma, exact=_exact_plasma, analyse=_analyse_plasma,
         method=("Gauss darbesinin ardındaki bir boyutlu, doğrusal olmayan, yarı durağan plazma dalgası RK4 ile (4000 nokta); ilk dalganın arkasına konan elektron hızlandıran bölgeden çıkana dek izlenir. "

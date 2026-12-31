@@ -262,7 +262,7 @@ Gauss çözünürlük, eşik ve Poisson sayım.
     dN/dW ∝ F(Z, W) p W (W₀ − W)² S(W),  S = 1 (izinli),  S = p² + q², q = W₀ − W (birinci yasaklı tek)
     F(Z, W) = 2(1 + γ)(2pR)^{2γ−2} e^{πη} |Γ(γ + iη)|² / Γ(2γ + 1)²,  γ = √(1 − (αZ)²),  η = ±αZ W/p (β⁻ +, β⁺ −; Z kız çekirdeğin)
     Kurie işlevi K = √(N/(F p W S)) ∝ (W₀ − W);  f = ∫₁^{W₀} F p W (W₀ − W)² S dW;  log ft, t = T½ / dal
-    ⚠ sınır: çekirdeğin sonlu boyu, perdeleme ve ışınım düzeltmeleri yok (ağır çekirdeklerde log ft'de birkaç yüzde)
+    ⚠ sınır: çekirdeğin sonlu boyutu, perdeleme ve ışınım düzeltmeleri yok (ağır çekirdeklerde log ft'de birkaç yüzde)
 ### Türetme
 Fermi'nin altın kuralı: bozunma hızı ∝ |M|² × son durum yoğunluğu. Elektron ve nötrino arasında enerji paylaşımı p²dp · (W₀ − W)²dq
 evre uzayını verir; Fermi işlevi kız çekirdeğin Coulomb alanının elektron dalgasını çekirdekte büyütmesidir (β⁻) ya da küçültmesi (β⁺).
@@ -303,8 +303,8 @@ hesaplanmaz, ENSDF'den alınır.
     kısmi γ yarı ömrü T½,γ = T½ (1 + α);  engellenme = T½,γ(ölçülen)/T½(Weisskopf);  B(E2) Weisskopf birimi
     ⚠ sınır: tek parçacık tahmini, yalnız mertebe; toplu (collective) geçişler çok daha hızlıdır
 ### Türetme
-Çok kutuplu ışıma alanının çekirdekteki tek protonla etkileşimi; uzun dalgaboyu yaklaşımında (kR ≪ 1) hız k^{2L+1}R^{2L} gider: her
-kutup derecesi (kR)² kadar yavaşlatır, magnetik geçiş elektrikten (ħ/m_pcR)² kadar yavaştır.
+Çok kutuplu ışıma alanının çekirdekteki tek protonla etkileşimi; uzun dalga boyu yaklaşımında (kR ≪ 1) hız k^{2L+1}R^{2L} gider: her
+kutup derecesi (kR)² kadar yavaşlatır, manyetik geçiş elektrikten (ħ/m_pcR)² kadar yavaştır.
 ### Sayısal yöntem ve hata
 Kapalı formüller; Krane'in yuvarlak sayılarıyla ve ¹³⁷ᵐBa (M4), ⁵⁷Fe (M1), ¹⁵²Sm'nin B(E2)'si (ENSDF) ile karşılaştırılır.
 ### Geçerlilik sınırı
@@ -321,7 +321,7 @@ oluştukları yerde bırakır. Bir bozunmanın bütün fotonları birlikte izlen
     serbest yol s = −ln(u)/(μρ),  μ = μ_fe + μ_Compton + μ_çift (koherent saçılma izlenmez)
     Klein–Nishina dσ/dΩ = (r_e²/2)(E'/E)²(E'/E + E/E' − sin²θ),  E' = E/(1 + (E/mc²)(1 − cosθ))
     Compton kenarı E_C = E·2ε/(1 + 2ε), ε = E/mc²;  geri saçılma tepesi E/(1 + 2ε)
-    çözünürlük NaI FWHM = 7 % · 661.657 keV · √(E/661.657 keV);  HPGe FWHM² = 0.8² + 2.355² · F · w · E + (5.8×10⁻⁴E)²,  F = 0.1, w = 2.96 eV
+    çözünürlük NaI FWHM = %7 · 661.657 keV · √(E/661.657 keV);  HPGe FWHM² = 0.8² + 2.355² · F · w · E + (5.8×10⁻⁴E)²,  F = 0.1, w = 2.96 eV
     tepe: düz art alan üstünde Gauss (Poisson ağırlıklı en küçük kareler);  tam enerji verimi = net alan / yayınlanan foton
     ⚠ sınır: çıplak kristal (kutu, yansıtıcı, ölü katman, kalkan, geri saçılma tepesi yok); verim gerçek dedektörden yüksektir
 ### Türetme
@@ -462,7 +462,7 @@ Overlapping peaks are not separated; the calibration comes from the file.
 G. Gilmore (2008) ch. 6.
 """),
     "scatter": ("""# Saçılma
-Elektronların çekirdeklerden esnek saçılması: Rutherford ve Mott kesitleri, çekirdek yükünün form faktörü, çekirdeklerin boyu.
+Elektronların çekirdeklerden esnek saçılması: Rutherford ve Mott kesitleri, çekirdek yükünün form faktörü, çekirdeklerin boyutu.
 
 ## Mott saçılması ve form faktörü
 ### Model ve varsayımlar
@@ -473,10 +473,10 @@ ayarlı.
     dσ/dΩ = (Zαħc/2E)² cos²(θ/2)/sin⁴(θ/2) · E'/E · |F(q)|²,  E'/E = 1/(1 + (2E/Mc²) sin²(θ/2))
     q = 2√(EE') sin(θ/2)/ħc;  F(q) = (4π/Zq) ∫ ρ(r) sin(qr) r dr,  F(0) = 1
     düzgün küre F = 3(sin qR − qR cos qR)/(qR)³;  ilk sıfır qR = 4.493;  rms² = −6 dF/dq²|₀
-    ⚠ sınır: birinci Born: ağır çekirdekte Coulomb bozulması sıfırları doldurur; ışınım düzeltmesi ve magnetik saçılma yok
+    ⚠ sınır: birinci Born: ağır çekirdekte Coulomb bozulması sıfırları doldurur; ışınım düzeltmesi ve manyetik saçılma yok
 ### Türetme
 Rutherford kesiti Coulomb potansiyelinin Fourier dönüşümünün karesidir; Dirac elektronu için spin cos²(θ/2) çarpanını getirir (Mott).
-Yayılmış yük için potansiyelin dönüşümü yoğunluğun dönüşümüyle çarpılır: form faktörü. Kırınım minimumu çekirdeğin boyunu verir.
+Yayılmış yük için potansiyelin dönüşümü yoğunluğun dönüşümüyle çarpılır: form faktörü. Kırınım minimumu çekirdeğin boyutunu verir.
 ### Sayısal yöntem ve hata
 Form faktörleri kapalı biçimlerden; testte yoğunluğun sayısal Fourier dönüşümüne eşit. Fermi yoğunluğunun yarı yoğunluk yarıçapı rms'den
 kesin momentlerle (ikiye bölme).
@@ -486,7 +486,7 @@ Düzlem dalga; ağır çekirdekte ölçülen minimumlar dolu ve kaymıştır (DW
 N. F. Mott, Proc. R. Soc. A 124, 425 (1929); R. Hofstadter, Rev. Mod. Phys. 28, 214 (1956); I. Angeli, K. P. Marinova, At. Data Nucl.
 Data Tables 99, 69 (2013); K. S. Krane (1988) bölüm 3.
 
-## Çekirdeklerin boyu: R = r₀ A^(1/3)
+## Çekirdeklerin boyutu: R = r₀ A^(1/3)
 ### Model ve varsayımlar
 Ölçülmüş rms yük yarıçapları (Angeli–Marinova 2013) eşdeğer düzgün küre yarıçapına çevrilir.
 ### Denklemler
@@ -765,7 +765,7 @@ program and does not run here. The laboratory and FLUKA do not define the quanti
     ⚠ limit: the energy spread of ¹²C is not written, it stays a note in the file: the manual does not state its unit
 ### Derivation
 From E² = p² + m², E dE = p dp, that is dp = dT/β. The full width at half maximum of a Gaussian is 2√(2 ln 2) σ = 2.3548 σ. A cyclic change
-of the axes keeps them right handed, so the force and the bend keep their sign: a positive charge bends towards −x.
+of the axes keeps them right-handed, so the force and the bend keep their sign: a positive charge bends towards −x.
 ### Numerical method and error
 In the test: the spread against the momenta of the beam that the laboratory draws, within 0.6 %; the width within 4 % (4000 particles); the
 field against the bend of the laboratory's track, within 1 %. The conversion of the spread is first order; at a spread of 20 % its error is
@@ -1160,7 +1160,7 @@ M. Sands, "The physics of electron storage rings", SLAC-121 (1970); S. Y. Lee, A
 """),
     "linac": ("""# Linak
 TESLA tipi süperiletken kovuklarla bir elektron linakı: dokuz hücreli duran dalga kovuğunda hızlanma, demeti sıkıştıran manyetik şikan ve
-kızılötesi serbest elektron lazerinin dalgaboyu aralığı. TARLA (Ankara) ön ayarı yalnız yayımlanmış sayıları kullanır.
+kızılötesi serbest elektron lazerinin dalga boyu aralığı. TARLA (Ankara) ön ayarı yalnız yayımlanmış sayıları kullanır.
 
 ## RF kovukları: hızlanma ve faz
 ### Model ve varsayımlar
@@ -1206,7 +1206,7 @@ Enine dağılım ve şikanın enine etkileri yok.
 ### Kaynaklar
 P. Emma, "Bunch compression", CERN Accelerator School; S. Y. Lee, Accelerator Physics (2019); T. P. Wangler (2008).
 
-## Kızılötesi FEL dalgaboyu
+## Kızılötesi FEL dalga boyu
 ### Model ve varsayımlar
 Düzlemsel ondülatör, eksende uzak alan; tek elektronun tayf çizgisi. Kazanç, doyma ve osilatör kavite kayıpları bu sekmede yok (Işık
 sekmesindeki FEL'e bakın).
@@ -1215,7 +1215,7 @@ sekmesindeki FEL'e bakın).
     salınım genliği x̂ = Kλ_u/(2πγβ);  çizgi biçimi (sin(πNx)/(πNx))²,  x = ω/ω₁ − 1,  tam genişlik 0.886/N
     ⚠ sınır: K tepe değeri olarak okunur; enerji yayılımı ve yayınım çizgiyi genişletir, burada yoktur
 ### Türetme
-Ortalama hızın ışık hızından geri kalması (1 + K²/2)/(2γ²) ile ölçülür; bir periyotta elektron ışıktan tam bir dalgaboyu geri kalınca
+Ortalama hızın ışık hızından geri kalması (1 + K²/2)/(2γ²) ile ölçülür; bir periyotta elektron ışıktan tam bir dalga boyu geri kalınca
 yayılan dalgalar üst üste biner.
 ### Sayısal yöntem ve hata
 Kapalı formüller; TARLA U25 ve U90 ondülatörleri 15–40 MeV'de yayımlanmış 2.5–250 µm tasarım aralığının %25 içinde.
@@ -1367,14 +1367,14 @@ denklemleri.
     1B: dθ/dz = p,  dp/dz = −(A e^{iθ} + kk),  dA/dz = ⟨e^{−iθ}⟩ (+ uyumsuzluk)
     ⚠ sınır: SASE dikenleri, taper ve zaman bağımlılığı yok; çıkan güç ortalama bir değerdir
 ### Türetme
-Işık alanı elektronları dalgaboyu ölçeğinde demetler (mikro-demetlenme); demetlenmiş elektronlar tutarlı yayar ve alanı büyütür. Bu
+Işık alanı elektronları dalga boyu ölçeğinde demetler (mikro-demetlenme); demetlenmiş elektronlar tutarlı yayar ve alanı büyütür. Bu
 kararsızlık kübik bir denklem verir; büyüme oranı √3 (ρ biriminde).
 ### Sayısal yöntem ve hata
 LCLS tasarımı (Huang–Kim 2007) ρ = 4.5×10⁻⁴ ve L_g = 4.3 m; 1B denklemlerde büyüme oranı √3, ilk tepe gücü 1.37 ve enerji korunumu testte.
 Araştırma modu kazanç uzunluğunu alanın üstel büyümesinden ölçer. Enerji yayılımı olan demet düzenli başlatılır (eşit olasılıklı enerjiler ×
 eşit aralıklı fazlar); sonuç dağınım bağıntısının köküyle %0.1 içinde aynıdır.
 ### Geçerlilik sınırı
-Osilatör FEL'leri yok (Linak sekmesi yalnız dalgaboyunu verir).
+Osilatör FEL'leri yok (Linak sekmesi yalnız dalga boyunu verir).
 ### Kaynaklar
 R. Bonifacio, C. Pellegrini, L. M. Narducci, Opt. Commun. 50, 373 (1984); M. Xie, Proc. PAC 1995, 183; Z. Huang, K.-J. Kim, Phys. Rev. ST Accel.
 Beams 10, 034801 (2007).
