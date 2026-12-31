@@ -14,7 +14,7 @@ Kenarları dolanan (periyodik) L×L kare örgü, sᵢ = ±1, dış alan H. Kanon
     Yang: m = (1 − sinh⁻⁴(2K))^{1/8} (T < T_c), 0 üstünde
     Metropolis kabul olasılığı min(1, e^{−ΔE/T});  Wolff/Swendsen–Wang bağ olasılığı p = 1 − e^{−2J/T}
     özilinti süresi τ = ½ + Σ_t ρ(t);  ortalamanın hatası √(2τ var/n)
-    ⚠ sınır: sonlu L×L periyodik örgü; T_c yakınında sonlu boy etkileri ve kritik yavaşlama hatayı büyütür
+    ⚠ sınır: sonlu L×L periyodik örgü; T_c yakınında sonlu boyut etkileri ve kritik yavaşlama hatayı büyütür
 ### Türetme
 Monte Carlo, ayrıntılı denge P(a)W(a→b) = P(b)W(b→a) sağlayan bir Markov zinciriyle Boltzmann dağılımından örnek çeker; Metropolis
 kuralı bunu sağlar. Wolff ve Swendsen–Wang eşit komşuları p olasılığıyla bağlayıp kümeleri birlikte çevirir (Fortuin–Kasteleyn);
@@ -391,7 +391,7 @@ T sıcaklığında ısıl dengede foton gazı; mükemmel soğurucu yüzey.
     B_λ = (2hc²/λ⁵) / (e^{hc/λkT} − 1),   B_ν = (2hν³/c²) / (e^{hν/kT} − 1)
     tepeler: hc/(λ_max kT) = 5 + W(−5e^{−5}) = 4.9651,  hν_max/kT = 3 + W(−3e^{−3}) = 2.8214  (W: Lambert)
     çıkış M = π∫B dν = σT⁴,  σ = 2π⁵k⁴/(15h³c²);  foton yoğunluğu n = (2ζ(3)/π²)(kT/ħc)³
-    ⚠ sınır: ideal kara cisim (soğurganlık 1); gerçek yüzeyin salımlılığı dalgaboyuna bağlıdır
+    ⚠ sınır: ideal kara cisim (soğurganlık 1); gerçek yüzeyin salımlılığı dalga boyuna bağlıdır
 ### Türetme
 Kovuktaki elektromanyetik kiplerin sayısı ν²dν ile artar; her kip Bose–Einstein ortalama enerjisi hν/(e^{hν/kT} − 1) taşır. Tepe
 koşulu dB/dλ = 0, (x − 5)eˣ + 5 = 0 denklemini verir; çözümü Lambert W ile kapalıdır.
@@ -399,7 +399,7 @@ koşulu dB/dλ = 0, (x − 5)eˣ + 5 = 0 denklemini verir; çözümü Lambert W 
 Toplam çıkış Planck yasasının sayısal integraliyle (SciPy quad), σT⁴ ile 10⁻⁹ düzeyinde uyar. Sabitler CODATA 2018 (SciPy). Rengin
 gösterimi CIE 1931 renk eşleme işlevlerinin analitik uydurmasıyla sRGB'ye çevrilir: bir gösterimdir, ölçüm değildir.
 ### Geçerlilik sınırı
-İdeal kara cisim; gerçek yüzeyin salımı ε(λ) < 1 ile çarpılır. Kırınım ve dalgaboyu kovuk boyuna yaklaşınca kip sayımı değişir.
+İdeal kara cisim; gerçek yüzeyin salımı ε(λ) < 1 ile çarpılır. Kırınım ve dalga boyu kovuk boyutuna yaklaşınca kip sayımı değişir.
 ### Kaynaklar
 M. Planck, Ann. Phys. 4, 553 (1901); C. Wyman, P.-P. Sloan, P. Shirley, J. Comput. Graph. Tech. 2, 1 (2013); CODATA 2018.
 """

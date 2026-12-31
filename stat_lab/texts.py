@@ -185,7 +185,7 @@ T = {
                     "Calculation: Planck's law (CODATA constants), the peaks exactly with Lambert W, the total exitance by numerical "
                     "integration against σT⁴. Picture: the disc in the colour of the body, with the analytic fit of the CIE 1931 colour "
                     "matching functions (Wyman et al. 2013); the brightness only in the halo around it."),
-    "i_wien": ("Tepe dalgaboyu λ_max = {l:.2f} nm (sayısal tepe {n:.2f} nm); λ_max·T = {b:.6f} mm·K (Wien)",
+    "i_wien": ("Tepe dalga boyu λ_max = {l:.2f} nm (sayısal tepe {n:.2f} nm); λ_max·T = {b:.6f} mm·K (Wien)",
                "Peak wavelength λ_max = {l:.2f} nm (numerical peak {n:.2f} nm); λ_max·T = {b:.6f} mm·K (Wien)"),
     "i_wien_nu": ("Frekansta tepe ν_max = {f:.2f} THz (c/ν_max = {l:.1f} nm: λ ve ν tayflarının tepeleri farklı yerdedir)",
                   "Peak in frequency ν_max = {f:.2f} THz (c/ν_max = {l:.1f} nm: the λ and ν spectra peak at different places)"),
@@ -195,7 +195,7 @@ T = {
     "p_occ": ("Ortalama doluluk ⟨n⟩", "Mean occupation ⟨n⟩"), "p_mu": ("Kimyasal potansiyel μ", "Chemical potential μ"),
     "p_cv": ("Isı sığası C/Nk", "Heat capacity C/Nk"), "p_n0": ("Yoğuşan oran N₀/N", "Condensed fraction N₀/N"),
     "p_ctrap": ("Isı sığası C/Nk", "Heat capacity C/Nk"), "p_levels": ("En alt düzeylerdeki atomlar", "Atoms in the lowest levels"),
-    "p_blambda": ("Planck tayfı, dalgaboyu", "Planck spectrum, wavelength"), "p_bnu": ("Planck tayfı, frekans", "Planck spectrum, frequency"),
+    "p_blambda": ("Planck tayfı, dalga boyu", "Planck spectrum, wavelength"), "p_bnu": ("Planck tayfı, frekans", "Planck spectrum, frequency"),
     "p_sb": ("Toplam ışınım ve sıcaklık", "Total exitance against T"),
     "q_level_ax": ("düzey (ħω)", "level (ħω)"), "q_frac_ax": ("atom oranı", "fraction of atoms"),
     "l_sommerfeld": ("Sommerfeld", "Sommerfeld"), "l_limit": ("limit", "limit"), "l_finite": ("sonlu N düzeltmesi", "finite-N correction"),
@@ -361,7 +361,7 @@ NE GERÇEK, NE YALINLAŞTIRILMIŞ?
   η = 0,3'te yaklaşık %12). Bu seçim duvar ve virial basıncını birbirine eşit yapar.
 • Çevrimler: tersinir, sürtünmesiz, 1 mol ideal gaz, sabit ısı sığası; gerçek motorda yanma, ısı kaybı ve hızlı süreçler verimi
   düşürür.
-• Kara cisim: ideal soğurucu; gerçek yüzeylerin yayınırlığı 1'den küçüktür ve dalgaboyuna bağlıdır. Renk resmi yaklaşıktır.
+• Kara cisim: ideal soğurucu; gerçek yüzeylerin yayınırlığı 1'den küçüktür ve dalga boyuna bağlıdır. Renk resmi yaklaşıktır.
 """, """COMMANDS (type them in the Ctrl+K box, or say them with 🎤 / Ctrl+Space)
 
   Ising start                  temperature 2.3     scan
