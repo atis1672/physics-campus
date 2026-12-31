@@ -49,4 +49,7 @@ TEXTS = {
 def text(key: str, lang: str, **kw) -> str:
     tr, en = TEXTS[key]
     s = tr if lang == "tr" else en
-    return s.format(**kw) if kw else s
+    if not kw:
+        return s
+    from lab_common.decimals import shown
+    return shown(s.format(**kw), lang)
