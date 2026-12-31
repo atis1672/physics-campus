@@ -14,7 +14,7 @@ from optics_lab.constants import C, HC_EV_UM
 
 class OutOfRange(ValueError):
     def __init__(self, name, lam, lo, hi):
-        super().__init__(f"{name}: {lam:.4g} um is outside of {lo:g} ... {hi:g} um")
+        super().__init__(f"{name}: {lam:.4g} um is outside {lo:g} ... {hi:g} um")
         self.name, self.lam, self.lo, self.hi = name, lam, lo, hi
 
 

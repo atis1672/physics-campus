@@ -3,10 +3,10 @@ from __future__ import annotations
 
 T = {
     "scatter": ("Saçılma", "Scattering"),
-    "scatter_d": ("Elektronların çekirdekten esnek saçılması: Mott tesir kesiti, form faktörü, çekirdeğin boyu.",
+    "scatter_d": ("Elektronların çekirdekten esnek saçılması: Mott tesir kesiti, form faktörü, çekirdeğin boyutu.",
                   "Elastic scattering of electrons on nuclei: Mott cross section, form factor, size of the nucleus."),
     "sc_kind": ("Deney", "Experiment"), "k_mott": ("Mott saçılması ve form faktörü", "Mott scattering and form factor"),
-    "k_sizes": ("Çekirdeklerin boyu: R = r₀ A^(1/3)", "Sizes of nuclei: R = r₀ A^(1/3)"),
+    "k_sizes": ("Çekirdeklerin boyutu: R = r₀ A^(1/3)", "Sizes of nuclei: R = r₀ A^(1/3)"),
     "sc_target": ("Hedef çekirdek", "Target nucleus"), "sc_energy": ("Elektron enerjisi (MeV)", "Electron energy (MeV)"),
     "sc_model": ("Yük dağılımı", "Charge distribution"), "sc_auto": ("otomatik (hafif HO, ağır Fermi)", "automatic (light HO, heavy Fermi)"),
     "sc_sphere": ("düzgün küre", "uniform sphere"), "sc_fermi": ("Fermi (2 parametre)", "Fermi (2 parameters)"), "sc_ho": ("harmonik osilatör", "harmonic oscillator"),

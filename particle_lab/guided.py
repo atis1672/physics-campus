@@ -294,7 +294,7 @@ _GUIDED = (
             "Find how the balance of focusing and defocusing lenses holds the beam, and where it no longer can."),
            ("Parçacık proton, momentum 7 GeV/c, 24 hücre, hücre boyu 10 m, odak uzaklığı 4 m; öbür alanlar varsayılan.",
             "Particle proton, momentum 7 GeV/c, 24 cells, cell length 10 m, focal length 4 m; the other fields at their default."),
-           ("Demet halkada döner ve boyu sınırlı kalır. Hücre başına faz ilerlemesi μ = 2 arcsin(L / 4f) = 77,4°.",
+           ("Demet halkada döner ve boyutu sınırlı kalır. Hücre başına faz ilerlemesi μ = 2 arcsin(L / 4f) = 77,4°.",
             "The beam goes round and its size stays bounded. The phase advance per cell μ = 2 arcsin(L / 4f) = 77.4°."),
            ("Odak uzaklığını adım adım azaltın. Hangi değerin altında program halkayı kararsız bulur? Bunu hücre boyuyla ilişkilendirin.",
             "Lower the focal length step by step. Below which value does the program find the ring unstable? Relate it to the cell length."),
@@ -347,7 +347,7 @@ _GUIDED = (
             "Kind: beta spectrum; parent P-32, level 0 keV, branch 100 %, allowed shape, 200000 events, resolution (FWHM) 0 keV, threshold 0 keV, Kurie range "
             "automatic, relativistic Fermi function; seed 2026."),
            ("Spektrum süreklidir: elektron enerjisi sıfırdan uç noktaya kadar yayılır, ortalaması 695 keV, yani Q'nun yalnız %41'i; gerisini nötrino "
-            "götürür. Kurie çizimi düz bir doğrudur; enerji eksenini Q ≈ 1708 ± 2 keV'te keser (kütlelerden 1710,66 keV). log ft = 7,90, ENSDF ile aynı.",
+            "götürür. Kurie çizimi düz bir doğrudur; enerji eksenini Q ≈ 1708 ± 2 keV'de keser (kütlelerden 1710,66 keV). log ft = 7,90, ENSDF ile aynı.",
             "The spectrum is continuous: the electron energy spreads from zero to the end point, with a mean of 695 keV, only 41 % of Q; the neutrino takes "
             "the rest. The Kurie plot is a straight line; it crosses the energy axis at Q ≈ 1708 ± 2 keV (1710.66 keV from the masses). log ft = 7.90, the "
             "same as ENSDF."),
@@ -398,14 +398,14 @@ _GUIDED = (
             "efficiency."),
            ("Tür: gama spektrumu; kaynak Cs-137, dedektör NaI(Tl) 3″×3″, uzaklık 10 cm, etkinlik 37 kBq, süre 600 s, logaritmik eksen; tohum 2026.",
             "Kind: gamma spectrum; source Cs-137, detector NaI(Tl) 3″×3″, distance 10 cm, activity 37 kBq, live time 600 s, logarithmic axis; seed 2026."),
-           ("662 keV'te bir tepe (FWHM yaklaşık 46 keV, %7), altında düz bir Compton sürekliliği ve 477 keV'te Compton kenarı; 32 keV'te baryum X-ışınları. "
+           ("662 keV'de bir tepe (FWHM yaklaşık 46 keV, %7), altında düz bir Compton sürekliliği ve 477 keV'de Compton kenarı; 32 keV'de baryum X-ışınları. "
             "Tam enerji verimi yaklaşık 1,1·10⁻²: kristale giren 662 keV fotonlarının üçte birinden fazlası bütün enerjisini bırakır.",
             "A peak at 662 keV (FWHM about 46 keV, 7 %), a flat Compton continuum below it and the Compton edge at 477 keV; barium X-rays at 32 keV. The "
             "full-energy efficiency is about 1.1·10⁻²: more than a third of the 662 keV photons that enter the crystal leave all their energy."),
            ("Dedektörü HPGe yapıp yeniden başlatın. Tepenin genişliği ve tam enerji verimi nasıl değişir? Hangi işte hangisini seçersiniz?",
             "Switch the detector to HPGe and start again. How do the width of the peak and the full-energy efficiency change? Which one would you choose "
             "for which job?"),
-           ("Tepe yaklaşık 33 kat daralır (FWHM 46 keV'ten 1,4 keV'e), verim yarıya iner (yaklaşık 5·10⁻³): germanyum kristali daha küçük ve atom numarası "
+           ("Tepe yaklaşık 33 kat daralır (FWHM 46 keV'den 1,4 keV'e), verim yarıya iner (yaklaşık 5·10⁻³): germanyum kristali daha küçük ve atom numarası "
             "daha düşük. Birbirine yakın çizgileri ayırmak, bilinmeyen bir kaynağı tanımak için HPGe; yüksek verim, oda sıcaklığı ve düşük fiyat için NaI.",
             "The peak gets about 33 times narrower (FWHM from 46 keV to 1.4 keV), the efficiency halves (about 5·10⁻³): the germanium crystal is smaller "
             "and of lower atomic number. HPGe to separate close lines and to identify an unknown source; NaI for high efficiency, room temperature and a "
@@ -418,8 +418,8 @@ _GUIDED = (
             "therefore higher than those of a real detector (3″×3″ NaI, 25 cm, 1332 keV: model 1.38·10⁻³, IEEE 325 value 1.2·10⁻³, ratio 1.15)."),
            seed=2026, check=_gspec),
     Guided("carbon", "scatter", "mott", {"target": "C-12", "e_mev": "420", "model": "auto", "th_lo": "20", "th_hi": "120"},
-           ("Elektron saçılması: karbon çekirdeğinin boyu", "Electron scattering: the size of the carbon nucleus"),
-           ("420 MeV elektronların karbon çekirdeğinden saçılmasında tesir kesitinin açıyla nasıl düştüğünü ve çekirdeğin boyunun kırınım çukurunu "
+           ("Elektron saçılması: karbon çekirdeğinin boyutu", "Electron scattering: the size of the carbon nucleus"),
+           ("420 MeV elektronların karbon çekirdeğinden saçılmasında tesir kesitinin açıyla nasıl düştüğünü ve çekirdeğin boyutunun kırınım çukurunu "
             "nereye koyduğunu görmek.",
             "See how the cross section of 420 MeV electrons scattered by carbon nuclei falls with angle, and where the size of the nucleus puts the "
             "diffraction minimum."),
@@ -455,7 +455,7 @@ _GUIDED = (
             "Kind: three flavours (NuFIT 6.0); set-up DUNE, initial flavour muon, neutrino, normal ordering, δ = 177°, 1300 km, 2.5 GeV, density "
             "2.848 g/cm³, resolution 0."),
            ("P(νμ→νe) yaklaşık 0,072: yüz müon nötrinosundan yedisi elektron nötrinosu olarak gelir; boşlukta bu 0,049 olurdu. Karşı nötrinolarda "
-            "0,029. Δm²₃₁ teriminin ilk doruğu bu uzaklıkta 2,66 GeV'te; DUNE'un demeti bu enerjiye göre seçilmiştir.",
+            "0,029. Δm²₃₁ teriminin ilk doruğu bu uzaklıkta 2,66 GeV'de; DUNE'un demeti bu enerjiye göre seçilmiştir.",
             "P(νμ→νe) is about 0.072: seven of a hundred muon neutrinos arrive as electron neutrinos; in vacuum it would be 0.049. For antineutrinos "
             "0.029. The first maximum of the Δm²₃₁ term is at 2.66 GeV for this distance; DUNE's beam is chosen for this energy."),
            ("Kütle sıralamasını ters yapın (δ 285° olur) ve yeniden başlatın. Nötrino ve karşı nötrino olasılıkları nasıl değişir? DUNE sıralamayı neden "

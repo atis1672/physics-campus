@@ -151,7 +151,7 @@ STUDIES = {
                     ("len", ("Demet boyu σt", "Bunch length σt"), "ps"), ("crest", ("1. kovukta tepe kayması", "Crest shift in cavity 1"), "°"),
                     ("lost", ("Duran elektron", "Stopped electrons"), "")),
         measure=_measure_rf,
-        method=("Her elektron 1,3 GHz, 9 hücreli π kipli duran dalga alanında E_z = 2E_acc sin(πz/d) sin(ωt + φ) izlenir (z girişteki irisden; alan irislerde sıfır): dW/dz = E_z ve dt/dz = 1/(βc), "
+        method=("Her elektron 1,3 GHz, 9 hücreli π kipli duran dalga alanında E_z = 2E_acc sin(πz/d) sin(ωt + φ) izlenir (z girişteki iristen; alan irislerde sıfır): dW/dz = E_z ve dt/dz = 1/(βc), "
                 "hücre başına 40 adımlı RK4. Her kovuk referans elektronun o anki enerjisiyle bulunan tepeye ayarlanır, sonra verilen faz kadar kaydırılır. "
                 "20 keV'in altına düşen elektron durmuş sayılır. Yayılım ve boyun hatası σ/√(2N). Karşılaştırma: β = 1 formülleri.",
                 "Every electron is tracked through the field of a 1.3 GHz nine-cell π-mode standing wave E_z = 2E_acc sin(πz/d) sin(ωt + φ) (z from the entrance iris; the field is zero at the irises): "
@@ -177,10 +177,10 @@ STUDIES = {
                 "v_mev": ("son kazanç", "last gain"), "sigma_ps": ("σt", "σt"), "spread_kev": ("σE", "σE")},
         defaults={"field": "theta", "start": 2, "stop": 20, "step": 1, "repeats": 1}),
     ("linac", "irfel"): Study(
-        quantities=(("lam", ("Dalgaboyu λ", "Wavelength λ"), "µm"), ("ev", ("Foton enerjisi", "Photon energy"), "meV"), ("width", ("Çizgi genişliği 1/N", "Line width 1/N"), "%"),
+        quantities=(("lam", ("Dalga boyu λ", "Wavelength λ"), "µm"), ("ev", ("Foton enerjisi", "Photon energy"), "meV"), ("width", ("Çizgi genişliği 1/N", "Line width 1/N"), "%"),
                     ("b", ("Ondülatör alanı", "Undulator field"), "T")),
         measure=_measure_fel,
-        method=("Düzlemsel ondülatörde eksen üstünde rezonans dalgaboyu λ = λu(1 + K²/2)/(2γ²), alan B = K/(0,9337·λu[cm]), tek elektronun çizgi genişliği "
+        method=("Düzlemsel ondülatörde eksen üstünde rezonans dalga boyu λ = λu(1 + K²/2)/(2γ²), alan B = K/(0,9337·λu[cm]), tek elektronun çizgi genişliği "
                 "yaklaşık 1/N. Kazanç ve doyum hesaplanmaz.",
                 "Resonant wavelength on the axis of a planar undulator λ = λu(1 + K²/2)/(2γ²), field B = K/(0.9337·λu[cm]), line width of one "
                 "electron about 1/N. Gain and saturation are not calculated."),

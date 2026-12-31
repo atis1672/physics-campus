@@ -914,11 +914,11 @@ STUDIES = {
         labels={"N": ("N", "N"), "T": ("T/T_c", "T/T_c")},
         defaults={"field": "T", "start": 0.1, "stop": 1.4, "step": 0.1, "series": "N", "values": "125, 1000, 8000", "repeats": 1, "fields": {}}),
     ("qstat", "blackbody"): Study(
-        quantities=(("M", ("Toplam ışınım M (sayısal)", "Total exitance M (numerical)"), "W/m²"), ("lam", ("Tepe dalgaboyu (sayısal)", "Peak wavelength (numerical)"), "nm"),
+        quantities=(("M", ("Toplam ışınım M (sayısal)", "Total exitance M (numerical)"), "W/m²"), ("lam", ("Tepe dalga boyu (sayısal)", "Peak wavelength (numerical)"), "nm"),
                     ("n", ("Foton yoğunluğu", "Photon density"), "m⁻³")),
         measure=_measure_body,
         method=("Planck yasası CODATA 2018 sabitleriyle (SciPy). Toplam ışınım B_λ'nın π ile çarpılıp sayısal integralinden (SciPy quad), tepe "
-                "dalgaboyu B_λ'nın sayısal en büyüğünden (Brent); bunlar σT⁴ ve Wien yasasıyla karşılaştırılır. Foton yoğunluğu 2ζ(3)/π² (kT/ħc)³.",
+                "dalga boyu B_λ'nın sayısal en büyüğünden (Brent); bunlar σT⁴ ve Wien yasasıyla karşılaştırılır. Foton yoğunluğu 2ζ(3)/π² (kT/ħc)³.",
                 "Planck's law with the CODATA 2018 constants (SciPy). The total exitance from the numerical integral of π B_λ (SciPy quad), the "
                 "peak wavelength from the numerical maximum of B_λ (Brent); these are compared with σT⁴ and Wien's law. Photon density "
                 "2ζ(3)/π² (kT/ħc)³."),

@@ -44,7 +44,7 @@ Gouy fazı (m + n + 1)ψ olduğundan enine kipler arasındaki frekans farkı tur
 ### Sayısal yöntem ve hata
 Kapalı formüller ve 2×2 matris çarpımı. Eş odaklı durumda (B → 0 tekilliği) kapalı çözüm kullanılır.
 ### Geçerlilik sınırı
-Sonlu ayna boyu (kırınım kaybı), ısıl mercek ve kazanç ortamı yok; gerçek lazerde bunlar kipi değiştirir.
+Sonlu ayna boyutu (kırınım kaybı), ısıl mercek ve kazanç ortamı yok; gerçek lazerde bunlar kipi değiştirir.
 ### Kaynaklar
 H. Kogelnik, T. Li (1966); A. E. Siegman (1986) bölüm 19–21.
 """, """# Beam
@@ -104,15 +104,15 @@ Kalınlığı boyunca hızlı ve yavaş eksenleri arasında δ faz farkı ürete
     J(δ, θ) = R(θ) diag(1, e^{iδ}) R(−θ);  δ = 2π(n_e − n_o)d/λ
     Stokes: S₀ = |E_x|² + |E_y|², S₁ = |E_x|² − |E_y|², S₂ = 2 Re(E_x*E_y), S₃ = 2 Im(E_x*E_y)
     Mueller M_ab = ½ iz(σ_a J σ_b J†);  polarizör sonrası Malus: I = I₀ cos²θ
-    ⚠ sınır: tek dalgaboyu, tam tutarlı ışık; δ dalgaboyuyla değişir
+    ⚠ sınır: tek dalga boyu, tam tutarlı ışık; δ dalga boyuyla değişir
 ### Türetme
 Bir geciktirici kendi eksenlerinde köşegendir; başka açıda döndürme matrisleriyle benzerlik dönüşümü. Çeyrek dalga (δ = π/2) 45°'de
-doğrusal ışığı daireselye, yarım dalga (δ = π) doğrultuyu 2θ döndürür. Jones ve Mueller aynı fiziği iki dilde verir; Poincaré küresinde
+doğrusal ışığı dairesele, yarım dalga (δ = π) doğrultuyu 2θ döndürür. Jones ve Mueller aynı fiziği iki dilde verir; Poincaré küresinde
 geciktirici bir dönmedir.
 ### Sayısal yöntem ve hata
 2×2 karmaşık matris çarpımı (NumPy); Jones ve Mueller sonuçlarının aynı olduğu testte sınanır. Hata yok.
 ### Geçerlilik sınırı
-Tam tutarlı (koherent) ve tek dalgaboylu ışık; geniş bantta δ dalgaboyuyla değişir. Kısmen polarize ışık için Mueller gerekir.
+Tam tutarlı (koherent) ve tek dalga boylu ışık; geniş bantta δ dalga boyuyla değişir. Kısmen polarize ışık için Mueller gerekir.
 ### Kaynaklar
 R. C. Jones, J. Opt. Soc. Am. 31, 488 (1941); E. Collett, Field Guide to Polarization (SPIE, 2005); M. Born, E. Wolf, Principles of
 Optics, 7. bs. (Cambridge, 1999) bölüm 1.
@@ -323,7 +323,7 @@ Düzlem dalganın bir açıklıktan kırınımı (skaler kuram) ve iki ya da ço
 
 ## Dairesel delik
 ### Model ve varsayımlar
-Düzlem dalga, çapı D olan dairesel açıklık; skaler alan, açıklık dalgaboyundan çok büyük. Ekran z uzaklığında ya da f odaklı merceğin
+Düzlem dalga, çapı D olan dairesel açıklık; skaler alan, açıklık dalga boyundan çok büyük. Ekran z uzaklığında ya da f odaklı merceğin
 odak düzleminde.
 ### Denklemler
     açısal izge: U(x, y, z) = F⁻¹{F{U₀} e^{2πiz√(1/λ² − f_x² − f_y²)}}
@@ -338,7 +338,7 @@ Helmholtz denkleminin düzlem dalga açılımı açısal izge yöntemini verir; 
 yanda yanlış saçaklar verirdi. Kenar pikselleri kısmen aydınlatılır (açıklık boyu kaba ızgarada da doğru kalır). Eksen üzerinde kapalı
 formül ve Airy formülüyle karşılaştırılır; toplam güç korunur.
 ### Geçerlilik sınırı
-Skaler kırınım: dalgaboyu düzeyinde açıklıklarda ve kutuplanma etkilerinde vektör çözüm gerekir (3B Maxwell yok). Pencere sınırlıdır.
+Skaler kırınım: dalga boyu düzeyinde açıklıklarda ve kutuplanma etkilerinde vektör çözüm gerekir (3B Maxwell yok). Pencere sınırlıdır.
 ### Kaynaklar
 J. W. Goodman, Introduction to Fourier Optics, 4. bs. (W. H. Freeman, 2017) bölüm 3–4; M. Born, E. Wolf (1999) bölüm 8.
 
@@ -618,10 +618,10 @@ H. A. Macleod, Thin-Film Optical Filters, 5. bs. (CRC, 2018) bölüm 2–4; M. B
 ### Model ve varsayımlar
 Çeyrek–yarım–çeyrek dalga (QHQ) türü üç katmanlı geniş bant yansıma önleyici; yöntem tek katmandaki gibi.
 ### Denklemler
-    aynı özyineleme;  orta yarım dalga katmanı tasarım dalgaboyunda "yok" gibidir, kenarlarda bandı genişletir
+    aynı özyineleme;  orta yarım dalga katmanı tasarım dalga boyunda "yok" gibidir, kenarlarda bandı genişletir
     ⚠ sınır: tutarlı ışık; katman kalınlıkları tam
 ### Türetme
-Yarım dalga katmanı tasarım dalgaboyunda birim matristir; ondan uzakta fazı iki çeyrek dalganın sapmasını dengeler.
+Yarım dalga katmanı tasarım dalga boyunda birim matristir; ondan uzakta fazı iki çeyrek dalganın sapmasını dengeler.
 ### Sayısal yöntem ve hata
 Tek katmandaki gibi.
 ### Geçerlilik sınırı
@@ -637,7 +637,7 @@ Yüksek ve düşük indisli çeyrek dalga çiftleri (Bragg aynası, örneğin (T
     yasak bant genişliği Δλ/λ₀ ≈ (4/π) arcsin((n_H − n_L)/(n_H + n_L))
     ⚠ sınır: kayıpsız katmanlarda R → 1; gerçek aynada ppm düzeyinde soğurma ve saçılma vardır
 ### Türetme
-Her çiftin yansımaları tasarım dalgaboyunda aynı fazda toplanır; sonsuz yığında Bloch dalgasının sönümlü olduğu aralık yasak banttır
+Her çiftin yansımaları tasarım dalga boyunda aynı fazda toplanır; sonsuz yığında Bloch dalgasının sönümlü olduğu aralık yasak banttır
 (fotonik kristalin bir boyutlu örneği).
 ### Sayısal yöntem ve hata
 Özyineleme; kapalı formülle karşılaştırma.
@@ -653,11 +653,11 @@ H. A. Macleod (2018) bölüm 6; P. Yeh, Optical Waves in Layered Media (Wiley, 1
     geçiş tepesi boşluğun yarım dalga koşulunda; genişlik aynaların yansımasıyla daralır (Fabry–Pérot inceliği)
     ⚠ sınır: düzlem dalga: demet ıraksaması yok
 ### Türetme
-Aynalar arasında tutarlı çok yansıma; tasarım dalgaboyunda iki ayna birbirini sıfırlar ve T → 1 (kayıpsız, simetrik).
+Aynalar arasında tutarlı çok yansıma; tasarım dalga boyunda iki ayna birbirini sıfırlar ve T → 1 (kayıpsız, simetrik).
 ### Sayısal yöntem ve hata
 Özyineleme.
 ### Geçerlilik sınırı
-Eğik gelişte tepe kısa dalgaboyuna kayar; açı ve s/p farkı hesapta vardır, demet ıraksaması yoktur.
+Eğik gelişte tepe kısa dalga boyuna kayar; açı ve s/p farkı hesapta vardır, demet ıraksaması yoktur.
 ### Kaynaklar
 H. A. Macleod (2018) bölüm 8.
 
@@ -679,7 +679,7 @@ P. B. Johnson, R. W. Christy, Phys. Rev. B 6, 4370 (1972); H. A. Macleod (2018) 
 
 ## Kendi yığınım
 ### Model ve varsayımlar
-Kullanıcının yazdığı yığın, örneğin "(TiO2 q; SiO2 q)x8; TiO2 q": q çeyrek, h yarım dalga ya da nm. Kendi n, k dosyası (dalgaboyu ya da
+Kullanıcının yazdığı yığın, örneğin "(TiO2 q; SiO2 q)x8; TiO2 q": q çeyrek, h yarım dalga ya da nm. Kendi n, k dosyası (dalga boyu ya da
 enerji ile n, k ya da ε₁, ε₂) yüklenebilir.
 ### Denklemler
     aynı özyineleme;  ε = ε₁ + iε₂ → n + ik = √ε
@@ -800,7 +800,7 @@ H. A. Macleod (2018).
 """),
     "laser": ("""# Lazer
 Üç ve dört düzeyli ortamların hız denklemleri: eşik, sürekli çıkış, açılış salınımları, etkin ve edilgen Q-anahtar, mod kilitleme. Kip
-hacmindeki toplam atom ve foton sayıları; ortam verileri (σ, τ, pompa dalgaboyu) National Academies (2014) ve Koechner'den.
+hacmindeki toplam atom ve foton sayıları; ortam verileri (σ, τ, pompa dalga boyu) National Academies (2014) ve Koechner'den.
 
 ## Açılış ve sürekli çıkış
 ### Model ve varsayımlar
@@ -1213,8 +1213,8 @@ Kılavuzlanan ve hapsedilen ışık, kaynaklar ve algılayıcılar. Birimler SI.
 
 ## Optik fiber
 ### Model ve varsayımlar
-Basamak indisli fiber, kılıf saf kuvars (Malitson Sellmeier), göreli indis farkı Δ = (n₁² − n₂²)/(2n₁²) her dalgaboyunda aynı; zayıf
-kılavuzlama: LP kipleri. Varsayılan Corning SMF-28 benzeri (çekirdek 8.2 µm, Δ = 0.36 %).
+Basamak indisli fiber, kılıf saf kuvars (Malitson Sellmeier), göreli indis farkı Δ = (n₁² − n₂²)/(2n₁²) her dalga boyunda aynı; zayıf
+kılavuzlama: LP kipleri. Varsayılan Corning SMF-28 benzeri (çekirdek 8.2 µm, Δ = %0.36).
 ### Denklemler
     NA = √(n₁² − n₂²),  V = π a_çap NA/λ;  tek kip V < 2.4048
     LP_lm: u J_{l+1}(u) K_l(w) − w K_{l+1}(w) J_l(u) = 0,  u² + w² = V²;  n_eff = √(n₁² − (uλ/(πa_çap))²)
@@ -1223,7 +1223,7 @@ kılavuzlama: LP kipleri. Varsayılan Corning SMF-28 benzeri (çekirdek 8.2 µm,
     ⚠ sınır: zayıf kılavuzlama, basamak indis; bükülme kaybı ve kutuplanma kip dağınımı yok
 ### Türetme
 Zayıf kılavuzlamada skaler dalga denklemi çekirdekte Bessel J, kılıfta K çözümleri verir; ψ ve ψ' sürekliliği karakteristik denklemi
-kurar. Grup indisi n_g = n − λ dn/dλ, dağınım bunun dalgaboyuna türevinden.
+kurar. Grup indisi n_g = n − λ dn/dλ, dağınım bunun dalga boyuna türevinden.
 ### Sayısal yöntem ve hata
 Kökler Brent ile (kutupsuz karakteristik işlev, 10⁻¹⁴); dağınım beş noktalı sonlu farkla (adım 10 nm). Bağımsız sonlu fark çözümüyle ve
 SMF-28 veri sayfasıyla sınanır: sıfır dağınım 1297 nm çıkar (veri sayfası 1304–1324 nm), fark katkı maddeli çekirdek indisinin dağınımından.
@@ -1275,14 +1275,14 @@ Yarıçapı R olan halka, bir ya da iki düz kılavuz yanında; güç bağlaşı
     r_i = √(1 − k_i),  a = 10^{−kayıp·L/20},  L = 2πR,  faz φ = 2πLn_g(1/λ − 1/λ_r)
     geçen T = |(r₁ − r₂a e^{iφ})/(1 − r₁r₂a e^{iφ})|²;  düşen D = (1 − r₁²)(1 − r₂²)a/|1 − r₁r₂a e^{iφ}|²
     FSR = λ²/(n_gL);  incelik ℱ = π/(2 arcsin((1 − x)/(2√x))),  x = r₁r₂a;  Q = ℱλ/FSR;  kritik bağlaşım k₁ = 1 − (r₂a)²
-    ⚠ sınır: tek kip, dalgaboyundan bağımsız bağlaşım, geri saçılma yok
+    ⚠ sınır: tek kip, dalga boyundan bağımsız bağlaşım, geri saçılma yok
 ### Türetme
 Halkada dolaşan alanın tur başına geometrik toplamı (Fabry–Pérot gibi). Kritik bağlaşımda dışarı sızan ve halkada kaybolan eşittir:
 rezonansta geçen ışık sıfırlanır.
 ### Sayısal yöntem ve hata
 Kapalı formüller.
 ### Geçerlilik sınırı
-Tek kip, dalgaboyundan bağımsız bağlaşım; geri saçılma (saat yönünde ve tersine kiplerin bağlaşımı) ve ısıl kayma yok.
+Tek kip, dalga boyundan bağımsız bağlaşım; geri saçılma (saat yönünde ve tersine kiplerin bağlaşımı) ve ısıl kayma yok.
 ### Kaynaklar
 A. Yariv, Electron. Lett. 36, 321 (2000); W. Bogaerts ve ark., Laser Photon. Rev. 6, 47 (2012).
 

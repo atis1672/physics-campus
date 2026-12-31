@@ -44,7 +44,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Soru (1. düzey, lisans):** Enerjiyi 200 MeV ve kalınlığı 30 cm yapın. Tepe nereye kayar? Kalınlığı neden de değiştirmek gerekiyor?
 
-**Derinleştirme (2. düzey, yüksek lisans):** Bethe formülünden menzilin enerjiyle yaklaşık R ∝ E^p gittiğini gösterin (Bragg–Kleeman kuralı, p ≈ 1,75–1,8). 70, 100, 150, 200 ve 230 MeV için CSDA menzilini okuyun, Ölçüm tablosunda kuvvet yasasıyla uydurup p'yi ± hatasıyla bulun. Sistematik hata: Bethe formülündeki ln(2mc²β²γ²/I) teriminden, suyun ortalama uyarılma enerjisi I'nın 75 eV'tan (ICRU 49) 78 eV'a (ICRU 90) çıkmasının 150 MeV'te menzili yaklaşık yüzde kaç değiştirdiğini kestirin.
+**Derinleştirme (2. düzey, yüksek lisans):** Bethe formülünden menzilin enerjiyle yaklaşık R ∝ E^p gittiğini gösterin (Bragg–Kleeman kuralı, p ≈ 1,75–1,8). 70, 100, 150, 200 ve 230 MeV için CSDA menzilini okuyun, Ölçüm tablosunda kuvvet yasasıyla uydurup p'yi ± hatasıyla bulun. Sistematik hata: Bethe formülündeki ln(2mc²β²γ²/I) teriminden, suyun ortalama uyarılma enerjisi I'nın 75 eV'tan (ICRU 49) 78 eV'a (ICRU 90) çıkmasının 150 MeV'de menzili yaklaşık yüzde kaç değiştirdiğini kestirin.
 
 **Araştırma (3. düzey, doktora):** NIST PSTAR'dan (physics.nist.gov) suda 50–250 MeV proton CSDA menzillerini alın, aynı enerjilerde programın değerleriyle karşılaştırıp bağıl farkı enerjiye göre çizin. Yayımlanmış bir su fantomu derinlik-doz eğrisini Ölçüm tablosuna girip R80'i (tepenin arkasında dozun %80'e düştüğü derinlik) bulun; R80'in CSDA menziline yakın olduğu bilinir (Paganetti, Phys. Med. Biol. 57, R99, 2012). Farkın nedenlerini (menzil yayılması, nükleer etkileşimler, I değeri) tartışın.
 
@@ -188,13 +188,13 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Soru (1. düzey, lisans):** Dedektörü HPGe yapıp yeniden başlatın. Tepenin genişliği ve tam enerji verimi nasıl değişir? Hangi işte hangisini seçersiniz?
 
-**Derinleştirme (2. düzey, yüksek lisans):** Compton kenarını ve geri saçılma enerjisini Compton bağıntısından türetin; 1332 keV için tek ve çift kaçış tepelerinin yerini gösterin. HPGe çözünürlüğünü FWHM² = W_e² + 2,355²·F·ε·E + (cE)² olarak yazın; F = 0,1 ve ε = 2,96 eV ile istatistik payının 122 ve 1332 keV'te ne kadar olduğunu hesaplayın. Sistematik hata: Co-60'ı 1, 5 ve 25 cm'ye koyup 1332 keV verimini ve 2505 keV toplam tepesini karşılaştırın; toplam tepesinin alanının yaklaşık A·t·ε₁·ε₂ olduğunu ve yakın ölçümde tepelerden sayım kaybettirdiğini (toplama düzeltmesi) gösterin.
+**Derinleştirme (2. düzey, yüksek lisans):** Compton kenarını ve geri saçılma enerjisini Compton bağıntısından türetin; 1332 keV için tek ve çift kaçış tepelerinin yerini gösterin. HPGe çözünürlüğünü FWHM² = W_e² + 2,355²·F·ε·E + (cE)² olarak yazın; F = 0,1 ve ε = 2,96 eV ile istatistik payının 122 ve 1332 keV'de ne kadar olduğunu hesaplayın. Sistematik hata: Co-60'ı 1, 5 ve 25 cm'ye koyup 1332 keV verimini ve 2505 keV toplam tepesini karşılaştırın; toplam tepesinin alanının yaklaşık A·t·ε₁·ε₂ olduğunu ve yakın ölçümde tepelerden sayım kaybettirdiğini (toplama düzeltmesi) gösterin.
 
 **Araştırma (3. düzey, doktora):** Kendi ölçtüğünüz (ya da yayımlanmış) bir NaI veya HPGe spektrumunu Kendi gama spektrumun türüne yükleyin; Cs-137 ve Co-60 çizgileriyle enerji kalibrasyonu yapın, tepeleri uydurup FWHM'yi enerjiye karşı çizin ve tam enerji verim eğrisini çıkarın. HPGe'nin bağıl verimini 25 cm'de 1332 keV için IEEE Std 325-1996'nın tanımıyla hesaplayıp üreticinin değeriyle karşılaştırın; programın çıplak kristal modeliyle farkı (ölü katman, kutu, iç boşluk) tartışın. Kaynaklar: G.F. Knoll, Radiation Detection and Measurement, 4. baskı (2010); G. Gilmore, Practical Gamma-ray Spectrometry, 2. baskı (2008).
 
-#### 11. Elektron saçılması: karbon çekirdeğinin boyu
+#### 11. Elektron saçılması: karbon çekirdeğinin boyutu
 
-**Amaç:** 420 MeV elektronların karbon çekirdeğinden saçılmasında tesir kesitinin açıyla nasıl düştüğünü ve çekirdeğin boyunun kırınım çukurunu nereye koyduğunu görmek.
+**Amaç:** 420 MeV elektronların karbon çekirdeğinden saçılmasında tesir kesitinin açıyla nasıl düştüğünü ve çekirdeğin boyutunun kırınım çukurunu nereye koyduğunu görmek.
 
 **Ayarlar:** Tür: Mott saçılması ve form faktörü; hedef C-12, 420 MeV, yük dağılımı kendiliğinden (harmonik osilatör), açılar 20°–120°.
 
@@ -208,7 +208,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Derinleştirme (2. düzey, yüksek lisans):** Birinci Born yaklaşımında form faktörünün yük yoğunluğunun Fourier dönüşümü olduğunu türetin; düzgün küre için F(q) = 3(sin x − x cos x)/x³ (x = qR) bağıntısını çıkarın ve küçük q'da F ≈ 1 − q²⟨r²⟩/6 olduğunu gösterin. Programın üç dağılımında (küre, Fermi, osilatör) C-12 için ilk sıfırı karşılaştırın; aynı rms yarıçapla neden farklı yerlere düştüklerini yüzey kalınlığıyla açıklayın. Sistematik hata: rms yarıçapı ±0,0022 fm (ölçüm belirsizliği) değiştirip çukurun açısının ne kadar oynadığını bulun.
 
-**Araştırma (3. düzey, doktora):** Hofstadter'in elektron saçılması ölçümlerini (R. Hofstadter, Rev. Mod. Phys. 28, 214 (1956)) okuyun; 420 MeV'te karbonun tesir kesitini programınkiyle aynı grafikte karşılaştırın, çukurun yerinden rms yarıçapı çıkarın ve Angeli ve Marinova'nın (At. Data Nucl. Data Tables 99, 69 (2013)) değeriyle karşılaştırın. Pb-208 için de Vries ve arkadaşlarının (At. Data Nucl. Data Tables 36, 495 (1987)) Fermi parametrelerini programın c ve a değerleriyle karşılaştırın; Born yaklaşımının ağır çekirdekte neden yetmediğini (Coulomb bozulması) tartışın.
+**Araştırma (3. düzey, doktora):** Hofstadter'in elektron saçılması ölçümlerini (R. Hofstadter, Rev. Mod. Phys. 28, 214 (1956)) okuyun; 420 MeV'de karbonun tesir kesitini programınkiyle aynı grafikte karşılaştırın, çukurun yerinden rms yarıçapı çıkarın ve Angeli ve Marinova'nın (At. Data Nucl. Data Tables 99, 69 (2013)) değeriyle karşılaştırın. Pb-208 için de Vries ve arkadaşlarının (At. Data Nucl. Data Tables 36, 495 (1987)) Fermi parametrelerini programın c ve a değerleriyle karşılaştırın; Born yaklaşımının ağır çekirdekte neden yetmediğini (Coulomb bozulması) tartışın.
 
 #### 12. Nötrino salınımı: DUNE'da kütle sıralaması
 
@@ -224,9 +224,9 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Soru (1. düzey, lisans):** Kütle sıralamasını ters yapın (δ 285° olur) ve yeniden başlatın. Nötrino ve karşı nötrino olasılıkları nasıl değişir? DUNE sıralamayı neden ölçebilir?
 
-**Derinleştirme (2. düzey, yüksek lisans):** İki tat için P = sin²2θ·sin²(1,267·Δm²·L/E) bağıntısını Schrödinger denkleminden türetin; ilk doruğun 1,267·Δm²·L/E = π/2'de olduğunu gösterin. Maddede elektron nötrinosunun potansiyelini V = √2·G_F·N_e olarak yazıp 2,848 g/cm³ için rezonans enerjisini hesaplayın ve programın sonucuyla karşılaştırın. δ'yı −90°, 0°, 90° ve 180° yapıp 2,5 GeV'te ν ve anti-ν olasılıklarını bir tabloya yazın; sıralama ile CP fazının etkilerinin hangi enerjilerde birbirine karıştığını tartışın. Sistematik hata: yoğunluğu ±%5 değiştirip P(νμ→νe)'nin ne kadar oynadığını bulun.
+**Derinleştirme (2. düzey, yüksek lisans):** İki tat için P = sin²2θ·sin²(1,267·Δm²·L/E) bağıntısını Schrödinger denkleminden türetin; ilk doruğun 1,267·Δm²·L/E = π/2'de olduğunu gösterin. Maddede elektron nötrinosunun potansiyelini V = √2·G_F·N_e olarak yazıp 2,848 g/cm³ için rezonans enerjisini hesaplayın ve programın sonucuyla karşılaştırın. δ'yı −90°, 0°, 90° ve 180° yapıp 2,5 GeV'de ν ve anti-ν olasılıklarını bir tabloya yazın; sıralama ile CP fazının etkilerinin hangi enerjilerde birbirine karıştığını tartışın. Sistematik hata: yoğunluğu ±%5 değiştirip P(νμ→νe)'nin ne kadar oynadığını bulun.
 
-**Araştırma (3. düzey, doktora):** DUNE'un Teknik Tasarım Raporundaki (DUNE Collaboration, arXiv:2002.03005) νe görünme spektrumunu okuyun; programın P(νμ→νe) eğrisini aynı sıralama ve δ değerleri için çizip doruğun yerini ve yüksekliğini karşılaştırın. Farkı (demet spektrumu, tesir kesiti, yoğunluk profili) tartışın. NuFIT 6.0'ın 1σ aralıklarıyla (JHEP 12 (2024) 216, tablo 1) sin²θ₂₃ ve δ'yı değiştirip 2,5 GeV'teki olasılığın belirsizliğini kestirin; sonuçları T2K ve NOvA'nın yayımlanmış ölçümleriyle karşılaştırın.
+**Araştırma (3. düzey, doktora):** DUNE'un Teknik Tasarım Raporundaki (DUNE Collaboration, arXiv:2002.03005) νe görünme spektrumunu okuyun; programın P(νμ→νe) eğrisini aynı sıralama ve δ değerleri için çizip doruğun yerini ve yüksekliğini karşılaştırın. Farkı (demet spektrumu, tesir kesiti, yoğunluk profili) tartışın. NuFIT 6.0'ın 1σ aralıklarıyla (JHEP 12 (2024) 216, tablo 1) sin²θ₂₃ ve δ'yı değiştirip 2,5 GeV'deki olasılığın belirsizliğini kestirin; sonuçları T2K ve NOvA'nın yayımlanmış ölçümleriyle karşılaştırın.
 
 #### 13. Dedektör tasarımı: TURNA'nın momentum çözünürlüğü
 
@@ -260,7 +260,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Soru (1. düzey, lisans):** Fazı −30° yapın: kazanç ne olur? Sonra fazı 0'a getirip giriş enerjisini 0,25 MeV yapın (TARLA'nın elektron tabancası). Birinci kovukta en çok kazanç kaç derecede?
 
-**Derinleştirme (2. düzey, yüksek lisans):** Kazancı türetin: β = 1 elektron için ∫E₀ sin(kz) sin(kz + φ) dz = E_acc·L·cos φ, k = π/d, z irisden ölçülür. Gauss demette ⟨cos(φ + ωt)⟩ = cos φ·e^(−σφ²/2) ile enerji yayılımının φ'ye bağlılığını bulun ve fazı −40°'den +20°'ye değiştirerek programın yayılımıyla Ölçüm tablosunda karşılaştırın. Sonra giriş enerjisini 0,25 ile 30 MeV arasında değiştirip birinci kovuğun tepe kaymasını β'ya karşı çizin. Sistematik hata: makroparçacık sayısı; σ/√(2N) ile yayılımın istatistik hatasını tahmin edin.
+**Derinleştirme (2. düzey, yüksek lisans):** Kazancı türetin: β = 1 elektron için ∫E₀ sin(kz) sin(kz + φ) dz = E_acc·L·cos φ, k = π/d, z iristen ölçülür. Gauss demette ⟨cos(φ + ωt)⟩ = cos φ·e^(−σφ²/2) ile enerji yayılımının φ'ye bağlılığını bulun ve fazı −40°'den +20°'ye değiştirerek programın yayılımıyla Ölçüm tablosunda karşılaştırın. Sonra giriş enerjisini 0,25 ile 30 MeV arasında değiştirip birinci kovuğun tepe kaymasını β'ya karşı çizin. Sistematik hata: makroparçacık sayısı; σ/√(2N) ile yayılımın istatistik hatasını tahmin edin.
 
 **Araştırma (3. düzey, doktora):** Yayımlanmış bir süperiletken linakın değerlerini girin (TARLA: 4 TESLA kovuğu, en çok 10 MV/m, 250 keV tabanca, 15–40 MeV; A. Aksoy ve ark., IPAC2019, TUPMP048 ve tarla-fel.org) ve en yüksek çıkış enerjisini yayımlanan 40 MeV ile karşılaştırın; farkı kovukların gerçekte farklı alanlarda çalışmasıyla ve sonraki demetleyicilerle tartışın. Araştırma modunda fazı tarayıp en küçük enerji yayılımının fazını ve değerini yayımlanan rms 100 keV sınırıyla karşılaştırın; kaynakları belirtin.
 
@@ -738,7 +738,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Derinleştirme (2. düzey, yüksek lisans):** Bloch kuramı ve aktarım matrisiyle cos(ka) = f(E) koşulunu türetin. Zayıf potansiyelde ikinci mertebe pertürbasyonla bölge kenarındaki aralığın 2|V_G| olduğunu gösterin ve V_G'yi kare engelin Fourier katsayısı olarak hesaplayın. Sistematik hata: düzlem dalga sayısı azaldıkça (kodda 161) bantlar nasıl değişir? b → 0, V₀b sabit limitinde Dirac tarağına geçin.
 
-**Araştırma (3. düzey, doktora):** Araştırma modunda V₀'ı tarayıp ilk aralığın V₀'a bağlılığını çıkarın; zayıf potansiyelde doğrusal (2|V_G|), güçlü potansiyelde sıkı bağ sınırına geçişi gösterin. Bir yarıiletken üstörgüsü ölçümüyle (ör. L. Esaki, R. Tsu, IBM J. Res. Dev. 14, 61 (1970)) minibant genişliklerini karşılaştırın.
+**Araştırma (3. düzey, doktora):** Araştırma modunda V₀'ı tarayıp ilk aralığın V₀'a bağlılığını çıkarın; zayıf potansiyelde doğrusal (2|V_G|), güçlü potansiyelde sıkı bağ sınırına geçişi gösterin. Bir yarı iletken üstörgüsü ölçümüyle (ör. L. Esaki, R. Tsu, IBM J. Res. Dev. 14, 61 (1970)) minibant genişliklerini karşılaştırın.
 
 #### 4. Grafende Dirac konisi
 
@@ -872,7 +872,7 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: eğitmen modund
 
 #### 5. FODO halkası: kararlılık sınırı
 
-**Ne göreceksiniz:** Demet halkada döner ve boyu sınırlı kalır. Hücre başına faz ilerlemesi μ = 2 arcsin(L / 4f) = 77,4°.
+**Ne göreceksiniz:** Demet halkada döner ve boyutu sınırlı kalır. Hücre başına faz ilerlemesi μ = 2 arcsin(L / 4f) = 77,4°.
 
 **Cevap (1. düzey):** f < L/4 = 2,5 m olunca: μ 180°'ye ulaşır, |iz(M)| > 2 olur ve demet büyüyerek kaybolur. 2,51 m kararlı, 2,49 m kararsız.
 
@@ -896,7 +896,7 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: eğitmen modund
 
 #### 8. Beta spektrumu: P-32'nin uç noktası ve log ft
 
-**Ne göreceksiniz:** Spektrum süreklidir: elektron enerjisi sıfırdan uç noktaya kadar yayılır, ortalaması 695 keV, yani Q'nun yalnız %41'i; gerisini nötrino götürür. Kurie çizimi düz bir doğrudur; enerji eksenini Q ≈ 1708 ± 2 keV'te keser (kütlelerden 1710,66 keV). log ft = 7,90, ENSDF ile aynı.
+**Ne göreceksiniz:** Spektrum süreklidir: elektron enerjisi sıfırdan uç noktaya kadar yayılır, ortalaması 695 keV, yani Q'nun yalnız %41'i; gerisini nötrino götürür. Kurie çizimi düz bir doğrudur; enerji eksenini Q ≈ 1708 ± 2 keV'de keser (kütlelerden 1710,66 keV). log ft = 7,90, ENSDF ile aynı.
 
 **Cevap (1. düzey):** Doğru uç noktanın yakınında kuyruk yapar (çözünürlük olayları Q'nun ötesine taşır) ve eşiğin altında kopar. Program doğruyu ortadaki aralıkta (Q'nun %15'i ile %85'i arası) uydurduğu için Q yine birkaç keV içinde, istatistik hatası kadar doğru çıkar. Kurie uydurması bu yüzden uç noktadan ve eşikten uzak bir aralıkta yapılır.
 
@@ -912,13 +912,13 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: eğitmen modund
 
 #### 10. Gama spektrumu: NaI mı, HPGe mi?
 
-**Ne göreceksiniz:** 662 keV'te bir tepe (FWHM yaklaşık 46 keV, %7), altında düz bir Compton sürekliliği ve 477 keV'te Compton kenarı; 32 keV'te baryum X-ışınları. Tam enerji verimi yaklaşık 1,1·10⁻²: kristale giren 662 keV fotonlarının üçte birinden fazlası bütün enerjisini bırakır.
+**Ne göreceksiniz:** 662 keV'de bir tepe (FWHM yaklaşık 46 keV, %7), altında düz bir Compton sürekliliği ve 477 keV'de Compton kenarı; 32 keV'de baryum X-ışınları. Tam enerji verimi yaklaşık 1,1·10⁻²: kristale giren 662 keV fotonlarının üçte birinden fazlası bütün enerjisini bırakır.
 
-**Cevap (1. düzey):** Tepe yaklaşık 33 kat daralır (FWHM 46 keV'ten 1,4 keV'e), verim yarıya iner (yaklaşık 5·10⁻³): germanyum kristali daha küçük ve atom numarası daha düşük. Birbirine yakın çizgileri ayırmak, bilinmeyen bir kaynağı tanımak için HPGe; yüksek verim, oda sıcaklığı ve düşük fiyat için NaI.
+**Cevap (1. düzey):** Tepe yaklaşık 33 kat daralır (FWHM 46 keV'den 1,4 keV'e), verim yarıya iner (yaklaşık 5·10⁻³): germanyum kristali daha küçük ve atom numarası daha düşük. Birbirine yakın çizgileri ayırmak, bilinmeyen bir kaynağı tanımak için HPGe; yüksek verim, oda sıcaklığı ve düşük fiyat için NaI.
 
 **Modelin sınırı:** Kristal çıplaktır: kutu, yansıtıcı, ölü katman ve koaksiyel HPGe'nin iç boşluğu yoktur; zırh ve geri saçılma tepesi yoktur. Elektronlar enerjisini doğduğu yerde bırakır (kaçış ve frenleme ışıması yok). Çözünürlük için tipik veri sayfası değerleri seçilmiştir. Bu yüzden verimler gerçek dedektörden yüksek çıkar (3″×3″ NaI, 25 cm, 1332 keV: model 1,38·10⁻³, IEEE 325 değeri 1,2·10⁻³, oran 1,15).
 
-#### 11. Elektron saçılması: karbon çekirdeğinin boyu
+#### 11. Elektron saçılması: karbon çekirdeğinin boyutu
 
 **Ne göreceksiniz:** Tesir kesiti 20°'den 120°'ye on mertebe düşer; Mott eğrisinden ayrılıp yaklaşık 50°'de bir çukur yapar (q = 1,79 fm⁻¹). 60°'de σ/σ_Mott = |F|² yaklaşık 3·10⁻⁴: elektronların gördüğü yük noktasal değil, 2,47 fm'lik bir buluttur.
 
@@ -928,7 +928,7 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: eğitmen modund
 
 #### 12. Nötrino salınımı: DUNE'da kütle sıralaması
 
-**Ne göreceksiniz:** P(νμ→νe) yaklaşık 0,072: yüz müon nötrinosundan yedisi elektron nötrinosu olarak gelir; boşlukta bu 0,049 olurdu. Karşı nötrinolarda 0,029. Δm²₃₁ teriminin ilk doruğu bu uzaklıkta 2,66 GeV'te; DUNE'un demeti bu enerjiye göre seçilmiştir.
+**Ne göreceksiniz:** P(νμ→νe) yaklaşık 0,072: yüz müon nötrinosundan yedisi elektron nötrinosu olarak gelir; boşlukta bu 0,049 olurdu. Karşı nötrinolarda 0,029. Δm²₃₁ teriminin ilk doruğu bu uzaklıkta 2,66 GeV'de; DUNE'un demeti bu enerjiye göre seçilmiştir.
 
 **Cevap (1. düzey):** Nötrinoda 0,072'den 0,039'a düşer, karşı nötrinoda 0,029'dan 0,058'e çıkar. Yerkabuğunun elektronları elektron nötrinolarına ek bir potansiyel verir: normal sıralamada nötrino olasılığını, ters sıralamada karşı nötrino olasılığını büyütür. Etki uzaklık ve enerjiyle büyür; 1300 km'de CP fazının etkisinden ayrılacak kadar büyüktür.
 

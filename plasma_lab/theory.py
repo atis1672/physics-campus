@@ -243,7 +243,7 @@ T. H. Stix, Waves in Plasmas (AIP, 1992) bölüm 1–2; E. V. Appleton, J. IEE 7
 ## İki akım kararsızlığı (PIC)
 ### Model ve varsayımlar
 Bir boyutlu, elektrostatik, periyodik kutu; eşit yoğunlukta iki soğuk elektron demeti ±v₀ hızıyla; iyonlar düzgün durgun art alan.
-Birimler: ω_p = 1, ε₀ = 1, elektronun e/m = 1, ortalama yoğunluk 1; kutu boyu bir dalgaboyu 2π/k.
+Birimler: ω_p = 1, ε₀ = 1, elektronun e/m = 1, ortalama yoğunluk 1; kutu boyu bir dalga boyu 2π/k.
 ### Denklemler
     ∂E/∂x = ρ,  ρ = 1 − nₑ;   dx/dt = v,  dv/dt = −E
     dağınım: 1 = ½[(ω − kv₀)⁻² + (ω + kv₀)⁻²]

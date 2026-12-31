@@ -16,7 +16,7 @@ DEEPER = {
     "bragg": (
         "Bethe formülünden menzilin enerjiyle yaklaşık R ∝ E^p gittiğini gösterin (Bragg–Kleeman kuralı, p ≈ 1,75–1,8). 70, 100, 150, 200 ve 230 MeV "
         "için CSDA menzilini okuyun, Ölçüm tablosunda kuvvet yasasıyla uydurup p'yi ± hatasıyla bulun. Sistematik hata: Bethe formülündeki "
-        "ln(2mc²β²γ²/I) teriminden, suyun ortalama uyarılma enerjisi I'nın 75 eV'tan (ICRU 49) 78 eV'a (ICRU 90) çıkmasının 150 MeV'te menzili "
+        "ln(2mc²β²γ²/I) teriminden, suyun ortalama uyarılma enerjisi I'nın 75 eV'tan (ICRU 49) 78 eV'a (ICRU 90) çıkmasının 150 MeV'de menzili "
         "yaklaşık yüzde kaç değiştirdiğini kestirin.",
         "Show from the Bethe formula that the range goes roughly as R ∝ E^p (Bragg–Kleeman rule, p ≈ 1.75–1.8). Read the CSDA range at 70, 100, 150, "
         "200 and 230 MeV, fit a power law in the Measurement table and give p with its error. Systematic error: from the term ln(2mc²β²γ²/I) of the "
@@ -48,7 +48,7 @@ DEEPER = {
         "graph. Work out the tune of the ring from Q = N·μ/2π and explain why a tune near an integer or a half integer is dangerous (resonance). "
         "Systematic error: how far does a 1 % error in the focal length move the tune?"),
     "linac": (
-        "Kazancı türetin: β = 1 elektron için ∫E₀ sin(kz) sin(kz + φ) dz = E_acc·L·cos φ, k = π/d, z irisden ölçülür. Gauss demette ⟨cos(φ + ωt)⟩ = cos φ·e^(−σφ²/2) ile enerji "
+        "Kazancı türetin: β = 1 elektron için ∫E₀ sin(kz) sin(kz + φ) dz = E_acc·L·cos φ, k = π/d, z iristen ölçülür. Gauss demette ⟨cos(φ + ωt)⟩ = cos φ·e^(−σφ²/2) ile enerji "
         "yayılımının φ'ye bağlılığını bulun ve fazı −40°'den +20°'ye değiştirerek programın yayılımıyla Ölçüm tablosunda karşılaştırın. Sonra giriş "
         "enerjisini 0,25 ile 30 MeV arasında değiştirip birinci kovuğun tepe kaymasını β'ya karşı çizin. Sistematik hata: makroparçacık sayısı; σ/√(2N) "
         "ile yayılımın istatistik hatasını tahmin edin.",
@@ -85,7 +85,7 @@ DEEPER = {
         "do you choose the range so that the end point is not biased?"),
     "gspec": (
         "Compton kenarını ve geri saçılma enerjisini Compton bağıntısından türetin; 1332 keV için tek ve çift kaçış tepelerinin yerini gösterin. HPGe "
-        "çözünürlüğünü FWHM² = W_e² + 2,355²·F·ε·E + (cE)² olarak yazın; F = 0,1 ve ε = 2,96 eV ile istatistik payının 122 ve 1332 keV'te ne kadar "
+        "çözünürlüğünü FWHM² = W_e² + 2,355²·F·ε·E + (cE)² olarak yazın; F = 0,1 ve ε = 2,96 eV ile istatistik payının 122 ve 1332 keV'de ne kadar "
         "olduğunu hesaplayın. Sistematik hata: Co-60'ı 1, 5 ve 25 cm'ye koyup 1332 keV verimini ve 2505 keV toplam tepesini karşılaştırın; toplam "
         "tepesinin alanının yaklaşık A·t·ε₁·ε₂ olduğunu ve yakın ölçümde tepelerden sayım kaybettirdiğini (toplama düzeltmesi) gösterin.",
         "Derive the Compton edge and the backscatter energy from the Compton formula; show where the single and double escape peaks of 1332 keV lie. "
@@ -112,7 +112,7 @@ DEEPER = {
     "dune": (
         "İki tat için P = sin²2θ·sin²(1,267·Δm²·L/E) bağıntısını Schrödinger denkleminden türetin; ilk doruğun 1,267·Δm²·L/E = π/2'de olduğunu "
         "gösterin. Maddede elektron nötrinosunun potansiyelini V = √2·G_F·N_e olarak yazıp 2,848 g/cm³ için rezonans enerjisini hesaplayın ve "
-        "programın sonucuyla karşılaştırın. δ'yı −90°, 0°, 90° ve 180° yapıp 2,5 GeV'te ν ve anti-ν olasılıklarını bir tabloya yazın; sıralama ile CP "
+        "programın sonucuyla karşılaştırın. δ'yı −90°, 0°, 90° ve 180° yapıp 2,5 GeV'de ν ve anti-ν olasılıklarını bir tabloya yazın; sıralama ile CP "
         "fazının etkilerinin hangi enerjilerde birbirine karıştığını tartışın. Sistematik hata: yoğunluğu ±%5 değiştirip P(νμ→νe)'nin ne kadar "
         "oynadığını bulun.",
         "Derive P = sin²2θ·sin²(1.267·Δm²·L/E) for two flavours from the Schrödinger equation; show that the first maximum is at 1.267·Δm²·L/E = π/2. "
@@ -240,14 +240,14 @@ RESEARCH = {
     "dune": (
         "DUNE'un Teknik Tasarım Raporundaki (DUNE Collaboration, arXiv:2002.03005) νe görünme spektrumunu okuyun; programın P(νμ→νe) eğrisini "
         "aynı sıralama ve δ değerleri için çizip doruğun yerini ve yüksekliğini karşılaştırın. Farkı (demet spektrumu, tesir kesiti, yoğunluk profili) "
-        "tartışın. NuFIT 6.0'ın 1σ aralıklarıyla (JHEP 12 (2024) 216, tablo 1) sin²θ₂₃ ve δ'yı değiştirip 2,5 GeV'teki olasılığın belirsizliğini "
+        "tartışın. NuFIT 6.0'ın 1σ aralıklarıyla (JHEP 12 (2024) 216, tablo 1) sin²θ₂₃ ve δ'yı değiştirip 2,5 GeV'deki olasılığın belirsizliğini "
         "kestirin; sonuçları T2K ve NOvA'nın yayımlanmış ölçümleriyle karşılaştırın.",
         "Read the νe appearance spectrum in DUNE's Technical Design Report (DUNE Collaboration, arXiv:2002.03005); plot the program's P(νμ→νe) for "
         "the same ordering and δ and compare the position and height of the maximum. Discuss the difference (beam spectrum, cross section, density "
         "profile). With the 1σ ranges of NuFIT 6.0 (JHEP 12 (2024) 216, table 1) vary sin²θ₂₃ and δ and estimate the uncertainty of the probability "
         "at 2.5 GeV; compare the results with the published measurements of T2K and NOvA."),
     "carbon": (
-        "Hofstadter'in elektron saçılması ölçümlerini (R. Hofstadter, Rev. Mod. Phys. 28, 214 (1956)) okuyun; 420 MeV'te karbonun tesir kesitini "
+        "Hofstadter'in elektron saçılması ölçümlerini (R. Hofstadter, Rev. Mod. Phys. 28, 214 (1956)) okuyun; 420 MeV'de karbonun tesir kesitini "
         "programınkiyle aynı grafikte karşılaştırın, çukurun yerinden rms yarıçapı çıkarın ve Angeli ve Marinova'nın (At. Data Nucl. Data Tables 99, "
         "69 (2013)) değeriyle karşılaştırın. Pb-208 için de Vries ve arkadaşlarının (At. Data Nucl. Data Tables 36, 495 (1987)) Fermi parametrelerini "
         "programın c ve a değerleriyle karşılaştırın; Born yaklaşımının ağır çekirdekte neden yetmediğini (Coulomb bozulması) tartışın.",

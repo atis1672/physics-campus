@@ -529,7 +529,7 @@ def _v_planck(rng):
 def _a_planck(f):
     from stat_lab import qstat as Q
     T = float(f["TK"])
-    return [(("Tepe dalgaboyu", "Peak wavelength"), Q.peak_lambda(T) * 1e9, "nm"), (("Tepe frekansı", "Peak frequency"), Q.peak_nu(T) / 1e12, "THz"),
+    return [(("Tepe dalga boyu", "Peak wavelength"), Q.peak_lambda(T) * 1e9, "nm"), (("Tepe frekansı", "Peak frequency"), Q.peak_nu(T) / 1e12, "THz"),
             (("Toplam ışınım σT⁴", "Total exitance σT⁴"), Q.SIGMA * T ** 4, "W/m²")]
 
 

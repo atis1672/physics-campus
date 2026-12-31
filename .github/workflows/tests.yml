@@ -27,7 +27,7 @@ jobs:
           python -m pip install -r requirements.txt
       - name: Display (Linux)
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y xvfb fonts-dejavu-core
+        run: sudo apt-get update && sudo apt-get install -y xvfb fonts-dejavu-core hunspell hunspell-tr hunspell-en-gb hunspell-ru
       - name: Tests of this part (Linux, virtual display)
         if: runner.os == 'Linux'
         timeout-minutes: 35

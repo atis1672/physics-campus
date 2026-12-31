@@ -101,7 +101,7 @@ check("release workflow: checksum in the release text", "Get-FileHash" in wf and
 # letters (ğ ı ş İ Ş Ğ) or common Turkish words left over from a translation.
 import ast as _ast  # noqa: E402
 _TRL = re.compile(r"[ğışĞİŞ]")
-_TRW = re.compile(r"\b(ve|ile|için|bir|değil|olarak|gibi|çok|olan|kadar|boyunca|arasında|sonra|önce|ölçülür|irisden|hesap|gösterim|deney|sekme)\b", re.I)
+_TRW = re.compile(r"\b(ve|ile|için|bir|değil|olarak|gibi|çok|olan|kadar|boyunca|arasında|sonra|önce|ölçülür|irisden|iristen|hesap|gösterim|deney|sekme)\b", re.I)
 
 
 def _english_halves(tree):

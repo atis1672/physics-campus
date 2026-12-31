@@ -24,7 +24,7 @@ H₂ ön ayarı: D_e = 4,7446 eV, ω_e = 4401,21 cm⁻¹ (Huber ve Herzberg 1979
 
 **Araştırma modu:** her bağlı durum deneyi (E₀, E₁, E₁ − E₀; ln E₀'ın taranan parametreye göre eğimi kesin üsle), dikdörtgen engel (T, R; a taramasında ln T'nin eğimi −2κ ile), çift engel (E_r, Γ, rezonansta T) ve dalga paketi (geçen pay, ∫T|φ|², norm).
 
-**Ne gerçek, ne yalınlaştırılmış:** bir boyut, tek parçacık, zamandan bağımsız potansiyel; spin ve göreli etkiler yok. Yarıiletken yapılarda etkin kütle engelde başkadır, sınırlar keskin değildir. Molekül dönmez.
+**Ne gerçek, ne yalınlaştırılmış:** bir boyut, tek parçacık, zamandan bağımsız potansiyel; spin ve göreli etkiler yok. Yarı iletken yapılarda etkin kütle engelde başkadır, sınırlar keskin değildir. Molekül dönmez.
 
 ## English
 

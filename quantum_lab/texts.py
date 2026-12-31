@@ -92,7 +92,7 @@ T = {
     "i_RT": ("R = {r:.6g}; R + T − 1 = {s:.0e} (olasılık akımı korunur)", "R = {r:.6g}; R + T − 1 = {s:.0e} (the probability current is conserved)"),
     "i_kappa": ("Engelin içinde κ = {k:.4g} nm⁻¹, 1/κ = {d:.3g} nm; 2κa = {x:.3g}", "Inside the barrier κ = {k:.4g} nm⁻¹, 1/κ = {d:.3g} nm; 2κa = {x:.3g}"),
     "i_above": ("E > V₀: engel üstünden geçiş; k′a/π = {n:.3g} tam sayı olunca T = 1", "E > V₀: passing over the barrier; T = 1 when k′a/π = {n:.3g} is a whole number"),
-    "i_unit_E": ("E = {e:.4g} eV için de Broglie dalgaboyu λ = {l:.4g} nm", "de Broglie wavelength at E = {e:.4g} eV: λ = {l:.4g} nm"),
+    "i_unit_E": ("E = {e:.4g} eV için de Broglie dalga boyu λ = {l:.4g} nm", "de Broglie wavelength at E = {e:.4g} eV: λ = {l:.4g} nm"),
     "i_note_double": ("Hesap: beş bölgede aktarım matrisi; rezonanslar T'nin tepeleri, genişlik yarı yükseklikten. "
                       "Gösterim: E'deki durağan dalga.",
                       "Calculation: transfer matrices over five regions; the resonances are the peaks of T, the width at half height. "
@@ -122,7 +122,7 @@ HELP = ("""KOMUTLAR (Ctrl+K kutusuna yazın ya da 🎤 / Ctrl+Boşluk ile söyle
   durdur, tekrar, yavaş, hızlı, yakınlaş, uzaklaş, sığdır
   resim kaydet, animasyon kaydet, veri kaydet, rapor kaydet, yeni deney
 
-BİRİMLER: x nm, E eV, kütle elektron kütlesi mₑ cinsinden; ħ²/(2mₑ) = 0,0380998 eV·nm² (CODATA 2018). Yarıiletkende
+BİRİMLER: x nm, E eV, kütle elektron kütlesi mₑ cinsinden; ħ²/(2mₑ) = 0,0380998 eV·nm² (CODATA 2018). Yarı iletkende
 etkin kütle girilebilir (GaAs: 0,067).
 
 NE GERÇEK, NE YALINLAŞTIRILMIŞ?
@@ -130,7 +130,7 @@ NE GERÇEK, NE YALINLAŞTIRILMIŞ?
 • Bağlı durumlar: sonlu farklar sonsuz uzunlukta potansiyeli sonlu bir pencerede çözer (uçlarda ψ = 0). Pencere, en üst
   düzeyin söndüğü yerin çok ötesindedir; sayısal sonuç kesin formüllerle ve bir atış yöntemiyle sınanır.
 • Morse salınıcısı H₂ için: D ve ħω ölçülmüş değerlerden (Huber ve Herzberg 1979); gerçek molekülde dönme ve iki boyut vardır.
-• Tünelleme: potansiyel parça parça sabittir; gerçek bir yarıiletken yapıda (GaAs/AlGaAs) etkin kütle engelde başkadır,
+• Tünelleme: potansiyel parça parça sabittir; gerçek bir yarı iletken yapıda (GaAs/AlGaAs) etkin kütle engelde başkadır,
   sınırlar keskin değildir ve elektronlar saçılır; uygulanan gerilim potansiyeli eğer.
 • Dalga paketi: ızgaranın uçlarında duvar vardır; paket o duvarlara varmadan hesap biter.
 """, """COMMANDS (type them in the Ctrl+K box, or say them with 🎤 / Ctrl+Space)
@@ -169,7 +169,7 @@ T.update({
 
 # what a field means, shown under the mouse beside its unit and the values it takes
 T.update({
-    "b_m.tip": ("elektron kütlesi birimiyle; yarıiletkende etkin kütle (GaAs: 0,067)", "in electron masses; the effective mass in a semiconductor (GaAs: 0.067)"),
+    "b_m.tip": ("elektron kütlesi birimiyle; yarı iletkende etkin kütle (GaAs: 0,067)", "in electron masses; the effective mass in a semiconductor (GaAs: 0.067)"),
     "t_pair_p.2.tip": ("geniş paket daha dar enerji dağılımı demektir", "a wide packet means a narrow spread of energies"),
 })
 

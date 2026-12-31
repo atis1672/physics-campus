@@ -27,7 +27,7 @@ Tarama için **Deney → Araştırma modu** (CSV, SVG ve yöntem metni yazar). F
 
 - Uzay yükü (250 keV'de de), iz alanları, CSR ve enine hareket yok; kovuklar arasında boşluk, kuplör ve yüksek kipler yok.
 - Tabancadan sonraki demetleyiciler yok sayılır; demet ilk kovuğa 250 keV ile girer. Bütün kovuklar aynı gradyanda ve kendi tepesindedir.
-- FEL'de yalnız rezonans dalgaboyu ve tek elektronun tayfı hesaplanır; kazanç, doyum ve optik kavite yok.
+- FEL'de yalnız rezonans dalga boyu ve tek elektronun tayfı hesaplanır; kazanç, doyum ve optik kavite yok.
 - Maddeden geçiş sekmesinde nötron izlenmez: ışınım güvenliği, zırh ya da doz hesabı için kullanmayın.
 
 ## Neyi öğrenmek istiyoruz?
