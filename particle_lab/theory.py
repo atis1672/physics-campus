@@ -22,7 +22,7 @@ terimi Pauli ilkesinden (Fermi gazı), çiftlenim terimi çift-çift çekirdekle
 logaritmasıdır; boy terimi uydurulmuştur.
 ### Sayısal yöntem ve hata
 Katsayılar doğrusal en küçük kareler; ölçülen kütlelerden kök ortalama kare sapma pencerede yazılır (yaklaşık 3 MeV). Q değerleri ölçülmüş
-kütle farklarından; ²³⁸U için Q_α = 4.27 MeV testte.
+kütle farklarından; ²³⁸U için Q_α = 4,27 MeV testte.
 ### Geçerlilik sınırı
 Sıvı damla kabuk etkilerini (sihirli sayılar) içermez; hafif çekirdeklerde ve kapalı kabuklarda sapma büyüktür. Royer formülü yalnız çift-çift
 alfa yayıcılar içindir.
@@ -37,7 +37,7 @@ Bir başlangıç çekirdeğinin bütün torunları, NUBASE2020 dallanmalarıyla;
 ### Denklemler
     dN_i/dt = −λ_i N_i + Σ_j b_ji λ_j N_j,  λ = ln 2 / T½
     Bateman (doğrusal zincir): N_n(t) = N₁(0) (Π_{i<n} λ_i) Σ_i e^{−λ_i t} / Π_{j≠i}(λ_j − λ_i)
-    etkinlik A_i = λ_i N_i;  dünyevi denge A_n = A₁ (T½,₁ ≫ T½,n)
+    aktiflik A_i = λ_i N_i;  dünyevi denge A_n = A₁ (T½,₁ ≫ T½,n)
     ⚠ sınır: dallanmalar ve yarı ömürler ölçülmüş değerlerdir; uyarılmış durum (izomer) ayrımı yalnız NUBASE'deki kadar
 ### Türetme
 Her çekirdeğin bozunma olasılığı birim zamanda sabittir (üstel yasa); besleyen ve bozunan terimlerin dengesi doğrusal diferansiyel denklem
@@ -55,17 +55,17 @@ H. Bateman, Proc. Cambridge Philos. Soc. 15, 423 (1910); F. G. Kondev ve ark. (2
 İki cisim tepkimesi a + A → b + B; Q değeri ölçülmüş kütlelerden. Füzyonda Maxwell dağılımlı plazma, Bosch–Hale tepkime hızları.
 ### Denklemler
     Q = (m_a + m_A − m_b − m_B)c²;  eşik (Q < 0) T_eş = −Q (m_a + m_A + m_b + m_B)/(2m_A)
-    Coulomb engeli V_C = Z_aZ_A e²/(4πε₀ (R_a + R_A)),  R = 1.2 A^{1/3} fm;  Gamow enerjisi E_G = 2μc²(παZ_aZ_A)²
-    Gamow tepesi E₀ = (E_G (kT)²/4)^{1/3};  ⟨σv⟩ Bosch–Hale parametrik biçimi (0.2–100 keV)
+    Coulomb engeli V_C = Z_aZ_A e²/(4πε₀ (R_a + R_A)),  R = 1,2 A^{1/3} fm;  Gamow enerjisi E_G = 2μc²(παZ_aZ_A)²
+    Gamow tepesi E₀ = (E_G (kT)²/4)^{1/3};  ⟨σv⟩ Bosch–Hale parametrik biçimi (0,2–100 keV)
     tutuşma (yalnız alfa ısıtması) n T τ = 12 T² / (⟨σv⟩ E_α)
-    ⚠ sınır: Bosch–Hale uydurması 0.2–100 keV aralığında; tutuşma ölçütü ışıma ve taşınım kayıplarını içermez
+    ⚠ sınır: Bosch–Hale uydurması 0,2–100 keV aralığında; tutuşma ölçütü ışıma ve taşınım kayıplarını içermez
 ### Türetme
 Eşik, kütle merkezinde yeterli enerji koşulundan (değişmez kütle). Coulomb engelinin altında tünelleme olasılığı e^{−√(E_G/E)}, Maxwell
 dağılımı e^{−E/kT} ile çarpılınca dar bir tepe verir (Gamow penceresi). Tutuşma, alfa ısıtmasının yayılan enerjiyi dengelemesidir.
 ### Sayısal yöntem ve hata
 Kapalı formüller; Bosch–Hale tablosuyla bağıl 10⁻³ içinde sınanır.
 ### Geçerlilik sınırı
-Işınım kaybı (bremsstrahlung) tutuşmada yok; ⟨σv⟩ yalnız 0.2–100 keV aralığında.
+Işınım kaybı (bremsstrahlung) tutuşmada yok; ⟨σv⟩ yalnız 0,2–100 keV aralığında.
 ### Kaynaklar
 H.-S. Bosch, G. M. Hale, Nucl. Fusion 32, 611 (1992); J. D. Lawson, Proc. Phys. Soc. B 70, 6 (1957); K. S. Krane (1988) bölüm 11, 14.
 
@@ -74,7 +74,7 @@ H.-S. Bosch, G. M. Hale, Nucl. Fusion 32, 611 (1992); J. D. Lawson, Proc. Phys. 
 Tek tek fisyonlar: parça kütleleri beş Gauss'un toplamından (asimetrik standart I/II ve küçük simetrik pay), yük ortalama yük yoğunluğu
 yakınında, kinetik enerji Viola formülünden. Reaktör kinetiği: ²³⁵U'nun altı gecikmeli nötron grubu, geri besleme yok.
 ### Denklemler
-    toplam kinetik enerji (Viola) TKE = 0.1189 Z²/A^{1/3} + 7.3 MeV
+    toplam kinetik enerji (Viola) TKE = 0,1189 Z²/A^{1/3} + 7,3 MeV
     nokta kinetik: dn/dt = ((ρ − β)/Λ) n + Σ λ_i C_i,  dC_i/dt = (β_i/Λ) n − λ_i C_i
     istemsiz kritiklik ρ < β;  kararlı periyot T: ρ = Λ/T + Σ β_i/(1 + λ_i T)  (inhour)
     ⚠ sınır: nokta kinetiği: uzaysal dağılım ve sıcaklık geri beslemesi yok; ρ ≥ β (anında kritik) reddedilir
@@ -111,15 +111,15 @@ E. Rutherford, Phil. Mag. 21, 669 (1911); H. Geiger, E. Marsden, Phil. Mag. 25, 
 ### Model ve varsayımlar
 Bağımsız nükleonlar Bohr–Mottelson Woods–Saxon kuyusunda, spin-yörünge terimiyle; protonlara Coulomb eklenir.
 ### Denklemler
-    V(r) = −V₀ f(r) + V_ls (l·s) (r₀²/r) df/dr,  f = 1/(1 + e^{(r − R)/a}),  R = 1.27 A^{1/3} fm,  a = 0.67 fm
-    V₀ = 51 ∓ 33 (N − Z)/A MeV (nötron/proton), V_ls = 0.44 V₀;  radyal denklem −(ħ²/2m)u'' + [V + ħ²l(l+1)/(2mr²)]u = Eu
+    V(r) = −V₀ f(r) + V_ls (l·s) (r₀²/r) df/dr,  f = 1/(1 + e^{(r − R)/a}),  R = 1,27 A^{1/3} fm,  a = 0,67 fm
+    V₀ = 51 ∓ 33 (N − Z)/A MeV (nötron/proton), V_ls = 0,44 V₀;  radyal denklem −(ħ²/2m)u'' + [V + ħ²l(l+1)/(2mr²)]u = Eu
     yoğunluk ρ(r) = Σ_dolu (2j + 1) |u(r)/r|² / 4π
     ⚠ sınır: tek parçacık Woods–Saxon; çiftlenim, deformasyon ve öz-tutarlı alan yok, üst düzeyler sırası değişebilir
 ### Türetme
 Ortalama alan yaklaşımı her nükleonun ötekilerin oluşturduğu kuyuda bağımsız hareket ettiğini söyler; güçlü spin-yörünge yarılması sihirli
 sayıları (2, 8, 20, 28, 50, 82, 126) verir.
 ### Sayısal yöntem ve hata
-Radyal denklem sonlu farklarla, üç köşegenli özdeğer problemi; ²⁰⁸Pb proton yarıçapı 5.5 fm ve sihirli sayılar testte.
+Radyal denklem sonlu farklarla, üç köşegenli özdeğer problemi; ²⁰⁸Pb proton yarıçapı 5,5 fm ve sihirli sayılar testte.
 ### Geçerlilik sınırı
 Artık etkileşim, deformasyon ve çiftlenim yok; uyarılmış durumlar yalnız tek parçacık düzeyleridir.
 ### Kaynaklar
@@ -256,7 +256,7 @@ Elektron enerjisi T keV; formüllerin içinde toplam enerji W = 1 + T/mc² ve mo
 
 ## Beta spektrumu (ölçüm benzetimi)
 ### Model ve varsayımlar
-İzinli ve birinci yasaklı tek (unique) geçişler; göreli Fermi işlevi, çekirdek yarıçapı R = 1.2 A^{1/3} fm. Ölçüm: tayftan çekilen olaylar,
+İzinli ve birinci yasaklı tek (unique) geçişler; göreli Fermi işlevi, çekirdek yarıçapı R = 1,2 A^{1/3} fm. Ölçüm: tayftan çekilen olaylar,
 Gauss çözünürlük, eşik ve Poisson sayım.
 ### Denklemler
     dN/dW ∝ F(Z, W) p W (W₀ − W)² S(W),  S = 1 (izinli),  S = p² + q², q = W₀ − W (birinci yasaklı tek)
@@ -294,12 +294,12 @@ K. S. Krane (1988) §9.3–9.4.
 
 ## Gama geçişi: Weisskopf
 ### Model ve varsayımlar
-Kabuk modeli durumları arasında geçen tek proton (Weisskopf birimi); çekirdek yarıçapı R = 1.2 A^{1/3} fm. İç dönüşüm katsayıları
+Kabuk modeli durumları arasında geçen tek proton (Weisskopf birimi); çekirdek yarıçapı R = 1,2 A^{1/3} fm. İç dönüşüm katsayıları
 hesaplanmaz, ENSDF'den alınır.
 ### Denklemler
     λ(EL) = 2(L+1) / (L[(2L+1)!!]²) · α c k^{2L+1} (3/(L+3))² R^{2L},  k = E/ħc
     λ(ML) = λ(EL) biçiminde, (3/(L+2))² R^{2L−2} · 10 (ħ/m_p c)²
-    Krane 10.13 (λ 1/s, E MeV): E1 1.0×10¹⁴ A^{2/3}E³, E2 7.3×10⁷ A^{4/3}E⁵, M1 5.6×10¹³ E³, M4 4.5×10⁻⁶ A²E⁹
+    Krane 10.13 (λ 1/s, E MeV): E1 1,0×10¹⁴ A^{2/3}E³, E2 7,3×10⁷ A^{4/3}E⁵, M1 5,6×10¹³ E³, M4 4,5×10⁻⁶ A²E⁹
     kısmi γ yarı ömrü T½,γ = T½ (1 + α);  engellenme = T½,γ(ölçülen)/T½(Weisskopf);  B(E2) Weisskopf birimi
     ⚠ sınır: tek parçacık tahmini, yalnız mertebe; toplu (collective) geçişler çok daha hızlıdır
 ### Türetme
@@ -321,8 +321,8 @@ oluştukları yerde bırakır. Bir bozunmanın bütün fotonları birlikte izlen
     serbest yol s = −ln(u)/(μρ),  μ = μ_fe + μ_Compton + μ_çift (koherent saçılma izlenmez)
     Klein–Nishina dσ/dΩ = (r_e²/2)(E'/E)²(E'/E + E/E' − sin²θ),  E' = E/(1 + (E/mc²)(1 − cosθ))
     Compton kenarı E_C = E·2ε/(1 + 2ε), ε = E/mc²;  geri saçılma tepesi E/(1 + 2ε)
-    çözünürlük NaI FWHM = %7 · 661.657 keV · √(E/661.657 keV);  HPGe FWHM² = 0.8² + 2.355² · F · w · E + (5.8×10⁻⁴E)²,  F = 0.1, w = 2.96 eV
-    tepe: düz art alan üstünde Gauss (Poisson ağırlıklı en küçük kareler);  tam enerji verimi = net alan / yayınlanan foton
+    çözünürlük NaI FWHM = %7 · 661,657 keV · √(E/661,657 keV);  HPGe FWHM² = 0,8² + 2,355² · F · w · E + (5,8×10⁻⁴E)²,  F = 0,1, w = 2,96 eV
+    tepe: düz art alan üstünde Gauss (Poisson ağırlıklı en küçük kareler);  tam enerji verimi = net alan / yayımlanan foton
     ⚠ sınır: çıplak kristal (kutu, yansıtıcı, ölü katman, kalkan, geri saçılma tepesi yok); verim gerçek dedektörden yüksektir
 ### Türetme
 Bir fotonun etkileşme olasılığı yol boyunca üstel azalır (Beer–Lambert); her etkileşmede hangi sürecin olacağı kısmi katsayıların oranıdır.
@@ -330,7 +330,7 @@ Compton açısı Klein–Nishina dağılımından; enerji korunumu Compton kenar
 ### Sayısal yöntem ve hata
 Monte Carlo (tohumlu): Klein–Nishina örneklemesi Kahn'ın ret yöntemiyle; kristal yüzeyine uzaklık kesin silindir geometrisiyle. NIST
 katsayıları, dar demette 1 − e^{−μρh}, enerji korunumu, Compton kenarı, kaçış ve toplama tepeleri, uydurulan alanın tam enerji olaylarına
-eşitliği testte. 25 cm'de 3″×3″ NaI ve 1332 keV için model 1.38×10⁻³, IEEE 325 değeri 1.2×10⁻³ (oran 1.15).
+eşitliği testte. 25 cm'de 3″×3″ NaI ve 1332 keV için model 1,38×10⁻³, IEEE 325 değeri 1,2×10⁻³ (oran 1,15).
 ### Geçerlilik sınırı
 Rayleigh saçılması izlenmez (enerji almaz); Ba-133 ve Am-241'in X-ışınları, açısal bağıntı, ölü zaman ve üst üste binme yok; çözünürlükler
 tipik veri sayfası değerleridir.
@@ -343,12 +343,12 @@ O. Klein, Y. Nishina, Z. Phys. 52, 853 (1929); H. Kahn, RAND AECU-3259 (1954); G
 Bir dosyadaki ölçülmüş tayf (enerji ve sayım ya da yalnız kanal sayımları); tepeler aranır ve uydurulur.
 ### Denklemler
     tepe arama: düzgünleştirilmiş art alanın min_σ kadar üstündeki kanallar
-    uydurma: N(E) = a + bE + A/(σ√2π) e^{−(E − E₀)²/(2σ²)},  FWHM = 2.355σ;  net alan A ve hatası kovaryanstan
+    uydurma: N(E) = a + bE + A/(σ√2π) e^{−(E − E₀)²/(2σ²)},  FWHM = 2,355σ;  net alan A ve hatası kovaryanstan
     ⚠ sınır: doğrusal arka plan ve Gauss tepe; üst üste binen tepeler ve Compton kenarı yanında alan sapar
 ### Türetme
 Bir çizginin tam enerji tepesi, dedektör çözünürlüğüyle genişlemiş Gauss'tur; dar bir pencerede Compton art alanı doğruyla yaklaşılır.
 ### Sayısal yöntem ve hata
-Poisson ağırlıklı doğrusal olmayan en küçük kareler; χ²/serbestlik derecesi yazılır. Bilinen çizgide pencere ±1.3 FWHM.
+Poisson ağırlıklı doğrusal olmayan en küçük kareler; χ²/serbestlik derecesi yazılır. Bilinen çizgide pencere ±1,3 FWHM.
 ### Geçerlilik sınırı
 Üst üste binen tepeler ayrılmaz; kalibrasyon dosyadan gelir.
 ### Kaynaklar
@@ -467,12 +467,12 @@ Elektronların çekirdeklerden esnek saçılması: Rutherford ve Mott kesitleri,
 ## Mott saçılması ve form faktörü
 ### Model ve varsayımlar
 Göreli elektron (β = 1), spin 0 ve geri tepen çekirdek; birinci Born yaklaşımı (düzlem dalgalar). Yük yoğunluğu: nokta, düzgün küre,
-iki parametreli Fermi (a = 0.52 fm) ya da hafif çekirdekte kabuk modelinin değiştirilmiş harmonik salınıcısı; her biri ölçülmüş rms yarıçapa
+iki parametreli Fermi (a = 0,52 fm) ya da hafif çekirdekte kabuk modelinin değiştirilmiş harmonik salınıcısı; her biri ölçülmüş rms yarıçapa
 ayarlı.
 ### Denklemler
     dσ/dΩ = (Zαħc/2E)² cos²(θ/2)/sin⁴(θ/2) · E'/E · |F(q)|²,  E'/E = 1/(1 + (2E/Mc²) sin²(θ/2))
     q = 2√(EE') sin(θ/2)/ħc;  F(q) = (4π/Zq) ∫ ρ(r) sin(qr) r dr,  F(0) = 1
-    düzgün küre F = 3(sin qR − qR cos qR)/(qR)³;  ilk sıfır qR = 4.493;  rms² = −6 dF/dq²|₀
+    düzgün küre F = 3(sin qR − qR cos qR)/(qR)³;  ilk sıfır qR = 4,493;  rms² = −6 dF/dq²|₀
     ⚠ sınır: birinci Born: ağır çekirdekte Coulomb bozulması sıfırları doldurur; ışınım düzeltmesi ve manyetik saçılma yok
 ### Türetme
 Rutherford kesiti Coulomb potansiyelinin Fourier dönüşümünün karesidir; Dirac elektronu için spin cos²(θ/2) çarpanını getirir (Mott).
@@ -491,12 +491,12 @@ Data Tables 99, 69 (2013); K. S. Krane (1988) bölüm 3.
 Ölçülmüş rms yük yarıçapları (Angeli–Marinova 2013) eşdeğer düzgün küre yarıçapına çevrilir.
 ### Denklemler
     R_eş = √(5/3) r_rms;  R = r₀ A^{1/3} başlangıçtan geçen doğru;  r₀ = Σ xy/Σ x²,  x = A^{1/3}
-    merkez yoğunluğu ρ₀ = 3A/(4πR³) ≈ 0.16 nükleon/fm³ (doyma)
+    merkez yoğunluğu ρ₀ = 3A/(4πR³) ≈ 0,16 nükleon/fm³ (doyma)
     ⚠ sınır: R = r₀A^{1/3} ortalama bir yasadır; hafif çekirdeklerde ve hale çekirdeklerinde sapma büyüktür
 ### Türetme
 Çekirdek kuvveti doymuş olduğundan yoğunluk her çekirdekte yaklaşık aynıdır; hacim A ile, yarıçap A^{1/3} ile büyür.
 ### Sayısal yöntem ve hata
-Doğrusal en küçük kareler, standart hata artıklardan; r₀ ≈ 1.2 fm testte.
+Doğrusal en küçük kareler, standart hata artıklardan; r₀ ≈ 1,2 fm testte.
 ### Geçerlilik sınırı
 Hafif çekirdeklerde ve hale çekirdeklerinde yasa bozulur; yük yarıçapı nötron dağılımından farklıdır.
 ### Kaynaklar
@@ -553,7 +553,7 @@ yoğunluklu; karşı nötrinolar V'nin eksisini ve U*'ı alır.
 ### Denklemler
     H = U diag(0, Δm²₂₁, Δm²₃₁) U† / 2E + diag(V, 0, 0),  V = √2 G_F N_e
     P(α → β) = |Σ_i W_βi e^{−iλ_i L} W*_αi|²  (H = W diag(λ) W†)
-    boşlukta 1.267 Δm²[eV²] L[km] / E[GeV] faz;  bir enerji bandında ortalama (Gauss–Hermite)
+    boşlukta 1,267 Δm²[eV²] L[km] / E[GeV] faz;  bir enerji bandında ortalama (Gauss–Hermite)
     ⚠ sınır: sabit yoğunluk (Güneş ve Dünya çekirdeği yok); akı, kesit ve dedektör verimi yok, sonuçlar olasılıktır
 ### Türetme
 Tat durumları kütle durumlarının karışımıdır; her kütle durumu kendi fazıyla ilerler ve tatlar arasında girişim olur. Maddede elektronlarla
@@ -571,7 +571,7 @@ Sov. J. Nucl. Phys. 42, 913 (1985); Particle Data Group, "Neutrino mixing".
 ### Model ve varsayımlar
 İki tat, tek karışım açısı θ ve tek kütle farkı Δm²; boşlukta ya da sabit yoğunluklu maddede (ilk tat V'yi hisseder).
 ### Denklemler
-    P = sin²2θ sin²(1.267 Δm² L/E)
+    P = sin²2θ sin²(1,267 Δm² L/E)
     maddede: sin²2θ_m = sin²2θ / [(cos2θ − A/Δm²)² + sin²2θ],  Δm²_m = Δm² √((cos2θ − A/Δm²)² + sin²2θ),  A = 2EV
     rezonans enerjisi: A = Δm² cos 2θ
     ⚠ sınır: iki tat yaklaşıklığı; üçüncü tat ve CP fazı yok
@@ -635,12 +635,12 @@ koherent saçılma, çift oluşumu, yok olma, müon ve pion bozunması, yalınla
 Yoğunlaştırılmış öykü adımları: bir kesimin altındaki çarpışmalar ortalama kayıp ve Gauss dalgalanması, üstündekiler ayrı ayrı izlenen
 vuruk elektronlar. Malzeme verileri (yoğunluk, Z/A, I, X₀, λ) PDG'den, yoğunluk etkisi Sternheimer'dan.
 ### Denklemler
-    Bethe: −dE/dx = K z² (Z/A)(1/β²)[½ ln(2m_ec²β²γ²T_üst/I²) − β²/2(1 + T_üst/T_max) − δ(βγ)/2],  K = 0.307075 MeV cm²/mol
+    Bethe: −dE/dx = K z² (Z/A)(1/β²)[½ ln(2m_ec²β²γ²T_üst/I²) − β²/2(1 + T_üst/T_max) − δ(βγ)/2],  K = 0,307075 MeV cm²/mol
     T_max = 2m_ec²β²γ² / (1 + 2γm_e/M + (m_e/M)²);  T_üst = min(T_kesim, T_max)
     elektronlar: Berger–Seltzer kaybı; frenleme ışıması −dE/dx = E/X₀ (tam perdelemede)
-    çoklu saçılma (Highland) θ₀ = (13.6 MeV/βcp) z √(x/X₀)[1 + 0.038 ln(x/X₀)]
+    çoklu saçılma (Highland) θ₀ = (13,6 MeV/βcp) z √(x/X₀)[1 + 0,038 ln(x/X₀)]
     menzil (CSDA) R = ∫ dE/(dE/dx);  Cherenkov eşiği β > 1/n,  cos θ_C = 1/(nβ)
-    demet: T Gauss dağılımlı (σ_T/T), y ve z'de Gauss genişlik σ;  menzil dağılması σ_R² = σ_yol² + (dR/dT)² σ_T²,  dR/dT ≈ 1.77 R/T (suda proton)
+    demet: T Gauss dağılımlı (σ_T/T), y ve z'de Gauss genişlik σ;  menzil dağılması σ_R² = σ_yol² + (dR/dT)² σ_T²,  dR/dT ≈ 1,77 R/T (suda proton)
     ⚠ sınır: blok sonlu genişlikte; yandan çıkan saçılmış parçacıklar kaybolur, sonuç genişliğe bağlıdır
 ### Türetme
 Bethe formülü, hızlı yüklü parçacığın atom elektronlarına verdiği momentumun çarpma parametresi üzerinden tümlevidir (kuantum düzeltmeli);
@@ -648,7 +648,7 @@ yoğunluk etkisi uzak elektronların kutuplanmasıdır. Highland formülü Moli�
 ### Sayısal yöntem ve hata
 Adımlı Monte Carlo (tohumlu). Proton menzilleri (NIST PSTAR), en az iyonlaşma ve kritik enerjiler (PDG), enerji dengesi testte.
 Araştırma modu durma derinliğini, menzil dağılmasını ve enerji paylarını hatalarıyla verir. Suda 60–160 MeV protonun derinliği CSDA
-menzilinden %0.1 kısadır (çoklu saçılma); dağılma Bortfeld'in 0.012·R^{0.935} cm'inden (1997) yaklaşık %6 büyüktür.
+menzilinden %0,1 kısadır (çoklu saçılma); dağılma Bortfeld'in 0,012·R^{0,935} cm'inden (1997) yaklaşık %6 büyüktür.
 ### Geçerlilik sınırı
 Nötronlar izlenmez; çekirdek tepkimeleri yalınlaştırılmıştır: 1 GeV altında enerjinin %60'ı yerinde kalır, gerisi izlenmeyen nötronlarla
 gider. **Doz, tedavi ya da zırh kararı için kullanmayın** (Geant4, FLUKA, MCNP kullanın).
@@ -663,15 +663,15 @@ Pozitron durunca yok olur (iki 511 keV foton).
 ### Denklemler
     I(x) = I₀ e^{−μρx},  μ = μ_fe + μ_C + μ_koh + μ_çift
     Klein–Nishina: E' = E/(1 + ε(1 − cosθ)),  ε = E/m_ec²
-    koherent açı: Thomson (1 + cos²θ) × |F|²,  F = Z/(1 + (qa)²)²,  a = 0.885 a₀ Z^{−1/3}
-    çift oluşumu eşiği 1.022 MeV; elektromanyetik sağanak tepesi t_max ≈ ln(E/E_c) − 0.5 (X₀ biriminde)
+    koherent açı: Thomson (1 + cos²θ) × |F|²,  F = Z/(1 + (qa)²)²,  a = 0,885 a₀ Z^{−1/3}
+    çift oluşumu eşiği 1,022 MeV; elektromanyetik sağanak tepesi t_max ≈ ln(E/E_c) − 0,5 (X₀ biriminde)
     ⚠ sınır: dar demet formülü yalnız saçılmamış fotonlar içindir; blokta saçılan fotonlar da sayılır (birikim)
 ### Türetme
 Her süreç bağımsız; toplam kesit kısmi kesitlerin toplamıdır. Klein–Nishina, serbest elektrondan Compton saçılmasının QED kesitidir.
 ### Sayısal yöntem ve hata
-NIST toplamı ve kısımları (Kissel, Hubbell, EPDL97; programın dışında xraylib 4.3 ile okundu); 1 MeV altında toplam %0.2 içinde, 2 MeV'den
+NIST toplamı ve kısımları (Kissel, Hubbell, EPDL97; programın dışında xraylib 4.3 ile okundu); 1 MeV altında toplam %0,2 içinde, 2 MeV'den
 sonra tam. Sağanak tepesi ve 662 keV fotonların 2 cm kurşundan geçişi testte.
-Araştırma modu etkileşmeden geçen payı e^{−μρx} ile karşılaştırır (hatası içinde aynı). Sağanak tepesi, yukarıdaki formülden 0.3–0.6 X₀
+Araştırma modu etkileşmeden geçen payı e^{−μρx} ile karşılaştırır (hatası içinde aynı). Sağanak tepesi, yukarıdaki formülden 0,3–0,6 X₀
 önde çıkar: formül uydurma bir ortalamadır, tepe burada bırakılan enerjinin momentlerinden bulunur.
 ### Geçerlilik sınırı
 Floresans ve Auger elektronları yerinde bırakılır; kutuplanma izlenmez.
@@ -684,16 +684,16 @@ Dosya → FLUKA (isteğe bağlı) bu deneyi bir FLUKA girdisine yazar: aynı kat
 yoktur ve burada çalışmaz. Laboratuvar ile FLUKA büyüklükleri aynı biçimde tanımlamaz; çevrimler aşağıdadır.
 ### Denklemler
     BEAM enerjisi: −T (GeV); α için çekirdeğin toplam kinetik enerjisi, ¹²C için nükleer kütle birimi başına −T/12
-    BEAM yayılımı: momentumun FWHM'si = 2.3548 σ_T/β (GeV/c);  eksi işaret Gauss biçimini seçer
-    BEAM genişliği: FWHM = 2.3548 σ (cm), iki yönde;  eksi işaret Gauss biçimini seçer
+    BEAM yayılımı: momentumun FWHM'si = 2,3548 σ_T/β (GeV/c);  eksi işaret Gauss biçimini seçer
+    BEAM genişliği: FWHM = 2,3548 σ (cm), iki yönde;  eksi işaret Gauss biçimini seçer
     MGNFIELD: laboratuvarın (x, y, z) eksenleri FLUKA'nın (z, x, y) eksenleridir;  B_z → B_y, aynı işaretle
     ⚠ sınır: ¹²C'nin enerji yayılımı yazılmaz, dosyada not olarak durur: kılavuz birimini belirtmiyor
 ### Türetme
-E² = p² + m² bağıntısından E dE = p dp, yani dp = dT/β. Gauss dağılımının yarı yükseklikteki tam genişliği 2√(2 ln 2) σ = 2.3548 σ. Eksenlerin
+E² = p² + m² bağıntısından E dE = p dp, yani dp = dT/β. Gauss dağılımının yarı yükseklikteki tam genişliği 2√(2 ln 2) σ = 2,3548 σ. Eksenlerin
 döngüsel değişimi sağ el düzenini korur; bu yüzden kuvvetin ve sapmanın işareti değişmez: artı yük −x'e bükülür.
 ### Sayısal yöntem ve hata
-Testte: yayılım laboratuvarın çektiği demetin momentumlarıyla %0.6, genişlik %4 (4000 parçacık), alan laboratuvarın izinin sapmasıyla %1 içinde.
-Yayılım çevrimi birinci mertebe bir yaklaşımdır; %20'lik yayılımda hatası yaklaşık %1.5'tir.
+Testte: yayılım laboratuvarın çektiği demetin momentumlarıyla %0,6, genişlik %4 (4000 parçacık), alan laboratuvarın izinin sapmasıyla %1 içinde.
+Yayılım çevrimi birinci mertebe bir yaklaşımdır; %20'lik yayılımda hatası yaklaşık %1,5'tir.
 ### Geçerlilik sınırı
 Girdi henüz gerçek FLUKA ile çalıştırılmadı; kartlar INFN kılavuzundan okundu, CERN sürümünün kılavuzuyla karşılaştırılmadı. Nükleon başına
 125 MeV'in üstünde iyonlar için FLUKA'ya DPMJET ve RQMD bağlanmalıdır. Koşudan önce her kartı kendi kılavuzunuzla denetleyin.
@@ -781,13 +781,13 @@ Hızlı bir parçacık bir metal kristalinde bir atoma çarpar: vurulan atomun m
 
 ## EMT ve ZBL ile çarpma kaskadı
 ### Model ve varsayımlar
-fcc metaller (Al, Ni, Cu, Pd, Ag, Pt, Au); kuvvetler programın kendi EMT kodundan, ~1.7 Å altında ZBL çekirdek itmesine bağlanır. Hücre
+fcc metaller (Al, Ni, Cu, Pd, Ag, Pt, Au); kuvvetler programın kendi EMT kodundan, ~1,7 Å altında ZBL çekirdek itmesine bağlanır. Hücre
 kenarındaki atomlar soğutulur (çevreleyen kristal gibi). Kusurlar mükemmel örgüye göre Wigner–Seitz hücreleriyle sayılır.
 ### Denklemler
     EMT: E = Σ_i [E_c(n_i) + ½ Σ_j V(r_ij)],  n_i komşuların yoğunluk katkısı (Jacobsen–Stoltze–Nørskov)
-    ZBL: V = (Z₁Z₂e²/4πε₀r) Σ c_k e^{−d_k r/a},  a = 0.4685 Å/(Z₁^{0.23} + Z₂^{0.23})
+    ZBL: V = (Z₁Z₂e²/4πε₀r) Σ c_k e^{−d_k r/a},  a = 0,4685 Å/(Z₁^{0,23} + Z₂^{0,23})
     vurulan atomun en büyük enerjisi T_max = 2E(E + 2mc²)/(Mc²) (elektron)  ya da  4mM E/(m + M)² (ağır parçacık)
-    NRT: N_d = 0.8 T_hasar/(2E_d) (T_hasar > 2.5E_d),  Robinson'un elektron kaybı düzeltmesiyle
+    NRT: N_d = 0,8 T_hasar/(2E_d) (T_hasar > 2,5E_d),  Robinson'un elektron kaybı düzeltmesiyle
     ⚠ sınır: elektronlara enerji kaybı yok (birkaç 100 eV altında küçük); EMT basit bir potansiyeldir, eşikler ~10 eV doğrulukta
 ### Türetme
 EMT her atomu yerel elektron yoğunluğuna gömülmüş sayar; ZBL kısa mesafede perdelenmiş Coulomb itmesidir. NRT, kaskadın kaba enerji
@@ -835,7 +835,7 @@ enine momentum, hızlılık ve yumuşak izler basit biçimlerden, hızlar kesit 
 dışarıda görülen müonlar.
 ### Denklemler
     Breit–Wigner (m² içinde): P(m²) ∝ 1/[(m² − M²)² + M²Γ²]
-    değişmez kütle m² = (Σ E)² − |Σ p|²;  sarmal yarıçapı R = p_T/(0.2998 B)  (GeV, T, m)
+    değişmez kütle m² = (Σ E)² − |Σ p|²;  sarmal yarıçapı R = p_T/(0,2998 B)  (GeV, T, m)
     izleyici σ(p_T)/p_T = a p_T ⊕ b;  W → μν: m_T = √(2p_T E_T^kayıp(1 − cos Δφ)) ≤ m_W
     ⚠ sınır: çözünürlükler modelin seçimidir; malzeme, yeniden yapılandırma hatası ve üst üste binme yok
 ### Türetme
@@ -851,12 +851,12 @@ Particle Data Group, "Kinematics" ve "Passage of particles through matter"; G. B
 ## Olay okuma
 ### Model ve varsayımlar
 Tutulan bir olayın her parçacığı için dedektörün ölçtüğü: yük, p_T ve p, uçuş süresinden β, ayrı ölçülen p ve β'dan kütle, kalorimetrelerdeki
-enerji ve durduğu yer. Dedektör tek silindir, katmanlar arası malzeme yok; çözünürlükler: izleyici 3×10⁻⁴·p_T ⊕ %0.8, uçuş süresi 80 ps,
-EM kalorimetre %5/√E ⊕ %0.7, hadron %100/√E ⊕ %5.
+enerji ve durduğu yer. Dedektör tek silindir, katmanlar arası malzeme yok; çözünürlükler: izleyici 3×10⁻⁴·p_T ⊕ %0,8, uçuş süresi 80 ps,
+EM kalorimetre %5/√E ⊕ %0,7, hadron %100/√E ⊕ %5.
 ### Denklemler
     β = L/(c t),  m = p √(1/β² − 1),  σ_m/m = γ² σ_β/β ⊕ σ_p/p
     ayırma sınırı (p ≫ m): Δt = L(m_b² − m_a²)/(2p²c) = n σ_t
-    π/K ayrımı 1.31 GeV/c, K/p 2.21 GeV/c'ye kadar (L = 1.1 m, σ_t = 80 ps, 3σ)
+    π/K ayrımı 1,31 GeV/c, K/p 2,21 GeV/c'ye kadar (L = 1,1 m, σ_t = 80 ps, 3σ)
     ⚠ sınır: uçuş yolu demet çizgisinden alınır; dE/dx yok, çözünürlükler tipik değerdir
 ### Türetme
 Momentum eğrilikten, hız uçuş süresinden bağımsız ölçülür; ikisi birlikte kütleyi verir. Yüksek momentumda bütün parçacıklar β → 1'e
@@ -923,11 +923,11 @@ EM kalorimetre, 2 T bobin, çelik/sintilatör hadron kalorimetre, müon istasyon
 Varil katmanları, her birinin yarıçapı, kalınlığı (X₀) ve nokta çözünürlüğü; izin her katmandan geçişi. Çoklu saçılma her katmanda,
 birbirine bağıntılı.
 ### Denklemler
-    iz y = y₀ + φ r + κ r²/2,  κ = 0.2998 B/p_T;  kovaryans C = (AᵀV⁻¹A)⁻¹
+    iz y = y₀ + φ r + κ r²/2,  κ = 0,2998 B/p_T;  kovaryans C = (AᵀV⁻¹A)⁻¹
     V = V_isabet + V_saçılma,  V_saçılma,ij = Σ_k θ₀,k² (r_i − r_k)(r_j − r_k)  (r_k < r_i, r_j)
-    θ₀ = (13.6 MeV/βcp) √x [1 + 0.038 ln(x/β²)],  x = t/(X₀ sin θ)
+    θ₀ = (13,6 MeV/βcp) √x [1 + 0,038 ln(x/β²)],  x = t/(X₀ sin θ)
     σ(p_T)/p_T = σ_κ/κ;  Gluckstern (eşit aralıklı n nokta): σ_κ = (σ/L²)√(720(n−1)³/((n−2)n(n+1)(n+2)))
-    ⚠ sınır: yalnız varil (η ≤ 1.6), ince düzgün katmanlar, hizalama hatası ve kayıp isabet yok
+    ⚠ sınır: yalnız varil (η ≤ 1,6), ince düzgün katmanlar, hizalama hatası ve kayıp isabet yok
 ### Türetme
 Bir parabolün üç parametresinin en küçük kareler kestirimi; ölçümler arasındaki bağıntı (aynı saçılmayı paylaşan noktalar) kovaryans
 matrisinin köşegen dışına girer. Yüksek momentumda isabet hatası (∝ p_T), düşük momentumda saçılma (sabit) baskındır.
@@ -944,17 +944,17 @@ R. L. Gluckstern, Nucl. Instrum. Methods 24, 381 (1963); Particle Data Group, "P
 Elektromanyetik sağanak: PDG gama işlevi profili; hadron sağanağı: t_max ve sönüm uzunluğu kurallı gama işlevi. Çözünürlük terimleri
 (%5/√E, %100/√E) seçimdir.
 ### Denklemler
-    dE/dt = E b (bt)^{a−1} e^{−bt} / Γ(a),  b = 0.5,  t_max = (a − 1)/b = ln(E/E_c) + C  (C = −0.5 elektron, +0.5 foton)
-    hadron: t_max = 0.2 ln E[GeV] + 0.7 (λ biriminde),  %95 t_max + λ_att içinde,  λ_att = E^{0.3}
+    dE/dt = E b (bt)^{a−1} e^{−bt} / Γ(a),  b = 0,5,  t_max = (a − 1)/b = ln(E/E_c) + C  (C = −0,5 elektron, +0,5 foton)
+    hadron: t_max = 0,2 ln E[GeV] + 0,7 (λ biriminde),  %95 t_max + λ_att içinde,  λ_att = E^{0,3}
     sızan kesir 1 − P(a, b·d) (düzenlileştirilmiş tamamlanmamış gama)
-    ⚠ sınır: basit hadron profili 180 GeV'e kadar ölçülenden kısadır, sızmayı olduğundan az gösterir; derinlik seçimi için Tile uydurması: %98 0.95 ln E + 4.7 λ
+    ⚠ sınır: basit hadron profili 180 GeV'e kadar ölçülenden kısadır, sızmayı olduğundan az gösterir; derinlik seçimi için Tile uydurması: %98 0,95 ln E + 4,7 λ
 ### Türetme
 Sağanak, bremsstrahlung ve çift oluşumunun X₀ başına çoğalmasıdır; parçacık enerjisi kritik enerjiye düşünce büyüme durur (Heitler
 modeli: t_max ∝ ln(E/E_c)). Gama işlevi bu büyüme ve sönümün uydurmasıdır.
 ### Sayısal yöntem ve hata
 SciPy gammainc; PDG malzeme değerleri ve ATLAS Tile %98 ölçümüyle karşılaştırılır.
-Araştırma modu profilden derinlik çeker: sızan pay ve %95, %98 derinlikleri hatalarıyla. Basit hadron profili %98 için 10 GeV'de 3.7 λ
-(Tile ölçümü 5.9–6.9), 50 GeV'de 5.6 λ (7.1–8.4), 180 GeV'de 7.9 λ (8.0–9.6) verir. Kalorimetre boyutlandırırken Tile değerini kullanın.
+Araştırma modu profilden derinlik çeker: sızan pay ve %95, %98 derinlikleri hatalarıyla. Basit hadron profili %98 için 10 GeV'de 3,7 λ
+(Tile ölçümü 5,9–6,9), 50 GeV'de 5,6 λ (7,1–8,4), 180 GeV'de 7,9 λ (8,0–9,6) verir. Kalorimetre boyutlandırırken Tile değerini kullanın.
 ### Geçerlilik sınırı
 Enine yayılım (Molière yarıçapı) yalnız bilgi olarak; ölü malzeme ve örnekleme dalgalanması yok.
 ### Kaynaklar
@@ -965,15 +965,15 @@ Nuclear and Particle Physics (Heidelberg, 2015).
 ### Model ve varsayımlar
 TOF katmanı yarıçapı r'de; yol solenoitteki sarmalın boyu; zaman çözünürlüğü σ_t (80 ps).
 ### Denklemler
-    yol L = 2R asin(r/2R) cosh η,  R = p_T/(0.2998B);  t = L/(βc)
+    yol L = 2R asin(r/2R) cosh η,  R = p_T/(0,2998B);  t = L/(βc)
     aynı p'de iki kütle: Δt = (L/c)(√(1 + m₂²/p²) − √(1 + m₁²/p²));  ayırma Δt/σ_t
     müonun istasyonlara ulaşması: geriye doğru ortalama kayıpla en küçük momentum
     ⚠ sınır: dE/dx ile ayırma yok; sarmal düşük p_T'de kıvrılırsa katmana ulaşmaz
 ### Türetme
 β = p/E; aynı momentumda ağır parçacık yavaştır. Yüksek momentumda fark m²/p² ile söner.
 ### Sayısal yöntem ve hata
-Kapalı formüller; Olaylar sekmesinin sınırlarıyla aynı (π/K 1.31 GeV/c, K/p 2.21 GeV/c).
-Araştırma modu 3σ ayırma sınırını eğri yolla arar ve sınırda yanlış tanınan payı ölçer (kuram %6.68). p ≫ m için düz yol formülü
+Kapalı formüller; Olaylar sekmesinin sınırlarıyla aynı (π/K 1,31 GeV/c, K/p 2,21 GeV/c).
+Araştırma modu 3σ ayırma sınırını eğri yolla arar ve sınırda yanlış tanınan payı ölçer (kuram %6,68). p ≫ m için düz yol formülü
 p = √(L(m₂² − m₁²)c²/(6cσ_t)) sınırı %2–3 yüksek gösterir.
 ### Geçerlilik sınırı
 Zaman çözünürlüğü sabit; başlangıç zamanının belirsizliği yok.
@@ -1070,7 +1070,7 @@ bağlı bir kuadrupol gibi davranır.
 ### Sayısal yöntem ve hata
 Kesin doğrusal haritalar (ince mercek ve sürüklenme); ayar izlemeden FFT ile de ölçülür ve formülle karşılaştırılır. Sıfır renkliliği veren
 iki sekstupol ailesi doğrusal denklemden.
-Araştırma modunda ayar demet merkezinin salınımından, renklilik δ = ±2·10⁻⁴'teki bir turluk matrislerden bulunur; formülle fark %0.001'in
+Araştırma modunda ayar demet merkezinin salınımından, renklilik δ = ±2·10⁻⁴'teki bir turluk matrislerden bulunur; formülle fark %0,001'in
 altındadır. Ayar tam sayıya çok yakınsa demet merkezi salınmaz ve nokta boş bırakılır. Kaydırılmış demet renklilikle karışır; yayınımı
 ε + x₀²/2β'ya büyür.
 ### Geçerlilik sınırı
@@ -1084,21 +1084,21 @@ Accelerator Physics, 4. bs. (World Scientific, 2019).
 Turda bir kez, dispersiyonsuz bir yerde bir RF kovuğu; istenirse hızlanma. Işıma açıksa her turda ortalama kayıp, üç düzlemde sönüm ve
 kuantum uyarma.
 ### Denklemler
-    tur başına kayıp U₀ = C_γ E⁴/ρ,  C_γ = 8.846×10⁻⁵ m/GeV³ (elektron);  başka parçacık için × z²(m_e/m)⁴
+    tur başına kayıp U₀ = C_γ E⁴/ρ,  C_γ = 8,846×10⁻⁵ m/GeV³ (elektron);  başka parçacık için × z²(m_e/m)⁴
     senkron faz (RF geriliminin sıfır geçişinden) sin φ_s = (ΔE_hız + U₀)/(eV);  sinkrotron ayarı Q_s = √(h|η| eV cos φ_s /(2πβ²E))
     ayırıcı δ(φ)² = (eV/(πβ²h|η|E))[cos θ + cos φ_s − (π − φ_s − θ) sin φ_s],  θ = φ_s − sgn(η)φ  (φ: tasarım parçacığına göre faz)
     kova yüksekliği (φ = 0, θ = φ_s): (δ_max)² = (eV/(πβ²h|η|E))[2cos φ_s − (π − 2φ_s) sin φ_s]
     sönüm bölüşümü J_x = 1 − D, J_E = 2 + D,  τ_x = 2E T₀/(J_x U₀)
-    denge yayınımı ε_x = C_q γ² ⟨H⟩/(J_x ρ),  σ_δ² = C_q γ²/(J_E ρ),  C_q = 3.832×10⁻¹³ m
+    denge yayınımı ε_x = C_q γ² ⟨H⟩/(J_x ρ),  σ_δ² = C_q γ²/(J_E ρ),  C_q = 3,832×10⁻¹³ m
     ⚠ sınır: ışıma tur başına bir kez uygulanır; sönüm süresi birkaç turdan kısaysa izleme ayrıntısı yanlıştır
 ### Türetme
 Boyuna hareket bir sarkaç gibidir: zaman farkı kaymayla büyür, kovuk enerji farkını geri çeker; ayırıcı (separatris) bu sarkacın kararlı
 bölgesinin sınırıdır. Işıma enerji kaybettirir, kovuk yalnız boyuna momentumu geri verdiği için enine açılar söner; foton yayımının
 rastgeleliği uyarmadır, ikisinin dengesi denge yayınımıdır.
 ### Sayısal yöntem ve hata
-Turdan tura harita; kayıp LEP (45.6 GeV'de 126 MeV) ve LHC (7 TeV'de yaklaşık 6.7 keV) ile karşılaştırılır; denge yayınımı ve
+Turdan tura harita; kayıp LEP (45,6 GeV'de 126 MeV) ve LHC (7 TeV'de yaklaşık 6,7 keV) ile karşılaştırılır; denge yayınımı ve
 sinkrotron ayarı formüllerle testte.
-Araştırma modu küçük genlikte sinkrotron ayarını ve kova yüksekliğini izleyerek ölçer; formüllerle %0.1 içinde aynıdır.
+Araştırma modu küçük genlikte sinkrotron ayarını ve kova yüksekliğini izleyerek ölçer; formüllerle %0,1 içinde aynıdır.
 ### Geçerlilik sınırı
 Halka içi saçılma, Touschek ömrü, uyanışlar ve çok demetli etkiler yok.
 ### Kaynaklar
@@ -1164,7 +1164,7 @@ kızılötesi serbest elektron lazerinin dalga boyu aralığı. TARLA (Ankara) �
 
 ## RF kovukları: hızlanma ve faz
 ### Model ve varsayımlar
-TM010 π kipi, 1.3 GHz, 9 hücre × λ/2 = 1.038 m; alan ekseninde her hücrede yarım sinüs. Yavaş elektronlar (250 keV tabancadan) alanın içinden
+TM010 π kipi, 1,3 GHz, 9 hücre × λ/2 = 1,038 m; alan ekseninde her hücrede yarım sinüs. Yavaş elektronlar (250 keV tabancadan) alanın içinden
 izlenir; faz kayması ve durup kalanlar sayılır. Uzay yükü ve uyanış alanları yok.
 ### Denklemler
     E_z(z, t) = E₀ sin(πz/d) sin(ωt + φ),  d = λ/2,  E₀ = 2E_hız (π kipinde ortalama alan tepe değerinin yarısı)
@@ -1176,9 +1176,9 @@ izlenir; faz kayması ve durup kalanlar sayılır. Uzay yükü ve uyanış alanl
 ### Türetme
 Duran dalga, zıt yönlü iki ilerleyen dalganın toplamıdır; yalnız elektronla eş hızlı olan bileşen ortalamada iş yapar, bu da E_hız = E₀/2'yi
 verir. β = 1 elektron her hücreye aynı fazda girer ve kazanç cos φ ile orantılıdır. Yavaş elektronda faz hücreden hücreye kayar; tepe
-fazı geriye kayar (250 keV'de −36.3°).
+fazı geriye kayar (250 keV'de −36,3°).
 ### Sayısal yöntem ve hata
-Kendi RK4 izleyicimiz, hücre başına 40 adım; 320 adımla 1 keV içinde, SciPy solve_ivp ile 0.5 keV içinde uyumlu. Zayıf alanda geçiş süresi
+Kendi RK4 izleyicimiz, hücre başına 40 adım; 320 adımla 1 keV içinde, SciPy solve_ivp ile 0,5 keV içinde uyumlu. Zayıf alanda geçiş süresi
 tümleviyle, β → 1'de kapalı formülle karşılaştırılır.
 ### Geçerlilik sınırı
 Kovuklar arası sürüklenme ve odaklama yok; enine hareket yok.
@@ -1208,17 +1208,17 @@ P. Emma, "Bunch compression", CERN Accelerator School; S. Y. Lee, Accelerator Ph
 
 ## Kızılötesi FEL dalga boyu
 ### Model ve varsayımlar
-Düzlemsel ondülatör, eksende uzak alan; tek elektronun tayf çizgisi. Kazanç, doyma ve osilatör kavite kayıpları bu sekmede yok (Işık
+Düzlemsel ondülatör, eksende uzak alan; tek elektronun tayf çizgisi. Kazanç, doyma ve salınıcı kavitesinin kayıpları bu sekmede yok (Işık
 sekmesindeki FEL'e bakın).
 ### Denklemler
-    λ = λ_u(1 + K²/2)/(2hγ²),  K = eBλ_u/(2πm_ec) = 0.9337 B[T] λ_u[cm]
-    salınım genliği x̂ = Kλ_u/(2πγβ);  çizgi biçimi (sin(πNx)/(πNx))²,  x = ω/ω₁ − 1,  tam genişlik 0.886/N
+    λ = λ_u(1 + K²/2)/(2hγ²),  K = eBλ_u/(2πm_ec) = 0,9337 B[T] λ_u[cm]
+    salınım genliği x̂ = Kλ_u/(2πγβ);  çizgi biçimi (sin(πNx)/(πNx))²,  x = ω/ω₁ − 1,  tam genişlik 0,886/N
     ⚠ sınır: K tepe değeri olarak okunur; enerji yayılımı ve yayınım çizgiyi genişletir, burada yoktur
 ### Türetme
 Ortalama hızın ışık hızından geri kalması (1 + K²/2)/(2γ²) ile ölçülür; bir periyotta elektron ışıktan tam bir dalga boyu geri kalınca
 yayılan dalgalar üst üste biner.
 ### Sayısal yöntem ve hata
-Kapalı formüller; TARLA U25 ve U90 ondülatörleri 15–40 MeV'de yayımlanmış 2.5–250 µm tasarım aralığının %25 içinde.
+Kapalı formüller; TARLA U25 ve U90 ondülatörleri 15–40 MeV'de yayımlanmış 2,5–250 µm tasarım aralığının %25 içinde.
 ### Geçerlilik sınırı
 Harmonikler yalnız tek sayılı; eksen dışı gözlem yok.
 ### Kaynaklar
@@ -1297,17 +1297,17 @@ hızlandırıcı. Elektron enerjisi GeV, foton enerjisi keV, alan T.
 ### Model ve varsayımlar
 Düzgün alanda dairesel yörüngedeki elektron; Schwinger'in formülleri, tek elektron ve ortalama akım.
 ### Denklemler
-    ρ = p/(eB);  kritik enerji ε_c = (3/2)ħγ³c/ρ = 0.665 E²[GeV] B[T] keV
+    ρ = p/(eB);  kritik enerji ε_c = (3/2)ħγ³c/ρ = 0,665 E²[GeV] B[T] keV
     akı dṄ/dθ = (√3/2π) α γ (I/e) (Δω/ω) G₁(y),  y = ε/ε_c,  G₁(y) = y ∫_y^∞ K_{5/3}
     açı dağılımı: halka düzleminde ve dik kutuplanma, K_{2/3} ve K_{1/3} ile
-    tur başına kayıp U₀ = (4π/3) r_e m_ec² γ⁴/ρ;  toplam güç 88.46 E⁴/ρ (W m, GeV, A başına)
+    tur başına kayıp U₀ = (4π/3) r_e m_ec² γ⁴/ρ;  toplam güç 88,46 E⁴/ρ (W m, GeV, A başına)
     ⚠ sınır: yakın alan ve dipol kenar etkileri yok; gerçek demetin yayınımı açıyı genişletir
 ### Türetme
 Göreli elektronun ışıması 1/γ açılı bir koni içinde öne yığılır; gözlemci kısa bir darbe görür ve bu darbenin Fourier tayfı ε_c ölçeğinde
 Bessel işlevleriyle verilir.
 ### Sayısal yöntem ve hata
-SciPy kv; G₁'in tümlevi kapalı ifadeden (K_{5/3} için özdeşlik) ve sayısal tümlevle; tayfın tümlevi toplam güce %0.2 içinde eşit.
-Araştırma modu akıyı dikey açılar üzerinden toplar ve K_{5/3} tümleviyle karşılaştırır; güç 88.46·E⁴I/ρ ile %0.01 içinde aynıdır.
+SciPy kv; G₁'in tümlevi kapalı ifadeden (K_{5/3} için özdeşlik) ve sayısal tümlevle; tayfın tümlevi toplam güce %0,2 içinde eşit.
+Araştırma modu akıyı dikey açılar üzerinden toplar ve K_{5/3} tümleviyle karşılaştırır; güç 88,46·E⁴I/ρ ile %0,01 içinde aynıdır.
 ### Geçerlilik sınırı
 Kuantum geri tepme (ε ≈ E) yok.
 ### Kaynaklar
@@ -1318,10 +1318,10 @@ J. Schwinger, Phys. Rev. 75, 1912 (1949); J. D. Jackson, Classical Electrodynami
 Düzlemsel ondülatör, eksende uzak alan; Bessel çarpanları; Gauss demetle parlaklık; enerji yayılımının koniyi genişletmesi
 Tanaka–Kitamura'dan.
 ### Denklemler
-    ε₁ = 0.9498 E²/(λ_u[cm](1 + K²/2)) keV;  ε_n = n ε₁ (tek n)
+    ε₁ = 0,9498 E²/(λ_u[cm](1 + K²/2)) keV;  ε_n = n ε₁ (tek n)
     F_n(K) = (n²K²/(1 + K²/2)²)[J_{(n−1)/2}(x) − J_{(n+1)/2}(x)]²,  x = nK²/(4 + 2K²)
     merkez koni σ_r' = √(λ/2L), σ_r = √(2λL)/(4π);  parlaklık B = Ṅ/((2π)² Σ_x Σ_x' Σ_y Σ_y')
-    güç P = 0.633 E² B² L I kW;  enerji yayılımı: koni çarpanı Q(2πnNσ_E)
+    güç P = 0,633 E² B² L I kW;  enerji yayılımı: koni çarpanı Q(2πnNσ_E)
     ⚠ sınır: ondülatör hataları ve yakın alan yok; çift harmonikler eksende sıfırdır
 ### Türetme
 Periyodik sapma, her periyotta bir dalga katarı üretir; N katarın girişimi dar çizgiyi (1/(nN) genişlik) verir. Bessel çarpanı, sekiz biçimli
@@ -1361,20 +1361,20 @@ M. Sands, SLAC-121 (1970); S. C. Leemann ve ark., Phys. Rev. ST Accel. Beams 12,
 Tek geçişli SASE: Pierce parametresi, Ming Xie'nin 3B kazanç uzunluğu uydurması; büyüme ve doyma için tek frekanslı 1B Bonifacio
 denklemleri.
 ### Denklemler
-    ρ = [(I/(16I_A)) (K[JJ])²/(γ³σ_x²k_u²)]^{1/3},  I_A = 17.045 kA
+    ρ = [(I/(16I_A)) (K[JJ])²/(γ³σ_x²k_u²)]^{1/3},  I_A = 17,045 kA
     L_g,1B = λ_u/(4π√3 ρ);  L_g = L_g,1B(1 + Λ(η_d, η_ε, η_γ))  (Xie)
-    doyma P_sat ≈ 1.6 ρ (L_g,1B/L_g)² P_demet;  gürültü P_n ≈ ρ² c E/λ;  doyma uzunluğu L_g ln(9P_sat/P_n)
+    doyma P_sat ≈ 1,6 ρ (L_g,1B/L_g)² P_demet;  gürültü P_n ≈ ρ² c E/λ;  doyma uzunluğu L_g ln(9P_sat/P_n)
     1B: dθ/dz = p,  dp/dz = −(A e^{iθ} + kk),  dA/dz = ⟨e^{−iθ}⟩ (+ uyumsuzluk)
     ⚠ sınır: SASE dikenleri, taper ve zaman bağımlılığı yok; çıkan güç ortalama bir değerdir
 ### Türetme
 Işık alanı elektronları dalga boyu ölçeğinde demetler (mikro-demetlenme); demetlenmiş elektronlar tutarlı yayar ve alanı büyütür. Bu
 kararsızlık kübik bir denklem verir; büyüme oranı √3 (ρ biriminde).
 ### Sayısal yöntem ve hata
-LCLS tasarımı (Huang–Kim 2007) ρ = 4.5×10⁻⁴ ve L_g = 4.3 m; 1B denklemlerde büyüme oranı √3, ilk tepe gücü 1.37 ve enerji korunumu testte.
+LCLS tasarımı (Huang–Kim 2007) ρ = 4,5×10⁻⁴ ve L_g = 4,3 m; 1B denklemlerde büyüme oranı √3, ilk tepe gücü 1,37 ve enerji korunumu testte.
 Araştırma modu kazanç uzunluğunu alanın üstel büyümesinden ölçer. Enerji yayılımı olan demet düzenli başlatılır (eşit olasılıklı enerjiler ×
-eşit aralıklı fazlar); sonuç dağınım bağıntısının köküyle %0.1 içinde aynıdır.
+eşit aralıklı fazlar); sonuç dağınım bağıntısının köküyle %0,1 içinde aynıdır.
 ### Geçerlilik sınırı
-Osilatör FEL'leri yok (Linak sekmesi yalnız dalga boyunu verir).
+Salınıcı FEL'leri yok (Linak sekmesi yalnız dalga boyunu verir).
 ### Kaynaklar
 R. Bonifacio, C. Pellegrini, L. M. Narducci, Opt. Commun. 50, 373 (1984); M. Xie, Proc. PAC 1995, 183; Z. Huang, K.-J. Kim, Phys. Rev. ST Accel.
 Beams 10, 034801 (2007).
@@ -1387,15 +1387,15 @@ uyanış yok.
     k_p = ω_p/c,  ω_p² = n e²/(ε₀m_e);  E₀ = m_ecω_p/e ≈ 96 √(n[cm⁻³]) V/m
     d²φ/dξ² = ½[(1 + ⟨a²⟩)/(1 + φ)² − 1],  ξ = k_p(z − ct)
     γ_p = √(n_c/n);  faz kayması L_d = (4/3)γ_p² √a₀/k_p;  tükenme L_pd = γ_p² c τ
-    3B kazanç ΔE = (2/3) a₀ γ_p² m_ec²  (≈ 1.7 GeV (P/100 TW)^{1/3} kabaca)
+    3B kazanç ΔE = (2/3) a₀ γ_p² m_ec²  (≈ 1,7 GeV (P/100 TW)^{1/3} kabaca)
     ⚠ sınır: 1B uyanış üst sınırdır; gerçek 3B kabarcıkta ve demet yüklenmesinde kazanç daha düşüktür
 ### Türetme
 Lazerin ponderomotor kuvveti elektronları iter, iyonlar yerinde kalır; ortaya çıkan yük dalgası lazerle aynı hızda (γ_p) ilerler. Uyanışa
 yetecek hızla giren elektron dalgada sörf yapar ve faz kayması uzunluğunda en yüksek enerjiye ulaşır.
 ### Sayısal yöntem ve hata
-Kendi RK4 tümlevimiz; zayıf lazerde doğrusal kuramla %1, güçlü uyanışta φ–E ilişkisiyle %0.4 içinde; elektronun Hamiltonyeni sabit; BELLA
-2019 (7.8 GeV) 3B ölçekleme ile 1B dalga arasında.
-Araştırma modunda elektronun kazancı hareket sabitinden bulunan değerle %0.001 içinde aynıdır; lazerin giremediği yoğunlukta nokta boş kalır.
+Kendi RK4 tümlevimiz; zayıf lazerde doğrusal kuramla %1, güçlü uyanışta φ–E ilişkisiyle %0,4 içinde; elektronun Hamiltonyeni sabit; BELLA
+2019 (7,8 GeV) 3B ölçekleme ile 1B dalga arasında.
+Araştırma modunda elektronun kazancı hareket sabitinden bulunan değerle %0,001 içinde aynıdır; lazerin giremediği yoğunlukta nokta boş kalır.
 ### Geçerlilik sınırı
 Kendi kendine tuzaklanma, iyon hareketi ve lazerin kırınımı yok.
 ### Kaynaklar

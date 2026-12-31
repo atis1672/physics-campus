@@ -1,6 +1,7 @@
 """Texts of the Particle Lab window, Turkish and English (the language is shared with the other two windows)."""
 from __future__ import annotations
 
+from lab_common.decimals import shown
 from lab_common.texts import COMMON
 from particle_lab import texts_decay as _D
 from particle_lab import texts_design as _DZ
@@ -83,7 +84,7 @@ T = {
     "pairs": ("kalan boşluk", "vacancies left"),
     "c_live": ("{t:.0f} fs   boşluk {v}   en hızlı atom {k:.3g} eV", "{t:.0f} fs   vacancies {v}   fastest atom {k:.3g} eV"),
     "c_done": ("Kalan boşluk–ara yer çifti: {p} (en çok {m} oldu)", "Vacancy–interstitial pairs left: {p} (at most {m} on the way)"), "c_repl": ("Başka atomun yerine geçen atom: {r}", "Atoms that took another atom's site: {r}"),
-    "c_close": ("En yakın yaklaşma: {d:.2f} Å (ZBL: 1.7 Å altı)", "Closest approach: {d:.2f} Å (ZBL below 1.7 Å)"),
+    "c_close": ("En yakın yaklaşma: {d:.2f} Å (ZBL: 1,7 Å altı)", "Closest approach: {d:.2f} Å (ZBL below 1.7 Å)"),
     "c_drift": ("Enerji korunumu: sapma {d:.2g} eV", "Energy conservation: off by {d:.2g} eV"), "c_wrap": ("Dikkat: çarpışma zinciri kristalin kenarından geri döndü; kristali büyütün.", "Note: the chain of knocks came back through the crystal edge; use a larger crystal."),
     "c_hot": ("Dikkat: bu enerji bu kristal için çok; büyütün.", "Note: this energy is too much for this crystal; use a larger one."),
     "c_thr": ("Bulunan eşik: {e} eV ({m} <{d}>, adım 5 eV, tek deneme)", "Threshold found: {e} eV ({m} <{d}>, step 5 eV, one try each)"), "c_thr_none": ("120 eV'a kadar kalıcı kusur oluşmadı.", "No lasting defect up to 120 eV."), "c_try": ("{e:.0f} eV deneniyor…", "trying {e:.0f} eV…"),
@@ -159,7 +160,7 @@ T.update({
     "dk_fit.1": ("Kurie aralığının başı (keV)", "Kurie range from (keV)"), "dk_fit.2": ("Kurie aralığının sonu (keV)", "Kurie range to (keV)"),
     "dk_za.1": ("Kız çekirdek Z", "Daughter nucleus Z"), "dk_za.2": ("Kız çekirdek A", "Daughter nucleus A"),
     "dk_alpha.1": ("İç dönüşüm katsayısı α", "Conversion coefficient α"), "dk_alpha.2": ("γ dalı (%)", "γ branch (%)"),
-    "dk_dist.1": ("Kaynak uzaklığı (cm)", "Source distance (cm)"), "dk_dist.2": ("Etkinlik (kBq)", "Activity (kBq)"),
+    "dk_dist.1": ("Kaynak uzaklığı (cm)", "Source distance (cm)"), "dk_dist.2": ("Aktiflik (kBq)", "Activity (kBq)"),
     "dk_cal.1": ("Kalibrasyon E = a + b·kanal: a (keV)", "Calibration E = a + b·channel: a (keV)"),
     "dk_cal.2": ("Kalibrasyon b (keV)", "Calibration b (keV)"),
     "sc_angles.1": ("Açı aralığının başı (°)", "Angle from (°)"), "sc_angles.2": ("Açı aralığının sonu (°)", "Angle to (°)"),
@@ -235,4 +236,4 @@ T.update({
 
 def text(lang: str, key: str, **kw) -> str:
     s = T[key][0 if lang == "tr" else 1]
-    return s.format(**kw) if kw else s
+    return shown(s.format(**kw), lang) if kw else s
