@@ -35,7 +35,7 @@ TEXTS = {
     "c_add": ("Kendi malzemeni ekle (n, k dosyası)…", "Add your own material (n, k file)…"),
     "c_remove": ("Listeden çıkar", "Take off the list"),
     "c_added": ("{n} eklendi; İnce film sekmesinde bu adla kullanılır.", "{n} was added; use it by this name on the Thin film tab."),
-    "c_removed": ("{n} listeden çıkarıldı (özgün dosyan yerinde).", "{n} was taken off the list (your original file is untouched)."),
+    "c_removed": ("{n} listeden çıkarıldı (özgün dosyanız yerinde).", "{n} was taken off the list (your original file is untouched)."),
     "c_own_note": ("Kendi malzemen: dosyanın bir kopyası Physics Campus ayar klasöründe tutulur.",
                    "Your own material: a copy of the file is kept in the Physics Campus settings folder."),
 }
