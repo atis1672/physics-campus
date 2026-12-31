@@ -20,6 +20,7 @@ os.environ["PHYSICS_CAMPUS_LANG"] = "tr"
 
 import numpy as np  # noqa: E402
 
+from lab_common.decimals import shown  # noqa: E402
 from stat_lab import ising as I  # noqa: E402
 from stat_lab.commands import parse  # noqa: E402
 
@@ -242,7 +243,7 @@ if window:
         settle()
         check(f"{lang}: the same seed repeats the run exactly", list(pg.series.e) == first)
         line = next(x for x in pg.info_lines if "Onsager" in x and ("⟨e⟩" in x))
-        check(f"{lang}: the energy line names Onsager's value for comparison", f"{float(I.onsager_energy(2.0)):.5f}" in line, line)
+        check(f"{lang}: the energy line names Onsager's value for comparison", shown(f"{float(I.onsager_energy(2.0)):.5f}", lang) in line, line)
         pg.put("H", "0.2")
         pg.put("algo", "wolff")
         try:

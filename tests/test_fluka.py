@@ -23,6 +23,7 @@ os.environ["PHYSICS_CAMPUS_LANG"] = "tr"
 import numpy as np  # noqa: E402
 
 from lab_common import fluka as F  # noqa: E402
+from lab_common.decimals import shown  # noqa: E402
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(errors="replace")
@@ -395,7 +396,7 @@ if window:
         (TMP / "a_sum.lis").write_text(summ, encoding="utf-8")
         got = w.load(str(TMP / "a_sum.lis"))
         pump(0.2)
-        check(f"{lang}: a _sum.lis opens with its totals", got["kind"] == "sum" and "0.49" in w.text.get("1.0", "end") and "5000" in w.text.get("1.0", "end"))
+        check(f"{lang}: a _sum.lis opens with its totals", got["kind"] == "sum" and shown("0.49", lang) in w.text.get("1.0", "end") and "5000" in w.text.get("1.0", "end"))
         (TMP / "junk.lis").write_text("not a result\n", encoding="utf-8")
         w.load(str(TMP / "junk.lis"))
         check(f"{lang}: a file of another kind gives a sentence", "junk.lis" in w.status.cget("text") and not errors, w.status.cget("text"))

@@ -22,6 +22,7 @@ os.environ["PHYSICS_CAMPUS_LANG"] = "tr"
 
 import numpy as np  # noqa: E402
 
+from lab_common.decimals import shown  # noqa: E402
 from lab_common import experiment as EX  # noqa: E402
 from lab_common import instructor  # noqa: E402
 from lab_common import measure as M  # noqa: E402
@@ -375,7 +376,7 @@ for lab, mod, guided in (("particle", "particle_lab.gui", PARTICLE), ("optics", 
     st17 = Student.make("FIZ501-2027", "17")
     mine, seed = personal(g, st17)
     check(f"{lab}: with student data the sheet names the student's own settings", COMMON["gd_yours"][i].format(s=st17.label()) in text
-          and all(str(v) in text for v in changed(g, mine).values()) and (seed is None or str(seed) in text), text[-400:])
+          and all(shown(str(v), "tr") in text for v in changed(g, mine).values()) and (seed is None or str(seed) in text), text[-400:])
     check(f"{lab}: and keeps the answer for the instructor", g.answer[i] not in text and str(w.btn_answer.cget("state")) == "disabled"
           and w.btn_answer.cget("text") == COMMON["gd_answer_teacher"][i])
     from lab_common.settings import read_settings  # noqa: E402
@@ -464,8 +465,8 @@ for lab, mod, guided in (("particle", "particle_lab.gui", PARTICLE), ("optics", 
             f_, s_ = personal(g_, Student.make("FIZ501-2027", n_))
             sec = next(part for part in text.split("\n## ") if part.split("\n")[0].endswith(g_.title[i]))
             row = next((ln for ln in sec.splitlines() if ln.startswith(f"| {n_} |") and (s_ is None or str(s_) in ln)
-                        and all(str(v) in ln for v in changed(g_, f_).values())), None)
-            good = row is not None and all(f"{v:.4g}" in row for _l, v, _u in expected(g_, f_))
+                        and all(shown(str(v), "tr") in ln for v in changed(g_, f_).values())), None)
+            good = row is not None and all(shown(f"{v:.4g}", "tr") in row for _l, v, _u in expected(g_, f_))
             if not good:
                 missed.append((g_.key, n_, row))
             ok = ok and good

@@ -16,6 +16,7 @@ import tkinter as tk  # noqa: E402
 from tkinter import filedialog  # noqa: E402
 
 from lab_common import catalog as C  # noqa: E402
+from lab_common.decimals import shown  # noqa: E402
 from lab_common.texts import COMMON  # noqa: E402
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -64,20 +65,20 @@ for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"),
     by = {e.key: e for e in es}
     if lab == "particle":
         check("particle: every material of the Through matter tab, with its density, X0 and I", all(
-            f"mat:{k}" in by and f"{m.rho:.5g} g/cm³" in C.details(by[f"mat:{k}"], "tr") and f"{m.i_ev:.5g} eV" in C.details(by[f"mat:{k}"], "tr")
+            f"mat:{k}" in by and shown(f"{m.rho:.5g} g/cm³", "tr") in C.details(by[f"mat:{k}"], "tr") and shown(f"{m.i_ev:.5g} eV", "tr") in C.details(by[f"mat:{k}"], "tr")
             for k, m in PM.MATERIALS.items() if k != "vacuum"))
-        check("particle: every particle with its mass", all(f"part:{k}" in by and (f"{p.mass:.10g} MeV/c²" if p.mass else "0") in C.details(by[f"part:{k}"], "tr") for k, p in P.items()))
+        check("particle: every particle with its mass", all(f"part:{k}" in by and (shown(f"{p.mass:.10g} MeV/c²", "tr") if p.mass else "0") in C.details(by[f"part:{k}"], "tr") for k, p in P.items()))
         nucs = [e for e in es if e.key.startswith("nuc:")]
         check("particle: the nuclides of NUBASE2020 (thousands)", len(nucs) > 3000, len(nucs))
         u = by.get("nuc:U-238")
-        check("particle: U-238 with its half-life and mass excess from the table", u is not None and "4.463 Gy" in C.details(u, "tr") and f"{N.find('U-238').excess:.6g} MeV" in C.details(u, "tr"),
+        check("particle: U-238 with its half-life and mass excess from the table", u is not None and "4,463 Gy" in C.details(u, "tr") and shown(f"{N.find('U-238').excess:.6g} MeV", "tr") in C.details(u, "tr"),
               C.details(u, "tr") if u else None)
         check("particle: the metals of the Crystal hit tab, with E_d and mass", all(f"metal:{k}" in by and f"{X.ED_DPA[k]} eV" in C.details(by[f"metal:{k}"], "tr") for k in X.METALS))
         check("particle: no material entry claims a source it does not have (particles have no stated range)", all(by[f"part:{k}"].valid is None for k in P))
         tries = [by["mat:pb"], by["part:alpha"], by["nuc:Co-60"], by["metal:Au"]]
     elif lab == "stat":
         sq = by["ising:square"]
-        check("stat: the square lattice with T_c, Onsager's and Yang's papers, its range", f"{SI.TC:.6f}" in C.details(sq, "tr") and "Onsager" in sq.source
+        check("stat: the square lattice with T_c, Onsager's and Yang's papers, its range", shown(f"{SI.TC:.6f}", "tr") in C.details(sq, "tr") and "Onsager" in sq.source
               and "Yang" in sq.source and "H = 0" in C.details(sq, "tr"), C.details(sq, "tr"))
         check("stat: the 4x4 values are the program's count, marked as calculated", "65 536" in C.details(by["ising:4x4"], "tr")
               and all(calc for _, _, calc in by["ising:4x4"].rows[1:]))
@@ -104,7 +105,7 @@ for lab, mod in (("particle", "particle_lab.gui"), ("optics", "optics_lab.gui"),
         for k, m in OM.MATERIALS.items():
             e = by[f"mat:{k}"]
             want = np.atleast_1d(OM.principal(k, 0.6328))[0] if m.lo <= 0.6328 <= m.hi else None
-            ok = (want is None or f"{want:.5f}" in C.details(e, "tr")) and (m.source in e.source) and f"{m.lo * 1000:.0f} … {m.hi * 1000:.0f} nm" in C.details(e, "tr")
+            ok = (want is None or shown(f"{want:.5f}", "tr") in C.details(e, "tr")) and (m.source in e.source) and f"{m.lo * 1000:.0f} … {m.hi * 1000:.0f} nm" in C.details(e, "tr")
             check(f"optics: {k}: index at 632.8 nm, formula range and source as the program has them", ok, C.details(e, "tr"))
             check(f"optics: {k}: the index is marked as calculated", any(calc for _, _, calc in e.rows[:1]))
         check("optics: d_eff is said to be a typical value with no source", all("kaynak belirtilmemiş" in C.details(by[f"mat:{k}"], "tr") for k in OM.CRYSTALS))

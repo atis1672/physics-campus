@@ -23,6 +23,7 @@ os.environ["PHYSICS_CAMPUS_LANG"] = "tr"
 import numpy as np  # noqa: E402
 from scipy.integrate import solve_ivp  # noqa: E402
 
+from lab_common.decimals import shown  # noqa: E402
 from particle_lab import neutrino as NU  # noqa: E402
 from particle_lab.commands import parse  # noqa: E402
 
@@ -161,7 +162,7 @@ if root is not None:
         pump()
         pg = app.page
         info = app.info_box.get("1.0", "end")
-        check(f"{lang}: the tab opens on DUNE with its numbers", pg.key == "neutrino" and "0.0723" in info and not errors and app.failed is None, (info[:200], errors))
+        check(f"{lang}: the tab opens on DUNE with its numbers", pg.key == "neutrino" and shown("0.0723", lang) in info and not errors and app.failed is None, (info[:200], errors))
         check(f"{lang}: the info says what is calculation and what is illustration", ("Hesap:" in info and "Gösterim:" in info) if lang == "tr" else ("Calculation:" in info and "Illustration:" in info))
         check(f"{lang}: the tab sits in the Nuclei group, the group row shows its three tabs",
               app.group == "g_nuclear" and all(app.tabs[k].winfo_ismapped() for k in ("nuclear", "decay", "neutrino")) and not app.tabs["matter"].winfo_ismapped())

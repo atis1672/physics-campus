@@ -22,6 +22,7 @@ os.environ["PHYSICS_CAMPUS_LANG"] = "tr"
 
 import numpy as np  # noqa: E402
 
+from lab_common.decimals import shown  # noqa: E402
 from stat_lab import ideal as G  # noqa: E402
 from stat_lab.commands import parse  # noqa: E402
 
@@ -259,7 +260,7 @@ if window:
         pg.put("ratio", "3")
         app.start()
         wait_done(refused=True)
-        check(f"{lang}: too small a ratio for Carnot gives a sentence, not an error", not errors and app.failed is None and "55.9" in app.status.cget("text"),
+        check(f"{lang}: too small a ratio for Carnot gives a sentence, not an error", not errors and app.failed is None and shown("55.9", lang) in app.status.cget("text"),
               app.status.cget("text"))
         pg.set_kind("disks")
         pg.put("eta", "0.9")

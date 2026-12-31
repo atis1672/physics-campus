@@ -25,6 +25,7 @@ import tkinter as tk  # noqa: E402
 from tkinter import filedialog  # noqa: E402
 from tkinter import font as tkfont  # noqa: E402
 
+from lab_common.decimals import shown  # noqa: E402
 from particle_lab import events as V  # noqa: E402
 from particle_lab import readout as R  # noqa: E402
 from particle_lab.particles import P  # noqa: E402
@@ -377,7 +378,7 @@ for theme in ("light", "dark"):
         w.set_guess()
         root.update()
         txt = w.mass.cget("text")
-        m_shown = float(txt.split(":")[1].split("±")[0])
+        m_shown = float(txt.split(":")[1].split("±")[0].replace(",", "."))
         check(f"{tag}: invariant mass of the two kaons with the kaon guess is the phi mass ({m_shown})", abs(m_shown - 1.0195) < 0.01, txt)
         check(f"{tag}: the answer is hidden until asked", "K⁺" not in w.info.get("1.0", "end") and "✓" not in str(w.tree.item(str(main[0]), "values")))
         w.reveal()

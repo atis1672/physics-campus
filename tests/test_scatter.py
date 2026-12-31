@@ -21,6 +21,7 @@ os.environ["PHYSICS_CAMPUS_LANG"] = "tr"
 import numpy as np  # noqa: E402
 from scipy.integrate import quad  # noqa: E402
 
+from lab_common.decimals import shown  # noqa: E402
 from particle_lab import scatter as S  # noqa: E402
 from particle_lab.commands import parse  # noqa: E402
 
@@ -104,7 +105,7 @@ if window:
         root.geometry("1320x774+0+0")
         pump()
         info = app.info_box.get("1.0", "end")
-        check(f"{lang}: the tab opens on carbon at 420 MeV with its minimum at 50°", "50.0°" in info and not errors and app.failed is None, (info[:300], errors))
+        check(f"{lang}: the tab opens on carbon at 420 MeV with its minimum at 50°", shown("50.0°", lang) in info and not errors and app.failed is None, (info[:300], errors))
         check(f"{lang}: the info says what is calculation and what is illustration", ("Hesap:" in info and "Gösterim:" in info) if lang == "tr" else ("Calculation:" in info and "Illustration:" in info))
         pg = app.page
         pg.put("target", "Pb-208")
@@ -119,7 +120,7 @@ if window:
         app.command("çekirdek boyu" if lang == "tr" else "nuclear size")
         pump(0.5)
         info = app.info_box.get("1.0", "end")
-        check(f"{lang}: the sizes kind fits r0", pg.kind == "sizes" and "r₀ = 1.238" in info and not errors, info[:200])
+        check(f"{lang}: the sizes kind fits r0", pg.kind == "sizes" and shown("r₀ = 1.238", lang) in info and not errors, info[:200])
         tbl = pg.table()
         check(f"{lang}: its table lists the seven nuclei", tbl is not None and len(tbl[1]) == 7)
         app.close()

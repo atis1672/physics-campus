@@ -21,6 +21,7 @@ import numpy as np  # noqa: E402
 from scipy.integrate import quad  # noqa: E402
 from scipy.optimize import brentq  # noqa: E402
 
+from lab_common.decimals import shown  # noqa: E402
 from stat_lab import heat as H  # noqa: E402
 from stat_lab.commands import parse  # noqa: E402
 
@@ -293,13 +294,13 @@ if window:
             check(f"{lang}: g₀ = {g0}, g₁ = {g1}: the entropy curve stays inside its graph and the lines are at ln g₀ and ln(g₀ + g₁)",
                   not errors and spec["ylim"][1] >= curve and spec["ylim"][0] <= float(H.schottky_entropy(0.01, 5.0, g0, g1))
                   and lims == sorted([round(math.log(g0), 9), round(math.log(g0 + g1), 9)])
-                  and any(f"{math.log(g0 + g1):.5f}" in l_ for l_ in pg.info_lines), (spec["ylim"], curve, lims, pg.info_lines))
+                  and any(shown(f"{math.log(g0 + g1):.5f}", lang) in l_ for l_ in pg.info_lines), (spec["ylim"], curve, lims, pg.info_lines))
         pg.set_kind("solid")
         pg.put("mat", "Al")
         pump(0.1)
         app.start()
         pump(0.3)
-        check(f"{lang}: aluminium: the info says γ is the normal-state value and gives T_c", any("1.14" in l_ and "T_c" in l_ for l_ in pg.info_lines), pg.info_lines)
+        check(f"{lang}: aluminium: the info says γ is the normal-state value and gives T_c", any(shown("1.14", lang) in l_ and "T_c" in l_ for l_ in pg.info_lines), pg.info_lines)
         app.close()
         try:
             root.destroy()

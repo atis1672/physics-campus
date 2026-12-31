@@ -23,6 +23,7 @@ import numpy as np  # noqa: E402
 from scipy.integrate import quad  # noqa: E402
 from scipy.special import gamma, zeta  # noqa: E402
 
+from lab_common.decimals import shown  # noqa: E402
 from stat_lab import qstat as Q  # noqa: E402
 from stat_lab.commands import parse  # noqa: E402
 
@@ -301,7 +302,7 @@ if window:
         app.start()
         settle()
         line = next(x for x in pg.info_lines if "Sommerfeld" in x)
-        check(f"{lang}: the Fermi gas at 0.02 T_F lists the Sommerfeld values", "0.99967" in line, line)
+        check(f"{lang}: the Fermi gas at 0.02 T_F lists the Sommerfeld values", shown("0.99967", lang) in line, line)
         app.command("tuzak atom 2000 başlat" if lang == "tr" else "trap atoms 2000 start")
         pump(0.1)
         check(f"{lang}: a command chooses the trap, sets N and starts it", pg.kind == "trap" and pg.get("N") == "2000" and app.worker is not None, (pg.kind, pg.get("N")))
