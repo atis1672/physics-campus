@@ -11,6 +11,13 @@
 
 *Türkçe aşağıda, English below.*
 
+| | |
+|:---:|:---:|
+| <img src="docs/images/nuclide-chart.png" alt="Nuclide chart in 3D"> | <img src="docs/images/graphene.png" alt="Bands of graphene with the Dirac cones"> |
+| Nüklit haritası, kararlılık vadisi / Nuclide chart, valley of stability | Grafen bantları ve Dirac konileri / Bands of graphene with the Dirac cones |
+| <img src="docs/images/laser.png" alt="Nd:YAG laser switching on"> | <img src="docs/images/collisions.png" alt="Z boson decaying to two muons in a detector"> |
+| Nd:YAG lazerinin açılışı / An Nd:YAG laser switching on | Çarpışmada Z → μ⁺μ⁻ / Z → μ⁺μ⁻ in a collision |
+
 ## Türkçe
 
 Physics Campus, öğretim ve gösterim için fizik laboratuvarlarıdır. Başlangıç ekranında her laboratuvar bir kart olarak
