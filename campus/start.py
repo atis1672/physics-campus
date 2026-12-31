@@ -8,7 +8,7 @@ from tkinter import ttk
 from campus import labs
 from campus.texts import text
 from lab_common import settings, theme
-from lab_common.icon import apply_app_icon, icon_png
+from lab_common.icon import apply_app_icon, icon_png, set_taskbar_identity
 from lab_common.textsize import fnt
 from lab_common.version import __version__
 from lab_common.widgets import icon_button
@@ -203,6 +203,7 @@ def main():
             ctypes.windll.shcore.SetProcessDpiAwareness(1)      # sharp text at 125 % and 150 %, as in the laboratories
         except Exception:
             pass
+    set_taskbar_identity()
     root = tk.Tk()
     StartWindow(root)
     root.mainloop()

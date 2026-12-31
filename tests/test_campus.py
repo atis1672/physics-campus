@@ -64,6 +64,22 @@ except KeyError:
 miss = [p.name for p in [icon.icon_png("physics-campus", s) for s in (32, 48, 128, 256)] + [icon.icon_ico("physics-campus")] if not p.exists()]
 check("start screen icons", not miss, miss)
 
+# ---- the Windows taskbar: the program's own icon, not Python's ------------------------------------------------------
+ids = [icon.app_id(n) for n in ["physics-campus"] + [lab.icon for lab in labs.LABS]]
+check("taskbar: the start screen and every laboratory have an identity of their own, as Windows wants it (no spaces, at most 128 letters)",
+      len(set(ids)) == 7 and all(re.fullmatch(r"PhysicsCampus\.[A-Za-z]+", i) and len(i) <= 128 for i in ids), ids)
+for rel, first, want in (("campus/start.py", "def main():", "set_taskbar_identity()"), ("lab_common/shell.py", "def run(lab", "set_taskbar_identity(lab.ICON)")):
+    src = (ROOT / rel).read_text(encoding="utf-8")
+    src = src[src.index(first):]
+    check(f"taskbar: {rel} takes the identity before the first window", 0 < src.find(want) < src.find("tk.Tk()"))
+took = icon.set_taskbar_identity()
+check("taskbar: Windows accepts the identity, other systems are left alone", took == sys.platform.startswith("win"), took)
+if took:
+    import ctypes
+    _id = ctypes.c_wchar_p()
+    ctypes.windll.shell32.GetCurrentProcessExplicitAppUserModelID(ctypes.byref(_id))
+    check("taskbar: the identity is the program's, not Python's", _id.value == icon.app_id(), _id.value)
+
 calls = []
 labs.open_lab("optics", popen=lambda cmd, **kw: calls.append((cmd, kw)))
 check("open_lab: its own process, no console streams, from the program folder", calls and calls[0][0] == labs.command("optics")

@@ -1350,6 +1350,8 @@ def run(lab, page: str | None = None) -> None:
             ctypes.windll.shcore.SetProcessDpiAwareness(1)
         except Exception:
             pass
+        from lab_common.icon import set_taskbar_identity
+        set_taskbar_identity(lab.ICON)
     root = tk.Tk()
     try:
         lab(root, page)

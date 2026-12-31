@@ -1209,7 +1209,7 @@ K. W. Kirby, L. G. DeShazer, J. Opt. Soc. Am. B 4, 1072 (1987); R. W. Boyd, Nonl
 Nonlinear Optical Crystals, 3rd ed. (Springer, 1999).
 """),
     "photon": ("""# Fotonik
-Kılavuzlanan ve hapsedilen ışık, kaynaklar ve algılayıcılar. Birimler SI.
+Kılavuzlanan ve hapsedilen ışık, kaynaklar ve dedektörler. Birimler SI.
 
 ## Optik fiber
 ### Model ve varsayımlar
