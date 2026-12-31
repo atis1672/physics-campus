@@ -22,9 +22,11 @@ ION, ELEC, PLATE = (248, 113, 113), (96, 165, 250), (253, 224, 71)
 def debye_image(x, psi, u, psi0):
     """A strip of plasma in front of the plate: dots for ions and electrons, as dense as the Boltzmann densities n₀e^(∓ψ) say
     (positions from a fixed lattice, so the picture is the same each time), and the potential above."""
-    from PIL import Image, ImageDraw
+    from PIL import Image
+
+    from lab_common.decimals import pen
     img = Image.new("RGB", (W, H), BG)
-    d = ImageDraw.Draw(img)
+    d = pen(img)
     left, right, top, bot = 70, W - 30, 200, H - 50
     xmax = 8.0
     d.rectangle((left - 16, top - 10, left - 4, bot + 10), fill=PLATE)
@@ -56,9 +58,11 @@ def debye_image(x, psi, u, psi0):
 
 def polar_image(modes, theta, u, texts):
     """The field E of each wave in the plane across B (B out of the screen), turning in time; modes: list of (n², E vector)."""
-    from PIL import Image, ImageDraw
+    from PIL import Image
+
+    from lab_common.decimals import pen
     img = Image.new("RGB", (W, H), BG)
-    d = ImageDraw.Draw(img)
+    d = pen(img)
     cols = [(96, 165, 250), (251, 146, 60)]
     for i, (n2, e, name) in enumerate(modes):
         cx, cy, R = W * (0.27 + 0.46 * i), H * 0.5, 120
@@ -88,9 +92,11 @@ def polar_image(modes, theta, u, texts):
 
 def phase_image(x, v, L, vmax=2.5):
     """Phase space of the electrons: position across, velocity up, one dot per particle (a sample of them)."""
-    from PIL import Image, ImageDraw
+    from PIL import Image
+
+    from lab_common.decimals import pen
     img = Image.new("RGB", (W, H), BG)
-    d = ImageDraw.Draw(img)
+    d = pen(img)
     left, right, top, bot = 60, W - 20, 30, H - 50
     d.rectangle((left, top, right, bot), outline=LINE)
     d.line([(left, (top + bot) / 2), (right, (top + bot) / 2)], fill=(40, 46, 60))
