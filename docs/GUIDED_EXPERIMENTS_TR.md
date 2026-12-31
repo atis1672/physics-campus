@@ -106,7 +106,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Amaç:** Ondülatörün ilk harmonik enerjisini hesaplamak ve K parametresinin rengi nasıl değiştirdiğini görmek.
 
-**Ayarlar:** Kaynak: ondülatör; elektron enerjisi 3 GeV, periyot 18 mm, K = 1.8; öbür alanlar varsayılan (MAX IV benzeri).
+**Ayarlar:** Kaynak: ondülatör; elektron enerjisi 3 GeV, periyot 18 mm, K = 1,8; öbür alanlar varsayılan (MAX IV benzeri).
 
 **Tahmininiz (deneyden önce):** K büyüyünce ışığın foton enerjisi artar mı, azalır mı? Elektron enerjisi artınca ne olur?
 
@@ -114,7 +114,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 ..........................................................................................
 
-**Soru (1. düzey, lisans):** K'yı 1.0'a indirin (mıknatıs aralığını açmak gibi). İlk harmonik enerjisi kaç keV olur?
+**Soru (1. düzey, lisans):** K'yı 1,0'a indirin (mıknatıs aralığını açmak gibi). İlk harmonik enerjisi kaç keV olur?
 
 **Derinleştirme (2. düzey, yüksek lisans):** Ondülatör denklemini türetin: λ₁ = λ_u/(2γ²)·(1 + K²/2 + γ²θ²). K = 0,934·B[T]·λ_u[cm] ile K = 1,8'in kaç tesla demek olduğunu bulun. Elektron enerjisini ve K'yı değiştirip birinci harmoniğin enerjisini Ölçüm tablosuna yazın; E₁·(1 + K²/2)'nin γ²'ye karşı orijinden doğru olduğunu sınayın. Sistematik hata: elektron enerjisinin %0,1 yayılması harmoniği yaklaşık ne kadar genişletir; bunu doğal genişlikle (yaklaşık 1/N, N periyot sayısı) karşılaştırın.
 
@@ -160,7 +160,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Amaç:** 121,78 keV'lik E2 geçişinin ölçülen kısmi γ yarı ömrünü tek parçacık (Weisskopf) tahminiyle karşılaştırmak ve B(E2)'yi Weisskopf biriminde bulmak.
 
-**Ayarlar:** Tür: gama geçişi; örnek Sm-152, A = 152, E = 121.78 keV, çok kutupluluk E2, düzeyin yarı ömrü 1.403 ns, iç dönüşüm katsayısı 1.145, γ dalı %100.
+**Ayarlar:** Tür: gama geçişi; örnek Sm-152, A = 152, E = 121,78 keV, çok kutupluluk E2, düzeyin yarı ömrü 1,403 ns, iç dönüşüm katsayısı 1,145, γ dalı %100.
 
 **Tahmininiz (deneyden önce):** Deforme bir çekirdeğin 2⁺ düzeyinden gelen E2 geçişi, tek bir nükleonun geçişi için hesaplanan süreden daha mı hızlı, daha mı yavaş olur?
 
@@ -168,7 +168,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 ..........................................................................................
 
-**Soru (1. düzey, lisans):** Örneği Fe-57'ye (14.4 keV, M1) çevirin. Bu geçiş tahminden hızlı mı, yavaş mı? Fotonların yüzde kaçı çıkar?
+**Soru (1. düzey, lisans):** Örneği Fe-57'ye (14,4 keV, M1) çevirin. Bu geçiş tahminden hızlı mı, yavaş mı? Fotonların yüzde kaçı çıkar?
 
 **Derinleştirme (2. düzey, yüksek lisans):** Weisskopf tahmininin E2 ve M1 için A ve E'ye bağımlılığını yazın (λ(E2) ∝ A^(4/3)·E⁵, λ(M1) ∝ E³) ve Krane'in 10. bölümündeki formüllerle sınayın. Kısmi γ yarı ömrünün düzey yarı ömründen T½(γ) = T½·(1 + α)/dal ile neden geldiğini açıklayın. Sistematik hata: R = 1,2 A^(1/3) fm yerine 1,4 A^(1/3) fm almak E2 tahminini kaç kat değiştirir? Karışık M1 + E2 geçişinde karışım oranı δ'nın bilinmemesi B'yi nasıl etkiler?
 
@@ -178,7 +178,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Amaç:** Cs-137'nin 662 keV çizgisini bir NaI(Tl) ve bir HPGe dedektörle ölçmek; tepe, Compton kenarı, çözünürlük ve tam enerji verimini karşılaştırmak.
 
-**Ayarlar:** Tür: gama spektrumu; kaynak Cs-137, dedektör NaI(Tl) 3″×3″, uzaklık 10 cm, etkinlik 37 kBq, süre 600 s, logaritmik eksen; tohum 2026.
+**Ayarlar:** Tür: gama spektrumu; kaynak Cs-137, dedektör NaI(Tl) 3″×3″, uzaklık 10 cm, aktiflik 37 kBq, süre 600 s, logaritmik eksen; tohum 2026.
 
 **Tahmininiz (deneyden önce):** 662 keV'lik tepe NaI'de mi HPGe'de mi daha dar olur, kaç kat? Hangisi fotonların daha çoğunu tam enerjiyle sayar?
 
@@ -196,7 +196,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Amaç:** 420 MeV elektronların karbon çekirdeğinden saçılmasında tesir kesitinin açıyla nasıl düştüğünü ve çekirdeğin boyutunun kırınım çukurunu nereye koyduğunu görmek.
 
-**Ayarlar:** Tür: Mott saçılması ve form faktörü; hedef C-12, 420 MeV, yük dağılımı kendiliğinden (harmonik osilatör), açılar 20°–120°.
+**Ayarlar:** Tür: Mott saçılması ve form faktörü; hedef C-12, 420 MeV, yük dağılımı kendiliğinden (harmonik salınıcı), açılar 20°–120°.
 
 **Tahmininiz (deneyden önce):** 420 MeV elektronlar karbondan saçılırken tesir kesiti açıyla yalnız düzgünce mi düşer, yoksa bir yerde çukur yapar mı? Çekirdek büyüyünce ne olur?
 
@@ -206,7 +206,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Soru (1. düzey, lisans):** Hedefi Ca-40, sonra Pb-208 yapın (enerji aynı). Çukur hangi açıya gider, neden?
 
-**Derinleştirme (2. düzey, yüksek lisans):** Birinci Born yaklaşımında form faktörünün yük yoğunluğunun Fourier dönüşümü olduğunu türetin; düzgün küre için F(q) = 3(sin x − x cos x)/x³ (x = qR) bağıntısını çıkarın ve küçük q'da F ≈ 1 − q²⟨r²⟩/6 olduğunu gösterin. Programın üç dağılımında (küre, Fermi, osilatör) C-12 için ilk sıfırı karşılaştırın; aynı rms yarıçapla neden farklı yerlere düştüklerini yüzey kalınlığıyla açıklayın. Sistematik hata: rms yarıçapı ±0,0022 fm (ölçüm belirsizliği) değiştirip çukurun açısının ne kadar oynadığını bulun.
+**Derinleştirme (2. düzey, yüksek lisans):** Birinci Born yaklaşımında form faktörünün yük yoğunluğunun Fourier dönüşümü olduğunu türetin; düzgün küre için F(q) = 3(sin x − x cos x)/x³ (x = qR) bağıntısını çıkarın ve küçük q'da F ≈ 1 − q²⟨r²⟩/6 olduğunu gösterin. Programın üç dağılımında (küre, Fermi, salınıcı) C-12 için ilk sıfırı karşılaştırın; aynı rms yarıçapla neden farklı yerlere düştüklerini yüzey kalınlığıyla açıklayın. Sistematik hata: rms yarıçapı ±0,0022 fm (ölçüm belirsizliği) değiştirip çukurun açısının ne kadar oynadığını bulun.
 
 **Araştırma (3. düzey, doktora):** Hofstadter'in elektron saçılması ölçümlerini (R. Hofstadter, Rev. Mod. Phys. 28, 214 (1956)) okuyun; 420 MeV'de karbonun tesir kesitini programınkiyle aynı grafikte karşılaştırın, çukurun yerinden rms yarıçapı çıkarın ve Angeli ve Marinova'nın (At. Data Nucl. Data Tables 99, 69 (2013)) değeriyle karşılaştırın. Pb-208 için de Vries ve arkadaşlarının (At. Data Nucl. Data Tables 36, 495 (1987)) Fermi parametrelerini programın c ve a değerleriyle karşılaştırın; Born yaklaşımının ağır çekirdekte neden yetmediğini (Coulomb bozulması) tartışın.
 
@@ -214,7 +214,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Amaç:** 1300 km uzaktaki bir dedektörde müon nötrinolarının ne kadarının elektron nötrinosu olarak göründüğünü bulmak; maddenin ve kütle sıralamasının bu olasılığı nasıl değiştirdiğini görmek.
 
-**Ayarlar:** Tür: üç tat (NuFIT 6.0); düzen DUNE, başlangıç tadı müon, nötrino, normal sıralama, δ = 177°, 1300 km, 2.5 GeV, yoğunluk 2.848 g/cm³, çözünürlük 0.
+**Ayarlar:** Tür: üç tat (NuFIT 6.0); düzen DUNE, başlangıç tadı müon, nötrino, normal sıralama, δ = 177°, 1300 km, 2,5 GeV, yoğunluk 2,848 g/cm³, çözünürlük 0.
 
 **Tahmininiz (deneyden önce):** 1300 km'de müon nötrinolarının yüzde kaçı elektron nötrinosu olarak görünür: %1 mi, %10 mu, %50 mi? Yerin maddesi bunu değiştirir mi?
 
@@ -288,7 +288,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Amaç:** Bir elektro-optik kristalin ışığı açıp kapamak için gereken gerilimi (Vπ) bulmak.
 
-**Ayarlar:** Polarizasyon: Pockels; dalga boyu 632.8 nm, kristal KD*P, gerilim 1000 V, analizör 90° (çapraz).
+**Ayarlar:** Kutuplanma: Pockels; dalga boyu 632,8 nm, kristal KD*P, gerilim 1000 V, analizör 90° (çapraz).
 
 **Tahmininiz (deneyden önce):** Kristale gerilim uyguladıkça çapraz analizörden geçen ışık nasıl değişir? Yarım dalga gerilimi volt mertebesinde mi, kilovolt mertebesinde mi?
 
@@ -306,7 +306,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Amaç:** Dairesel bir açıklığın kırınım deseninde ilk karanlık halkanın yarıçapını ölçmek (1,22 λ z / D).
 
-**Ayarlar:** Kırınım: dairesel delik; dalga boyu 632.8 nm, çap 1 mm, uzak alan, uzaklık 1 m.
+**Ayarlar:** Kırınım: dairesel delik; dalga boyu 632,8 nm, çap 1 mm, uzak alan, uzaklık 1 m.
 
 **Tahmininiz (deneyden önce):** Dairesel bir açıklığın uzaktaki görüntüsü neye benzer? Açıklık küçülünce halkalar büyür mü, küçülür mü?
 
@@ -324,7 +324,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Amaç:** Çeyrek dalga MgF2 kaplamanın cam yüzeyin yansımasını ne kadar düşürdüğünü görmek.
 
-**Ayarlar:** İnce film: yansıma önleyici; katman MgF2 q, ön ortam hava, alt taş BK7, tasarım dalga boyu 550 nm, 440-800 nm, 0°.
+**Ayarlar:** İnce film: yansıma önleyici; katman MgF2 q, ön ortam hava, alttaş BK7, tasarım dalga boyu 550 nm, 440-800 nm, 0°.
 
 **Tahmininiz (deneyden önce):** Çeyrek dalga MgF2 kaplama camın yansımasını sıfıra indirir mi? Hangi dalga boylarında en etkili olur?
 
@@ -342,7 +342,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Amaç:** Pompa gücü eşiği geçince lazerin nasıl başladığını ve çıkış aynasının eşiği ve verimi nasıl değiştirdiğini görmek.
 
-**Ayarlar:** Lazer: açılış ve sürekli çıkış; ortam Nd:YAG, kristal 10 mm, kovuk 150 mm, leke 200 µm, çıkış aynası %5, öbür kayıp %2, pompa 0.3 W.
+**Ayarlar:** Lazer: açılış ve sürekli çıkış; ortam Nd:YAG, kristal 10 mm, kovuk 150 mm, leke 200 µm, çıkış aynası %5, öbür kayıp %2, pompa 0,3 W.
 
 **Tahmininiz (deneyden önce):** Pompa gücü artırıldıkça çıkış gücü nasıl değişir: hemen mi başlar, bir eşikten sonra mı? Grafik nasıl bir çizgi olur?
 
@@ -368,7 +368,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 ..........................................................................................
 
-**Soru (1. düzey, lisans):** Eğimi 0.5 mrad, sonra 1 mrad yapın. Dönüşüm ne olur?
+**Soru (1. düzey, lisans):** Eğimi 0,5 mrad, sonra 1 mrad yapın. Dönüşüm ne olur?
 
 **Derinleştirme (2. düzey, yüksek lisans):** Tip I faz eşleme koşulunu n_e(2ω, θ) = n_o(ω)'dan türetip θ'yı Sellmeier denklemleriyle hesaplayın. Δk'nın açıyla değişimini yazarak dönüşümün sinc²(ΔkL/2) gibi düştüğünü gösterin; eğimi 0–1,5 mrad arasında beş değerde okuyup bu eğriyle karşılaştırın ve kabul açısının 1/L ile ölçeklendiğini 2,5 mm ve 10 mm'lik kristallerle sınayın. Sistematik hata: farklı Sellmeier katsayıları (Kato, IEEE J. Quantum Electron. 22, 1013, 1986; Eimerl ve ark., J. Appl. Phys. 62, 1968, 1987) açıyı kaç derece değiştirir?
 
@@ -378,7 +378,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Amaç:** SMF-28 benzeri bir fiberde dağılımın sıfır olduğu dalga boyunu bulmak ve modelin gerçek fiberden nerede ayrıldığını tartışmak.
 
-**Ayarlar:** Fotonik: fiber; dalga boyu 1550 nm, çekirdek çapı 8.2 µm, Δ = %0.36.
+**Ayarlar:** Fotonik: fiber; dalga boyu 1550 nm, çekirdek çapı 8,2 µm, Δ = %0,36.
 
 **Tahmininiz (deneyden önce):** Tek modlu fiberin dispersiyonu hangi dalga boyu yakınında sıfırdan geçer: 850 nm, 1310 nm ya da 1550 nm?
 
@@ -416,7 +416,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Amaç:** Monte Carlo ortalamalarını, bütün durumları sayılan küçük bir örgünün kesin değerleriyle hatası içinde karşılaştırmak.
 
-**Ayarlar:** Ising modeli: 4×4 örgü: tam sayım; T = 2.27, 20000 tarama, tohum 1.
+**Ayarlar:** Ising modeli: 4×4 örgü: tam sayım; T = 2,27; 20000 tarama, tohum 1.
 
 **Tahmininiz (deneyden önce):** Monte Carlo sonucu tam sayımdan ne kadar uzak olur? Tarama sayısını 10 kat azaltınca hata kaç kat büyür?
 
@@ -444,7 +444,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Soru (1. düzey, lisans):** Adım sayısını 4000 yapın. ⟨r²⟩, dağılımın genişliği ve D nasıl değişir? Sonra boyutu 3 yapın: D ne olur?
 
-**Derinleştirme (2. düzey, yüksek lisans):** Merkezi limit teoremiyle n adımdan sonra bir koordinatın dağılımının Gauss olduğunu, varyansının n/d olduğunu türetin. 1B örgüde ⟨x⁴⟩ = 3n² − 2n'yi adımların bağımsızlığından hesaplayıp ⟨x⁴⟩/⟨x²⟩² = 3 − 2/n'yi bulun ve grafikteki kesin eğriyle karşılaştırın. Einstein bağıntısı ⟨r²⟩ = 2dDt'den D'yi adım uzunluğu a ve adım süresi τ ile yazın (D = a²/(2dτ)). Sistematik hata: ⟨r²⟩'nin farklı zamanlardaki değerleri aynı yürüyücülerden geldiği için ilintilidir; bütün eğriye doğru uydurmak yerine D'yi neden son zamandan aldığımızı ve hatanın nasıl yanlış küçük çıkabileceğini açıklayın.
+**Derinleştirme (2. düzey, yüksek lisans):** Merkezî limit teoremiyle n adımdan sonra bir koordinatın dağılımının Gauss olduğunu, varyansının n/d olduğunu türetin. 1B örgüde ⟨x⁴⟩ = 3n² − 2n'yi adımların bağımsızlığından hesaplayıp ⟨x⁴⟩/⟨x²⟩² = 3 − 2/n'yi bulun ve grafikteki kesin eğriyle karşılaştırın. Einstein bağıntısı ⟨r²⟩ = 2dDt'den D'yi adım uzunluğu a ve adım süresi τ ile yazın (D = a²/(2dτ)). Sistematik hata: ⟨r²⟩'nin farklı zamanlardaki değerleri aynı yürüyücülerden geldiği için ilintilidir; bütün eğriye doğru uydurmak yerine D'yi neden son zamandan aldığımızı ve hatanın nasıl yanlış küçük çıkabileceğini açıklayın.
 
 **Araştırma (3. düzey, doktora):** Araştırma modunda adım sayısını 100'den 10 000'e tarayıp boyutu seri yapın (d = 1, 2, 3) ve log ⟨r²⟩'ye karşı log n eğiminden difüzyon üssünü (kesin 1) ve D'yi hatalarıyla verin. Kendi verinizle (örneğin bir parçacık izleme deneyinden ya da bir MD yörüngesinden ⟨r²⟩) karşılaştırın; normal difüzyondan sapmayı (alt-difüzyon, üs < 1) tartışın. Kaynak: A. Einstein, Ann. Phys. 17, 549 (1905); J. Perrin, Ann. Chim. Phys. 18, 5 (1909) (Brown hareketinden Avogadro sayısı).
 
@@ -470,7 +470,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Amaç:** İdeal Fermi gazında kimyasal potansiyeli, enerjiyi ve ısı sığasını kesin integrallerle hesaplayıp Sommerfeld açılımıyla karşılaştırmak.
 
-**Ayarlar:** Kuantum dağılımları: ideal kuantum gazı; Fermi–Dirac, T = 0.1 T_F.
+**Ayarlar:** Kuantum dağılımları: ideal kuantum gazı; Fermi–Dirac, T = 0,1 T_F.
 
 **Tahmininiz (deneyden önce):** Sıcaklık 0,1 T_F iken Fermi gazının ısı sığası klasik değer 3/2'ye göre büyük mü, küçük mü olur? Neden?
 
@@ -488,7 +488,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Amaç:** Harmonik tuzakta N bozonun yoğuşan oranını kesin kanonik hesapla, büyük kanonik toplamla ve termodinamik limitle karşılaştırmak.
 
-**Ayarlar:** Kuantum dağılımları: tuzakta Bose yoğuşması; N = 1000, T = 0.5 T_c.
+**Ayarlar:** Kuantum dağılımları: tuzakta Bose yoğuşması; N = 1000, T = 0,5 T_c.
 
 **Tahmininiz (deneyden önce):** 1000 atomluk tuzakta, sonsuz sistemin 1 − (T/T_c)³ formülüne göre yoğuşan oran daha mı büyük, daha mı küçük olur?
 
@@ -524,7 +524,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Amaç:** Bakırın ısı sığasını Debye ve Einstein modelleriyle hesaplamak, düşük sıcaklıkta T³ yasasını ve elektronların payını görmek.
 
-**Ayarlar:** Isı sığası: katı; bakır, θ_D = 343 K, γ = 0.695 mJ mol⁻¹ K⁻², T = 20 K.
+**Ayarlar:** Isı sığası: katı; bakır, θ_D = 343 K, γ = 0,695 mJ mol⁻¹ K⁻², T = 20 K.
 
 **Tahmininiz (deneyden önce):** 20 K'de bakırın ısı sığası Dulong–Petit değeri 3R'nin yaklaşık yüzde kaçıdır: yarısı mı, onda biri mi, daha mı az?
 
@@ -578,7 +578,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Amaç:** Disklerin kendi alanının basıncı ideal gaz yasasından nasıl ayırdığını ve hızların Maxwell dağılımına nasıl durulduğunu görmek.
 
-**Ayarlar:** İdeal gaz: sert disk gazı; N = 200, η = 0.2, disk başına 100 çarpışma, hızlar başta eşit.
+**Ayarlar:** İdeal gaz: sert disk gazı; N = 200, η = 0,2, disk başına 100 çarpışma, hızlar başta eşit.
 
 **Tahmininiz (deneyden önce):** Disklerin alanı toplam alanın beşte biri olunca basınç ideal gaz yasasının verdiğinden büyük mü, küçük mü olur? Ne kadar?
 
@@ -634,7 +634,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Amaç:** Simetrik çift kuyunun en düşük iki düzeyinin farkını ölçmek ve parçacığın bir kuyudan ötekine ne kadar sürede geçtiğini bulmak.
 
-**Ayarlar:** Bağlı durumlar: çift kuyu V₀((x/b)² − 1)²; V₀ = 0.3 eV, b = 1 nm, m = 1 mₑ.
+**Ayarlar:** Bağlı durumlar: çift kuyu V₀((x/b)² − 1)²; V₀ = 0,3 eV, b = 1 nm, m = 1 mₑ.
 
 **Tahmininiz (deneyden önce):** Bir kuyuda başlayan parçacık ötekine geçer mi? Engeli yükseltince geçiş hızlanır mı, yavaşlar mı?
 
@@ -652,7 +652,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Amaç:** Bir elektronun enerjisinden yüksek bir engelden geçme olasılığını hesaplamak ve engelin kalınlığına bağlılığını görmek.
 
-**Ayarlar:** Tünelleme: dikdörtgen engel; V₀ = 1 eV, a = 0.5 nm, E = 0.5 eV, m = 1 mₑ.
+**Ayarlar:** Tünelleme: dikdörtgen engel; V₀ = 1 eV, a = 0,5 nm, E = 0,5 eV, m = 1 mₑ.
 
 **Tahmininiz (deneyden önce):** Engelin kalınlığı iki katına çıkınca geçiş olasılığı yarıya mı iner, çok daha mı fazla düşer?
 
@@ -670,7 +670,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Amaç:** Zaman içinde bir Gauss paketinin engelde ikiye ayrılmasını izlemek ve geçen payı T(E) ile karşılaştırmak.
 
-**Ayarlar:** Tünelleme: dalga paketi; E₀ = 0.5 eV, σ = 3 nm, V₀ = 0.6 eV, a = 0.5 nm, m = 1 mₑ.
+**Ayarlar:** Tünelleme: dalga paketi; E₀ = 0,5 eV, σ = 3 nm, V₀ = 0,6 eV, a = 0,5 nm, m = 1 mₑ.
 
 **Tahmininiz (deneyden önce):** Paketin geçen payı, ortalama enerjisindeki T(E₀)'dan büyük mü, küçük mü olur?
 
@@ -690,7 +690,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Amaç:** Tek atomlu zincirin dağınımını çıkarmak, ses hızını ve en yüksek frekansı bulmak.
 
-**Ayarlar:** Fononlar: tek atomlu zincir; K = 10 N/m, M = 40 u, a = 0.5 nm.
+**Ayarlar:** Fononlar: tek atomlu zincir; K = 10 N/m, M = 40 u, a = 0,5 nm.
 
 **Tahmininiz (deneyden önce):** Kütle iki katına çıkınca zincirde ses hızı ne olur: yarıya mı iner, biraz mı azalır?
 
@@ -708,7 +708,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Amaç:** Kütleleri farklı iki atomlu zincirin iki dalını ve aralarındaki frekans aralığını bulmak.
 
-**Ayarlar:** Fononlar: iki atomlu zincir; M₁ = 22.99 u (Na), M₂ = 35.45 u (Cl), K = 15 N/m, a = 0.564 nm.
+**Ayarlar:** Fononlar: iki atomlu zincir; M₁ = 22,99 u (Na), M₂ = 35,45 u (Cl), K = 15 N/m, a = 0,564 nm.
 
 **Tahmininiz (deneyden önce):** İki kütle eşit olunca iki dal arasındaki frekans aralığı ne olur?
 
@@ -726,7 +726,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Amaç:** Kare engellerden oluşan periyodik potansiyelde izinli bantları ve aralıkları bulmak, neredeyse serbest elektron kestirimiyle karşılaştırmak.
 
-**Ayarlar:** Elektron bantları: Kronig–Penney; a = 1 nm, b = 0.2 nm, V₀ = 2 eV, m = 1 mₑ.
+**Ayarlar:** Elektron bantları: Kronig–Penney; a = 1 nm, b = 0,2 nm, V₀ = 2 eV, m = 1 mₑ.
 
 **Tahmininiz (deneyden önce):** Engel yüksekliği yarıya inince ilk bant aralığı da yarıya mı iner?
 
@@ -744,7 +744,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Amaç:** Grafenin iki bandının K noktasında birleştiğini görmek ve Fermi hızını eğimden ölçmek.
 
-**Ayarlar:** Elektron bantları: grafen; t = 2.8 eV, a_CC = 0.142 nm.
+**Ayarlar:** Elektron bantları: grafen; t = 2,8 eV, a_CC = 0,142 nm.
 
 **Tahmininiz (deneyden önce):** Grafende iki bant bir noktada birleşir mi, yoksa aralarında bir aralık mı kalır?
 
@@ -764,7 +764,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Amaç:** Düzgün alanda elektronun dönme frekansını, çemberin yarıçapını ve sarmalın adımını bulmak; sayısal yöntemin hatasını görmek.
 
-**Ayarlar:** Yörüngeler: düzgün alanda dönme; elektron, W = 1000 eV, B = 0.01 T, eğim açısı 30°, turda 64 adım.
+**Ayarlar:** Yörüngeler: düzgün alanda dönme; elektron, W = 1000 eV, B = 0,01 T, eğim açısı 30°, turda 64 adım.
 
 **Tahmininiz (deneyden önce):** Alan iki katına çıkınca dönme frekansı ve çemberin yarıçapı ne olur?
 
@@ -772,7 +772,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 ..........................................................................................
 
-**Soru (1. düzey, lisans):** Alanı iki katına (0.02 T) çıkarın. Frekans ve yarıçap ne olur? Turda adımı 128'e çıkarırsanız hata ne olur?
+**Soru (1. düzey, lisans):** Alanı iki katına (0,02 T) çıkarın. Frekans ve yarıçap ne olur? Turda adımı 128'e çıkarırsanız hata ne olur?
 
 **Derinleştirme (2. düzey, yüksek lisans):** Lorentz kuvvetinden göreli dönme frekansını ω_c = |q|B/(γm) türetin. Boris yönteminin bir adımda hızı 2 atan(ω_cΔt/2) kadar döndürdüğünü gösterin ve bunun frekans hatasını (ω_cΔt)²/12 olarak açın; bilgi kutusundaki değerle karşılaştırın. Ayarlar: Ölçüm tablosunda adım/tur'u 16'dan 256'ya değiştirip hatanın N⁻² ile düştüğünü çizin.
 
@@ -782,7 +782,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Amaç:** Manyetik aynada tutulan bir protonun zıplama süresini ve dönüş noktasını bulmak; hangi parçacıkların kaçtığını görmek.
 
-**Ayarlar:** Yörüngeler: manyetik ayna; proton, W = 1000 eV, B₀ = 1 T, L = 0.5 m, R_m = 4, eğim açısı 60°.
+**Ayarlar:** Yörüngeler: manyetik ayna; proton, W = 1000 eV, B₀ = 1 T, L = 0,5 m, R_m = 4, eğim açısı 60°.
 
 **Tahmininiz (deneyden önce):** Eğim açısı küçüldükçe proton aynada tutulmaya devam eder mi?
 
@@ -818,7 +818,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Amaç:** Zıt yönde akan iki elektron demetinin kararsız olduğunu görmek ve büyüme hızını doğrusal kuramla karşılaştırmak.
 
-**Ayarlar:** Dalgalar ve perdeleme: iki akım kararsızlığı; kv₀/ω_p = 0.6124, demet başına 10000 parçacık, 64 hücre, süre 50/ω_p.
+**Ayarlar:** Dalgalar ve perdeleme: iki akım kararsızlığı; kv₀/ω_p = 0,6124, demet başına 10000 parçacık, 64 hücre, süre 50/ω_p.
 
 **Tahmininiz (deneyden önce):** İki demet birbirinin içinden geçerken düzgün kalır mı, yoksa bir bozulma büyür mü?
 
@@ -826,7 +826,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 ..........................................................................................
 
-**Soru (1. düzey, lisans):** kv₀/ω_p'yi 0.9 yapın. Büyüme ne olur? 1'in üstünde ne beklersiniz?
+**Soru (1. düzey, lisans):** kv₀/ω_p'yi 0,9 yapın. Büyüme ne olur? 1'in üstünde ne beklersiniz?
 
 **Derinleştirme (2. düzey, yüksek lisans):** Soğuk akışkan denklemlerinden iki simetrik demet için dağınım bağıntısını türetin ve en büyük büyüme hızını 1/(2√2) ω_p olarak bulun. Sistematik hata: hücre sayısı, zaman adımı ve parçacık sayısı ölçülen γ'yı nasıl değiştirir? Hücre sayısını 32'den 256'ya değiştirip sonucu çizin; ızgara ısınmasını tartışın.
 
@@ -964,7 +964,7 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: eğitmen modund
 
 **Ne göreceksiniz:** Bilgi kutusu Vπ ≈ 3,73 kV verir: λ / (2 no³ r63). 1000 V'ta gecikme 48°, çapraz analizörden az ışık geçer.
 
-**Cevap (1. düzey):** Vπ'de polarizasyon 90° döner ve ışığın tamamı geçer. 1064 nm'de Vπ ≈ 6,4 kV, veri sayfalarındaki değerle aynı; λ ile orantılı, kırılma indisi azaldığı için biraz daha fazla.
+**Cevap (1. düzey):** Vπ'de kutuplanma 90° döner ve ışığın tamamı geçer. 1064 nm'de Vπ ≈ 6,4 kV, veri sayfalarındaki değerle aynı; λ ile orantılı, kırılma indisi azaldığı için biraz daha fazla.
 
 **Modelin sınırı:** Elektro-optik katsayı sabit alınır; sıcaklık, piezo-elektrik rezonanslar ve elektrot kenarları yoktur.
 
@@ -974,7 +974,7 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: eğitmen modund
 
 **Cevap (1. düzey):** Yarıçap iki katına, 1,544 mm'ye çıkar. Açıklık büyüdükçe disk küçülür: büyük aynalı teleskoplar daha yakın iki yıldızı ayırır (Rayleigh ölçütü).
 
-**Modelin sınırı:** Skaler kırınım, tek dalga boyu ve düz dalga; açıklığın kenar kalınlığı ve polarizasyon yoktur.
+**Modelin sınırı:** Skaler kırınım, tek dalga boyu ve düz dalga; açıklığın kenar kalınlığı ve kutuplanma yoktur.
 
 #### 4. Yansıma önleyici kaplama: neden sıfıra inmiyor?
 
@@ -1006,7 +1006,7 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: eğitmen modund
 
 **Cevap (1. düzey):** Model basamak profilli, Δ dalga boyundan bağımsız ve çekirdek katkısını yalnız saf silikadan alıyor. Gerçek fiberde Ge katkılı çekirdeğin malzeme dağılımı ve dereceli profil dalga kılavuzu dağılımını değiştirir; üretim toleransı da aralığı açar.
 
-**Modelin sınırı:** Zayıf yönlendirme (LP modları), dairesel ve düz fiber; bükülme, çift kırılma ve polarizasyon mod dağılımı yoktur.
+**Modelin sınırı:** Zayıf yönlendirme (LP modları), dairesel ve düz fiber; bükülme, çift kırılma ve kutuplanma kip dağınımı yoktur.
 
 ### İstatistiksel Fizik ve Termodinamik Laboratuvarı
 
@@ -1024,7 +1024,7 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: eğitmen modund
 
 **Cevap (1. düzey):** Hatalar yaklaşık √10 ≈ 3 kat büyür (hata 1/√N ile gider). 4×4 örgüde ilinti uzunluğu örgüden büyüktür; bütün örgü birlikte döner ve |m| büyük kalır. Sonlu örgüde gerçek bir faz geçişi yoktur, eğriler yumuşaktır.
 
-**Modelin sınırı:** Kesin değerler yalnız bu küçük örgü içindir; sonsuz örgünün davranışı (T_c'de sıçrama, ıraksayan c) ancak büyük L'de görülür.
+**Modelin sınırı:** Kesin değerler yalnız bu küçük örgü içindir; sonsuz örgünün davranışı (mıknatıslanmanın T_c'de sürekli olarak sıfıra inmesi, ıraksayan c) ancak büyük L'de görülür.
 
 #### 3. Difüzyon nereden gelir? Yürüyücülerin yayılması
 
@@ -1172,7 +1172,7 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: eğitmen modund
 
 **Cevap (1. düzey):** v_F t ile orantılıdır: 9,708·10⁵ m/s olur ve ölçülene daha yakındır. Ölçülen v_F'ye elektronlar arası etkileşme de katkı yapar; t'nin seçimi bu yüzden kullanılan ölçüme bağlıdır.
 
-**Modelin sınırı:** Yalnız en yakın komşu atlaması; ikinci komşular elektron–boşluk simetrisini bozar, tek katman ve alt tabaka yok; gerçek örnekte alt tabaka ve kusurlar K'daki konilere küçük aralıklar açabilir.
+**Modelin sınırı:** Yalnız en yakın komşu atlaması; ikinci komşular elektron–boşluk simetrisini bozar, tek katman ve alttaş yok; gerçek örnekte alttaş ve kusurlar K'daki konilere küçük aralıklar açabilir.
 
 ### Plazma Fiziği Laboratuvarı
 
