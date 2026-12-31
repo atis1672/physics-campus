@@ -67,7 +67,7 @@ T = {
     "events_ax": ("olay", "events"), "true": ("PDG değeri", "PDG value"), "fit_l": ("uydurma", "fit"),
     "e_fit": ("Ölçülen kütle: {m:.5g} ± {e:.1g} GeV   (PDG: {p:.6g})", "Measured mass: {m:.5g} ± {e:.1g} GeV   (PDG: {p:.6g})"),
     "e_sig": ("Tepedeki olay: {s:.0f} ± {e:.0f}", "Events in the peak: {s:.0f} ± {e:.0f}"), "e_wait": ("Tepe için henüz yeterli olay yok.", "Not enough events for a peak yet."),
-    "e_n": ("{a} çarpışma, {b} olay detektörde görüldü", "{a} collisions, {b} events seen in the detector"), "e_cap": ("Olay {n}: {k}, ölçülen kütle {m:.4g} GeV", "Event {n}: {k}, measured mass {m:.4g} GeV"),
+    "e_n": ("{a} çarpışma, {b} olay dedektörde görüldü", "{a} collisions, {b} events seen in the detector"), "e_cap": ("Olay {n}: {k}, ölçülen kütle {m:.4g} GeV", "Event {n}: {k}, measured mass {m:.4g} GeV"),
     "sig": ("aranan bozunum", "the decay we look for"), "bkg": ("arka plan", "background"),
     "e_note": ("Kinematik kesin, üretim oranları temsilidir.", "Exact kinematics, illustrative production rates."),
     "p_phase": ("Enine faz uzayı", "Transverse phase space"), "p_long": ("Boyuna faz uzayı", "Longitudinal phase space"), "p_beta": ("Bir hücrede β ve dağılım D (m)", "β and dispersion D along a cell (m)"),
@@ -83,13 +83,13 @@ T = {
     "p_def": ("Boş örgü noktası sayısı", "Empty lattice sites"), "p_kin": ("En hızlı atomun enerjisi (eV)", "Energy of the fastest atom (eV)"), "p_scan": ("Eşik araması", "Threshold search"), "time_fs": ("zaman (fs)", "time (fs)"),
     "pairs": ("kalan boşluk", "vacancies left"),
     "c_live": ("{t:.0f} fs   boşluk {v}   en hızlı atom {k:.3g} eV", "{t:.0f} fs   vacancies {v}   fastest atom {k:.3g} eV"),
-    "c_done": ("Kalan boşluk–ara yer çifti: {p} (en çok {m} oldu)", "Vacancy–interstitial pairs left: {p} (at most {m} on the way)"), "c_repl": ("Başka atomun yerine geçen atom: {r}", "Atoms that took another atom's site: {r}"),
+    "c_done": ("Kalan boşluk–arayer çifti: {p} (en çok {m} oldu)", "Vacancy–interstitial pairs left: {p} (at most {m} on the way)"), "c_repl": ("Başka atomun yerine geçen atom: {r}", "Atoms that took another atom's site: {r}"),
     "c_close": ("En yakın yaklaşma: {d:.2f} Å (ZBL: 1,7 Å altı)", "Closest approach: {d:.2f} Å (ZBL below 1.7 Å)"),
     "c_drift": ("Enerji korunumu: sapma {d:.2g} eV", "Energy conservation: off by {d:.2g} eV"), "c_wrap": ("Dikkat: çarpışma zinciri kristalin kenarından geri döndü; kristali büyütün.", "Note: the chain of knocks came back through the crystal edge; use a larger crystal."),
     "c_hot": ("Dikkat: bu enerji bu kristal için çok; büyütün.", "Note: this energy is too much for this crystal; use a larger one."),
     "c_thr": ("Bulunan eşik: {e} eV ({m} <{d}>, adım 5 eV, tek deneme)", "Threshold found: {e} eV ({m} <{d}>, step 5 eV, one try each)"), "c_thr_none": ("120 eV'a kadar kalıcı kusur oluşmadı.", "No lasting defect up to 120 eV."), "c_try": ("{e:.0f} eV deneniyor…", "trying {e:.0f} eV…"),
     "c_nrt": ("NRT kestirimi: {n:.2g} çift (E_d = {d} eV)", "NRT estimate: {n:.2g} pairs (E_d = {d} eV)"), "c_atoms": ("{n} atom", "{n} atoms"),
-    "l_hot": ("hızlı atom", "fast atom"), "l_vac": ("boş örgü noktası", "empty site"), "l_int": ("ara yerdeki atom", "atom sharing a site"),
+    "l_hot": ("hızlı atom", "fast atom"), "l_vac": ("boş örgü noktası", "empty site"), "l_int": ("arayerdeki atom", "atom sharing a site"),
 }
 HELP = ("""KOMUTLAR (Ctrl+K kutusuna yazın ya da 🎤 / Ctrl+Boşluk ile söyleyin)
 
