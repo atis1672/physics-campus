@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from lab_common.decimals import shown
 from lab_common.page import C1, C2, C3, C4
 from lab_common.view3d import circle
 from optics_lab import photonics as P
@@ -56,7 +57,7 @@ class PhotonPage(OpticsPage):
             self.pair("kk", ("k1", 5), ("k2", 0))
             f("loss", "loss_cm", 3)
         elif kind == "source":
-            f("semi", "semi", "InGaAsP13", {k: f"{k.replace('13', ' 1310').replace('15', ' 1550')} ({v:g} eV)" for k, v in P.GAPS.items()})
+            f("semi", "semi", "InGaAsP13", {k: shown(f"{k.replace('13', ' 1310').replace('15', ' 1550')} ({v:g} eV)", self.app.lang) for k, v in P.GAPS.items()})
             f("temp", "temp", 300)
             f("current", "current", 30)
             self.pair("ld2", ("ith", 10), ("t0k", 60))
