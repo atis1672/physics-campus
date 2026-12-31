@@ -93,7 +93,7 @@ No finite mirror size (diffraction loss), no thermal lens and no gain medium; in
 ### Sources
 H. Kogelnik, T. Li (1966); A. E. Siegman (1986) ch. 19–21.
 """),
-    "polar": ("""# Polarizasyon
+    "polar": ("""# Kutuplanma
 Jones ve Mueller hesabı, Stokes vektörleri, Fresnel yansıması; elektro-optik ve manyeto-optik aygıtlar. İşaret: (1, i)/√2 sol dairesel
 (kaynağa bakan için saat yönünün tersi), S₃ = +1.
 
@@ -103,7 +103,7 @@ Kalınlığı boyunca hızlı ve yavaş eksenleri arasında δ faz farkı ürete
 ### Denklemler
     J(δ, θ) = R(θ) diag(1, e^{iδ}) R(−θ);  δ = 2π(n_e − n_o)d/λ
     Stokes: S₀ = |E_x|² + |E_y|², S₁ = |E_x|² − |E_y|², S₂ = 2 Re(E_x*E_y), S₃ = 2 Im(E_x*E_y)
-    Mueller M_ab = ½ iz(σ_a J σ_b J†);  polarizör sonrası Malus: I = I₀ cos²θ
+    Mueller M_ab = ½ iz(σ_a J σ_b J†);  kutuplayıcı sonrası Malus: I = I₀ cos²θ
     ⚠ sınır: tek dalga boyu, tam tutarlı ışık; δ dalga boyuyla değişir
 ### Türetme
 Bir geciktirici kendi eksenlerinde köşegendir; başka açıda döndürme matrisleriyle benzerlik dönüşümü. Çeyrek dalga (δ = π/2) 45°'de
@@ -112,7 +112,7 @@ geciktirici bir dönmedir.
 ### Sayısal yöntem ve hata
 2×2 karmaşık matris çarpımı (NumPy); Jones ve Mueller sonuçlarının aynı olduğu testte sınanır. Hata yok.
 ### Geçerlilik sınırı
-Tam tutarlı (koherent) ve tek dalga boylu ışık; geniş bantta δ dalga boyuyla değişir. Kısmen polarize ışık için Mueller gerekir.
+Tam tutarlı (koherent) ve tek dalga boylu ışık; geniş bantta δ dalga boyuyla değişir. Kısmen kutuplanmış ışık için Mueller gerekir.
 ### Kaynaklar
 R. C. Jones, J. Opt. Soc. Am. 31, 488 (1941); E. Collett, Field Guide to Polarization (SPIE, 2005); M. Born, E. Wolf, Principles of
 Optics, 7. bs. (Cambridge, 1999) bölüm 1.
@@ -124,14 +124,14 @@ oran = boy / elektrot aralığı.
 ### Denklemler
     boyuna: V_π = λ / (2 n_o³ r₆₃)
     enine (LiNbO₃): V_π = λ / ((L/d)(n_e³ r₃₃ − n_o³ r₁₃));  faz kipleyici V_π = λ / ((L/d) n_e³ r₃₃)
-    çapraz polarizörler arasında geçiş T = sin²(πV/(2V_π))
+    çapraz kutuplayıcılar arasında geçiş T = sin²(πV/(2V_π))
     ⚠ sınır: kenetlenmemiş (düşük frekans) r; ısıl ve piezo etkiler yok
 ### Türetme
 Alan, indis elipsoidini Δ(1/n²) = r E ile bozar; küçük değişimde Δn = −½n³rE. İki eksen arasındaki gecikme π olduğunda yoğunluk
 kipleyicisi tamamen açılır. Boyuna hücrede gecikme gerilime bağlıdır, boydan bağımsızdır.
 ### Sayısal yöntem ve hata
 Kapalı formüller; indisler ölçülmüş Sellmeier denklemlerinden (KDP Zernike 1964, KD*P Kirby–DeShazer 1987, LiNbO₃ Zelmon 1997),
-r katsayıları malzeme tablosundan. Ölçülen r₆₃ ve ticari KD*P hücresinin 6.6 kV'u ile sınanır.
+r katsayıları malzeme tablosundan. Ölçülen r₆₃ ve ticari KD*P hücresinin 6,6 kV'u ile sınanır.
 ### Geçerlilik sınırı
 Düşük frekans r değerleri; yüksek frekansta (kenetli kristal) r farklıdır. Isıl ve piezo etkiler yok.
 ### Kaynaklar
@@ -139,7 +139,7 @@ A. Yariv, P. Yeh, Optical Waves in Crystals (Wiley, 1984) bölüm 7; F. Zernike,
 
 ## Kerr hücresi
 ### Model ve varsayımlar
-İkinci dereceden elektro-optik etki (sıvı, örneğin nitrobenzen, K = 2.4×10⁻¹² m/V², tipik değer). Boy l, elektrot aralığı d.
+İkinci dereceden elektro-optik etki (sıvı, örneğin nitrobenzen, K = 2,4×10⁻¹² m/V², tipik değer). Boy l, elektrot aralığı d.
 ### Denklemler
     gecikme δ = 2π K l E²,  E = V/d
     yarım dalga gerilimi V_π = d / √(2Kl)
@@ -158,14 +158,14 @@ J. Kerr, Phil. Mag. 50, 337 (1875); B. E. A. Saleh, M. C. Teich (2019) bölüm 2
 B alanı ışık boyunca, terbiyum galyum granat (TGG) çubuğu, boy L.
 ### Denklemler
     dönme açısı θ = V(λ) B L
-    V(λ) = −134 (a − x₀)/(λ² − x₀) rad/(T·m),  a = 0.6328²,  x₀ = (134a − 40b)/94,  b = 1.064²  (λ µm)
-    ⚠ sınır: tek rezonanslı V(λ), oda sıcaklığı, 0.5–1.1 µm
+    V(λ) = −134 (a − x₀)/(λ² − x₀) rad/(T·m),  a = 0,6328²,  x₀ = (134a − 40b)/94,  b = 1,064²  (λ µm)
+    ⚠ sınır: tek rezonanslı V(λ), oda sıcaklığı, 0,5–1,1 µm
 ### Türetme
 Manyetik alan sol ve sağ dairesel kutuplanmanın indislerini ayırır; doğrusal ışık iki dairesel bileşenin toplamı olduğundan doğrultusu
-döner. Dönme yönü ışığın gidiş yönüne değil alana bağlıdır: yalıtıcı (izolatör) bunu kullanır. V(λ), 632.8 nm'de −134 ve 1064 nm'de
+döner. Dönme yönü ışığın gidiş yönüne değil alana bağlıdır: yalıtıcı (izolatör) bunu kullanır. V(λ), 632,8 nm'de −134 ve 1064 nm'de
 −40 değerlerinden geçen tek rezonanslı eğri.
 ### Sayısal yöntem ve hata
-Kapalı formül; 0.5–1.1 µm dışı reddedilir.
+Kapalı formül; 0,5–1,1 µm dışı reddedilir.
 ### Geçerlilik sınırı
 Oda sıcaklığı; V sıcaklıkla ~1/T değişir. Isıl mercek ve depolarizasyon yüksek güçte önemlidir.
 ### Kaynaklar
@@ -176,7 +176,7 @@ E. G. Villora ve ark., Appl. Phys. Lett. 99, 011111 (2011); M. Faraday, Phil. Tr
 Mach–Zehnder girişimölçer kipleyici: iki kol, itme-çekme ya da tek kol sürüş, güç bölme oranı s, kayma (bias).
 ### Denklemler
     çıkış alanı t = s e^{ia} + (1 − s) e^{ib};  itme-çekme a = −b = φ/2, tek kol a = φ, b = 0;  φ = πV/V_π + bias
-    güç |t|²;  s = 0.5'te tam sönüm;  sinüs faz kiplemesinde yan bantlar J_n(m)²
+    güç |t|²;  s = 0,5'te tam sönüm;  sinüs faz kiplemesinde yan bantlar J_n(m)²
     ⚠ sınır: kayıpsız ideal bölücüler; sürüş bant genişliği ve kayma kayması yok
 ### Türetme
 İki kolun alanları çıkışta toplanır; faz farkı φ olduğunda güç cos²(φ/2). Tek kol sürüşte ortak faz da değişir (cıvıltı, chirp). Faz
@@ -328,7 +328,7 @@ odak düzleminde.
 ### Denklemler
     açısal izge: U(x, y, z) = F⁻¹{F{U₀} e^{2πiz√(1/λ² − f_x² − f_y²)}}
     Fresnel (tek dönüşüm): U = (e^{iπ(x²+y²)/λz}/(iλz)) F{U₀ e^{iπ(x'²+y'²)/λz}}
-    Fresnel sayısı N_F = (D/2)²/(λz);  uzak alan (Airy): I = I₀[2J₁(v)/v]²,  v = πD x/(λz);  ilk karanlık halka 1.2197 λz/D
+    Fresnel sayısı N_F = (D/2)²/(λz);  uzak alan (Airy): I = I₀[2J₁(v)/v]²,  v = πD x/(λz);  ilk karanlık halka 1,2197 λz/D
     ⚠ sınır: skaler kırınım, açıklık ≫ λ; kutuplanma ve 3B Maxwell yok
 ### Türetme
 Helmholtz denkleminin düzlem dalga açılımı açısal izge yöntemini verir; paraksiyel yaklaşımda Fresnel tümlevi, N_F ≪ 1'de Fraunhofer
@@ -344,7 +344,7 @@ J. W. Goodman, Introduction to Fourier Optics, 4. bs. (W. H. Freeman, 2017) böl
 
 ## Tek yarık
 ### Model ve varsayımlar
-Genişliği a olan uzun yarık (yüksekliği pencerenin 0.6'sı); yöntem dairesel delikteki gibi.
+Genişliği a olan uzun yarık (yüksekliği pencerenin 0,6'sı); yöntem dairesel delikteki gibi.
 ### Denklemler
     uzak alan I = I₀ sinc²(a x/(λz)),  sinc u = sin(πu)/(πu);  karanlıklar x = mλz/a
     ⚠ sınır: uzak alan formülü yalnız N_F ≪ 1'de; skaler, a ≫ λ
@@ -597,20 +597,20 @@ verisinden; ölçüm aralığı dışı reddedilir.
 
 ## Yansıma önleyici
 ### Model ve varsayımlar
-Altlık üzerinde tek katman (çeyrek dalga kalınlığında MgF₂ gibi); düzlem dalga, düz yüzeyler, tutarlı ışık.
+Alttaş üzerinde tek katman (çeyrek dalga kalınlığında MgF₂ gibi); düzlem dalga, düz yüzeyler, tutarlı ışık.
 ### Denklemler
     yüzey katsayıları r_ij = (a_i − a_j)/(a_i + a_j),  a = n cosθ (s),  cosθ/n (p)
     katmanın fazı φ = 2π n d cosθ/λ;  yukarıdan görünen yansıma Γ_i = (r_i + Γ_{i+1}e^{2iφ}) / (1 + r_iΓ_{i+1}e^{2iφ})
-    çeyrek dalga, sıfır yansıma koşulu: n_film = √(n₀ n_altlık);  R + T + A = 1
-    ⚠ sınır: tutarlı ışık; kalın altlığın arka yüzeyi ve pürüz yok
+    çeyrek dalga, sıfır yansıma koşulu: n_film = √(n₀ n_alttaş);  R + T + A = 1
+    ⚠ sınır: tutarlı ışık; kalın alttaşın arka yüzeyi ve pürüz yok
 ### Türetme
-Her arayüzde Fresnel katsayıları; katmanın içinde ileri ve geri dalgalar fazla ilerler. Altlıktan yukarı özyineleme (Airy toplamı)
+Her arayüzde Fresnel katsayıları; katmanın içinde ileri ve geri dalgalar fazla ilerler. Alttaştan yukarı özyineleme (Airy toplamı)
 toplam yansımayı verir; karakteristik matris yöntemiyle aynıdır. Çeyrek dalgada iki yüzeyin yansımaları zıt fazda toplanır.
 ### Sayısal yöntem ve hata
-Özyineleme altlıktan yukarı yalnız |e^{iφ}| ≤ 1 çarpanlarla yürür: kalın soğuran katmanlarda bile taşma yok. Her katmanın soğurması
+Özyineleme alttaştan yukarı yalnız |e^{iφ}| ≤ 1 çarpanlarla yürür: kalın soğuran katmanlarda bile taşma yok. Her katmanın soğurması
 akı farklarından. Elle yazılmış karakteristik matrisle ve tek yüzeyde Fresnel ile karşılaştırılır; R + T + A = 1 makine duyarlığında.
 ### Geçerlilik sınırı
-Tutarlı ışık: altlık kalınsa (mm) arka yüzeyin tutarsız yansıması ayrıca eklenmelidir. Pürüz ve arayüz karışması yok.
+Tutarlı ışık: alttaş kalınsa (mm) arka yüzeyin tutarsız yansıması ayrıca eklenmelidir. Pürüz ve arayüz karışması yok.
 ### Kaynaklar
 H. A. Macleod, Thin-Film Optical Filters, 5. bs. (CRC, 2018) bölüm 2–4; M. Born, E. Wolf (1999) §1.6.
 
@@ -872,7 +872,7 @@ N boyuna kip, eşit (düz) ya da Gauss genlikli; fazlar kilitli ya da rastgele.
 ### Denklemler
     I(t) = |Σ_m a_m e^{i(2πm t/t_rt + φ_m)}|² / Σ a_m²
     kilitli düz kiplerde tepe N kat ortalama, genişlik ≈ t_rt/N
-    zaman–bant çarpımı Δt Δν: Gauss 2ln2/π = 0.441,  sech² 0.315
+    zaman–bant çarpımı Δt Δν: Gauss 2ln2/π = 0,441,  sech² 0,315
     ⚠ sınır: kilitleme mekanizması ve dağınım modellenmez
 ### Türetme
 Kipler eşit aralıklı frekanslardadır (FSR); fazlar eşitken toplam, tur süresiyle yinelenen kısa darbe olur (Fourier serisi). Rastgele
@@ -976,14 +976,14 @@ n_hızlı(2ω) = n_yavaş(ω); tip II: 2n_hızlı(2ω) = n_yavaş(ω) + n_hızl�
 
 ## BBO
 ### Model ve varsayımlar
-Eksi tek eksenli β-BaB₂O₄; Sellmeier 0.204–1.1 µm (Kato 1986); d_eff = 2.0 pm/V (tipik değer). Düzlem dalgalar, tükenmeli dönüşüm, ısıl etki yok.
+Eksi tek eksenli β-BaB₂O₄; Sellmeier 0,204–1,1 µm (Kato 1986); d_eff = 2,0 pm/V (tipik değer). Düzlem dalgalar, tükenmeli dönüşüm, ısıl etki yok.
 ### Denklemler
     indis elipsoidi: k̂'ye dik kesitin eksenleri iki dalganın indisleri (n_x, n_y, n_z Sellmeier denklemlerinden)
     Δk = (4π/λ)[n_hızlı(2ω) − n_yavaş(ω)] (tip I);  tutarlılık uzunluğu l_c = π/|Δk|
     dA₁/dz = iΓ A₂ A₁* e^{iΔkz},  dA₂/dz = iΓ A₁² e^{−iΔkz};  Γ² = 2ω²d_eff² I/(n₁²n₂ c³ ε₀)
     eşleşmede η = tanh²(ΓL);  düşük güçte η ∝ sinc²(ΔkL/2);  kabul açısı sinc² = ½ genişliği;  ışın kayması ρ = arctan[(1/n)dn/dθ]
     ⚠ sınır: düzlem dalgalar; odaklanmış demette (Boyd–Kleinman) ya da kısa darbede (grup hızı uyumsuzluğu) dönüşüm daha düşüktür
-    programın eşleşme açısı, 1064 nm: tip I θ = 22.78°, tip II θ = 32.84°
+    programın eşleşme açısı, 1064 nm: tip I θ = 22,78°, tip II θ = 32,84°
 ### Türetme
 Doğrusal olmayan kutuplanma P(2ω) = 2ε₀d_eff E(ω)² ikinci harmoniği sürer; Δk = 0'da kuvvet yolu boyunca aynı fazda kalır. Yavaş değişen
 genlik yaklaşımı yukarıdaki bağlaşık denklemleri verir; toplam güç korunur ve çözüm tanh² olur.
@@ -998,14 +998,14 @@ Nonlinear Optical Crystals, 3. bs. (Springer, 1999).
 
 ## KTP
 ### Model ve varsayımlar
-İki eksenli KTiOPO₄; Sellmeier 0.43–3.54 µm (Kato–Takaoka 2002); d_eff = 3.4 pm/V (tipik değer). Kesit her yönde 3×3 indis elipsoidinden. Düzlem dalgalar, tükenmeli dönüşüm, ısıl etki yok.
+İki eksenli KTiOPO₄; Sellmeier 0,43–3,54 µm (Kato–Takaoka 2002); d_eff = 3,4 pm/V (tipik değer). Kesit her yönde 3×3 indis elipsoidinden. Düzlem dalgalar, tükenmeli dönüşüm, ısıl etki yok.
 ### Denklemler
     indis elipsoidi: k̂'ye dik kesitin eksenleri iki dalganın indisleri (n_x, n_y, n_z Sellmeier denklemlerinden)
     Δk = (4π/λ)[n_hızlı(2ω) − n_yavaş(ω)] (tip I);  tutarlılık uzunluğu l_c = π/|Δk|
     dA₁/dz = iΓ A₂ A₁* e^{iΔkz},  dA₂/dz = iΓ A₁² e^{−iΔkz};  Γ² = 2ω²d_eff² I/(n₁²n₂ c³ ε₀)
     eşleşmede η = tanh²(ΓL);  düşük güçte η ∝ sinc²(ΔkL/2);  kabul açısı sinc² = ½ genişliği;  ışın kayması ρ = arctan[(1/n)dn/dθ]
     ⚠ sınır: düzlem dalgalar; odaklanmış demette (Boyd–Kleinman) ya da kısa darbede (grup hızı uyumsuzluğu) dönüşüm daha düşüktür
-    programın kesimi, 1064 nm: tip II xy düzleminde θ = 90°, φ = 23.58°; tip I xz düzleminde θ = 49.16°
+    programın kesimi, 1064 nm: tip II xy düzleminde θ = 90°, φ = 23,58°; tip I xz düzleminde θ = 49,16°
 ### Türetme
 Doğrusal olmayan kutuplanma P(2ω) = 2ε₀d_eff E(ω)² ikinci harmoniği sürer; Δk = 0'da kuvvet yolu boyunca aynı fazda kalır. Yavaş değişen
 genlik yaklaşımı yukarıdaki bağlaşık denklemleri verir; toplam güç korunur ve çözüm tanh² olur.
@@ -1020,14 +1020,14 @@ Nonlinear Optical Crystals, 3. bs. (Springer, 1999).
 
 ## LiNbO₃
 ### Model ve varsayımlar
-Eksi tek eksenli konguran LiNbO₃; Sellmeier 0.4–5.0 µm, 21 °C (Zelmon 1997); d_eff = 4.7 pm/V (tipik değer). Düzlem dalgalar, tükenmeli dönüşüm, ısıl etki yok.
+Eksi tek eksenli konguran LiNbO₃; Sellmeier 0,4–5,0 µm, 21 °C (Zelmon 1997); d_eff = 4,7 pm/V (tipik değer). Düzlem dalgalar, tükenmeli dönüşüm, ısıl etki yok.
 ### Denklemler
     indis elipsoidi: k̂'ye dik kesitin eksenleri iki dalganın indisleri (n_x, n_y, n_z Sellmeier denklemlerinden)
     Δk = (4π/λ)[n_hızlı(2ω) − n_yavaş(ω)] (tip I);  tutarlılık uzunluğu l_c = π/|Δk|
     dA₁/dz = iΓ A₂ A₁* e^{iΔkz},  dA₂/dz = iΓ A₁² e^{−iΔkz};  Γ² = 2ω²d_eff² I/(n₁²n₂ c³ ε₀)
     eşleşmede η = tanh²(ΓL);  düşük güçte η ∝ sinc²(ΔkL/2);  kabul açısı sinc² = ½ genişliği;  ışın kayması ρ = arctan[(1/n)dn/dθ]
     ⚠ sınır: düzlem dalgalar; odaklanmış demette (Boyd–Kleinman) ya da kısa darbede (grup hızı uyumsuzluğu) dönüşüm daha düşüktür
-    program: 1064 nm'de 21 °C'ta açı eşlemesi yok; 1550 nm tip I θ = 49.55°; 2000 nm tip I θ = 45.01°, tip II θ = 77.4°
+    program: 1064 nm'de 21 °C'ta açı eşlemesi yok; 1550 nm tip I θ = 49,55°; 2000 nm tip I θ = 45,01°, tip II θ = 77,4°
 ### Türetme
 Doğrusal olmayan kutuplanma P(2ω) = 2ε₀d_eff E(ω)² ikinci harmoniği sürer; Δk = 0'da kuvvet yolu boyunca aynı fazda kalır. Yavaş değişen
 genlik yaklaşımı yukarıdaki bağlaşık denklemleri verir; toplam güç korunur ve çözüm tanh² olur.
@@ -1042,14 +1042,14 @@ Nonlinear Optical Crystals, 3. bs. (Springer, 1999).
 
 ## KDP
 ### Model ve varsayımlar
-Eksi tek eksenli KH₂PO₄; Sellmeier 0.214–1.53 µm (Zernike 1964); d_eff = 0.28 pm/V (tipik değer). Düzlem dalgalar, tükenmeli dönüşüm, ısıl etki yok.
+Eksi tek eksenli KH₂PO₄; Sellmeier 0,214–1,53 µm (Zernike 1964); d_eff = 0,28 pm/V (tipik değer). Düzlem dalgalar, tükenmeli dönüşüm, ısıl etki yok.
 ### Denklemler
     indis elipsoidi: k̂'ye dik kesitin eksenleri iki dalganın indisleri (n_x, n_y, n_z Sellmeier denklemlerinden)
     Δk = (4π/λ)[n_hızlı(2ω) − n_yavaş(ω)] (tip I);  tutarlılık uzunluğu l_c = π/|Δk|
     dA₁/dz = iΓ A₂ A₁* e^{iΔkz},  dA₂/dz = iΓ A₁² e^{−iΔkz};  Γ² = 2ω²d_eff² I/(n₁²n₂ c³ ε₀)
     eşleşmede η = tanh²(ΓL);  düşük güçte η ∝ sinc²(ΔkL/2);  kabul açısı sinc² = ½ genişliği;  ışın kayması ρ = arctan[(1/n)dn/dθ]
     ⚠ sınır: düzlem dalgalar; odaklanmış demette (Boyd–Kleinman) ya da kısa darbede (grup hızı uyumsuzluğu) dönüşüm daha düşüktür
-    programın eşleşme açısı, 1064 nm: tip I θ = 41.21°, tip II θ = 59.13°
+    programın eşleşme açısı, 1064 nm: tip I θ = 41,21°, tip II θ = 59,13°
 ### Türetme
 Doğrusal olmayan kutuplanma P(2ω) = 2ε₀d_eff E(ω)² ikinci harmoniği sürer; Δk = 0'da kuvvet yolu boyunca aynı fazda kalır. Yavaş değişen
 genlik yaklaşımı yukarıdaki bağlaşık denklemleri verir; toplam güç korunur ve çözüm tanh² olur.
@@ -1064,14 +1064,14 @@ Nonlinear Optical Crystals, 3. bs. (Springer, 1999).
 
 ## KD*P
 ### Model ve varsayımlar
-Eksi tek eksenli KD₂PO₄; Sellmeier 0.4–1.07 µm (Kirby–DeShazer 1987); d_eff = 0.24 pm/V (tipik değer). Düzlem dalgalar, tükenmeli dönüşüm, ısıl etki yok.
+Eksi tek eksenli KD₂PO₄; Sellmeier 0,4–1,07 µm (Kirby–DeShazer 1987); d_eff = 0,24 pm/V (tipik değer). Düzlem dalgalar, tükenmeli dönüşüm, ısıl etki yok.
 ### Denklemler
     indis elipsoidi: k̂'ye dik kesitin eksenleri iki dalganın indisleri (n_x, n_y, n_z Sellmeier denklemlerinden)
     Δk = (4π/λ)[n_hızlı(2ω) − n_yavaş(ω)] (tip I);  tutarlılık uzunluğu l_c = π/|Δk|
     dA₁/dz = iΓ A₂ A₁* e^{iΔkz},  dA₂/dz = iΓ A₁² e^{−iΔkz};  Γ² = 2ω²d_eff² I/(n₁²n₂ c³ ε₀)
     eşleşmede η = tanh²(ΓL);  düşük güçte η ∝ sinc²(ΔkL/2);  kabul açısı sinc² = ½ genişliği;  ışın kayması ρ = arctan[(1/n)dn/dθ]
     ⚠ sınır: düzlem dalgalar; odaklanmış demette (Boyd–Kleinman) ya da kısa darbede (grup hızı uyumsuzluğu) dönüşüm daha düşüktür
-    programın eşleşme açısı, 1064 nm: tip I θ = 36.63°, tip II θ = 53.73°
+    programın eşleşme açısı, 1064 nm: tip I θ = 36,63°, tip II θ = 53,73°
 ### Türetme
 Doğrusal olmayan kutuplanma P(2ω) = 2ε₀d_eff E(ω)² ikinci harmoniği sürer; Δk = 0'da kuvvet yolu boyunca aynı fazda kalır. Yavaş değişen
 genlik yaklaşımı yukarıdaki bağlaşık denklemleri verir; toplam güç korunur ve çözüm tanh² olur.
@@ -1214,11 +1214,11 @@ Kılavuzlanan ve hapsedilen ışık, kaynaklar ve algılayıcılar. Birimler SI.
 ## Optik fiber
 ### Model ve varsayımlar
 Basamak indisli fiber, kılıf saf kuvars (Malitson Sellmeier), göreli indis farkı Δ = (n₁² − n₂²)/(2n₁²) her dalga boyunda aynı; zayıf
-kılavuzlama: LP kipleri. Varsayılan Corning SMF-28 benzeri (çekirdek 8.2 µm, Δ = %0.36).
+kılavuzlama: LP kipleri. Varsayılan Corning SMF-28 benzeri (çekirdek 8,2 µm, Δ = %0,36).
 ### Denklemler
-    NA = √(n₁² − n₂²),  V = π a_çap NA/λ;  tek kip V < 2.4048
+    NA = √(n₁² − n₂²),  V = π a_çap NA/λ;  tek kip V < 2,4048
     LP_lm: u J_{l+1}(u) K_l(w) − w K_{l+1}(w) J_l(u) = 0,  u² + w² = V²;  n_eff = √(n₁² − (uλ/(πa_çap))²)
-    kip alan çapı (Petermann II) MFD = 2√(2∫f²r dr / ∫f'²r dr);  Marcuse: MFD ≈ a_çap(0.65 + 1.619V^{−3/2} + 2.879V^{−6})
+    kip alan çapı (Petermann II) MFD = 2√(2∫f²r dr / ∫f'²r dr);  Marcuse: MFD ≈ a_çap(0,65 + 1,619V^{−3/2} + 2,879V^{−6})
     dağınım D = −(λ/c) d²n_eff/dλ²  (cam + kılavuz);  ek kaybı iki Gauss kipinin örtüşme tümlevinden
     ⚠ sınır: zayıf kılavuzlama, basamak indis; bükülme kaybı ve kutuplanma kip dağınımı yok
 ### Türetme
@@ -1291,7 +1291,7 @@ A. Yariv, Electron. Lett. 36, 321 (2000); W. Bogaerts ve ark., Laser Photon. Rev
 LED: yığın yarı iletkende kendiliğinden ışıma; diyot lazer: eşik akımı, eğim verimi, karakteristik sıcaklık T₀, doğrudan kipleme
 (D ve K katsayıları tipik değerler).
 ### Denklemler
-    LED tayfı ∝ √(E − E_g) e^{−(E − E_g)/kT};  yarı yükseklik genişliği 1.795 kT;  λ_g = hc/E_g
+    LED tayfı ∝ √(E − E_g) e^{−(E − E_g)/kT};  yarı yükseklik genişliği 1,795 kT;  λ_g = hc/E_g
     eşik I_eş(T) = I_eş(300 K) e^{(T − 300)/T₀};  güç P = η_d (I − I_eş) hc/(λe)
     gevşeme f_r = D√(I − I_eş);  |H(f)|² = f_r⁴ / [(f_r² − f²)² + (γf/2π)²],  γ = K f_r² + γ₀
     ⚠ sınır: yığın yarı iletken; kipleme katsayıları tipik değerdir, ısınma yok
@@ -1337,7 +1337,7 @@ G. P. Agrawal, Fiber-Optic Communication Systems, 4. bs. (Wiley, 2010) bölüm 4
 Periyodik ortamda Maxwell denklemleri Bloch dalgaları verir; bir boyutta hücrenin aktarım matrisinin izi, iki boyutta düzlem dalga açılımı
 özdeğer problemi kurar. Yasak bant, hiçbir k'de çözümün olmadığı frekanslardır.
 ### Sayısal yöntem ve hata
-2B: |G| ≤ 7.2·2π içindeki düzlem dalgalar, SciPy eigh; TE'de ters ε matrisi (Ho–Chan–Soukoulis). MIT MPB'nin bant aralıklarıyla
+2B: |G| ≤ 7,2·2π içindeki düzlem dalgalar, SciPy eigh; TE'de ters ε matrisi (Ho–Chan–Soukoulis). MIT MPB'nin bant aralıklarıyla
 sınanır; keskin dielektrik kenarı yüzünden yakınsama yavaştır (yüzde altı düzeyinde).
 ### Geçerlilik sınırı
 Sonsuz, kusursuz kristal; gerçek levha kristalde dikey sızıntı ve üretim düzensizliği vardır.

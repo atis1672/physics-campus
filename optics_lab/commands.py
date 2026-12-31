@@ -12,7 +12,7 @@ PAGE_OF = {"path": "beam", "cavity": "beam", "plate": "polar", "pockels": "polar
            "on": "laser", "active": "laser", "passive": "laser", "locked": "laser", "BBO": "shg", "KTP": "shg", "LiNbO3": "shg", "KDP": "shg", "KD*P": "shg",
            "fiber": "photon", "guide": "photon", "coupler": "photon", "ring": "photon", "source": "photon", "detector": "photon", "crystal": "photon"}
 WORDS = [
-    ("isin", "page", "beam"), ("beam", "page", "beam"), ("polariz", "page", "polar"), ("polaris", "page", "polar"), ("kirinim ag", "kind", "grating"), ("kirinim", "page", "waves"), ("girisim", "page", "waves"), ("diffraction", "page", "waves"),
+    ("isin", "page", "beam"), ("beam", "page", "beam"), ("polariz", "page", "polar"), ("kutuplan", "page", "polar"), ("polaris", "page", "polar"), ("kirinim ag", "kind", "grating"), ("kirinim", "page", "waves"), ("girisim", "page", "waves"), ("diffraction", "page", "waves"),
     ("interference", "page", "waves"), ("ince film", "page", "film"), ("thin film", "page", "film"), ("kaplama", "page", "film"), ("coating", "page", "film"), ("lazer", "page", "laser"), ("laser", "page", "laser"),
     ("ikinci harmonik", "page", "shg"), ("second harmonic", "page", "shg"), ("harmonik", "page", "shg"), ("frekans katlama", "page", "shg"), ("frequency doubling", "page", "shg"),
     ("mercek", "kind", "path"), ("lens", "kind", "path"), ("rezonator", "kind", "cavity"), ("resonator", "kind", "cavity"), ("kavite", "kind", "cavity"), ("cavity", "kind", "cavity"),
@@ -53,7 +53,7 @@ def parse(text: str) -> list[tuple]:
 
 def vocabulary(lang: str) -> list[str]:
     """Words for the speech recogniser."""
-    tr = ["başlat", "çalıştır", "durdur", "tekrar", "yakınlaş", "uzaklaş", "sola dön", "sağa dön", "sığdır", "yavaş", "hızlan", "yardım", "ışın", "polarizasyon", "kırınım", "girişim", "ince film", "lazer", "ikinci harmonik", "mercek",
+    tr = ["başlat", "çalıştır", "durdur", "tekrar", "yakınlaş", "uzaklaş", "sola dön", "sağa dön", "sığdır", "yavaş", "hızlan", "yardım", "ışın", "kutuplanma", "polarizasyon", "kırınım", "girişim", "ince film", "lazer", "ikinci harmonik", "mercek",
           "rezonatör", "dalga plakası", "pockels", "kerr", "faraday", "brewster", "yansıma", "yansıma önleyici", "küre", "tek yarık", "çift yarık", "dairesel delik", "kırınım ağı", "michelson", "fabry", "ayna", "süzgeç", "altın film", "q anahtar",
           "edilgen", "mod kilitleme", "yakut", "ti safir", "nd yag", "fotonik", "fiber", "dalga kılavuzu", "bağlaştırıcı", "halka rezonatör", "lazer diyot", "fotodiyot", "fotonik kristal", "nanometre", "metre", "santim", "milimetre", "volt", "kilovolt", "watt", "derece", "resim kaydet", "veri kaydet", "animasyon kaydet",
           "sıfır", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan", "yüz", "bin", "buçuk", "nokta"]

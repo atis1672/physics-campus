@@ -1,6 +1,7 @@
 """Texts of the Optics & Laser Lab window, Turkish and English."""
 from __future__ import annotations
 
+from lab_common.decimals import shown
 from lab_common.texts import COMMON
 
 T = {
@@ -8,8 +9,8 @@ T = {
     "safety_laser": ("Lazer sınıfı ve güvenli uzaklık hesaplanmaz; gözlük seçimi için kullanmayın.", "No laser class or safe distance is calculated; do not use it to choose goggles."),
     "title": ("Optik ve Lazer Laboratuvarı", "Optics and Laser Laboratory"),
     "cmd_hint": ("örnek: çift yarık başlat · 532 nm · KTP", "example: double slit start · 532 nm · KTP"),
-    "beam": ("Işın", "Beam"), "polar": ("Polarizasyon", "Polarisation"), "waves": ("Kırınım ve girişim", "Diffraction"), "film": ("İnce film", "Thin film"), "laser": ("Lazer", "Laser"), "shg": ("İkinci harmonik", "Second harmonic"), "photon": ("Fotonik", "Photonics"),
-    "beam_d": ("Gauss demeti ve rezonatörler.", "Gaussian beams and resonators."), "polar_d": ("Polarize ışık ve elektro-optik aygıtlar.", "Polarised light and electro-optic devices."),
+    "beam": ("Işın", "Beam"), "polar": ("Kutuplanma", "Polarisation"), "waves": ("Kırınım ve girişim", "Diffraction"), "film": ("İnce film", "Thin film"), "laser": ("Lazer", "Laser"), "shg": ("İkinci harmonik", "Second harmonic"), "photon": ("Fotonik", "Photonics"),
+    "beam_d": ("Gauss demeti ve rezonatörler.", "Gaussian beams and resonators."), "polar_d": ("Kutuplanmış ışık ve elektro-optik aygıtlar.", "Polarised light and electro-optic devices."),
     "waves_d": ("Kırınım ve girişim.", "Diffraction and interference."), "film_d": ("Kaplamalar ve aynalar.", "Coatings and mirrors."), "laser_d": ("Lazerin zaman içindeki davranışı.", "How a laser behaves in time."), "shg_d": ("Yarı dalga boyunda ışık.", "Light at half the wavelength."), "photon_d": ("Kılavuzlanan ışık, kaynaklar ve algılayıcılar.", "Guided light, sources and detectors."),
     "out_range": ("{m}: {l:.4g} nm, verinin aralığı dışında ({a:.4g} … {b:.4g} nm).", "{m}: {l:.4g} nm is outside its data ({a:.4g} … {b:.4g} nm)."),
     # forms
@@ -24,7 +25,7 @@ T = {
     "size_mm": ("Açıklık boyutu (mm)", "Opening size (mm)"), "size_g": ("Demet yarıçapı w (mm)", "Beam radius w (mm)"), "gap_s": ("Yarık aralığı (mm)", "Slit distance (mm)"), "count": ("Yarık sayısı", "Number of slits"),
     "place": ("Ekran", "Screen"), "near": ("belli uzaklıkta", "at a distance"), "far": ("mercek odağında", "in a lens focus"), "z_m": ("Uzaklık / odak (m)", "Distance / focus (m)"), "window": ("Hesap penceresi (mm)", "Window (mm)"),
     "path": ("Yol farkı (µm)", "Path difference (µm)"), "width_nm": ("Çizgi genişliği (nm)", "Line width (nm)"), "refl": ("Ayna yansıtması (%)", "Mirror reflectivity (%)"), "gap_fp": ("Ayna aralığı (mm)", "Mirror gap (mm)"), "index": ("Aradaki indis", "Index between"),
-    "stack": ("Katmanlar (nm; q: λ₀/4, h: λ₀/2)", "Layers (nm; q: λ₀/4, h: λ₀/2)"), "around": ("Ön ortam, taban", "Front, substrate"), "lam0": ("Tasarım λ₀ (nm)", "Design λ₀ (nm)"), "range": ("Çizim aralığı (nm)", "Plot range (nm)"), "pol": ("Polarizasyon", "Polarisation"), "pol_u": ("polarize değil", "unpolarised"),
+    "stack": ("Katmanlar (nm; q: λ₀/4, h: λ₀/2)", "Layers (nm; q: λ₀/4, h: λ₀/2)"), "around": ("Ön ortam, alttaş", "Front, substrate"), "lam0": ("Tasarım λ₀ (nm)", "Design λ₀ (nm)"), "range": ("Çizim aralığı (nm)", "Plot range (nm)"), "pol": ("Kutuplanma", "Polarisation"), "pol_u": ("kutuplanmamış", "unpolarised"),
     "load_nk": ("Kendi n, k dosyam…", "My n, k file…"),
     "medium": ("Lazer ortamı", "Laser medium"), "crystal2": ("Kristal, kavite (mm)", "Crystal, cavity (mm)"), "cavity_mm": ("Kavite boyu (mm)", "Cavity length (mm)"), "spot": ("Demet yarıçapı (µm)", "Beam radius (µm)"), "loss2": ("Çıkış aynası, kayıp (%)", "Output, losses (%)"),
     "pump": ("Pompa gücü (W)", "Pump power (W)"), "hold": ("Pompalama süresi (µs)", "Pumping time (µs)"), "t0": ("Soğurucu geçirgenliği (%)", "Absorber transmission (%)"), "absorber": ("Kesit oranı, ESA (%)", "Cross section ratio, ESA (%)"),
@@ -51,7 +52,7 @@ T = {
     "p_ellipse": ("Alanın çizdiği elips", "Ellipse of the field"), "p_analyser": ("Analizörden geçen", "Behind the analyser"), "p_stokes": ("Stokes bileşenleri", "Stokes components"), "p_mzm": ("Çıkış gücü", "Output power"), "p_phase": ("Çıkış fazı", "Output phase"), "p_side": ("Yan bantlar", "Side bands"),
     "p_fresnel": ("Yansıtma", "Reflectivity"), "p_rphase": ("Yansıyanın fazı", "Phase of the reflection"), "in": ("giren", "in"), "out": ("çıkan", "out"), "reflected": ("yansıyan", "reflected"), "order_n": ("mertebe", "order"), "inc_ax": ("geliş açısı (°)", "angle of incidence (°)"), "brewster": ("Brewster", "Brewster"),
     "o_circ": ("Çıkan: eliptiklik χ = {b:.2f}°, yönelim belirsiz", "Out: ellipticity χ = {b:.2f}°, no orientation"),
-    "o_out": ("Çıkan: yönelim ψ = {a:.2f}°, eliptiklik χ = {b:.2f}°", "Out: orientation ψ = {a:.2f}°, ellipticity χ = {b:.2f}°"), "o_kind": ("Çıkan ışık {k}", "The light is {k}"), "s_linear": ("doğrusal polarize", "linearly polarised"), "s_left": ("sol dairesel", "left circular"), "s_right": ("sağ dairesel", "right circular"),
+    "o_out": ("Çıkan: yönelim ψ = {a:.2f}°, eliptiklik χ = {b:.2f}°", "Out: orientation ψ = {a:.2f}°, ellipticity χ = {b:.2f}°"), "o_kind": ("Çıkan ışık {k}", "The light is {k}"), "s_linear": ("doğrusal kutuplu", "linearly polarised"), "s_left": ("sol dairesel", "left circular"), "s_right": ("sağ dairesel", "right circular"),
     "s_ell_left": ("sol eliptik", "left elliptic"), "s_ell_right": ("sağ eliptik", "right elliptic"), "left_": ("sol", "left"), "right_": ("sağ", "right"), "o_power": ("Analizörden geçen: %{p:.4g}", "Behind the analyser: {p:.4g} %"), "analyser_s": ("analizör", "analyser"),
     "o_verdet": ("TGG Verdet sabiti {v:.4g} rad/(T·m)", "TGG Verdet constant {v:.4g} rad/(T·m)"), "o_turn": ("Dönme {a:.4g}°; ışık geri dönerse iki katı", "Rotation {a:.4g}°; twice that for light sent back"), "o_isolator": ("Yalıtıcı için (45°) gereken boy {d:.4g} mm", "Length for an isolator (45°) {d:.4g} mm"),
     "o_vpi": ("Yarım dalga gerilimi V_π = {v:.4g} kV", "Half-wave voltage V_π = {v:.4g} kV"), "o_ret": ("Şimdiki faz farkı {d:.4g}°", "Retardance now {d:.4g}°"), "o_long": ("Boyuna hücre: V_π kristal boyuna bağlı değil", "Longitudinal cell: V_π does not depend on the length"), "o_trans": ("Enine hücre; doğal çift kırılma dengelenmiş sayılır", "Transverse cell; natural birefringence taken as compensated"),
@@ -72,10 +73,10 @@ T = {
     "w_life": ("Foton ömrü {p:.4g} ns", "Photon lifetime {p:.4g} ns"), "w_power": ("Ayırma gücü {r:.3g}", "Resolving power {r:.3g}"), "w_cap_mi": ("Yol farkı {p:.4g} µm", "Path difference {p:.4g} µm"), "w_cap_vis": ("Kontrast %{v:.3g}", "Contrast {v:.3g} %"), "w_cap_fp": ("Tarama: {p:.2f} tepe aralığı", "Scan: {p:.2f} peak distances"),
     # film
     "p_spectrum": ("Tayf", "Spectrum"), "p_angles": ("λ₀'da açıya göre yansıtma", "Reflectivity by angle at λ₀"), "p_field": ("Katmanların içindeki alan (dik geliş)", "Field inside (normal incidence)"),
-    "bad_stack": ("Anlaşılmayan katman: “{s}”. Örnek: MgF2 100; (TiO2 q; SiO2 q)x8", "Unknown layer: “{s}”. Example: MgF2 100; (TiO2 q; SiO2 q)x8"), "bad_material": ("“{m}” malzemesi yok. Olanlar: {k}; ya da 2.1+0.01i gibi bir sayı", "No material “{m}”. Known: {k}; or a number such as 2.1+0.01i"),
+    "bad_stack": ("Anlaşılmayan katman: “{s}”. Örnek: MgF2 100; (TiO2 q; SiO2 q)x8", "Unknown layer: “{s}”. Example: MgF2 100; (TiO2 q; SiO2 q)x8"), "bad_material": ("“{m}” malzemesi yok. Olanlar: {k}; ya da 2,1+0,01i gibi bir sayı", "No material “{m}”. Known: {k}; or a number such as 2.1+0.01i"),
     "bad_front": ("Ön ortam ışığı soğurmamalı.", "The front medium must not absorb."), "bad_table": ("Dosya okunamadı: {e}", "The file could not be read: {e}"), "loaded": ("{n} yüklendi: {a:.4g}–{b:.4g} nm, {k} satır", "{n} loaded: {a:.4g}–{b:.4g} nm, {k} rows"),
     "loaded_d": ("{n} yüklendi: {a:.4g}–{b:.4g} nm, {k} satır.\n\nKatman satırında bu adı kullanın, örneğin:\n{n} 50; SiO2 q", "{n} loaded: {a:.4g}–{b:.4g} nm, {k} rows.\n\nUse this name in the list of layers, for example:\n{n} 50; SiO2 q"),
-    "f_now": ("{l:.4g} nm: R %{r:.4g}, T %{t:.4g}, A %{a:.3g}", "{l:.4g} nm: R {r:.4g} %, T {t:.4g} %, A {a:.3g} %"), "f_bare": ("Kaplamasız taban: R %{r:.4g}", "Bare substrate: R {r:.4g} %"), "f_layers": ("{n} katman, toplam {d:.4g} nm", "{n} layers, {d:.4g} nm in total"), "f_least": ("En az yansıma %{r:.3g}, {l:.4g} nm", "Least reflection {r:.3g} % at {l:.4g} nm"),
+    "f_now": ("{l:.4g} nm: R %{r:.4g}, T %{t:.4g}, A %{a:.3g}", "{l:.4g} nm: R {r:.4g} %, T {t:.4g} %, A {a:.3g} %"), "f_bare": ("Kaplamasız alttaş: R %{r:.4g}", "Bare substrate: R {r:.4g} %"), "f_layers": ("{n} katman, toplam {d:.4g} nm", "{n} layers, {d:.4g} nm in total"), "f_least": ("En az yansıma %{r:.3g}, {l:.4g} nm", "Least reflection {r:.3g} % at {l:.4g} nm"),
     "f_band": ("R > %99: {a:.4g}–{b:.4g} nm", "R > 99 %: {a:.4g}–{b:.4g} nm"), "f_part": ("{i}. katman ({m}) %{a:.3g} soğurur", "Layer {i} ({m}) absorbs {a:.3g} %"), "f_cap": ("λ₀'da yansıyan %{r:.3g}, geçen %{t:.3g}", "At λ₀ reflected {r:.3g} %, transmitted {t:.3g} %"),
     # laser
     "p_power": ("Çıkış gücü", "Output power"), "p_inversion": ("Terslenme", "Inversion"), "over_th": ("eşiğin katı", "times threshold"), "p_out": ("Çıkış – pompa eğrisi", "Output against pump"), "pump_ax": ("pompa (W)", "pump (W)"), "p_photons": ("Kavitedeki foton sayısı", "Photons in the cavity"),
@@ -99,7 +100,7 @@ T = {
     "p_ring": ("Geçen güç", "Transmission"), "through": ("düz", "through"), "dropped": ("ayrılan", "drop"), "p_build": ("Halkadaki güç / gelen", "Power in the ring / in"), "p_crit": ("Rezonansta geçen", "Transmission on resonance"), "k_ax": ("bağlaşma K₁ (%)", "coupling K₁ (%)"),
     "p_led": ("LED tayfı", "LED spectrum"), "p_li": ("Diyot lazer: güç – akım", "Laser diode: power – current"), "p_mod": ("Doğrudan kipleme yanıtı", "Direct modulation"), "p_eye": ("Göz diyagramı", "Eye diagram"), "bit_ax": ("zaman (bit)", "time (bits)"), "p_ber": ("Bit hata oranı", "Bit error rate"), "p_noise": ("Gürültü akımı", "Noise current"), "shot": ("atış", "shot"), "thermal": ("ısıl", "thermal"),
     "p_bands": ("Bantlar", "Bands"), "p_tm": ("TM bantları (E çubuk boyunca)", "TM bands (E along the rods)"), "p_te": ("TE bantları", "TE bands"), "p_dbr": ("12 çiftin yansıtması", "Reflectivity of 12 pairs"), "p_along": ("y = 0 boyunca şiddet", "Intensity along y = 0"),
-    "ph_v": ("V = {v:.4g}, sayısal açıklık NA = {na:.4g}", "V = {v:.4g}, numerical aperture NA = {na:.4g}"), "ph_single": ("Tek modlu", "Single mode"), "ph_multi": ("{g} LP grubu, polarizasyonlarla {n} mod", "{g} LP groups, {n} modes with polarisations"), "ph_cut": ("Tek mod sınırı (kuramsal): {c:.4g} nm üstü", "Single mode above {c:.4g} nm (theory)"),
+    "ph_v": ("V = {v:.4g}, sayısal açıklık NA = {na:.4g}", "V = {v:.4g}, numerical aperture NA = {na:.4g}"), "ph_single": ("Tek modlu", "Single mode"), "ph_multi": ("{g} LP grubu, kutuplanmalarla {n} mod", "{g} LP groups, {n} modes with polarisations"), "ph_cut": ("Tek mod sınırı (kuramsal): {c:.4g} nm üstü", "Single mode above {c:.4g} nm (theory)"),
     "ph_mfd": ("Mod alan çapı {a:.4g} µm (Petermann II); Marcuse {b:.4g} µm", "Mode field diameter {a:.4g} µm (Petermann II); Marcuse {b:.4g} µm"), "ph_core": ("{k}: gücün %{p:.3g} kadarı çekirdekte", "{k}: {p:.3g} % of the power in the core"), "ph_disp": ("Dağılım {d:.3g} ps/(nm·km), grup indisi {g:.5g}", "Dispersion {d:.3g} ps/(nm·km), group index {g:.5g}"),
     "ph_splice": ("Ek ({o:.3g} µm kayma, {g:.3g} µm boşluk): {d:.3g} dB", "Joint ({o:.3g} µm offset, {g:.3g} µm gap): {d:.3g} dB"), "ph_step": ("Basamak indisli, kılıfı saf kuvars sayılan fiber; bükülme kaybı yok.", "Step index, cladding of pure silica; no bending loss."),
     "ph_many": ("V = {v:.3g}: çok fazla mod. Çekirdeği küçültün ya da dalga boyunu artırın.", "V = {v:.3g}: too many modes. Use a smaller core or a longer wavelength."), "ph_nomode": ("Bu fiberde {n} mod var; numarayı küçültün.", "This fibre has {n} modes; use a smaller number."), "ph_index": ("Çekirdeğin (yüksek) indisi ötekinden büyük olmalı.", "The core (high) index must be the larger one."),
@@ -114,7 +115,7 @@ T = {
     "ph_caplas": ("Uyarılmış ışıma: tek yönde, eş fazlı", "Stimulated emission: one direction, in phase"), "ph_capled": ("Kendiliğinden ışıma: her yöne", "Spontaneous emission: in all directions"),
     "ph_resp": ("Duyarlılık {r:.4g} A/W, akım {i}", "Responsivity {r:.4g} A/W, current {i}"), "ph_noise": ("Gürültü: atış {a}, ısıl {b}", "Noise: shot {a}, thermal {b}"), "ph_snr": ("SNR {s:.4g} dB", "SNR {s:.4g} dB"), "ph_ber": ("Q = {q:.3g}, bit hata oranı {b:.2g}", "Q = {q:.3g}, bit error rate {b:.2g}"), "ph_sens": ("10⁻⁹ hata için gereken güç {p:.4g} dBm", "Power for 10⁻⁹ errors {p:.4g} dBm"),
     "ph_quant": ("Bit başına ortalama {n:.3g} foton (kuantum sınırı {m:.3g})", "{n:.3g} photons per bit on average (quantum limit {m:.3g})"), "ph_nep": ("Gürültüye eşdeğer güç {n}", "Noise equivalent power {n}"), "ph_cap": ("Bit hata oranı {b:.2g}", "Bit error rate {b:.2g}"),
-    "ph_gapl": ("{n}. aralık: a/λ = {a:.4g}–{b:.4g}, yani {l:.4g}–{m:.4g} nm", "Gap {n}: a/λ = {a:.4g}–{b:.4g}, that is {l:.4g}–{m:.4g} nm"), "ph_gap2": ("{p}, {n}. bandın üstü: {a:.4g}–{b:.4g} (%{w:.3g}), {l:.4g}–{m:.4g} nm", "{p}, above band {n}: {a:.4g}–{b:.4g} ({w:.3g} %), {l:.4g}–{m:.4g} nm"), "ph_full": ("Her iki polarizasyonda yasak: {l:.4g}–{m:.4g} nm", "Forbidden for both polarisations: {l:.4g}–{m:.4g} nm"),
+    "ph_gapl": ("{n}. aralık: a/λ = {a:.4g}–{b:.4g}, yani {l:.4g}–{m:.4g} nm", "Gap {n}: a/λ = {a:.4g}–{b:.4g}, that is {l:.4g}–{m:.4g} nm"), "ph_gap2": ("{p}, {n}. bandın üstü: {a:.4g}–{b:.4g} (%{w:.3g}), {l:.4g}–{m:.4g} nm", "{p}, above band {n}: {a:.4g}–{b:.4g} ({w:.3g} %), {l:.4g}–{m:.4g} nm"), "ph_full": ("Her iki kutuplanmada yasak: {l:.4g}–{m:.4g} nm", "Forbidden for both polarisations: {l:.4g}–{m:.4g} nm"),
     "ph_nogap": ("Bant aralığı yok", "No band gap"), "ph_scale": ("Frekanslar a/λ biriminde: periyodu büyütürseniz dalga boyu aynı oranda büyür.", "Frequencies in a/λ: a larger period moves the wavelengths in proportion."), "ph_pwe": ("Düzlem dalga açılımı, 2B; indis dalga boyundan bağımsız.", "Plane waves, 2D; the index does not depend on the wavelength."),
     "ph_cap1": ("λ = {l:.4g} nm, ilk aralığın ortası: ışık yapıya giremez, söner", "λ = {l:.4g} nm, middle of the first gap: the light dies out and is reflected"), "ph_cap0": ("λ = {l:.4g} nm: ışık yapıdan geçer", "λ = {l:.4g} nm: the light passes"), "ph_cap2": ("{b}. TM bandı, {k} noktası: E alanı", "TM band {b} at {k}: E field"),
     # second harmonic
@@ -139,15 +140,15 @@ FARE: sol tuş döndürür, sağ tuş kaydırır, tekerlek yakınlaştırır, ç
 YAZIMLAR
 • Elemanlar (Işın sekmesi, mm): 100 boşluk, f50 mercek, R300 ayna, n1.52x10 cam plaka, g1.6x0.05x60 GRIN çubuğu.
 • Katmanlar (İnce film): “TiO2 60; SiO2 94” nm; q çeyrek dalga, h yarım dalga; “(TiO2 q; SiO2 q)x8” sekiz kez.
-  Malzeme: BK7, SiO2, MgF2, Al2O3, TiO2, Ag, Au, kristaller; ya da 2.1 veya 2.1+0.01i gibi bir sayı.
+  Malzeme: BK7, SiO2, MgF2, Al2O3, TiO2, Ag, Au, kristaller; ya da 2,1 veya 2,1+0,01i gibi bir sayı.
 • Kendi verim: CSV ya da metin; dalga boyu (nm ya da µm) ya da enerji (eV), sonra n ve k. Başlıkta eps1, eps2 yazıyorsa
   dielektrik fonksiyonu sayılır. Kırılma indisi MLIP'ten çıkmaz; ölçümden ya da DFT'den gelir.
 
 NE GERÇEK, NE YALINLAŞTIRILMIŞ?
 • Işın: eksene yakın ışınlar (ABCD); mercek kusurları yoktur.
-• Polarizasyon: Jones ve Mueller matrisleri kesindir; aygıtlarda alan düzgün sayılır.
+• Kutuplanma: Jones ve Mueller matrisleri kesindir; aygıtlarda alan düzgün sayılır.
 • Kırınım: skaler dalga; açıklık dalga boyundan çok büyük olmalı.
-• İnce film: düz ve düzgün katmanlar için kesin; pürüz ve tabanın arka yüzü yoktur.
+• İnce film: düz ve düzgün katmanlar için kesin; pürüz ve alttaşın arka yüzü yoktur.
 • Lazer: noktasal oran denklemleri; ısınma ve uzaysal delik yanması yoktur.
 • İkinci harmonik: düzlem dalgalar; odaklama ve ısınma yoktur.
 • Fotonik: zayıf kılavuzlayan fiber (LP modları), düzlemsel kılavuz, 2B fotonik kristal; yandan sınırlama ve bükülme kaybı yoktur.
@@ -184,7 +185,7 @@ WHAT IS REAL AND WHAT IS SIMPLIFIED?
 
 # the fields that stand behind one name in the experiment files, each with a row, a name and a unit of its own in the form
 T.update({
-    "around.1": ("Ön ortam", "Medium in front"), "around.2": ("Taban", "Substrate"),
+    "around.1": ("Ön ortam", "Medium in front"), "around.2": ("Alttaş", "Substrate"),
     "range.1": ("Çizimin başı (nm)", "Plot from (nm)"), "range.2": ("Çizimin sonu (nm)", "Plot to (nm)"),
     "n12.1": ("Kırılma indisi n₁", "Index n₁"), "n12.2": ("Kırılma indisi n₂", "Index n₂"),
     "light.1": ("Gelen ışık, yön ψ (°)", "Incoming light, angle ψ (°)"),
@@ -212,7 +213,7 @@ T.update({
 T.update({
     "m2.tip": ("1 ideal Gauss demetidir; M² kat hızlı açılır", "1 is the ideal Gaussian beam; it spreads M² times faster"),
     "at.tip": ("yarıçapın ve şiddetin okunduğu yer", "where the radius and the intensity are read"),
-    "light.1.tip": ("polarizasyon elipsinin büyük ekseninin yönü", "direction of the long axis of the polarisation ellipse"),
+    "light.1.tip": ("kutuplanma elipsinin büyük ekseninin yönü", "direction of the long axis of the polarisation ellipse"),
     "light.2.tip": ("0 doğrusal, ±45 dairesel", "0 is linear, ±45 circular"),
     "delta.tip": ("90 çeyrek dalga, 180 yarım dalga plakası", "90 is a quarter-wave plate, 180 a half-wave plate"),
     "ratio.tip": ("ışığın kristalde aldığı yol bölü elektrotların aralığı", "path of the light in the crystal over the distance of the electrodes"),
@@ -240,4 +241,4 @@ T.update({
 
 def text(lang: str, key: str, **kw) -> str:
     s = T[key][0 if lang == "tr" else 1]
-    return s.format(**kw) if kw else s
+    return shown(s.format(**kw), lang) if kw else s
