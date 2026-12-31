@@ -23,7 +23,7 @@ DEEPER = {
         "error: with the autocorrelation time τ from the info box, work out the error of ⟨e⟩ by hand as √(2τ·var(e)/n) and compare it with σ/√n, "
         "which ignores τ; explain why correlated samples can make the error look smaller than it is."),
     "msd": (
-        "Merkezi limit teoremiyle n adımdan sonra bir koordinatın dağılımının Gauss olduğunu, varyansının n/d olduğunu türetin. 1B örgüde "
+        "Merkezî limit teoremiyle n adımdan sonra bir koordinatın dağılımının Gauss olduğunu, varyansının n/d olduğunu türetin. 1B örgüde "
         "⟨x⁴⟩ = 3n² − 2n'yi adımların bağımsızlığından hesaplayıp ⟨x⁴⟩/⟨x²⟩² = 3 − 2/n'yi bulun ve grafikteki kesin eğriyle karşılaştırın. "
         "Einstein bağıntısı ⟨r²⟩ = 2dDt'den D'yi adım uzunluğu a ve adım süresi τ ile yazın (D = a²/(2dτ)). Sistematik hata: ⟨r²⟩'nin "
         "farklı zamanlardaki değerleri aynı yürüyücülerden geldiği için ilintilidir; bütün eğriye doğru uydurmak yerine D'yi neden son "

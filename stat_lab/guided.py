@@ -174,7 +174,7 @@ _GUIDED = (
            ("Monte Carlo doğru mu? 4×4 örgüde tam sayım", "Is the Monte Carlo right? Every state of the 4×4 lattice"),
            ("Monte Carlo ortalamalarını, bütün durumları sayılan küçük bir örgünün kesin değerleriyle hatası içinde karşılaştırmak.",
             "Compare Monte Carlo averages, within their errors, with the exact values of a small lattice whose states are all counted."),
-           ("Ising modeli: 4×4 örgü: tam sayım; T = 2.27, 20000 tarama, tohum 1.", "Ising model: 4×4 lattice: every state; T = 2.27, 20000 sweeps, seed 1."),
+           ("Ising modeli: 4×4 örgü: tam sayım; T = 2,27; 20000 tarama, tohum 1.", "Ising model: 4×4 lattice: every state; T = 2.27, 20000 sweeps, seed 1."),
            ("Tam sayım ⟨e⟩ = −1,5650 ve ⟨|m|⟩ = 0,8436 verir; Monte Carlo bunları birkaç binde bir içinde, birkaç σ içinde bulur.",
             "Counting every state gives ⟨e⟩ = −1.5650 and ⟨|m|⟩ = 0.8436; the Monte Carlo finds them within a few parts in a thousand, within a "
             "few σ."),
@@ -185,8 +185,8 @@ _GUIDED = (
             "|m| büyük kalır. Sonlu örgüde gerçek bir faz geçişi yoktur, eğriler yumuşaktır.",
             "The errors grow by about √10 ≈ 3 (the error goes as 1/√N). On the 4×4 lattice the correlation length is larger than the lattice; "
             "the whole lattice turns together and |m| stays large. A finite lattice has no real phase transition; its curves are smooth."),
-           ("Kesin değerler yalnız bu küçük örgü içindir; sonsuz örgünün davranışı (T_c'de sıçrama, ıraksayan c) ancak büyük L'de görülür.",
-            "The exact values hold only for this small lattice; the behaviour of the infinite lattice (the jump at T_c, a diverging c) shows only "
+           ("Kesin değerler yalnız bu küçük örgü içindir; sonsuz örgünün davranışı (mıknatıslanmanın T_c'de sürekli olarak sıfıra inmesi, ıraksayan c) ancak büyük L'de görülür.",
+            "The exact values hold only for this small lattice; the behaviour of the infinite lattice (the magnetisation falling continuously to zero at T_c, a diverging c) shows only "
             "at large L."),
            seed=1, check=_exact),
     Guided("msd", "walk", "walk", {"dim": "2", "step": "lattice", "steps": "1000", "walkers": "2000"},
@@ -237,7 +237,7 @@ _GUIDED = (
             "karşılaştırmak.",
             "Work out the chemical potential, energy and heat capacity of the ideal Fermi gas with exact integrals and compare them with the "
             "Sommerfeld expansion."),
-           ("Kuantum dağılımları: ideal kuantum gazı; Fermi–Dirac, T = 0.1 T_F.", "Quantum distributions: ideal quantum gas; Fermi–Dirac, T = 0.1 T_F."),
+           ("Kuantum dağılımları: ideal kuantum gazı; Fermi–Dirac, T = 0,1 T_F.", "Quantum distributions: ideal quantum gas; Fermi–Dirac, T = 0.1 T_F."),
            ("Düzeyler μ'nün altında dolu, üstünde boş; doluluk eğrisi yalnız ε ≈ μ civarında kT genişliğinde yumuşar. μ = 0,99164 kT_F, "
             "Sommerfeld 0,99165. C/Nk = 0,477: klasik 3/2'nin üçte biri bile değil; Sommerfeld'in ilk terimi π²T/(2T_F) = 0,4935. Basınç P/nkT "
             "= 4,16: sıfır sıcaklıkta bile kalan Fermi basıncı.",
@@ -263,7 +263,7 @@ _GUIDED = (
            ("Harmonik tuzakta N bozonun yoğuşan oranını kesin kanonik hesapla, büyük kanonik toplamla ve termodinamik limitle karşılaştırmak.",
             "Compare the condensed fraction of N bosons in a harmonic trap from the exact canonical calculation, the grand canonical sum and "
             "the thermodynamic limit."),
-           ("Kuantum dağılımları: tuzakta Bose yoğuşması; N = 1000, T = 0.5 T_c.", "Quantum distributions: Bose condensation in a trap; N = 1000, T = 0.5 T_c."),
+           ("Kuantum dağılımları: tuzakta Bose yoğuşması; N = 1000, T = 0,5 T_c.", "Quantum distributions: Bose condensation in a trap; N = 1000, T = 0.5 T_c."),
            ("Bulutun ortasında dar bir tepe: yoğuşma. kT_c = 9,405 ħω. N₀/N kanonik 0,8139, büyük kanonik 0,8142, limit 1 − t³ = 0,875; "
             "sonlu N terimi 2,18 t² N^(−1/3) ile 0,820. Yoğuşma limitten erken biter ve geçiş yumuşaktır.",
             "A narrow peak in the middle of the cloud: the condensate. kT_c = 9.405 ħω. N₀/N canonical 0.8139, grand canonical 0.8142, limit "
@@ -311,7 +311,7 @@ _GUIDED = (
            ("Bakırın ısı sığasını Debye ve Einstein modelleriyle hesaplamak, düşük sıcaklıkta T³ yasasını ve elektronların payını görmek.",
             "Work out the heat capacity of copper with the Debye and Einstein models and see the T³ law and the share of the electrons at low "
             "temperature."),
-           ("Isı sığası: katı; bakır, θ_D = 343 K, γ = 0.695 mJ mol⁻¹ K⁻², T = 20 K.", "Heat capacity: solid; copper, θ_D = 343 K, γ = 0.695 mJ mol⁻¹ K⁻², T = 20 K."),
+           ("Isı sığası: katı; bakır, θ_D = 343 K, γ = 0,695 mJ mol⁻¹ K⁻², T = 20 K.", "Heat capacity: solid; copper, θ_D = 343 K, γ = 0.695 mJ mol⁻¹ K⁻², T = 20 K."),
            ("20 K'de C = 0,3853 J mol⁻¹ K⁻¹, 3R'nin yalnız %1,5'i; T³ yasası 0,3853 ile aynısını verir. Elektronlar 0,0139 katar. Einstein "
             "modeli 0,0075 verir: 50 kat küçük, çünkü düşük frekanslı titreşimler onda yoktur.",
             "At 20 K C = 0.3853 J mol⁻¹ K⁻¹, only 1.5 % of 3R; the T³ law gives the same 0.3853. The electrons add 0.0139. The Einstein model "
@@ -374,7 +374,7 @@ _GUIDED = (
            ("Sert diskler: basınç ve Maxwell dağılımı", "Hard disks: pressure and the Maxwell distribution"),
            ("Disklerin kendi alanının basıncı ideal gaz yasasından nasıl ayırdığını ve hızların Maxwell dağılımına nasıl durulduğunu görmek.",
             "See how the disks' own area makes the pressure depart from the ideal gas law, and how the speeds relax to the Maxwell distribution."),
-           ("İdeal gaz: sert disk gazı; N = 200, η = 0.2, disk başına 100 çarpışma, hızlar başta eşit.",
+           ("İdeal gaz: sert disk gazı; N = 200, η = 0,2, disk başına 100 çarpışma, hızlar başta eşit.",
             "Ideal gas: hard-disk gas; N = 200, η = 0.2, 100 collisions per disk, speeds equal at the start."),
            ("Z = PA/NkT yaklaşık 1,57'dir (ideal gazda 1): diskler alanın bir kısmını kapladığı için daha sık çarpışırlar. Henderson'ın hal denklemi "
             "1,570, virial serisi 1,559 verir. Başta eşit olan hızlar disk başına birkaç çarpışmada Maxwell dağılımına gelir: ⟨v⁴⟩/⟨v²⟩² 1'den 2'ye çıkar.",
