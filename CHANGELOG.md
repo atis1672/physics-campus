@@ -2,6 +2,12 @@
 
 ## Yayımlanmadı / Unreleased
 
+- **"Arayer" ve "dedektör" tek yazım, görev çubuğunda programın simgesi (pls-48):** kristale çarpma deneyinde "ara yer" yerine "arayer" (interstitial);
+  az geçen "detektör" ve "algılayıcı" yerine her yerde "dedektör". Arama ve komutlar eski yazımları da bulur, imla sınaması onları yakalar. Kaynak
+  klasöründen açılan başlangıç ekranı ve laboratuvarlar Windows görev çubuğunda Python yerine kendi simgeleriyle görünür. Hesaplar değişmedi. /
+  *One Turkish spelling each for interstitial ("arayer") and detector ("dedektör"); the search and the commands still take the older ones and the spelling
+  test looks for them. Started from the source folder, the start screen and the laboratories show their own icons in the Windows taskbar instead of
+  Python's. The calculations are unchanged.*
 - **README'de ekran görüntüleri, küçük tema düzeltmesi (pls-47):** nüklit haritası, grafen bantları, lazer ve çarpışma (`docs/images/`). Tema, geri al / kes /
   kopyala simgeleri daha ekrana gelmeden değişirse simgelerin arkası eski temanın renginde kalıyordu; artık yeni temayı alır. /
   *Screenshots in the README (pls-47): nuclide chart, bands of graphene, laser and collision. If the theme changed before the undo / cut / copy icons
