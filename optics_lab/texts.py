@@ -11,7 +11,7 @@ T = {
     "cmd_hint": ("örnek: çift yarık başlat · 532 nm · KTP", "example: double slit start · 532 nm · KTP"),
     "beam": ("Işın", "Beam"), "polar": ("Kutuplanma", "Polarisation"), "waves": ("Kırınım ve girişim", "Diffraction"), "film": ("İnce film", "Thin film"), "laser": ("Lazer", "Laser"), "shg": ("İkinci harmonik", "Second harmonic"), "photon": ("Fotonik", "Photonics"),
     "beam_d": ("Gauss demeti ve rezonatörler.", "Gaussian beams and resonators."), "polar_d": ("Kutuplanmış ışık ve elektro-optik aygıtlar.", "Polarised light and electro-optic devices."),
-    "waves_d": ("Kırınım ve girişim.", "Diffraction and interference."), "film_d": ("Kaplamalar ve aynalar.", "Coatings and mirrors."), "laser_d": ("Lazerin zaman içindeki davranışı.", "How a laser behaves in time."), "shg_d": ("Yarı dalga boyunda ışık.", "Light at half the wavelength."), "photon_d": ("Kılavuzlanan ışık, kaynaklar ve algılayıcılar.", "Guided light, sources and detectors."),
+    "waves_d": ("Kırınım ve girişim.", "Diffraction and interference."), "film_d": ("Kaplamalar ve aynalar.", "Coatings and mirrors."), "laser_d": ("Lazerin zaman içindeki davranışı.", "How a laser behaves in time."), "shg_d": ("Yarı dalga boyunda ışık.", "Light at half the wavelength."), "photon_d": ("Kılavuzlanan ışık, kaynaklar ve dedektörler.", "Guided light, sources and detectors."),
     "out_range": ("{m}: {l:.4g} nm, verinin aralığı dışında ({a:.4g} … {b:.4g} nm).", "{m}: {l:.4g} nm is outside its data ({a:.4g} … {b:.4g} nm)."),
     # forms
     "kind": ("Deney", "Experiment"), "lam": ("Dalga boyu (nm)", "Wavelength (nm)"), "example": ("Örnek", "Example"), "system": ("Elemanlar (mm)", "Elements (mm)"), "w0": ("Bel yarıçapı w₀ (mm)", "Waist radius w₀ (mm)"),
