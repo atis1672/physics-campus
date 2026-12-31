@@ -51,7 +51,7 @@ RESEARCH = {
         "Lyddane–Sachs–Teller relation."),
     "kp": (
         "Araştırma modunda V₀'ı tarayıp ilk aralığın V₀'a bağlılığını çıkarın; zayıf potansiyelde doğrusal (2|V_G|), güçlü potansiyelde "
-        "sıkı bağ sınırına geçişi gösterin. Bir yarıiletken üstörgüsü ölçümüyle (ör. L. Esaki, R. Tsu, IBM J. Res. Dev. 14, 61 (1970)) "
+        "sıkı bağ sınırına geçişi gösterin. Bir yarı iletken üstörgüsü ölçümüyle (ör. L. Esaki, R. Tsu, IBM J. Res. Dev. 14, 61 (1970)) "
         "minibant genişliklerini karşılaştırın.",
         "In research mode sweep V₀ and get how the first gap depends on it; show the linear law (2|V_G|) for a weak potential and the "
         "approach to the tight-binding limit for a strong one. Compare the miniband widths with a semiconductor superlattice measurement "
