@@ -69,7 +69,7 @@ _GUIDED = (
            ("Düzgün alanda elektronun dönme frekansını, çemberin yarıçapını ve sarmalın adımını bulmak; sayısal yöntemin hatasını görmek.",
             "Find the cyclotron frequency of an electron in a uniform field, the radius of its circle and the pitch of its helix; see the "
             "error of the numerical method."),
-           ("Yörüngeler: düzgün alanda dönme; elektron, W = 1000 eV, B = 0.01 T, eğim açısı 30°, turda 64 adım.",
+           ("Yörüngeler: düzgün alanda dönme; elektron, W = 1000 eV, B = 0,01 T, eğim açısı 30°, turda 64 adım.",
             "Particle orbits: gyration in a uniform field; electron, W = 1000 eV, B = 0.01 T, pitch angle 30°, 64 steps per turn."),
            ("Elektron saniyede 279,38 milyon tur atar (f_c = eB/2πγm; γ = 1,002 olduğundan göreli olmayan değerden biraz düşük). Çemberin "
             "yarıçapı v⊥/ω_c = 5,334 mm, her turda alan boyunca 5,805 cm ilerler. Boris itici turda 64 adımla sarmaldan binde birkaç yarıçap "
@@ -77,7 +77,7 @@ _GUIDED = (
             "The electron turns 279.38 million times a second (f_c = eB/2πγm; slightly below the non-relativistic value, since γ = 1.002). "
             "Its circle has the radius v⊥/ω_c = 5.334 mm, and it moves 5.805 cm along the field each turn. With 64 steps per turn the Boris "
             "push strays from the helix by a few thousandths of a radius."),
-           ("Alanı iki katına (0.02 T) çıkarın. Frekans ve yarıçap ne olur? Turda adımı 128'e çıkarırsanız hata ne olur?",
+           ("Alanı iki katına (0,02 T) çıkarın. Frekans ve yarıçap ne olur? Turda adımı 128'e çıkarırsanız hata ne olur?",
             "Double the field (0.02 T). What happens to the frequency and the radius? What happens to the error with 128 steps per turn?"),
            ("Frekans B ile orantılıdır: 558,76 MHz; yarıçap 1/B ile: 2,667 mm. Adım sayısı iki katına çıkınca hata dörtte birine iner: Boris "
             "yöntemi ikinci mertebedir ve enerjiyi tam korur, bu yüzden plazma kodlarında kullanılır.",
@@ -91,7 +91,7 @@ _GUIDED = (
            ("Manyetik şişe: zıplama ve kayıp konisi", "The magnetic bottle: bouncing and the loss cone"),
            ("Manyetik aynada tutulan bir protonun zıplama süresini ve dönüş noktasını bulmak; hangi parçacıkların kaçtığını görmek.",
             "Find the bounce period and the turning point of a proton trapped in a magnetic mirror; see which particles escape."),
-           ("Yörüngeler: manyetik ayna; proton, W = 1000 eV, B₀ = 1 T, L = 0.5 m, R_m = 4, eğim açısı 60°.",
+           ("Yörüngeler: manyetik ayna; proton, W = 1000 eV, B₀ = 1 T, L = 0,5 m, R_m = 4, eğim açısı 60°.",
             "Particle orbits: magnetic mirror; proton, W = 1000 eV, B₀ = 1 T, L = 0.5 m, R_m = 4, pitch angle 60°."),
            ("Proton iki bobin arasında gidip gelir: zıplama süresi 8,288 μs, dönüş noktası z = 0,2887 m (kılavuz merkez kuramı L cot α). "
             "Manyetik moment μ = mv⊥²/2B neredeyse sabit kalır. Kayıp konisi sin²α = 1/R_m'den 30°'dir; 60° onun dışında olduğu için "
@@ -135,14 +135,14 @@ _GUIDED = (
            ("İki akım kararsızlığı", "The two-stream instability"),
            ("Zıt yönde akan iki elektron demetinin kararsız olduğunu görmek ve büyüme hızını doğrusal kuramla karşılaştırmak.",
             "See that two electron beams streaming through each other are unstable, and compare the growth rate with linear theory."),
-           ("Dalgalar ve perdeleme: iki akım kararsızlığı; kv₀/ω_p = 0.6124, demet başına 10000 parçacık, 64 hücre, süre 50/ω_p.",
+           ("Dalgalar ve perdeleme: iki akım kararsızlığı; kv₀/ω_p = 0,6124, demet başına 10000 parçacık, 64 hücre, süre 50/ω_p.",
             "Waves and shielding: two-stream instability; kv₀/ω_p = 0.6124, 10000 particles per beam, 64 cells, time 50/ω_p."),
            ("Küçük bir bozulma üstel büyür: PIC'in ölçtüğü büyüme hızı yaklaşık 0,352 ω_p, kuramın en büyük değeri 1/(2√2) = 0,3536 ω_p. "
             "Sonra demetler faz uzayında girdaplar oluşturur, kinetik enerjinin bir kısmı alana geçer ve büyüme durur.",
             "A small disturbance grows exponentially: the PIC code measures a growth rate of about 0.352 ω_p, the largest value of the "
             "theory is 1/(2√2) = 0.3536 ω_p. Then the beams roll up into vortices in phase space, part of the kinetic energy goes into the "
             "field and the growth stops."),
-           ("kv₀/ω_p'yi 0.9 yapın. Büyüme ne olur? 1'in üstünde ne beklersiniz?", "Set kv₀/ω_p to 0.9. What happens to the growth? What do you expect above 1?"),
+           ("kv₀/ω_p'yi 0,9 yapın. Büyüme ne olur? 1'in üstünde ne beklersiniz?", "Set kv₀/ω_p to 0.9. What happens to the growth? What do you expect above 1?"),
            ("Kuram 0,2397 ω_p verir, PIC yaklaşık 0,239 ölçer: daha yavaş büyür. kv₀ > ω_p olunca kip kararlıdır, bozulma yalnız salınır. "
             "Bu kararsızlık parçacık demetlerinin plazmada enerji kaybetmesinin ve dalga ısıtmasının temel örneğidir.",
             "The theory gives 0.2397 ω_p and the PIC code measures about 0.239: slower growth. For kv₀ > ω_p the mode is stable and the "

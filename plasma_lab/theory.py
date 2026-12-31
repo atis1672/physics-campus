@@ -255,7 +255,7 @@ Her demetin doğrusallaştırılmış akışkan denklemlerinden yoğunluk tedirg
 denklemine konunca dağınım bağıntısı çıkar. ω²'ye göre ikinci derece denklemdir; kökü eksi olunca ω sanaldır ve kip üstel büyür.
 ### Sayısal yöntem ve hata
 Parçacık-hücre (PIC): yük bulut-hücre (CIC) ağırlığıyla ızgaraya, Poisson FFT ile (ikE_k = ρ_k), alan aynı ağırlıkla parçacıklara,
-zamanda sıçramalı adım (Δt = 0.05/ω_p). Sessiz başlangıç: düzgün kafeste parçacıklar, yalnız birinci kipi başlatan 10⁻⁵ genlikli
+zamanda sıçramalı adım (Δt = 0,05/ω_p). Sessiz başlangıç: düzgün kafeste parçacıklar, yalnız birinci kipi başlatan 10⁻⁵ genlikli
 kayma. Büyüme hızı, birinci kipin genliğinin doğrusal evresinde (başlangıç geçişi bittikten sonra, doyumdan önce) ln a(t)'ye doğru
 uydurularak; ayrıca dördüncü derece dağınım denkleminin kökleri NumPy ile bağımsız yol. Toplam (kinetik + alan) enerji doyumdan
 sonra da 10⁻³ içinde korunur (test böyle sınar).
