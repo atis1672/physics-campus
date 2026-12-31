@@ -7,7 +7,7 @@
 | Sekme | Ne hesaplanır | Neyle sınandı (`tests/test_optics_lab.py`) |
 |---|---|---|
 | **Işın** | ABCD elemanları (boşluk, mercek, ayna, plaka, GRIN çubuğu), Gauss demeti, M², Gouy fazı; iki aynalı rezonatörün modu, kararlılığı, mod aralıkları | Rezonatör formülleri; mercek odağı; kırınım hesabıyla yayılan aynı demet |
-| **Polarizasyon** | Dalga plakası, Pockels, Kerr, Faraday, Mach–Zehnder kipleyicisi, yüzeyde yansıma; dalga ya da Poincaré küresi | Malus yasası; Jones ve Mueller aynı sonuç; KDP'nin ölçülen r₆₃'ü; ticari KD\*P hücresinin 6,6 kV'u; TGG'nin Verdet sabiti |
+| **Kutuplanma** | Dalga plakası, Pockels, Kerr, Faraday, Mach–Zehnder kipleyicisi, yüzeyde yansıma; dalga ya da Poincaré küresi | Malus yasası; Jones ve Mueller aynı sonuç; KDP'nin ölçülen r₆₃'ü; ticari KD\*P hücresinin 6,6 kV'u; TGG'nin Verdet sabiti |
 | **Kırınım ve girişim** | Delik, yarık, çift yarık, ağ, kare, Gauss demeti; uzaklaşan ekran ya da mercek odağı; Michelson, Fabry–Pérot | Eksen üzeri kapalı formül; Airy, sinc² ve ağ formülleri; enerji korunumu; incelik ve foton ömrü |
 | **İnce film** | R, T, A tayfı; açı; s ve p; soğuran katman ve metal; içerideki alan; kendi n, k dosyanız | Elle yazılmış karakteristik matris; R + T + A = 1; her katmanın soğurması; tek yüzeyde Fresnel |
 | **Lazer** | 3 ve 4 düzeyli ortam: eşik, sürekli çıkış, açılış salınımları; etkin ve edilgen Q-anahtar; mod kilitleme | Dev darbenin kapalı formülleri; çıkan foton = harcanan terslenme; gevşeme frekansı; en iyi çıkış aynası |
