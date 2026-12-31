@@ -17,10 +17,12 @@ ATOM1, ATOM2 = (96, 165, 250), (251, 146, 60)
 
 def chain_image(u, colours, fixed=False, label=""):
     """Atoms on a line, each moved along the line by u (in units of the spacing, already scaled), springs between them."""
-    from PIL import Image, ImageDraw
+    from PIL import Image
+
+    from lab_common.decimals import pen
     from lab_common.scene import _font
     img = Image.new("RGB", (W, H), BG)
-    d = ImageDraw.Draw(img)
+    d = pen(img)
     n = len(u)
     left, right = 40, W - 40
     step = (right - left) / (n + 1 if fixed else n)
