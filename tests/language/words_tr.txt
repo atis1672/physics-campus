@@ -156,6 +156,7 @@ hiperboldür
 histogram
 histogramın
 hâl
+hâlâ
 ikiterimli
 ilintilerden
 ilkinde
@@ -287,6 +288,7 @@ nanoyapı
 ndan
 nin
 nitrobenzen
+normalize
 nötrino
 nötrinonun
 nötrinosuz
@@ -329,6 +331,7 @@ polar
 polarizabilite
 polarizasyon
 polarizasyonlarla
+polarize
 polarizör
 poliasetilen
 polilogaritma
