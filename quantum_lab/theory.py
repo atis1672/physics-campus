@@ -4,7 +4,7 @@ quantum_lab/schro.py."""
 TOPICS = {
     "bound": ("""# Bağlı durumlar
 Bir boyutlu zamandan bağımsız Schrödinger denklemi, tek parçacık. Birimler: x nm, E eV, kütle elektron kütlesi;
-ħ²/(2mₑ) = 0.0380998 eV·nm², ħ = 0.658212 eV·fs (CODATA 2018). Bütün potansiyeller aynı sonlu fark çözücüsüyle çözülür.
+ħ²/(2mₑ) = 0,0380998 eV·nm², ħ = 0,658212 eV·fs (CODATA 2018). Bütün potansiyeller aynı sonlu fark çözücüsüyle çözülür.
 
 ## Sonsuz kuyu
 ### Model ve varsayımlar
@@ -59,7 +59,7 @@ V = ½mω²x², ħω verilir (eV).
 Merdiven işlemcileri a = (x/x₀ + i x₀ p/ħ)/√2 ile H = ħω(a†a + ½); a ψ₀ = 0 Gauss taban durumunu, a† uygulamak üst düzeyleri verir.
 Düzeyler eşit aralıklıdır.
 ### Sayısal yöntem ve hata
-Sonlu farklar ve Richardson (sonsuz kuyudaki gibi); pencere en üst gösterilen düzeyin dönüm noktasının 1.8 katı artı altı x₀.
+Sonlu farklar ve Richardson (sonsuz kuyudaki gibi); pencere en üst gösterilen düzeyin dönüm noktasının 1,8 katı artı altı x₀.
 Kesin sonuçtan bağıl fark ~10⁻⁹.
 ### Geçerlilik sınırı
 Gerçek bağlar anharmoniktir: yüksek düzeylerde aralık daralır (Morse deneyine bakın).
@@ -88,8 +88,8 @@ E. Merzbacher, Quantum Mechanics, 3. bs. (Wiley, 1998) bölüm 8; R. P. Feynman,
 
 ## Morse salınıcısı (H₂)
 ### Model ve varsayımlar
-V = D(1 − e^{−αx})², x bağ uzunluğunun dengeden sapması. H₂ için D = 4.7446 eV (D_e), α = 19.449 nm⁻¹, indirgenmiş kütle
-μ = 918.58 mₑ (hidrojen atomunun yarısı). Dönme yok.
+V = D(1 − e^{−αx})², x bağ uzunluğunun dengeden sapması. H₂ için D = 4,7446 eV (D_e), α = 19,449 nm⁻¹, indirgenmiş kütle
+μ = 918,58 mₑ (hidrojen atomunun yarısı). Dönme yok.
 ### Denklemler
     ħω = αħ√(2D/μ),   E_n = ħω(n + ½) − [ħω(n + ½)]²/(4D)
     bağlı düzeyler n < λ − ½,  λ = √(2μD)/(αħ)
@@ -112,7 +112,7 @@ NIST Chemistry WebBook, H₂.
 x < 0'da sonsuz duvar, x > 0'da V = F x (düzgün kuvvet F, eV/nm): yerçekiminde zıplayan nötron ya da yüzeye bastırılan elektron.
 ### Denklemler
     ψ_n(x) ∝ Ai(x/ℓ − a_n),  ℓ = (ħ²/(2mF))^{1/3}
-    E_n = (ħ²F²/2m)^{1/3} a_n,  a_n Airy işlevinin n. sıfırının mutlak değeri (2.338, 4.088, 5.521, …)
+    E_n = (ħ²F²/2m)^{1/3} a_n,  a_n Airy işlevinin n. sıfırının mutlak değeri (2,338; 4,088; 5,521, …)
     WKB: E_n ≈ (ħ²F²/2m)^{1/3} [3π(n − ¼)/2]^{2/3}
     ⚠ sınır: sonsuz duvar ve düzgün alan; WKB formülü n = 1'de %1'e yakın sapar
 ### Türetme
@@ -294,7 +294,7 @@ Aralarında w genişliğinde kuyu olan, her biri a genişliğinde ve V₀ yükse
 Kuyuda ileri geri yansıyan dalga, gidiş dönüşte faz 2π'nin katı olunca kendisiyle aynı fazda toplanır (Fabry–Pérot gibi): T keskin
 tepe yapar. Simetrik engellerde tepede T_max = 1. Tepe yakınında genlik bir kutup gibi davranır; bu Lorentz biçimini ve Γ'yı verir.
 ### Sayısal yöntem ve hata
-T(E), 1.5V₀'a kadar 8000 noktalı ızgarada; tepeler önce ızgarada bulunur, sonra sınırlı skaler en büyütme (10⁻¹³) ile inceltilir.
+T(E), 1,5V₀'a kadar 8000 noktalı ızgarada; tepeler önce ızgarada bulunur, sonra sınırlı skaler en büyütme (10⁻¹³) ile inceltilir.
 Γ yarı yükseklikteki iki enerjiden (Brent) bulunur; Breit–Wigner eğrisiyle en büyük fark raporlanır. Kuyunun sonlu kuyu düzeyleri
 karşılaştırma için gösterilir.
 ### Geçerlilik sınırı
@@ -317,8 +317,8 @@ Paket düzlem dalgaların üst üste binmesidir; her bileşen engelden kendi T(E
 paketin enerji dağılımı üzerinden ortalamasıdır, tek bir T(E₀) değil. Crank–Nicolson üniter bir Cayley yaklaşıklığıdır:
 e^{−iHΔt/ħ} ≈ (1 + iHΔt/2ħ)⁻¹(1 − iHΔt/2ħ).
 ### Sayısal yöntem ve hata
-Uçlarda ψ = 0 olan ızgarada üç köşegenli sistem her adımda SciPy solve_banded ile çözülür. Izgara adımı 0.1/k₀, engel genişliğinin
-ve σ'nın onda birinden küçük; k₀h > 0.6 ise program reddeder. Δt ≤ 0.25ħ/max(E₀, V₀). Yöntem üniterdir (norm 10⁻¹² düzeyinde
+Uçlarda ψ = 0 olan ızgarada üç köşegenli sistem her adımda SciPy solve_banded ile çözülür. Izgara adımı 0,1/k₀, engel genişliğinin
+ve σ'nın onda birinden küçük; k₀h > 0,6 ise program reddeder. Δt ≤ 0,25ħ/max(E₀, V₀). Yöntem üniterdir (norm 10⁻¹² düzeyinde
 korunur) ve Δt'de ikinci mertebedir; uzaysal hata h² ile. Engel potansiyeli hücre ortalamasıyla (genişlik ve alan korunur). Sonuçta
 sağda kalan olasılık P_T ile karşılaştırılır.
 ### Geçerlilik sınırı

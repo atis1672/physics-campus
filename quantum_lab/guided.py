@@ -86,7 +86,7 @@ _GUIDED = (
            ("Simetrik çift kuyunun en düşük iki düzeyinin farkını ölçmek ve parçacığın bir kuyudan ötekine ne kadar sürede geçtiğini bulmak.",
             "Measure the difference of the two lowest levels of a symmetric double well and find how long the particle takes to pass from one "
             "well to the other."),
-           ("Bağlı durumlar: çift kuyu V₀((x/b)² − 1)²; V₀ = 0.3 eV, b = 1 nm, m = 1 mₑ.", "Bound states: double well V₀((x/b)² − 1)²; V₀ = 0.3 eV, b = 1 nm, m = 1 mₑ."),
+           ("Bağlı durumlar: çift kuyu V₀((x/b)² − 1)²; V₀ = 0,3 eV, b = 1 nm, m = 1 mₑ.", "Bound states: double well V₀((x/b)² − 1)²; V₀ = 0.3 eV, b = 1 nm, m = 1 mₑ."),
            ("En düşük iki düzey birbirine yakındır, aralarında ΔE = 0,035721 eV vardır: ψ₀ simetrik, ψ₁ antisimetriktir. Beyaz |Ψ|² bir kuyudan "
             "ötekine gider gelir; ⟨x⟩ kosinüs gibi salınır ve parçacık bir kuyudan ötekine h/(2ΔE) = 57,89 fs'de geçer.",
             "The two lowest levels lie close together, ΔE = 0.035721 eV apart: ψ₀ is symmetric, ψ₁ antisymmetric. The white |Ψ|² moves from "
@@ -105,7 +105,7 @@ _GUIDED = (
            ("Engelden geçmek: tünelleme", "Getting through a barrier: tunnelling"),
            ("Bir elektronun enerjisinden yüksek bir engelden geçme olasılığını hesaplamak ve engelin kalınlığına bağlılığını görmek.",
             "Work out the probability that an electron passes a barrier higher than its energy, and see how it depends on the thickness."),
-           ("Tünelleme: dikdörtgen engel; V₀ = 1 eV, a = 0.5 nm, E = 0.5 eV, m = 1 mₑ.", "Tunnelling: rectangular barrier; V₀ = 1 eV, a = 0.5 nm, E = 0.5 eV, m = 1 mₑ."),
+           ("Tünelleme: dikdörtgen engel; V₀ = 1 eV, a = 0,5 nm, E = 0,5 eV, m = 1 mₑ.", "Tunnelling: rectangular barrier; V₀ = 1 eV, a = 0.5 nm, E = 0.5 eV, m = 1 mₑ."),
            ("T = 0,10136: klasik olarak sıfır olacak olasılık yüzde on. Aktarım matrisi kapalı formülle aynı sonucu verir; R + T = 1. Engelin "
             "içinde ψ söner, sağda daha küçük bir dalga olarak çıkar.",
             "T = 0.10136: ten per cent, where classical physics says zero. The transfer matrix gives the same as the closed formula; R + T = 1. "
@@ -124,7 +124,7 @@ _GUIDED = (
            ("Dalga paketi engele çarpınca", "A wave packet hits a barrier"),
            ("Zaman içinde bir Gauss paketinin engelde ikiye ayrılmasını izlemek ve geçen payı T(E) ile karşılaştırmak.",
             "Follow a Gaussian packet as it splits in two at a barrier, and compare the transmitted part with T(E)."),
-           ("Tünelleme: dalga paketi; E₀ = 0.5 eV, σ = 3 nm, V₀ = 0.6 eV, a = 0.5 nm, m = 1 mₑ.",
+           ("Tünelleme: dalga paketi; E₀ = 0,5 eV, σ = 3 nm, V₀ = 0,6 eV, a = 0,5 nm, m = 1 mₑ.",
             "Tunnelling: wave packet; E₀ = 0.5 eV, σ = 3 nm, V₀ = 0.6 eV, a = 0.5 nm, m = 1 mₑ."),
            ("Paket engele varır, bir kısmı yansır, bir kısmı geçer. Geçen pay 0,4071; paketin kendi enerjileri üzerinden ortalanmış T(E) "
             "0,4070 verir. Toplam olasılık 10⁻⁹'dan iyi korunur.",
