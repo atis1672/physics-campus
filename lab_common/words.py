@@ -22,15 +22,16 @@ def fold(text: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"\.(?!\d)", " ", s)).strip()
 
 
-# Turkish words that people also type for a word of the program: (the program's stem, folded), the other words
-SAME = (("kutuplan", "polarizasyon polarize polarizör"), ("salinici", "osilatör"))
-OWN_WORD = {"polarizasyon": "kutuplanma", "osilatör": "salınıcı", "osilator": "salınıcı"}
+# Turkish words that people also type for a word of the program: the program's stem, folded: the other words
+SAME = {"kutuplan": "polarizasyon polarize polarizör", "salinici": "osilatör", "dedektor": "detektör algılayıcı", "arayer": "ara yer"}
+OWN_WORD = {"polarizasyon": "kutuplanma", "osilatör": "salınıcı", "osilator": "salınıcı", "detektör": "dedektör", "detektor": "dedektör",
+            "algılayıcı": "dedektör", "algilayici": "dedektör", "ara yer": "arayer"}
 
 
 def other_words(text: str) -> str:
     """What else a name can be searched by: Kutuplanma -> polarizasyon ..."""
     s = fold(text)
-    return " ".join(o for stem, o in SAME if stem in s)
+    return " ".join(o for stem, o in SAME.items() if stem in s)
 
 
 def own_words(typed: str) -> str:
