@@ -153,7 +153,7 @@ for gd in GUIDED:
 
 # ---------------------------------------------------------------------------------------------- commands
 for text, want in (("ısı sığası bakır başlat", [("kind", "solid"), ("mat", "Cu"), ("run", None)]), ("kurşun", [("mat", "Pb")]),
-                   ("schottky aralık 5", [("kind", "schottky"), ("gap", 5.0)]), ("ölçüme uydurma", [("kind", "fit")]),
+                   ("schottky aralık 5", [("kind", "schottky"), ("gap", 5.0)]), ("ölçüme uyarlama", [("kind", "fit")]), ("ölçüme uydurma", [("kind", "fit")]),
                    ("iki düzeyli sistem başlat", [("kind", "schottky"), ("run", None)]), ("heat capacity copper", [("kind", "solid"), ("mat", "Cu")]),
                    ("debye sıcaklığı 300", [("theta", 300.0)]), ("fit", [("fit", None)])):
     check(f"command: {text!r}", parse(text) == want, parse(text))
@@ -258,7 +258,7 @@ if window:
         res = pg.res[4]
         check(f"{lang}: data from 60 K: no low-T line, the reason is said, the whole curve is fitted: θ_D = {res['theta']:.1f} ± {res['theta_err']:.1f} K",
               not errors and app.failed is None and pg.res[3] is None and abs(res["theta"] - 250) < 4 * res["theta_err"]
-              and any(l_.startswith(("Düşük T doğrusu uydurulamadı", "No low-T line")) for l_ in pg.info_lines), (errors, app.failed, pg.info_lines))
+              and any(l_.startswith(("Düşük T doğrusu uyarlanamadı", "No low-T line")) for l_ in pg.info_lines), (errors, app.failed, pg.info_lines))
         zero = tmp / f"zero_{lang}.csv"                        # two rows with an error of 0 and -1: left out, and said so
         sz = sd.copy()
         sz[3], sz[20] = 0.0, -1.0
