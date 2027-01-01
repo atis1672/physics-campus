@@ -28,7 +28,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Derinleştirme (2. düzey, yüksek lisans):** En yakın yaklaşmayı enerji korunumundan türetin: d = zZe²/(4πε₀·E_km), E_km = E_lab·M/(m + M). Altında ve bakırda E_lab yerine E_km kullanmanın d'yi yüzde kaç değiştirdiğini hesaplayın. Çarpma parametresi ile saçılma açısı arasındaki b = (d/2)·cot(θ/2) bağıntısını türetip çizilen yörüngelerden birkaçıyla sınayın. Sistematik hata: alfa hedef folyoda enerji kaybeder; Maddeden geçiş sekmesinde 5 MeV alfanın 1 µm kurşunda (altına en yakın malzeme) bıraktığı enerjiyi bulun ve d'ye etkisini hesaplayın.
 
-**Araştırma (3. düzey, doktora):** Geiger ve Marsden'in altın ölçümlerini (Phil. Mag. 25, 604, 1913; açı ve sayım tablosu) Ölçüm tablosuna girin: x = 1/sin⁴(θ/2), y = sayım. Orijinden doğru modeliyle uydurun; χ²/sd ve p değerinden Rutherford yasasının verilere uyup uymadığını söyleyin. Sonra Farwell ve Wegner'in kurşun ölçümünde (Phys. Rev. 95, 1212, 1954) Rutherford'dan sapmanın başladığı alfa enerjisinden temas uzaklığını bulun ve programın 1,2·(A₁^⅓ + A₂^⅓) + 2 fm değeriyle karşılaştırın.
+**Araştırma (3. düzey, doktora):** Geiger ve Marsden'in altın ölçümlerini (Phil. Mag. 25, 604, 1913; açı ve sayım tablosu) Ölçüm tablosuna girin: x = 1/sin⁴(θ/2), y = sayım. Orijinden doğru modelini uyarlayın; χ²/sd ve p değerinden Rutherford yasasının verilere uyup uymadığını söyleyin. Sonra Farwell ve Wegner'in kurşun ölçümünde (Phys. Rev. 95, 1212, 1954) Rutherford'dan sapmanın başladığı alfa enerjisinden temas uzaklığını bulun ve programın 1,2·(A₁^⅓ + A₂^⅓) + 2 fm değeriyle karşılaştırın.
 
 #### 2. Bragg tepesi: protonlar suda nerede durur?
 
@@ -44,7 +44,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Soru (1. düzey, lisans):** Enerjiyi 200 MeV ve kalınlığı 30 cm yapın. Tepe nereye kayar? Kalınlığı neden de değiştirmek gerekiyor?
 
-**Derinleştirme (2. düzey, yüksek lisans):** Bethe formülünden menzilin enerjiyle yaklaşık R ∝ E^p gittiğini gösterin (Bragg–Kleeman kuralı, p ≈ 1,75–1,8). 70, 100, 150, 200 ve 230 MeV için CSDA menzilini okuyun, Ölçüm tablosunda kuvvet yasasıyla uydurup p'yi ± hatasıyla bulun. Sistematik hata: Bethe formülündeki ln(2mc²β²γ²/I) teriminden, suyun ortalama uyarılma enerjisi I'nın 75 eV'tan (ICRU 49) 78 eV'a (ICRU 90) çıkmasının 150 MeV'de menzili yaklaşık yüzde kaç değiştirdiğini kestirin.
+**Derinleştirme (2. düzey, yüksek lisans):** Bethe formülünden menzilin enerjiyle yaklaşık R ∝ E^p gittiğini gösterin (Bragg–Kleeman kuralı, p ≈ 1,75–1,8). 70, 100, 150, 200 ve 230 MeV için CSDA menzilini okuyun, Ölçüm tablosunda kuvvet yasasını uyarlayıp p'yi ± hatasıyla bulun. Sistematik hata: Bethe formülündeki ln(2mc²β²γ²/I) teriminden, suyun ortalama uyarılma enerjisi I'nın 75 eV'tan (ICRU 49) 78 eV'a (ICRU 90) çıkmasının 150 MeV'de menzili yaklaşık yüzde kaç değiştirdiğini kestirin.
 
 **Araştırma (3. düzey, doktora):** NIST PSTAR'dan (physics.nist.gov) suda 50–250 MeV proton CSDA menzillerini alın, aynı enerjilerde programın değerleriyle karşılaştırıp bağıl farkı enerjiye göre çizin. Yayımlanmış bir su fantomu derinlik-doz eğrisini Ölçüm tablosuna girip R80'i (tepenin arkasında dozun %80'e düştüğü derinlik) bulun; R80'in CSDA menziline yakın olduğu bilinir (Paganetti, Phys. Med. Biol. 57, R99, 2012). Farkın nedenlerini (menzil yayılması, nükleer etkileşimler, I değeri) tartışın.
 
@@ -64,7 +64,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Derinleştirme (2. düzey, yüksek lisans):** Kütle çözünürlüğünü türetin: kütlesi küçük iki parçacık için m² ≈ 2p₁p₂(1 − cos θ₁₂); açı hatası ihmal edilirse σ_m/m = ½·√((σ₁/p₁)² + (σ₂/p₂)²). Programın iz çözünürlüğüyle (2 T'da σ_pT/pT = 3·10⁻⁴·pT ⊕ 0,008, alanla ters orantılı; PARTICLE_LAB.md) 45 GeV'lik müonlar için beklenen genişliği hesaplayın, Z'nin doğal genişliğiyle (Γ = 2,4952 GeV, PDG) birleştirip tepenin yarı yükseklikteki tam genişliğiyle karşılaştırın. Sistematik hata: manyetik alanın ölçeği %0,1 hatalıysa tepe kaç MeV kayar?
 
-**Araştırma (3. düzey, doktora):** Açık veriden (ör. CMS ya da ATLAS, opendata.cern.ch) Z → μμ olaylarının değişmez kütle dağılımını alın ve kendi koşunuzun CSV'siyle yan yana koyun. Breit–Wigner ile Gauss'un katlamasını (Voigt) kendi kodunuzla (ör. scipy) iki veriye de uydurun; kütleyi ve deneysel çözünürlüğü bulun, kütleyi LEP sonucuyla (m_Z = 91,1876 ± 0,0021 GeV, PDG) karşılaştırın. Farkı neyin açıkladığını (alan ölçeği, malzeme, son durum ışıması) yazın.
+**Araştırma (3. düzey, doktora):** Açık veriden (ör. CMS ya da ATLAS, opendata.cern.ch) Z → μμ olaylarının değişmez kütle dağılımını alın ve kendi koşunuzun CSV'siyle yan yana koyun. Breit–Wigner ile Gauss'un katlamasını (Voigt) kendi kodunuzla (ör. scipy) iki veriye de uyarlayın; kütleyi ve deneysel çözünürlüğü bulun, kütleyi LEP sonucuyla (m_Z = 91,1876 ± 0,0021 GeV, PDG) karşılaştırın. Farkı neyin açıkladığını (alan ölçeği, malzeme, son durum ışıması) yazın.
 
 #### 4. Olay okuma: pion ile kaon nerede ayırt edilemez?
 
@@ -190,7 +190,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Derinleştirme (2. düzey, yüksek lisans):** Compton kenarını ve geri saçılma enerjisini Compton bağıntısından türetin; 1332 keV için tek ve çift kaçış tepelerinin yerini gösterin. HPGe çözünürlüğünü FWHM² = W_e² + 2,355²·F·ε·E + (cE)² olarak yazın; F = 0,1 ve ε = 2,96 eV ile istatistik payının 122 ve 1332 keV'de ne kadar olduğunu hesaplayın. Sistematik hata: Co-60'ı 1, 5 ve 25 cm'ye koyup 1332 keV verimini ve 2505 keV toplam tepesini karşılaştırın; toplam tepesinin alanının yaklaşık A·t·ε₁·ε₂ olduğunu ve yakın ölçümde tepelerden sayım kaybettirdiğini (toplama düzeltmesi) gösterin.
 
-**Araştırma (3. düzey, doktora):** Kendi ölçtüğünüz (ya da yayımlanmış) bir NaI veya HPGe spektrumunu Kendi gama spektrumun türüne yükleyin; Cs-137 ve Co-60 çizgileriyle enerji kalibrasyonu yapın, tepeleri uydurup FWHM'yi enerjiye karşı çizin ve tam enerji verim eğrisini çıkarın. HPGe'nin bağıl verimini 25 cm'de 1332 keV için IEEE Std 325-1996'nın tanımıyla hesaplayıp üreticinin değeriyle karşılaştırın; programın çıplak kristal modeliyle farkı (ölü katman, kutu, iç boşluk) tartışın. Kaynaklar: G.F. Knoll, Radiation Detection and Measurement, 4. baskı (2010); G. Gilmore, Practical Gamma-ray Spectrometry, 2. baskı (2008).
+**Araştırma (3. düzey, doktora):** Kendi ölçtüğünüz (ya da yayımlanmış) bir NaI veya HPGe spektrumunu Kendi gama spektrumun türüne yükleyin; Cs-137 ve Co-60 çizgileriyle enerji kalibrasyonu yapın, tepelere Gauss eğrisi uyarlayıp FWHM'yi enerjiye karşı çizin ve tam enerji verim eğrisini çıkarın. HPGe'nin bağıl verimini 25 cm'de 1332 keV için IEEE Std 325-1996'nın tanımıyla hesaplayıp üreticinin değeriyle karşılaştırın; programın çıplak kristal modeliyle farkı (ölü katman, kutu, iç boşluk) tartışın. Kaynaklar: G.F. Knoll, Radiation Detection and Measurement, 4. baskı (2010); G. Gilmore, Practical Gamma-ray Spectrometry, 2. baskı (2008).
 
 #### 11. Elektron saçılması: karbon çekirdeğinin boyutu
 
@@ -242,7 +242,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Soru (1. düzey, lisans):** Alanı 1 T yapın. 100 GeV/c'deki çözünürlük ne olur? Sonra alanı 2 T'ye getirip dış yarıçapı 1,5 m yapın: hangisi daha çok kazandırır?
 
-**Derinleştirme (2. düzey, yüksek lisans):** Eşit aralıklı N noktaya parabol uydurmanın eğrilik hatasını en küçük kareler yöntemiyle türetin ve Gluckstern'in formülünü (σκ = σ/L²·√(720(N−1)³/((N−2)N(N+1)(N+2)))) elde edin; programın 10 noktalık sonucuyla karşılaştırın. Çoklu saçılma teriminin neden momentumdan bağımsız olduğunu θ₀ ∝ 1/p'den gösterin. Katman başına malzemeyi %0,5 ile %2 arasında değiştirip b'nin √x ile büyüdüğünü doğrulayın. Sistematik hata: θ₀ formülündeki logaritmayı her katmana ayrı uygulamak b'yi ne kadar değiştirir?
+**Derinleştirme (2. düzey, yüksek lisans):** Eşit aralıklı N noktaya parabol uyarlamanın eğrilik hatasını en küçük kareler yöntemiyle türetin ve Gluckstern'in formülünü (σκ = σ/L²·√(720(N−1)³/((N−2)N(N+1)(N+2)))) elde edin; programın 10 noktalık sonucuyla karşılaştırın. Çoklu saçılma teriminin neden momentumdan bağımsız olduğunu θ₀ ∝ 1/p'den gösterin. Katman başına malzemeyi %0,5 ile %2 arasında değiştirip b'nin √x ile büyüdüğünü doğrulayın. Sistematik hata: θ₀ formülündeki logaritmayı her katmana ayrı uygulamak b'yi ne kadar değiştirir?
 
 **Araştırma (3. düzey, doktora):** CMS ve ATLAS'ın dedektör makalelerindeki (CMS Collaboration, JINST 3 (2008) S08004; ATLAS Collaboration, JINST 3 (2008) S08003) momentum ve çarpma parametresi çözünürlüklerini okuyun; TURNA'yı onların alanı, yarıçapı ve malzemesiyle yeniden kurup sonuçları karşılaştırın. Farkların (uç kapaklar, servis malzemesi, alan, nokta çözünürlüğü) hangisinden geldiğini tartışın. Kalorimetre sekmesinde hadron sağanağı modelinin sızmasını ATLAS Tile ölçümüyle (arXiv:1604.01415) karşılaştırın.
 
@@ -298,7 +298,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Soru (1. düzey, lisans):** Gerilimi Vπ'ye getirin: geçen ışık ne olur? Sonra dalga boyunu 1064 nm yapın: Vπ kaç kV olur?
 
-**Derinleştirme (2. düzey, yüksek lisans):** Boyuna Pockels hücresinde gecikmeyi indis elipsoidinden türetin: Γ = 2π·n_o³·r₆₃·V/λ, dolayısıyla V_π = λ/(2n_o³r₆₃). Çapraz analizörde geçirgenliğin sin²(Γ/2) olduğunu gösterin; 0 ile V_π arasında beş gerilimde geçen ışığı Ölçüm tablosuna yazıp x = sin²(πV/2V_π)'ye karşı orijinden doğru uydurun. Sistematik hata: r₆₃'ün sıcaklıkla değişimi ve indisin dalga boyuna bağlılığı V_π'yi nasıl etkiler?
+**Derinleştirme (2. düzey, yüksek lisans):** Boyuna Pockels hücresinde gecikmeyi indis elipsoidinden türetin: Γ = 2π·n_o³·r₆₃·V/λ, dolayısıyla V_π = λ/(2n_o³r₆₃). Çapraz analizörde geçirgenliğin sin²(Γ/2) olduğunu gösterin; 0 ile V_π arasında beş gerilimde geçen ışığı Ölçüm tablosuna yazıp x = sin²(πV/2V_π)'ye karşı orijinden geçen bir doğru uyarlayın. Sistematik hata: r₆₃'ün sıcaklıkla değişimi ve indisin dalga boyuna bağlılığı V_π'yi nasıl etkiler?
 
 **Araştırma (3. düzey, doktora):** Yayımlanmış KD*P sabitlerini (n_o ve r₆₃; ör. Handbook of Optics ya da bir üreticinin veri sayfası) kullanarak 532 nm ve 1064 nm için V_π'yi elle hesaplayın, programla ve veri sayfasının V_π değeriyle karşılaştırın. Döteryumlama oranının r₆₃'ü değiştirdiğini göz önüne alarak farkın kaynağını tartışın.
 
@@ -316,7 +316,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Soru (1. düzey, lisans):** Çapı 0,5 mm yapın. Halka ne olur? Bu, bir teleskobun ayırma gücü için ne söyler?
 
-**Derinleştirme (2. düzey, yüksek lisans):** Dairesel açıklığın Fraunhofer kırınımını türetip yoğunluğun [2J₁(x)/x]² olduğunu ve ilk sıfırın x = 3,8317'de, yani sin θ = 1,22·λ/D'de olduğunu gösterin. Beş çapta karanlık halkanın yarıçapını okuyup Ölçüm tablosunda 1/D'ye karşı orijinden doğru uydurun; eğimi 1,22·λ·z ile karşılaştırın. Sistematik hata: ekranı “belli uzaklıkta” seçip z'yi 0,2 ile 5 m arasında değiştirin; Fresnel sayısı N_F = a²/(λz) (a yarıçap) 1'in altına indikçe desenin mercek odağındaki Airy desenine yaklaştığını gösterin. 1 mm çapta 1 m'de N_F ≈ 0,4: merceksiz uzak alan için ne kadar uzağa gitmek gerekir?
+**Derinleştirme (2. düzey, yüksek lisans):** Dairesel açıklığın Fraunhofer kırınımını türetip yoğunluğun [2J₁(x)/x]² olduğunu ve ilk sıfırın x = 3,8317'de, yani sin θ = 1,22·λ/D'de olduğunu gösterin. Beş çapta karanlık halkanın yarıçapını okuyup Ölçüm tablosunda 1/D'ye karşı orijinden geçen bir doğru uyarlayın; eğimi 1,22·λ·z ile karşılaştırın. Sistematik hata: ekranı “belli uzaklıkta” seçip z'yi 0,2 ile 5 m arasında değiştirin; Fresnel sayısı N_F = a²/(λz) (a yarıçap) 1'in altına indikçe desenin mercek odağındaki Airy desenine yaklaştığını gösterin. 1 mm çapta 1 m'de N_F ≈ 0,4: merceksiz uzak alan için ne kadar uzağa gitmek gerekir?
 
 **Araştırma (3. düzey, doktora):** Çapı bilinen bir iğne deliği ve bir lazerle kendi çektiğiniz (ya da yayımlanmış) bir Airy deseninin yoğunluk profilini konum–yoğunluk olarak Ölçüm tablosuna girin; ilk minimumdan çapı geri hesaplayıp bilinen değerle karşılaştırın. Hubble Uzay Teleskobu'nun (D = 2,4 m) 500 nm'deki Rayleigh sınırını hesaplayıp yayımlanmış yaklaşık 0,05″ ile karşılaştırın.
 
@@ -352,9 +352,9 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Soru (1. düzey, lisans):** Çıkış aynasının geçirgenliğini %10 yapın. Eşik ve eğim nasıl değişir? Neden?
 
-**Derinleştirme (2. düzey, yüksek lisans):** Dört düzeyli lazerin hız denklemlerinden eşik pompa gücünün P_th ∝ (−ln(1 − T) + L) ve eğim veriminin ∝ −ln(1 − T)/(−ln(1 − T) + L) olduğunu türetin (T çıkış aynasının geçirgenliği, L gidiş-dönüş iç kaybı). Çıkış aynasını %1 ile %20 arasında beş değerde değiştirip eşiği Ölçüm tablosuna yazın; x = −ln(1 − T)'ye karşı doğru uydurun ve L'yi kesişim/eğim oranından bulup programa girdiğiniz %2 ile karşılaştırın (Findlay–Clay yöntemi). Sistematik hata: pompa ışığının kristalde soğurulmayan kısmı eşiği nasıl değiştirir?
+**Derinleştirme (2. düzey, yüksek lisans):** Dört düzeyli lazerin hız denklemlerinden eşik pompa gücünün P_th ∝ (−ln(1 − T) + L) ve eğim veriminin ∝ −ln(1 − T)/(−ln(1 − T) + L) olduğunu türetin (T çıkış aynasının geçirgenliği, L gidiş-dönüş iç kaybı). Çıkış aynasını %1 ile %20 arasında beş değerde değiştirip eşiği Ölçüm tablosuna yazın; x = −ln(1 − T)'ye karşı bir doğru uyarlayın ve L'yi kesişim/eğim oranından bulup programa girdiğiniz %2 ile karşılaştırın (Findlay–Clay yöntemi). Sistematik hata: pompa ışığının kristalde soğurulmayan kısmı eşiği nasıl değiştirir?
 
-**Araştırma (3. düzey, doktora):** Yayımlanmış bir diyot pompalı Nd:YAG lazerin farklı çıkış aynalarıyla ölçülmüş eşiklerini Ölçüm tablosuna girin; eşiği −ln(1 − T)'ye karşı doğru ile uydurup iç kaybı L'yi ± hatasıyla bulun ve makalenin değeriyle karşılaştırın (Findlay ve Clay, Phys. Lett. 20, 277, 1966). Programın eğim veriminin ölçülenden farkını (mod örtüşmesi, kuantum verimi, ısıl mercek) tartışın.
+**Araştırma (3. düzey, doktora):** Yayımlanmış bir diyot pompalı Nd:YAG lazerin farklı çıkış aynalarıyla ölçülmüş eşiklerini Ölçüm tablosuna girin; eşiğe −ln(1 − T)'ye karşı bir doğru uyarlayıp iç kaybı L'yi ± hatasıyla bulun ve makalenin değeriyle karşılaştırın (Findlay ve Clay, Phys. Lett. 20, 277, 1966). Programın eğim veriminin ölçülenden farkını (mod örtüşmesi, kuantum verimi, ısıl mercek) tartışın.
 
 #### 6. İkinci harmonik: BBO'nun faz uyum açısı
 
@@ -444,7 +444,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Soru (1. düzey, lisans):** Adım sayısını 4000 yapın. ⟨r²⟩, dağılımın genişliği ve D nasıl değişir? Sonra boyutu 3 yapın: D ne olur?
 
-**Derinleştirme (2. düzey, yüksek lisans):** Merkezî limit teoremiyle n adımdan sonra bir koordinatın dağılımının Gauss olduğunu, varyansının n/d olduğunu türetin. 1B örgüde ⟨x⁴⟩ = 3n² − 2n'yi adımların bağımsızlığından hesaplayıp ⟨x⁴⟩/⟨x²⟩² = 3 − 2/n'yi bulun ve grafikteki kesin eğriyle karşılaştırın. Einstein bağıntısı ⟨r²⟩ = 2dDt'den D'yi adım uzunluğu a ve adım süresi τ ile yazın (D = a²/(2dτ)). Sistematik hata: ⟨r²⟩'nin farklı zamanlardaki değerleri aynı yürüyücülerden geldiği için ilintilidir; bütün eğriye doğru uydurmak yerine D'yi neden son zamandan aldığımızı ve hatanın nasıl yanlış küçük çıkabileceğini açıklayın.
+**Derinleştirme (2. düzey, yüksek lisans):** Merkezî limit teoremiyle n adımdan sonra bir koordinatın dağılımının Gauss olduğunu, varyansının n/d olduğunu türetin. 1B örgüde ⟨x⁴⟩ = 3n² − 2n'yi adımların bağımsızlığından hesaplayıp ⟨x⁴⟩/⟨x²⟩² = 3 − 2/n'yi bulun ve grafikteki kesin eğriyle karşılaştırın. Einstein bağıntısı ⟨r²⟩ = 2dDt'den D'yi adım uzunluğu a ve adım süresi τ ile yazın (D = a²/(2dτ)). Sistematik hata: ⟨r²⟩'nin farklı zamanlardaki değerleri aynı yürüyücülerden geldiği için ilintilidir; bütün eğriye bir doğru uyarlamak yerine D'yi neden son zamandan aldığımızı ve hatanın nasıl yanlış küçük çıkabileceğini açıklayın.
 
 **Araştırma (3. düzey, doktora):** Araştırma modunda adım sayısını 100'den 10 000'e tarayıp boyutu seri yapın (d = 1, 2, 3) ve log ⟨r²⟩'ye karşı log n eğiminden difüzyon üssünü (kesin 1) ve D'yi hatalarıyla verin. Kendi verinizle (örneğin bir parçacık izleme deneyinden ya da bir MD yörüngesinden ⟨r²⟩) karşılaştırın; normal difüzyondan sapmayı (alt-difüzyon, üs < 1) tartışın. Kaynak: A. Einstein, Ann. Phys. 17, 549 (1905); J. Perrin, Ann. Chim. Phys. 18, 5 (1909) (Brown hareketinden Avogadro sayısı).
 
@@ -464,7 +464,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Derinleştirme (2. düzey, yüksek lisans):** u_2m = C(2m, m)/4^m'yi (1B) sayarak türetin ve Stirling'le u_2m ≈ 1/√(πm) bulun; Σu = ∞ olduğundan dönüşün kesin olduğunu gösterin. Yenileme denklemi u_n = Σ f_k u_(n−k)'dan dönme olasılığı F = 1 − 1/Σu'yu türetin. 2B'de u_2m ≈ 1/(πm) ile 1 − F(n) ≈ π/ln n'yi kestirip sağdaki grafikle karşılaştırın. Sistematik hata: Monte Carlo oranının hatası √(F(1−F)/N); 20 000 yürüyücüyle 3B'de 0,331 ile sonsuz adım değeri 0,3405'i ayırabilir misiniz?
 
-**Araştırma (3. düzey, doktora):** Araştırma modunda 3B'de adım sayısını tarayıp dönme oranının Monte Carlo değerlerini yenileme denkleminin kesin değerleriyle σ biriminde karşılaştırın; büyük n'de 1 − F(n) − (1 − F(∞)) ∝ n^(−1/2) yaklaşımını uydurarak F(∞)'u kestirin ve Watson'ın 0,340537'siyle karşılaştırın. Kaynak: G. Pólya, Math. Ann. 84, 149 (1921); G.N. Watson, Q. J. Math. 10, 266 (1939); B.D. Hughes, Random Walks and Random Environments, vol. 1 (1995).
+**Araştırma (3. düzey, doktora):** Araştırma modunda 3B'de adım sayısını tarayıp dönme oranının Monte Carlo değerlerini yenileme denkleminin kesin değerleriyle σ biriminde karşılaştırın; büyük n'de 1 − F(n) − (1 − F(∞)) ∝ n^(−1/2) yaklaşımını uyarlayarak F(∞)'u kestirin ve Watson'ın 0,340537'siyle karşılaştırın. Kaynak: G. Pólya, Math. Ann. 84, 149 (1921); G.N. Watson, Q. J. Math. 10, 266 (1939); B.D. Hughes, Random Walks and Random Environments, vol. 1 (1995).
 
 #### 5. Metaldeki elektronlar neden ısınmaz? Fermi gazı
 
@@ -482,7 +482,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Derinleştirme (2. düzey, yüksek lisans):** Durum yoğunluğu g(ε) ∝ √ε ile N = ∫g f dε ve E = ∫ε g f dε yazıp T = 0'da E/N = 3E_F/5 ve P = 2nE_F/5'i türetin. Sommerfeld açılımıyla μ = E_F[1 − (π²/12)(T/T_F)²] ve C = (π²/2)Nk T/T_F'yi bulun; programın μ ve C eğrisiyle 0,05–0,3 T_F arasında karşılaştırın ve açılımın nerede bozulduğunu gösterin. Sistematik hata: spinsiz gaz varsayımı; g = 2 alınca T_F nasıl değişir?
 
-**Araştırma (3. düzey, doktora):** Araştırma modunda sıcaklığı 0,02'den 0,4 T_F'ye tarayıp düşük sıcaklıkta C/(NkT/T_F) eğimini uydurarak π²/2'yi hatasıyla kestirin. Bir metalin ölçülmüş elektronik ısı sığası katsayısı γ ile (C = γT) serbest elektron değerini karşılaştırıp etkin kütle oranını m*/m = γ_ölçülen/γ_serbest olarak verin. Kaynak: N.W. Ashcroft, N.D. Mermin, Solid State Physics (1976), bölüm 2 ve tablo 2.3; C. Kittel, Introduction to Solid State Physics, 8. baskı (2005), tablo 6.3.
+**Araştırma (3. düzey, doktora):** Araştırma modunda sıcaklığı 0,02'den 0,4 T_F'ye tarayıp düşük sıcaklıkta C/(NkT/T_F) eğimini uyarlamayla bulup π²/2'yi hatasıyla kestirin. Bir metalin ölçülmüş elektronik ısı sığası katsayısı γ ile (C = γT) serbest elektron değerini karşılaştırıp etkin kütle oranını m*/m = γ_ölçülen/γ_serbest olarak verin. Kaynak: N.W. Ashcroft, N.D. Mermin, Solid State Physics (1976), bölüm 2 ve tablo 2.3; C. Kittel, Introduction to Solid State Physics, 8. baskı (2005), tablo 6.3.
 
 #### 6. Bose–Einstein yoğuşması: bin atom ne kadar sonsuzdur?
 
@@ -500,7 +500,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Derinleştirme (2. düzey, yüksek lisans):** Harmonik tuzakta düzeylerin katlılığını (n+1)(n+2)/2 olarak sayıp N = ζ(3)(kT/ħω)³ ile T_c'yi türetin; 1 − t³ formülünü bulun. Sıfır noktası enerjisinden gelen düzeltmeyi açarak N₀/N ≈ 1 − t³ − (3ζ(2)/(2ζ(3)^(2/3))) t² N^(−1/3) terimini türetin ve katsayının 2,18 olduğunu gösterin. Sistematik hata: büyük kanonik toplam T_c altında N₀'ın dalgalanmasını ⟨N₀⟩ mertebesinde verir; bunu kanonik hesapla karşılaştırın.
 
-**Araştırma (3. düzey, doktora):** Araştırma modunda N = 125, 1000, 8000 için sıcaklığı tarayıp 1 − t³ − N₀/N farkını N'ye karşı çizin; üssü (−1/3) ve katsayıyı hatalarıyla uydurup 2,18 t² ile karşılaştırın. Ensher ve arkadaşlarının ölçtüğü yoğuşan oranları ve T_c kaymasını ideal gaz öngörüsüyle karşılaştırın. Kaynak: S. Grossmann, M. Holthaus, Phys. Lett. A 208, 188 (1995); W. Ketterle, N.J. van Druten, Phys. Rev. A 54, 656 (1996); J.R. Ensher ve ark., Phys. Rev. Lett. 77, 4984 (1996).
+**Araştırma (3. düzey, doktora):** Araştırma modunda N = 125, 1000, 8000 için sıcaklığı tarayıp 1 − t³ − N₀/N farkını N'ye karşı çizin; üssü (−1/3) ve katsayıyı hatalarıyla birlikte uyarlamayla bulup 2,18 t² ile karşılaştırın. Ensher ve arkadaşlarının ölçtüğü yoğuşan oranları ve T_c kaymasını ideal gaz öngörüsüyle karşılaştırın. Kaynak: S. Grossmann, M. Holthaus, Phys. Lett. A 208, 188 (1995); W. Ketterle, N.J. van Druten, Phys. Rev. A 54, 656 (1996); J.R. Ensher ve ark., Phys. Rev. Lett. 77, 4984 (1996).
 
 #### 7. Güneş neden beyaz? Planck yasası
 
@@ -518,7 +518,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Derinleştirme (2. düzey, yüksek lisans):** Planck yasasını B_λ biçiminden B_ν biçimine dλ = −c dν/ν² ile geçirin ve iki tepenin aynı yerde olmadığını gösterin. Tepe koşulundan x = 5(1 − e^(−x)) denklemini türetip Lambert W ile çözün (x = 4,965). Toplam ışınımı ∫x³/(eˣ−1) dx = π⁴/15 ile hesaplayıp σ = 2π⁵k⁴/(15h³c²)'yi bulun. Sistematik hata: Güneş'in tayfını kara cisim saymanın sınırlarını tartışın.
 
-**Araştırma (3. düzey, doktora):** Araştırma modunda sıcaklığı 300'den 30 000 K'e tarayıp log M'ye karşı log T eğiminden Stefan–Boltzmann üssünü (4) ve σ'yı hatalarıyla verin. Kendi ölçtüğünüz ya da yayımlanmış bir tayfı (örneğin COBE/FIRAS kozmik mikrodalga arka planı) Planck eğrisine uydurup sıcaklığı bulun ve 2,72548 ± 0,00057 K ile karşılaştırın. Kaynak: M. Planck, Ann. Phys. 4, 553 (1901); D.J. Fixsen, Astrophys. J. 707, 916 (2009); CODATA 2018.
+**Araştırma (3. düzey, doktora):** Araştırma modunda sıcaklığı 300'den 30 000 K'e tarayıp log M'ye karşı log T eğiminden Stefan–Boltzmann üssünü (4) ve σ'yı hatalarıyla verin. Kendi ölçtüğünüz ya da yayımlanmış bir tayfa (örneğin COBE/FIRAS kozmik mikrodalga arka planı) Planck eğrisini uyarlayıp sıcaklığı bulun ve 2,72548 ± 0,00057 K ile karşılaştırın. Kaynak: M. Planck, Ann. Phys. 4, 553 (1901); D.J. Fixsen, Astrophys. J. 707, 916 (2009); CODATA 2018.
 
 #### 8. Soğukta katılar neden ısı tutmaz? Debye'nin T³ yasası
 
@@ -536,15 +536,15 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Derinleştirme (2. düzey, yüksek lisans):** Debye modelinde durum yoğunluğunu g(ω) ∝ ω² olarak ω_D'ye kadar alıp C = 9Nk (T/θ_D)³ ∫ x⁴eˣ/(eˣ−1)² dx'i türetin; T ≪ θ_D'de ∫₀^∞ = 4π⁴/15 ile T³ yasasını, T ≫ θ_D'de C → 3Nk[1 − (θ_D/T)²/20]'yi bulun. Einstein modelinde C'nin düşük T'de neden üstel düştüğünü açıklayın. Sistematik hata: θ_E = √(3/5) θ_D seçiminin yüksek T'de iki modeli nasıl eşitlediğini gösterin.
 
-**Araştırma (3. düzey, doktora):** Araştırma modunda sıcaklığı θ_D/200'den 2θ_D'ye tarayıp düşük T'de log C ile log T'nin eğiminden üssü (3) ve β'dan θ_D'yi verin. Bir elementin yayımlanmış ısı sığası verisini dosya olarak yükleyip (örneğin bakır için NIST ya da Kittel'in kaynakları) Debye + γT ile uydurun ve θ_D'yi tablo değeriyle karşılaştırın. Kaynak: P. Debye, Ann. Phys. 39, 789 (1912); C. Kittel, Introduction to Solid State Physics (2005), bölüm 5 ve 6.
+**Araştırma (3. düzey, doktora):** Araştırma modunda sıcaklığı θ_D/200'den 2θ_D'ye tarayıp düşük T'de log C ile log T'nin eğiminden üssü (3) ve β'dan θ_D'yi verin. Bir elementin yayımlanmış ısı sığası verisini dosya olarak yükleyip (örneğin bakır için NIST ya da Kittel'in kaynakları) Debye + γT eğrisini uyarlayın ve θ_D'yi tablo değeriyle karşılaştırın. Kaynak: P. Debye, Ann. Phys. 39, 789 (1912); C. Kittel, Introduction to Solid State Physics (2005), bölüm 5 ve 6.
 
-#### 9. Ölçümden θ_D ve γ: uydurma ve sistematik hata
+#### 9. Ölçümden θ_D ve γ: uyarlama ve sistematik hata
 
-**Amaç:** Bir ısı sığası ölçümünden Debye sıcaklığını ve elektronik katsayıyı hatalarıyla bulmak; uydurma aralığının sonucu nasıl değiştirdiğini görmek.
+**Amaç:** Bir ısı sığası ölçümünden Debye sıcaklığını ve elektronik katsayıyı hatalarıyla bulmak; uyarlama aralığının sonucu nasıl değiştirdiğini görmek.
 
-**Ayarlar:** Isı sığası: ölçüme uydurma; dosya boş (programın örnek verisi, tohum 1), 1 atom, metal, düşük T sınırı 12 K.
+**Ayarlar:** Isı sığası: ölçüme uyarlama; dosya boş (programın örnek verisi, tohum 1), 1 atom, metal, düşük T sınırı 12 K.
 
-**Tahmininiz (deneyden önce):** Düşük T uydurmasına daha yüksek sıcaklıkları da katarsanız θ_D'nin hatası küçülür mü? Sonuç doğruya yaklaşır mı?
+**Tahmininiz (deneyden önce):** Düşük T uyarlamasına daha yüksek sıcaklıkları da katarsanız θ_D'nin hatası küçülür mü? Sonuç doğruya yaklaşır mı?
 
 ..........................................................................................
 
@@ -702,7 +702,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Derinleştirme (2. düzey, yüksek lisans):** Mu″_n = K(u_(n+1) − 2u_n + u_(n−1)) denklemine u_n = A e^(i(kna − ωt)) koyarak ω = 2√(K/M)|sin(ka/2)| bağıntısını türetin; grup hızını dω/dk olarak yazın ve k = π/a'da sıfır olduğunu gösterin. Durum yoğunluğunu g(ω) = (L/π)/|dω/dk| ile türetip grafikteki sayısal histogramla karşılaştırın. Sistematik hata: histogramın kutu genişliği ν_max'taki sonsuzluğu nasıl yuvarlıyor?
 
-**Araştırma (3. düzey, doktora):** Araştırma modunda M'yi tarayıp en yüksek frekansın M^(−1/2) ile değiştiğini gösterin. Bir elementin ölçülmüş fonon dağınımını (ör. bakır için E.C. Svensson, B.N. Brockhouse, J.M. Rowe, Phys. Rev. 155, 619 (1967)) [100] yönünde zincir modeline uydurup K'yı çıkarın ve uydurmanın neden bölge kenarında bozulduğunu tartışın.
+**Araştırma (3. düzey, doktora):** Araştırma modunda M'yi tarayıp en yüksek frekansın M^(−1/2) ile değiştiğini gösterin. Bir elementin ölçülmüş fonon dağınımına (ör. bakır için E.C. Svensson, B.N. Brockhouse, J.M. Rowe, Phys. Rev. 155, 619 (1967)) [100] yönünde zincir modelini uyarlayıp K'yı çıkarın ve uyarlamanın neden bölge kenarında bozulduğunu tartışın.
 
 #### 2. İki atomlu zincirde optik dal ve aralık
 
@@ -720,7 +720,7 @@ Bu dosya programdaki deney listesinden üretilir (`python tools/make_worksheets.
 
 **Derinleştirme (2. düzey, yüksek lisans):** İki atomlu zincirin 2×2 hareket denklemini kurup ω²'nin iki kökünü türetin; k = 0 ve k = π/a'daki değerleri elle bulun. Optik dalda k = 0'da iki atomun genliklerinin oranının −M₂/M₁ olduğunu gösterin. Ayarlar: M₂'yi 25'ten 80 u'ya değiştirip aralığın M₂'ye bağlılığını Ölçüm tablosunda çizin.
 
-**Araştırma (3. düzey, doktora):** NaCl'nin ölçülmüş fonon dağınımıyla (ör. G. Raunio, L. Almqvist, R. Stedman, Phys. Rev. 178, 1496 (1969)) karşılaştırarak K'yı uydurun; optik dalın LO ve TO olarak ayrılmasını bu modelin neden veremediğini tartışın ve Lyddane–Sachs–Teller bağıntısıyla ilişkilendirin.
+**Araştırma (3. düzey, doktora):** NaCl'nin ölçülmüş fonon dağınımıyla (ör. G. Raunio, L. Almqvist, R. Stedman, Phys. Rev. 178, 1496 (1969)) karşılaştırarak K'yı uyarlayın; optik dalın LO ve TO olarak ayrılmasını bu modelin neden veremediğini tartışın ve Lyddane–Sachs–Teller bağıntısıyla ilişkilendirin.
 
 #### 3. Bant aralıkları nereden gelir? Kronig–Penney
 
@@ -898,7 +898,7 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: eğitmen modund
 
 **Ne göreceksiniz:** Spektrum süreklidir: elektron enerjisi sıfırdan uç noktaya kadar yayılır, ortalaması 695 keV, yani Q'nun yalnız %41'i; gerisini nötrino götürür. Kurie çizimi düz bir doğrudur; enerji eksenini Q ≈ 1708 ± 2 keV'de keser (kütlelerden 1710,66 keV). log ft = 7,90, ENSDF ile aynı.
 
-**Cevap (1. düzey):** Doğru uç noktanın yakınında kuyruk yapar (çözünürlük olayları Q'nun ötesine taşır) ve eşiğin altında kopar. Program doğruyu ortadaki aralıkta (Q'nun %15'i ile %85'i arası) uydurduğu için Q yine birkaç keV içinde, istatistik hatası kadar doğru çıkar. Kurie uydurması bu yüzden uç noktadan ve eşikten uzak bir aralıkta yapılır.
+**Cevap (1. düzey):** Doğru uç noktanın yakınında kuyruk yapar (çözünürlük olayları Q'nun ötesine taşır) ve eşiğin altında kopar. Program doğruyu ortadaki aralıkta (Q'nun %15'i ile %85'i arası) uyarladığı için Q yine birkaç keV içinde, istatistik hatası kadar doğru çıkar. Kurie uyarlaması bu yüzden uç noktadan ve eşikten uzak bir aralıkta yapılır.
 
 **Modelin sınırı:** İzinli şekilde şekil faktörü 1'dir; sonlu çekirdek boyutu, atom elektronlarının perdelemesi ve radyatif düzeltmeler yoktur. Dedektör yalnız Gauss çözünürlüğü ve keskin bir eşikle temsil edilir; geri saçılma ve kaynak kalınlığı yoktur.
 
@@ -1074,7 +1074,7 @@ Her deneyin öğrenciye özel ayarları ve beklenen sonuçları: eğitmen modund
 
 **Modelin sınırı:** Debye modeli tek bir θ_D ile bütün fonon tayfını yaklaştırır; gerçek bakırda θ_D sıcaklıkla birkaç yüzde değişir, yüksek sıcaklıkta ölçülen C_p, C_v'den büyüktür.
 
-#### 9. Ölçümden θ_D ve γ: uydurma ve sistematik hata
+#### 9. Ölçümden θ_D ve γ: uyarlama ve sistematik hata
 
 **Ne göreceksiniz:** 12 K'e kadar 11 noktayla γ = 0,698 ± 0,007, θ_D = 342,9 ± 0,6 K; bütün eğri θ_D = 343,2 ± 0,3 K. Örneğin doğru değerleri 343 K ve 0,695: ikisi de hataları içinde. Sapmalar ±2σ içinde dağılır.
 
