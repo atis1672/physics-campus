@@ -14,14 +14,14 @@ DEEPER = {
     "pockels": (
         "Boyuna Pockels hücresinde gecikmeyi indis elipsoidinden türetin: Γ = 2π·n_o³·r₆₃·V/λ, dolayısıyla V_π = λ/(2n_o³r₆₃). Çapraz analizörde "
         "geçirgenliğin sin²(Γ/2) olduğunu gösterin; 0 ile V_π arasında beş gerilimde geçen ışığı Ölçüm tablosuna yazıp x = sin²(πV/2V_π)'ye karşı "
-        "orijinden doğru uydurun. Sistematik hata: r₆₃'ün sıcaklıkla değişimi ve indisin dalga boyuna bağlılığı V_π'yi nasıl etkiler?",
+        "orijinden geçen bir doğru uyarlayın. Sistematik hata: r₆₃'ün sıcaklıkla değişimi ve indisin dalga boyuna bağlılığı V_π'yi nasıl etkiler?",
         "Derive the retardance of a longitudinal Pockels cell from the index ellipsoid: Γ = 2π·n_o³·r₆₃·V/λ, hence V_π = λ/(2n_o³r₆₃). Show that the "
         "transmission through a crossed analyser is sin²(Γ/2); write the transmitted light at five voltages between 0 and V_π into the Measurement "
         "table and fit a line through the origin against x = sin²(πV/2V_π). Systematic error: how do the temperature dependence of r₆₃ and the "
         "wavelength dependence of the index affect V_π?"),
     "airy": (
         "Dairesel açıklığın Fraunhofer kırınımını türetip yoğunluğun [2J₁(x)/x]² olduğunu ve ilk sıfırın x = 3,8317'de, yani sin θ = 1,22·λ/D'de "
-        "olduğunu gösterin. Beş çapta karanlık halkanın yarıçapını okuyup Ölçüm tablosunda 1/D'ye karşı orijinden doğru uydurun; eğimi 1,22·λ·z ile "
+        "olduğunu gösterin. Beş çapta karanlık halkanın yarıçapını okuyup Ölçüm tablosunda 1/D'ye karşı orijinden geçen bir doğru uyarlayın; eğimi 1,22·λ·z ile "
         "karşılaştırın. Sistematik hata: ekranı “belli uzaklıkta” seçip z'yi 0,2 ile 5 m arasında değiştirin; Fresnel sayısı N_F = a²/(λz) (a "
         "yarıçap) 1'in altına indikçe desenin mercek odağındaki Airy desenine yaklaştığını gösterin. 1 mm çapta 1 m'de N_F ≈ 0,4: merceksiz uzak "
         "alan için ne kadar uzağa gitmek gerekir?",
@@ -40,7 +40,7 @@ DEEPER = {
     "threshold": (
         "Dört düzeyli lazerin hız denklemlerinden eşik pompa gücünün P_th ∝ (−ln(1 − T) + L) ve eğim veriminin ∝ −ln(1 − T)/(−ln(1 − T) + L) "
         "olduğunu türetin (T çıkış aynasının geçirgenliği, L gidiş-dönüş iç kaybı). Çıkış aynasını %1 ile %20 arasında beş değerde değiştirip eşiği "
-        "Ölçüm tablosuna yazın; x = −ln(1 − T)'ye karşı doğru uydurun ve L'yi kesişim/eğim oranından bulup programa girdiğiniz %2 ile karşılaştırın "
+        "Ölçüm tablosuna yazın; x = −ln(1 − T)'ye karşı bir doğru uyarlayın ve L'yi kesişim/eğim oranından bulup programa girdiğiniz %2 ile karşılaştırın "
         "(Findlay–Clay yöntemi). Sistematik hata: pompa ışığının kristalde soğurulmayan kısmı eşiği nasıl değiştirir?",
         "Derive from the rate equations of a four-level laser that the threshold pump power goes as P_th ∝ (−ln(1 − T) + L) and the slope efficiency "
         "as −ln(1 − T)/(−ln(1 − T) + L) (T the transmission of the output mirror, L the round-trip internal loss). Change the output mirror to five "
@@ -97,8 +97,8 @@ RESEARCH = {
         "file to the Catalogue; compare with the program's curve and find the real thickness and index of the coating (pores may lower it). "
         "Source: H.A. Macleod, Thin-Film Optical Filters, 5th edition (2018)."),
     "threshold": (
-        "Yayımlanmış bir diyot pompalı Nd:YAG lazerin farklı çıkış aynalarıyla ölçülmüş eşiklerini Ölçüm tablosuna girin; eşiği −ln(1 − T)'ye karşı "
-        "doğru ile uydurup iç kaybı L'yi ± hatasıyla bulun ve makalenin değeriyle karşılaştırın (Findlay ve Clay, Phys. Lett. 20, 277, 1966). "
+        "Yayımlanmış bir diyot pompalı Nd:YAG lazerin farklı çıkış aynalarıyla ölçülmüş eşiklerini Ölçüm tablosuna girin; eşiğe −ln(1 − T)'ye karşı "
+        "bir doğru uyarlayıp iç kaybı L'yi ± hatasıyla bulun ve makalenin değeriyle karşılaştırın (Findlay ve Clay, Phys. Lett. 20, 277, 1966). "
         "Programın eğim veriminin ölçülenden farkını (mod örtüşmesi, kuantum verimi, ısıl mercek) tartışın.",
         "Enter the thresholds of a published diode-pumped Nd:YAG laser measured with different output mirrors into the Measurement table; fit a line "
         "against −ln(1 − T), find the internal loss L with its error and compare it with the paper's value (Findlay and Clay, Phys. Lett. 20, 277, "
