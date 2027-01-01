@@ -26,7 +26,7 @@ DEEPER = {
         "Merkezî limit teoremiyle n adımdan sonra bir koordinatın dağılımının Gauss olduğunu, varyansının n/d olduğunu türetin. 1B örgüde "
         "⟨x⁴⟩ = 3n² − 2n'yi adımların bağımsızlığından hesaplayıp ⟨x⁴⟩/⟨x²⟩² = 3 − 2/n'yi bulun ve grafikteki kesin eğriyle karşılaştırın. "
         "Einstein bağıntısı ⟨r²⟩ = 2dDt'den D'yi adım uzunluğu a ve adım süresi τ ile yazın (D = a²/(2dτ)). Sistematik hata: ⟨r²⟩'nin "
-        "farklı zamanlardaki değerleri aynı yürüyücülerden geldiği için ilintilidir; bütün eğriye doğru uydurmak yerine D'yi neden son "
+        "farklı zamanlardaki değerleri aynı yürüyücülerden geldiği için ilintilidir; bütün eğriye bir doğru uyarlamak yerine D'yi neden son "
         "zamandan aldığımızı ve hatanın nasıl yanlış küçük çıkabileceğini açıklayın.",
         "With the central limit theorem derive that after n steps one coordinate is Gaussian with variance n/d. On the 1D lattice work out "
         "⟨x⁴⟩ = 3n² − 2n from the independence of the steps, find ⟨x⁴⟩/⟨x²⟩² = 3 − 2/n and compare with the exact curve in the graph. From "
@@ -132,7 +132,7 @@ RESEARCH = {
         "Sources: A. Einstein, Ann. Phys. 17, 549 (1905); J. Perrin, Ann. Chim. Phys. 18, 5 (1909) (Avogadro's number from Brownian motion)."),
     "polya": (
         "Araştırma modunda 3B'de adım sayısını tarayıp dönme oranının Monte Carlo değerlerini yenileme denkleminin kesin değerleriyle "
-        "σ biriminde karşılaştırın; büyük n'de 1 − F(n) − (1 − F(∞)) ∝ n^(−1/2) yaklaşımını uydurarak F(∞)'u kestirin ve Watson'ın "
+        "σ biriminde karşılaştırın; büyük n'de 1 − F(n) − (1 − F(∞)) ∝ n^(−1/2) yaklaşımını uyarlayarak F(∞)'u kestirin ve Watson'ın "
         "0,340537'siyle karşılaştırın. Kaynak: G. Pólya, Math. Ann. 84, 149 (1921); G.N. Watson, Q. J. Math. 10, 266 (1939); "
         "B.D. Hughes, Random Walks and Random Environments, vol. 1 (1995).",
         "In research mode sweep the number of steps in 3D and compare the Monte Carlo fractions of returns with the exact values of the "
@@ -140,7 +140,7 @@ RESEARCH = {
         "Sources: G. Pólya, Math. Ann. 84, 149 (1921); G.N. Watson, Q. J. Math. 10, 266 (1939); B.D. Hughes, Random Walks and Random "
         "Environments, vol. 1 (1995)."),
     "fermi": (
-        "Araştırma modunda sıcaklığı 0,02'den 0,4 T_F'ye tarayıp düşük sıcaklıkta C/(NkT/T_F) eğimini uydurarak π²/2'yi hatasıyla "
+        "Araştırma modunda sıcaklığı 0,02'den 0,4 T_F'ye tarayıp düşük sıcaklıkta C/(NkT/T_F) eğimini uyarlamayla bulup π²/2'yi hatasıyla "
         "kestirin. Bir metalin ölçülmüş elektronik ısı sığası katsayısı γ ile (C = γT) serbest elektron değerini karşılaştırıp etkin kütle "
         "oranını m*/m = γ_ölçülen/γ_serbest olarak verin. Kaynak: N.W. Ashcroft, N.D. Mermin, Solid State Physics (1976), bölüm 2 ve tablo 2.3; "
         "C. Kittel, Introduction to Solid State Physics, 8. baskı (2005), tablo 6.3.",
@@ -150,7 +150,7 @@ RESEARCH = {
         "2.3; C. Kittel, Introduction to Solid State Physics, 8th ed. (2005), table 6.3."),
     "bec": (
         "Araştırma modunda N = 125, 1000, 8000 için sıcaklığı tarayıp 1 − t³ − N₀/N farkını N'ye karşı çizin; üssü (−1/3) ve katsayıyı "
-        "hatalarıyla uydurup 2,18 t² ile karşılaştırın. Ensher ve arkadaşlarının ölçtüğü yoğuşan oranları ve T_c kaymasını ideal gaz "
+        "hatalarıyla birlikte uyarlamayla bulup 2,18 t² ile karşılaştırın. Ensher ve arkadaşlarının ölçtüğü yoğuşan oranları ve T_c kaymasını ideal gaz "
         "öngörüsüyle karşılaştırın. Kaynak: S. Grossmann, M. Holthaus, Phys. Lett. A 208, 188 (1995); W. Ketterle, N.J. van Druten, "
         "Phys. Rev. A 54, 656 (1996); J.R. Ensher ve ark., Phys. Rev. Lett. 77, 4984 (1996).",
         "In research mode sweep the temperature for N = 125, 1000 and 8000 and plot 1 − t³ − N₀/N against N; fit the exponent (−1/3) and the "
@@ -159,7 +159,7 @@ RESEARCH = {
         "Phys. Rev. A 54, 656 (1996); J.R. Ensher et al., Phys. Rev. Lett. 77, 4984 (1996)."),
     "planck": (
         "Araştırma modunda sıcaklığı 300'den 30 000 K'e tarayıp log M'ye karşı log T eğiminden Stefan–Boltzmann üssünü (4) ve σ'yı hatalarıyla "
-        "verin. Kendi ölçtüğünüz ya da yayımlanmış bir tayfı (örneğin COBE/FIRAS kozmik mikrodalga arka planı) Planck eğrisine uydurup "
+        "verin. Kendi ölçtüğünüz ya da yayımlanmış bir tayfa (örneğin COBE/FIRAS kozmik mikrodalga arka planı) Planck eğrisini uyarlayıp "
         "sıcaklığı bulun ve 2,72548 ± 0,00057 K ile karşılaştırın. Kaynak: M. Planck, Ann. Phys. 4, 553 (1901); D.J. Fixsen, Astrophys. J. "
         "707, 916 (2009); CODATA 2018.",
         "In research mode sweep the temperature from 300 to 30 000 K and give the Stefan–Boltzmann exponent (4) and σ with their errors from "
@@ -169,7 +169,7 @@ RESEARCH = {
     "debye": (
         "Araştırma modunda sıcaklığı θ_D/200'den 2θ_D'ye tarayıp düşük T'de log C ile log T'nin eğiminden üssü (3) ve β'dan θ_D'yi verin. "
         "Bir elementin yayımlanmış ısı sığası verisini dosya olarak yükleyip (örneğin bakır için NIST ya da Kittel'in kaynakları) "
-        "Debye + γT ile uydurun ve θ_D'yi tablo değeriyle karşılaştırın. Kaynak: P. Debye, Ann. Phys. 39, 789 (1912); C. Kittel, "
+        "Debye + γT eğrisini uyarlayın ve θ_D'yi tablo değeriyle karşılaştırın. Kaynak: P. Debye, Ann. Phys. 39, 789 (1912); C. Kittel, "
         "Introduction to Solid State Physics (2005), bölüm 5 ve 6.",
         "In research mode sweep the temperature from θ_D/200 to 2θ_D and give the exponent (3) from the slope of log C against log T at "
         "low T, and θ_D from β. Load a published heat-capacity data set of an element as a file (for example for copper from NIST or "
