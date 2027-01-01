@@ -15,7 +15,7 @@ DEEPER = {
         "5 MeV alpha leaves in 1 µm of lead (the material closest to gold) and work out its effect on d."),
     "bragg": (
         "Bethe formülünden menzilin enerjiyle yaklaşık R ∝ E^p gittiğini gösterin (Bragg–Kleeman kuralı, p ≈ 1,75–1,8). 70, 100, 150, 200 ve 230 MeV "
-        "için CSDA menzilini okuyun, Ölçüm tablosunda kuvvet yasasıyla uydurup p'yi ± hatasıyla bulun. Sistematik hata: Bethe formülündeki "
+        "için CSDA menzilini okuyun, Ölçüm tablosunda kuvvet yasasını uyarlayıp p'yi ± hatasıyla bulun. Sistematik hata: Bethe formülündeki "
         "ln(2mc²β²γ²/I) teriminden, suyun ortalama uyarılma enerjisi I'nın 75 eV'tan (ICRU 49) 78 eV'a (ICRU 90) çıkmasının 150 MeV'de menzili "
         "yaklaşık yüzde kaç değiştirdiğini kestirin.",
         "Show from the Bethe formula that the range goes roughly as R ∝ E^p (Bragg–Kleeman rule, p ≈ 1.75–1.8). Read the CSDA range at 70, 100, 150, "
@@ -101,7 +101,7 @@ DEEPER = {
         "does R = 1.4 A^(1/3) fm instead of 1.2 A^(1/3) fm change the E2 estimate? How does an unknown mixing ratio δ of a mixed M1 + E2 transition "
         "affect B?"),
     "turna": (
-        "Eşit aralıklı N noktaya parabol uydurmanın eğrilik hatasını en küçük kareler yöntemiyle türetin ve Gluckstern'in formülünü "
+        "Eşit aralıklı N noktaya parabol uyarlamanın eğrilik hatasını en küçük kareler yöntemiyle türetin ve Gluckstern'in formülünü "
         "(σκ = σ/L²·√(720(N−1)³/((N−2)N(N+1)(N+2)))) elde edin; programın 10 noktalık sonucuyla karşılaştırın. Çoklu saçılma teriminin neden "
         "momentumdan bağımsız olduğunu θ₀ ∝ 1/p'den gösterin. Katman başına malzemeyi %0,5 ile %2 arasında değiştirip b'nin √x ile büyüdüğünü "
         "doğrulayın. Sistematik hata: θ₀ formülündeki logaritmayı her katmana ayrı uygulamak b'yi ne kadar değiştirir?",
@@ -134,7 +134,7 @@ DEEPER = {
 RESEARCH = {
     "rutherford": (
         "Geiger ve Marsden'in altın ölçümlerini (Phil. Mag. 25, 604, 1913; açı ve sayım tablosu) Ölçüm tablosuna girin: x = 1/sin⁴(θ/2), "
-        "y = sayım. Orijinden doğru modeliyle uydurun; χ²/sd ve p değerinden Rutherford yasasının verilere uyup uymadığını söyleyin. Sonra "
+        "y = sayım. Orijinden doğru modelini uyarlayın; χ²/sd ve p değerinden Rutherford yasasının verilere uyup uymadığını söyleyin. Sonra "
         "Farwell ve Wegner'in kurşun ölçümünde (Phys. Rev. 95, 1212, 1954) Rutherford'dan sapmanın başladığı alfa enerjisinden temas uzaklığını "
         "bulun ve programın 1,2·(A₁^⅓ + A₂^⅓) + 2 fm değeriyle karşılaştırın.",
         "Enter Geiger and Marsden's measurements on gold (Phil. Mag. 25, 604, 1913; table of angle and counts) into the Measurement table: "
@@ -152,7 +152,7 @@ RESEARCH = {
         "Biol. 57, R99, 2012). Discuss the causes of the difference (range straggling, nuclear interactions, the value of I)."),
     "zpeak": (
         "Açık veriden (ör. CMS ya da ATLAS, opendata.cern.ch) Z → μμ olaylarının değişmez kütle dağılımını alın ve kendi koşunuzun CSV'siyle yan yana "
-        "koyun. Breit–Wigner ile Gauss'un katlamasını (Voigt) kendi kodunuzla (ör. scipy) iki veriye de uydurun; kütleyi ve deneysel çözünürlüğü "
+        "koyun. Breit–Wigner ile Gauss'un katlamasını (Voigt) kendi kodunuzla (ör. scipy) iki veriye de uyarlayın; kütleyi ve deneysel çözünürlüğü "
         "bulun, kütleyi LEP sonucuyla (m_Z = 91,1876 ± 0,0021 GeV, PDG) karşılaştırın. Farkı neyin açıkladığını (alan ölçeği, malzeme, son durum "
         "ışıması) yazın.",
         "Take the invariant-mass distribution of Z → μμ events from open data (for example CMS or ATLAS, opendata.cern.ch) and put it beside the CSV "
@@ -211,7 +211,7 @@ RESEARCH = {
         "size of the finite-size and screening corrections in heavy nuclei (Huber 2011; Hayen et al., Rev. Mod. Phys. 90, 015008, 2018)."),
     "gspec": (
         "Kendi ölçtüğünüz (ya da yayımlanmış) bir NaI veya HPGe spektrumunu Kendi gama spektrumun türüne yükleyin; Cs-137 ve Co-60 çizgileriyle enerji "
-        "kalibrasyonu yapın, tepeleri uydurup FWHM'yi enerjiye karşı çizin ve tam enerji verim eğrisini çıkarın. HPGe'nin bağıl verimini 25 cm'de 1332 keV "
+        "kalibrasyonu yapın, tepelere Gauss eğrisi uyarlayıp FWHM'yi enerjiye karşı çizin ve tam enerji verim eğrisini çıkarın. HPGe'nin bağıl verimini 25 cm'de 1332 keV "
         "için IEEE Std 325-1996'nın tanımıyla hesaplayıp üreticinin değeriyle karşılaştırın; programın çıplak kristal modeliyle farkı (ölü katman, kutu, "
         "iç boşluk) tartışın. Kaynaklar: G.F. Knoll, Radiation Detection and Measurement, 4. baskı (2010); G. Gilmore, Practical Gamma-ray Spectrometry, "
         "2. baskı (2008).",

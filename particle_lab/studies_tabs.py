@@ -408,11 +408,11 @@ def _analyse_calo(spec, rows, lang):
     if inside:
         r, e = max(inside, key=lambda q: abs(q[0]["d98"] / D.tile_98(q[1], "peak") - 1))
         lines.append((f"ATLAS Tile ölçümüyle (%98, pionlar, 180 GeV'e kadar): {e:g} GeV'de model {r['d98']:.3g} λ, ölçüm {float(D.tile_98(e, 'peak')):.3g} λ (doruk) – {float(D.tile_98(e, 'mean')):.3g} λ (ortalama); "
-                      "basit profil sızmayı olduğundan az gösterir, boyutlandırmada Tile uydurmasını kullanın" if tr else
+                      "basit profil sızmayı olduğundan az gösterir, boyutlandırmada Tile ölçümüne uyarlanmış formülü kullanın" if tr else
                       f"against the ATLAS Tile measurement (98 %, pions up to 180 GeV): at {e:g} GeV the model gives {r['d98']:.3g} λ, measured {float(D.tile_98(e, 'peak')):.3g} λ (peak) – {float(D.tile_98(e, 'mean')):.3g} λ (mean); "
                       "the simple profile understates the leakage, use the Tile fit for sizing"))
     elif pions:
-        lines.append("basit hadron profili düşük enerjide ölçülenden kısadır ve sızmayı olduğundan az gösterir; boyutlandırmada ATLAS Tile uydurmasını (10–180 GeV) kullanın" if tr else
+        lines.append("basit hadron profili düşük enerjide ölçülenden kısadır ve sızmayı olduğundan az gösterir; boyutlandırmada ATLAS Tile ölçümüne uyarlanmış formülü (10–180 GeV) kullanın" if tr else
                      "the simple hadron profile is shorter than measured at low energy and understates the leakage; for sizing use the ATLAS Tile fit (10–180 GeV)")
         if spec["sweep"]["field"] == "e_gev" and len(pions) > 2 and not spec.get("series"):
             g = sorted((c[1], r) for r, c in pions)
@@ -1059,7 +1059,7 @@ STUDIES_TABS = {
                     ("a", ("İsabet terimi a (σ/pT = a·pT)", "Hit term a (σ/pT = a·pT)"), "10⁻⁴/GeV"), ("b", ("Saçılma terimi b", "Scattering term b"), "%"), ("x0", ("Malzeme (TOF dahil)", "Material (with TOF)"), "% X₀")),
         measure=_measure_track, exact=_exact_track, analyse=_analyse_track,
         method=("Her noktada ve her pT'de 4000 pion iz çizilir: her katmanda Highland açısıyla bir sapma, her ölçüm katmanında nokta hatası; ize isabet ve saçılma "
-                "kovaryansıyla ağırlıklı y₀ + φr + κr²/2 uydurulur. Çözünürlük, uydurulan κ ve y₀'ın gerçek değerden sapmasının karekök ortalaması; hatası σ/√(2N). "
+                "kovaryansıyla ağırlıklı y₀ + φr + κr²/2 uyarlanır. Çözünürlük, bulunan κ ve y₀'ın gerçek değerden sapmasının karekök ortalaması; hatası σ/√(2N). "
                 "Karşılaştırma: sekmenin kovaryans formülü (particle_lab.design.track_fit), yani aynı modelin iz çizilmeden verdiği sonuç. TURNA bir öğretim tasarımıdır.",
                 "At every point and pT 4000 pion tracks are drawn: a kick of the Highland angle in every layer, the point error in every measuring layer; y₀ + φr + κr²/2 is "
                 "fitted with the covariance of hits and scattering as weight. The resolution is the rms departure of the fitted κ and y₀ from the true values, its error "
@@ -1180,7 +1180,7 @@ STUDIES_TABS = {
         measure=_measure_fel, exact=_exact_fel, analyse=_analyse_fel,
         method=("Tek frekanslı, bir boyutlu denklemler 4096 elektronla, verilen enerji yayılımıyla ve rezonansta RK4 ile çözülür (128 enerji × 32 faz, sessiz başlangıç); gücün üstel büyüdüğü bölgenin (10⁻⁶–10⁻², "
                 "Bonifacio birimi) eğiminden 1B kazanç uzunluğu, hatası iki yarının eğim farkı/2. Karşılaştırma: Gauss yayılımlı "
-                "doğrusallaştırılmış denklemlerin dağılım bağıntısı λ = ∫f(p)/(λ − p)²dp. 3B kazanç, doyum gücü ve uzunluğu Ming Xie'nin uydurmasından (Huang ve Kim 2007); "
+                "doğrusallaştırılmış denklemlerin dağılım bağıntısı λ = ∫f(p)/(λ − p)²dp. 3B kazanç, doyum gücü ve uzunluğu Ming Xie'nin uyarladığı formülden (Huang ve Kim 2007); "
                 "dalga boyu 13,056λu[cm](1 + K²/2)/E² Å ile. SASE sivrileri ve inceltme (taper) yoktur.",
                 "The one-frequency, one-dimensional equations are solved with RK4 for 4096 electrons with the given energy spread at resonance (128 energies × 32 phases, a quiet start); the slope of the exponential part of the "
                 "power (10⁻⁶–10⁻² in Bonifacio's units) gives the 1D gain length, its error half the difference between the slopes of the two halves. "

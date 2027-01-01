@@ -42,7 +42,7 @@ T = {
     "ro_mass": ("Seçilen {k} parçacığın değişmez kütlesi: {m:.4g} ± {e:.2g} GeV/c²", "Invariant mass of the {k} particles picked: {m:.4g} ± {e:.2g} GeV/c²"),
     "ro_mass_how": ("(izler tahmin ettiğiniz türün kütlesiyle, tahmin yoksa pion kütlesiyle)", "(tracks with the mass of the type you guessed, pion mass if none)"),
     "ro_mass_pick": ("Değişmez kütle için listede iki ya da daha çok parçacık seçin (Ctrl ya da Shift ile).", "For an invariant mass pick two or more particles in the list (with Ctrl or Shift)."),
-    "ro_mt": ("Müon ve eksik enerjiden enine kütle: m_T = {m:.4g} GeV/c² (m_T ≤ m_W; tepe uydurması yapılmaz)", "Transverse mass of the muon and the missing energy: m_T = {m:.4g} GeV/c² (m_T ≤ m_W; no peak is fitted)"),
+    "ro_mt": ("Müon ve eksik enerjiden enine kütle: m_T = {m:.4g} GeV/c² (m_T ≤ m_W; tepeye eğri uyarlanmaz)", "Transverse mass of the muon and the missing energy: m_T = {m:.4g} GeV/c² (m_T ≤ m_W; no peak is fitted)"),
     "ro_nu": ("Nötrino dedektörde iz bırakmaz; yalnız eksik enine enerji onu gösterir. Gerçek pT(ν) = {pt:.4g} GeV/c", "A neutrino leaves nothing in the detector; only the missing transverse energy shows it. True pT(ν) = {pt:.4g} GeV/c"),
     "ro_csv": ("Olayı CSV kaydet", "Save the event as CSV"), "ro_csv_all": ("Bütün olaylar CSV", "All events as CSV"),
     "ro_saved": ("Kaydedildi: {f}", "Saved: {f}"), "ro_close": ("Kapat, devam et", "Close and go on"),
@@ -53,5 +53,5 @@ T = {
     "ro_r_head": ("Olay okuma: dedektör modeli", "Event reading: detector model"), "ro_r_res": ("Çözünürlükler (bu modelin seçimi; tipik değerler)", "Resolutions (choices of this model; typical values)"),
     "ro_r_formulas": ("Formüller", "Formulas"), "ro_r_held": ("Tutulan olay", "Held event"),
     "e_cap_mt": ("Olay {n}: {k}, ölçülen enine kütle {m:.4g} GeV", "Event {n}: {k}, measured transverse mass {m:.4g} GeV"),
-    "e_mt_note": ("m_T dağılımı m_W'de bir uçla biter (Jacobi ucu); tepe uydurulmaz.", "The m_T distribution ends in an edge at m_W (the Jacobian edge); no peak is fitted."),
+    "e_mt_note": ("m_T dağılımı m_W'de bir uçla biter (Jacobi ucu); tepeye eğri uyarlanmaz.", "The m_T distribution ends in an edge at m_W (the Jacobian edge); no peak is fitted."),
 }

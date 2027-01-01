@@ -35,7 +35,7 @@ T = {
     "dz_glu": ("Karşılaştırma, Gluckstern (eşit aralıklı, hepsi şerit çözünürlüğünde, saçılmasız): a ≈ {g:.2e} /GeV",
                "Comparison, Gluckstern (equally spaced, all at the strip resolution, no scattering): a ≈ {g:.2e} /GeV"),
     "dz_curl": ("pT < {p:.3f} GeV/c olan izler R = {r:g} m'ye varmadan kıvrılır", "Tracks with pT < {p:.3f} GeV/c curl up before R = {r:g} m"),
-    "dz_note_track": ("Hesap: isabetlere en küçük kareler çember uydurması, kovaryansta isabet hataları ve her katmandaki ilişkili çoklu saçılma (PDG θ₀); "
+    "dz_note_track": ("Hesap: isabetlere en küçük kareler çember uyarlaması, kovaryansta isabet hataları ve her katmandaki ilişkili çoklu saçılma (PDG θ₀); "
                       "malzeme η'ya karşı. Gösterim: 3B katmanlar ve alan içinde bükülen izler. TURNA bir öğretim tasarımıdır, gerçek bir dedektör değildir.",
                       "Calculation: least-squares circle fit to the hits, hit errors and the correlated multiple scattering of every layer in the covariance "
                       "(PDG θ₀); material against η. Illustration: the 3D layers and tracks bent in the field. TURNA is a teaching design, not a real detector."),

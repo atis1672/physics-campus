@@ -10,7 +10,7 @@ kabuk modeli. Enerjiler MeV, uzunluklar fm.
 ## Nüklid haritası ve kararlılık vadisi
 ### Model ve varsayımlar
 Kütleler, yarı ömürler ve dallanmalar NUBASE2020 değerlendirmesinden (sonraki ölçümler NEWER listesinde). Bağlanma enerjisinin düzgün
-kısmı sıvı damla modeli; katsayılar A ≥ 16 çekirdeklerin ölçülmüş kütlelerine burada uydurulur.
+kısmı sıvı damla modeli; katsayılar A ≥ 16 çekirdeklerin ölçülmüş kütlelerine burada uyarlanır.
 ### Denklemler
     B(A, Z) = a_v A − a_s A^{2/3} − a_c Z(Z − 1)/A^{1/3} − a_a (A − 2Z)²/A ± δ(A)   (Bethe–Weizsäcker)
     ayırma enerjileri S_n = B(A, Z) − B(A − 1, Z),  S_p = B(A, Z) − B(A − 1, Z − 1)
@@ -19,7 +19,7 @@ kısmı sıvı damla modeli; katsayılar A ≥ 16 çekirdeklerin ölçülmüş k
 ### Türetme
 Hacim terimi doymuş çekirdek kuvvetinden, yüzey terimi yüzeydeki eksik bağlardan, Coulomb terimi düzgün yüklü küreden (3/5 · e²Z²/R), asimetri
 terimi Pauli ilkesinden (Fermi gazı), çiftlenim terimi çift-çift çekirdeklerin fazla bağından gelir. Royer formülü Gamow tünellemesinin
-logaritmasıdır; boy terimi uydurulmuştur.
+logaritmasıdır; boy terimi uyarlamadan gelir.
 ### Sayısal yöntem ve hata
 Katsayılar doğrusal en küçük kareler; ölçülen kütlelerden kök ortalama kare sapma pencerede yazılır (yaklaşık 3 MeV). Q değerleri ölçülmüş
 kütle farklarından; ²³⁸U için Q_α = 4,27 MeV testte.
@@ -58,7 +58,7 @@ H. Bateman, Proc. Cambridge Philos. Soc. 15, 423 (1910); F. G. Kondev ve ark. (2
     Coulomb engeli V_C = Z_aZ_A e²/(4πε₀ (R_a + R_A)),  R = 1,2 A^{1/3} fm;  Gamow enerjisi E_G = 2μc²(παZ_aZ_A)²
     Gamow tepesi E₀ = (E_G (kT)²/4)^{1/3};  ⟨σv⟩ Bosch–Hale parametrik biçimi (0,2–100 keV)
     tutuşma (yalnız alfa ısıtması) n T τ = 12 T² / (⟨σv⟩ E_α)
-    ⚠ sınır: Bosch–Hale uydurması 0,2–100 keV aralığında; tutuşma ölçütü ışıma ve taşınım kayıplarını içermez
+    ⚠ sınır: Bosch–Hale formülü 0,2–100 keV aralığında; tutuşma ölçütü ışıma ve taşınım kayıplarını içermez
 ### Türetme
 Eşik, kütle merkezinde yeterli enerji koşulundan (değişmez kütle). Coulomb engelinin altında tünelleme olasılığı e^{−√(E_G/E)}, Maxwell
 dağılımı e^{−E/kT} ile çarpılınca dar bir tepe verir (Gamow penceresi). Tutuşma, alfa ısıtmasının yayılan enerjiyi dengelemesidir.
@@ -79,7 +79,7 @@ yakınında, kinetik enerji Viola formülünden. Reaktör kinetiği: ²³⁵U'nu
     istemsiz kritiklik ρ < β;  kararlı periyot T: ρ = Λ/T + Σ β_i/(1 + λ_i T)  (inhour)
     ⚠ sınır: nokta kinetiği: uzaysal dağılım ve sıcaklık geri beslemesi yok; ρ ≥ β (anında kritik) reddedilir
 ### Türetme
-Viola formülü iki parçanın Coulomb itmesinin, ölçülmüş TKE'lere uydurulmuş biçimidir. Nokta kinetik, nötron sayısının ve gecikmeli nötron
+Viola formülü iki parçanın Coulomb itmesinin, ölçülmüş TKE'lere uyarlanmış biçimidir. Nokta kinetik, nötron sayısının ve gecikmeli nötron
 öncüllerinin dengesidir; gecikmeli nötronlar reaktörü denetlenebilir yapar.
 ### Sayısal yöntem ve hata
 Fisyonlar tohumlu Monte Carlo. Kinetik denklemler sabit katsayılı doğrusal bir sistemdir: özdeğer ve özvektörleriyle kesin çözülür (SciPy eig). Keepin grup verileri.
@@ -286,9 +286,9 @@ Bir dosyadaki ölçülmüş tayf (enerji keV, sayım); Z, A ve geçiş türü si
 ### Türetme
 Beta spektrumundaki gibi: izinli (ya da doğru S ile yasaklı) bir tayfın Kurie işlevi enerjinin doğrusal işlevidir.
 ### Sayısal yöntem ve hata
-Seçilen aralıkta ağırlıklı doğrusal en küçük kareler; boş kutular atlanır. Uydurmanın χ²/serbestlik derecesi yazılır.
+Seçilen aralıkta ağırlıklı doğrusal en küçük kareler; boş kutular atlanır. Uyarlamanın χ²/serbestlik derecesi yazılır.
 ### Geçerlilik sınırı
-Dedektörün çözünürlüğü ve geri saçılması tayfı uç noktada büker: uydurma aralığını uç noktadan biraz uzakta seçin.
+Dedektörün çözünürlüğü ve geri saçılması tayfı uç noktada büker: uyarlama aralığını uç noktadan biraz uzakta seçin.
 ### Kaynaklar
 K. S. Krane (1988) §9.3–9.4.
 
@@ -329,7 +329,7 @@ Bir fotonun etkileşme olasılığı yol boyunca üstel azalır (Beer–Lambert)
 Compton açısı Klein–Nishina dağılımından; enerji korunumu Compton kenarını verir.
 ### Sayısal yöntem ve hata
 Monte Carlo (tohumlu): Klein–Nishina örneklemesi Kahn'ın ret yöntemiyle; kristal yüzeyine uzaklık kesin silindir geometrisiyle. NIST
-katsayıları, dar demette 1 − e^{−μρh}, enerji korunumu, Compton kenarı, kaçış ve toplama tepeleri, uydurulan alanın tam enerji olaylarına
+katsayıları, dar demette 1 − e^{−μρh}, enerji korunumu, Compton kenarı, kaçış ve toplama tepeleri, uyarlamadan bulunan alanın tam enerji olaylarına
 eşitliği testte. 25 cm'de 3″×3″ NaI ve 1332 keV için model 1,38×10⁻³, IEEE 325 değeri 1,2×10⁻³ (oran 1,15).
 ### Geçerlilik sınırı
 Rayleigh saçılması izlenmez (enerji almaz); Ba-133 ve Am-241'in X-ışınları, açısal bağıntı, ölü zaman ve üst üste binme yok; çözünürlükler
@@ -340,10 +340,10 @@ O. Klein, Y. Nishina, Z. Phys. 52, 853 (1929); H. Kahn, RAND AECU-3259 (1954); G
 
 ## Kendi gama spektrumun (dosyadan)
 ### Model ve varsayımlar
-Bir dosyadaki ölçülmüş tayf (enerji ve sayım ya da yalnız kanal sayımları); tepeler aranır ve uydurulur.
+Bir dosyadaki ölçülmüş tayf (enerji ve sayım ya da yalnız kanal sayımları); tepeler aranır ve her birine eğri uyarlanır.
 ### Denklemler
     tepe arama: düzgünleştirilmiş art alanın min_σ kadar üstündeki kanallar
-    uydurma: N(E) = a + bE + A/(σ√2π) e^{−(E − E₀)²/(2σ²)},  FWHM = 2,355σ;  net alan A ve hatası kovaryanstan
+    uyarlama: N(E) = a + bE + A/(σ√2π) e^{−(E − E₀)²/(2σ²)},  FWHM = 2,355σ;  net alan A ve hatası kovaryanstan
     ⚠ sınır: doğrusal arka plan ve Gauss tepe; üst üste binen tepeler ve Compton kenarı yanında alan sapar
 ### Türetme
 Bir çizginin tam enerji tepesi, dedektör çözünürlüğüyle genişlemiş Gauss'tur; dar bir pencerede Compton art alanı doğruyla yaklaşılır.
@@ -644,7 +644,7 @@ vuruk elektronlar. Malzeme verileri (yoğunluk, Z/A, I, X₀, λ) PDG'den, yoğu
     ⚠ sınır: blok sonlu genişlikte; yandan çıkan saçılmış parçacıklar kaybolur, sonuç genişliğe bağlıdır
 ### Türetme
 Bethe formülü, hızlı yüklü parçacığın atom elektronlarına verdiği momentumun çarpma parametresi üzerinden tümlevidir (kuantum düzeltmeli);
-yoğunluk etkisi uzak elektronların kutuplanmasıdır. Highland formülü Molière kuramına uydurmadır.
+yoğunluk etkisi uzak elektronların kutuplanmasıdır. Highland formülü Molière kuramına uyarlanmıştır.
 ### Sayısal yöntem ve hata
 Adımlı Monte Carlo (tohumlu). Proton menzilleri (NIST PSTAR), en az iyonlaşma ve kritik enerjiler (PDG), enerji dengesi testte.
 Araştırma modu durma derinliğini, menzil dağılmasını ve enerji paylarını hatalarıyla verir. Suda 60–160 MeV protonun derinliği CSDA
@@ -672,7 +672,7 @@ Her süreç bağımsız; toplam kesit kısmi kesitlerin toplamıdır. Klein–Ni
 NIST toplamı ve kısımları (Kissel, Hubbell, EPDL97; programın dışında xraylib 4.3 ile okundu); 1 MeV altında toplam %0,2 içinde, 2 MeV'den
 sonra tam. Sağanak tepesi ve 662 keV fotonların 2 cm kurşundan geçişi testte.
 Araştırma modu etkileşmeden geçen payı e^{−μρx} ile karşılaştırır (hatası içinde aynı). Sağanak tepesi, yukarıdaki formülden 0,3–0,6 X₀
-önde çıkar: formül uydurma bir ortalamadır, tepe burada bırakılan enerjinin momentlerinden bulunur.
+önde çıkar: formül, uyarlamayla bulunmuş bir ortalamadır, tepe burada bırakılan enerjinin momentlerinden bulunur.
 ### Geçerlilik sınırı
 Floresans ve Auger elektronları yerinde bırakılır; kutuplanma izlenmez.
 ### Kaynaklar
@@ -842,7 +842,7 @@ dışarıda görülen müonlar.
 Bozunan parçacığın kütlesi, ürünlerinin dört-momentumlarının toplamının değişmezidir. Solenoit alanında yüklü parçacık sarmal çizer;
 eğrilikten momentum çıkar. W'nin enine kütlesi, kaybolan nötrino yüzünden yalnız alt sınır verir (Jacobi tepesi m_W'de).
 ### Sayısal yöntem ve hata
-Tohumlu Monte Carlo; tepe uydurması Breit–Wigner ve Gauss'un katlanmasıyla. Uydurulan kütleler PDG değerleriyle karşılaştırılır.
+Tohumlu Monte Carlo; tepeye Breit–Wigner ile Gauss'un katlaması uyarlanır. Bulunan kütleler PDG değerleriyle karşılaştırılır.
 ### Geçerlilik sınırı
 Olay hızları açıklayıcıdır; Monte Carlo üretecinin fiziği (parton yağmuru, hadronlaşma) yok.
 ### Kaynaklar
@@ -947,10 +947,10 @@ Elektromanyetik sağanak: PDG gama işlevi profili; hadron sağanağı: t_max ve
     dE/dt = E b (bt)^{a−1} e^{−bt} / Γ(a),  b = 0,5,  t_max = (a − 1)/b = ln(E/E_c) + C  (C = −0,5 elektron, +0,5 foton)
     hadron: t_max = 0,2 ln E[GeV] + 0,7 (λ biriminde),  %95 t_max + λ_att içinde,  λ_att = E^{0,3}
     sızan kesir 1 − P(a, b·d) (düzenlileştirilmiş tamamlanmamış gama)
-    ⚠ sınır: basit hadron profili 180 GeV'e kadar ölçülenden kısadır, sızmayı olduğundan az gösterir; derinlik seçimi için Tile uydurması: %98 0,95 ln E + 4,7 λ
+    ⚠ sınır: basit hadron profili 180 GeV'e kadar ölçülenden kısadır, sızmayı olduğundan az gösterir; derinlik seçimi için Tile ölçümüne uyarlanmış formül: %98 0,95 ln E + 4,7 λ
 ### Türetme
 Sağanak, bremsstrahlung ve çift oluşumunun X₀ başına çoğalmasıdır; parçacık enerjisi kritik enerjiye düşünce büyüme durur (Heitler
-modeli: t_max ∝ ln(E/E_c)). Gama işlevi bu büyüme ve sönümün uydurmasıdır.
+modeli: t_max ∝ ln(E/E_c)). Gama işlevi bu büyüme ve sönüme uyarlanmıştır.
 ### Sayısal yöntem ve hata
 SciPy gammainc; PDG malzeme değerleri ve ATLAS Tile %98 ölçümüyle karşılaştırılır.
 Araştırma modu profilden derinlik çeker: sızan pay ve %95, %98 derinlikleri hatalarıyla. Basit hadron profili %98 için 10 GeV'de 3,7 λ
@@ -1348,7 +1348,7 @@ Kuadrupol güçleri hücre koşullarını sağlayacak biçimde çözülür.
 Kuantum uyarma, dispersiyonun bulunduğu yerde (H) foton yayımıyla büyür, sönüm I₂ ile; dipol açısını küçültmek H'yi θ³ ile azaltır. Bu
 yüzden dördüncü nesil halkalar hücre başına çok sayıda küçük dipol kullanır.
 ### Sayısal yöntem ve hata
-Kalın öğeler dilimlenerek tümlev; kendi hücresinden hiçbir şey uydurulmadan MAX IV için 328 pm'nin %16'sı içinde; yayımlanmış halkalar
+Kalın öğeler dilimlenerek tümlev; MAX IV kendi hücresiyle, hiçbir değer uyarlanmadan 328 pm'nin %16'sı içinde; yayımlanmış halkalar
 kuramsal alt sınırın üstünde.
 Araştırma modunda yayınım dipol sayısının −3. kuvvetiyle azalır; MAX IV hücresinde yayınım %14 küçük, tur kaybı %4 büyük, α %1 içinde.
 ### Geçerlilik sınırı
@@ -1358,7 +1358,7 @@ M. Sands, SLAC-121 (1970); S. C. Leemann ve ark., Phys. Rev. ST Accel. Beams 12,
 
 ## Serbest elektron lazeri (4. nesil)
 ### Model ve varsayımlar
-Tek geçişli SASE: Pierce parametresi, Ming Xie'nin 3B kazanç uzunluğu uydurması; büyüme ve doyma için tek frekanslı 1B Bonifacio
+Tek geçişli SASE: Pierce parametresi, Ming Xie'nin 3B kazanç uzunluğu için uyarladığı formül; büyüme ve doyma için tek frekanslı 1B Bonifacio
 denklemleri.
 ### Denklemler
     ρ = [(I/(16I_A)) (K[JJ])²/(γ³σ_x²k_u²)]^{1/3},  I_A = 17,045 kA

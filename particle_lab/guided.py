@@ -354,7 +354,7 @@ _GUIDED = (
            ("Çözünürlüğü 50 keV'e, eşiği 100 keV'e çıkarıp yeniden başlatın. Kurie doğrusu nerede eğrilir? Uç nokta değişir mi?",
             "Raise the resolution to 50 keV and the threshold to 100 keV and start again. Where does the Kurie line bend? Does the end point change?"),
            ("Doğru uç noktanın yakınında kuyruk yapar (çözünürlük olayları Q'nun ötesine taşır) ve eşiğin altında kopar. Program doğruyu ortadaki aralıkta "
-            "(Q'nun %15'i ile %85'i arası) uydurduğu için Q yine birkaç keV içinde, istatistik hatası kadar doğru çıkar. Kurie uydurması bu yüzden uç "
+            "(Q'nun %15'i ile %85'i arası) uyarladığı için Q yine birkaç keV içinde, istatistik hatası kadar doğru çıkar. Kurie uyarlaması bu yüzden uç "
             "noktadan ve eşikten uzak bir aralıkta yapılır.",
             "The line makes a tail near the end point (the resolution carries events beyond Q) and breaks off below the threshold. The program fits the line "
             "in the middle range (15 % to 85 % of Q), so Q still comes out within a few keV, as accurate as the statistical error. This is why a Kurie fit "
