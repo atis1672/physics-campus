@@ -317,7 +317,7 @@ def summary(f: Fit, lang: str, units: tuple[str, str] = ("", "")) -> list[str]:
         if f.p_value is not None:
             out.append(f"p = {f.p_value:.3g}" + (" (" + verdict(f, lang) + ")" if verdict(f, lang) else ""))
     else:
-        out.append(("Belirsizlik girilmedi: ağırlıksız uydurma; hatalar noktaların saçılımından, χ² anlamsız."
+        out.append(("Belirsizlik girilmedi: ağırlıksız uyarlama; hatalar noktaların saçılımından, χ² anlamsız."
                     if tr else "No uncertainties were entered: unweighted fit; the errors come from the scatter of the points, χ² means nothing."))
     out.append(f"{'artıkların RMS değeri' if tr else 'rms of the residuals'} = {f.rms:.3g}")
     from lab_common.decimals import shown

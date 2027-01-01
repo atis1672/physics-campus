@@ -14,7 +14,7 @@ from lab_common.words import fold, other_words
 WORDS = {
     "f_new": "sıfırla varsayılan reset default clear", "f_open": "dosya yükle load file", "f_save": "sakla store", "f_report": "rapor markdown makale paper print yazdır",
     "f_picture": "ekran görüntüsü screenshot image", "f_animation": "video movie film gif", "f_data": "tablo excel csv table export", "run_word": "çalıştır hesapla run calculate go",
-    "stop_word": "iptal kes cancel abort pause", "guided": "ders lesson exercise uygulama", "f_worksheet": "föy ödev sheet homework", "m_menu": "okuma uydur readings fit curve",
+    "stop_word": "iptal kes cancel abort pause", "guided": "ders lesson exercise uygulama", "f_worksheet": "föy ödev sheet homework", "m_menu": "okuma uyarla uydur readings fit curve",
     "hs_menu": "karşılaştır eski compare past earlier runs", "rs_menu": "tarama sweep parametre scan paper", "st_menu": "sınıf numara class number", "key_menu": "instructor teacher öğretmen çözüm solution",
     "catalog_menu": "malzeme veri material data nuclide nüklit", "v_full": "f11 maximize büyük", "v_fit": "ortala center zoom", "glow": "ışıma ışın parlaması bloom", "spin": "dön rotate turn",
     "sound": "tık click counter", "h_theory": "formül denklem fizik matematik formula equation theory help f1", "h_commands": "sesli yazılı voice typed kullanım usage list",
