@@ -36,15 +36,15 @@ DEEPER = {
 
 RESEARCH = {
     "mono": (
-        "Araştırma modunda M'yi tarayıp en yüksek frekansın M^(−1/2) ile değiştiğini gösterin. Bir elementin ölçülmüş fonon dağınımını "
-        "(ör. bakır için E.C. Svensson, B.N. Brockhouse, J.M. Rowe, Phys. Rev. 155, 619 (1967)) [100] yönünde zincir modeline uydurup K'yı "
-        "çıkarın ve uydurmanın neden bölge kenarında bozulduğunu tartışın.",
+        "Araştırma modunda M'yi tarayıp en yüksek frekansın M^(−1/2) ile değiştiğini gösterin. Bir elementin ölçülmüş fonon dağınımına "
+        "(ör. bakır için E.C. Svensson, B.N. Brockhouse, J.M. Rowe, Phys. Rev. 155, 619 (1967)) [100] yönünde zincir modelini uyarlayıp K'yı "
+        "çıkarın ve uyarlamanın neden bölge kenarında bozulduğunu tartışın.",
         "In research mode sweep M and show that the highest frequency goes as M^(−1/2). Fit the chain model to a measured phonon dispersion "
         "of an element along [100] (for example copper: E.C. Svensson, B.N. Brockhouse, J.M. Rowe, Phys. Rev. 155, 619 (1967)), get K, and "
         "discuss why the fit fails near the zone edge."),
     "diatomic": (
         "NaCl'nin ölçülmüş fonon dağınımıyla (ör. G. Raunio, L. Almqvist, R. Stedman, Phys. Rev. 178, 1496 (1969)) karşılaştırarak K'yı "
-        "uydurun; optik dalın LO ve TO olarak ayrılmasını bu modelin neden veremediğini tartışın ve Lyddane–Sachs–Teller bağıntısıyla "
+        "uyarlayın; optik dalın LO ve TO olarak ayrılmasını bu modelin neden veremediğini tartışın ve Lyddane–Sachs–Teller bağıntısıyla "
         "ilişkilendirin.",
         "Fit K by comparing with the measured phonon dispersion of NaCl (for example G. Raunio, L. Almqvist, R. Stedman, Phys. Rev. 178, "
         "1496 (1969)); discuss why this model cannot give the splitting of the optical branch into LO and TO, and relate it to the "
