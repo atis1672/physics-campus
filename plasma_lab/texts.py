@@ -116,7 +116,7 @@ T = {
                          "Calculation: a one-dimensional electrostatic PIC code (cloud in cell, Poisson by FFT, leapfrog); the growth rate of the "
                          "first mode compared with linear theory. Picture: the phase space of the electrons."),
     "i_pic": ("{n} parçacık, {g} hücre, Δt = {d:g}/ω_p, kutu L = {L:.4g} v₀/ω_p", "{n} particles, {g} cells, Δt = {d:g}/ω_p, box L = {L:.4g} v₀/ω_p"),
-    "i_gamma": ("γ = {m:.4f} ω_p, kuram {e:.4f} (bağıl fark {r:.1e}); uydurma t = {a:.1f}…{b:.1f}", "γ = {m:.4f} ω_p, theory {e:.4f} (relative difference {r:.1e}); fit t = {a:.1f}…{b:.1f}"),
+    "i_gamma": ("γ = {m:.4f} ω_p, kuram {e:.4f} (bağıl fark {r:.1e}); uyarlama t = {a:.1f}…{b:.1f}", "γ = {m:.4f} ω_p, theory {e:.4f} (relative difference {r:.1e}); fit t = {a:.1f}…{b:.1f}"),
     "i_energy": ("Toplam enerjinin bağıl değişimi {e:.1e}; alana geçen en çok {f:.3f}", "Relative change of the total energy {e:.1e}; most given to the field {f:.3f}"),
 }
 

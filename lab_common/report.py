@@ -49,8 +49,8 @@ TEXTS = {
     "r_measure_note": ("Öğrencinin ölçüm tablosu; aynı x'teki {r} okuma {n} noktada ortalandı. σ: girilen okuma belirsizliği ile s/√n'nin karesel toplamı.",
                        "The student's measurement table; {r} readings averaged into {n} points at the same x. σ: the typed reading uncertainty and s/√n added in quadrature."),
     "r_n": ("okuma", "readings"),
-    "r_fit": ("Uydurma", "Fit"),
-    "r_fit_none": ("Uydurma yapılamadı: {e}", "No fit could be made: {e}"),
+    "r_fit": ("Uyarlama", "Fit"),
+    "r_fit_none": ("Uyarlama yapılamadı: {e}", "No fit could be made: {e}"),
     "r_cite": ("Atıf", "How to cite"),
     "r_cite_note": ("Ayrıntılı atıf bilgisi: CITATION.cff.", "Full citation metadata: CITATION.cff."),
 }

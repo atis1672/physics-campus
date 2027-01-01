@@ -397,7 +397,7 @@ Kovuktaki elektromanyetik kiplerin sayısı ν²dν ile artar; her kip Bose–Ei
 koşulu dB/dλ = 0, (x − 5)eˣ + 5 = 0 denklemini verir; çözümü Lambert W ile kapalıdır.
 ### Sayısal yöntem ve hata
 Toplam çıkış Planck yasasının sayısal integraliyle (SciPy quad), σT⁴ ile 10⁻⁹ düzeyinde uyar. Sabitler CODATA 2018 (SciPy). Rengin
-gösterimi CIE 1931 renk eşleme işlevlerinin analitik uydurmasıyla sRGB'ye çevrilir: bir gösterimdir, ölçüm değildir.
+gösterimi CIE 1931 renk eşleme işlevlerine uyarlanmış analitik formülle sRGB'ye çevrilir: bir gösterimdir, ölçüm değildir.
 ### Geçerlilik sınırı
 İdeal kara cisim; gerçek yüzeyin salımı ε(λ) < 1 ile çarpılır. Kırınım ve dalga boyu kovuk boyutuna yaklaşınca kip sayımı değişir.
 ### Kaynaklar
@@ -483,7 +483,7 @@ M. Planck, Ann. Phys. 4, 553 (1901); C. Wyman, P.-P. Sloan, P. Shirley, J. Compu
 """
 
 _HEAT_TR = """# Isı sığası
-Katıların örgü ve elektron ısı sığası, ölçülmüş verilere uydurma ve iki düzeyli sistemin Schottky tepesi. C mol atom başına
+Katıların örgü ve elektron ısı sığası, ölçülmüş verilere eğri uyarlama ve iki düzeyli sistemin Schottky tepesi. C mol atom başına
 (J mol⁻¹ K⁻¹), R gaz sabiti.
 
 ## Katı: Debye ve Einstein
@@ -508,7 +508,7 @@ yüzde. Süperiletkenlerde T_c altında elektron terimi başkadır.
 P. Debye, Ann. Phys. 39, 789 (1912); A. Einstein, Ann. Phys. 22, 180 (1907); C. Kittel (2005) bölüm 5–6; N. W. Ashcroft, N. D. Mermin
 (1976) bölüm 2, 23.
 
-## Ölçüme uydurma
+## Ölçüme uyarlama
 ### Model ve varsayımlar
 Kullanıcının (T, C, hata) dosyası ya da programın örnek verisi (bakırın Kittel değerleriyle yapılmış, ölçüm değil). Düşük T'de
 C = γT + βT³; bütün eğride Debye + γT.

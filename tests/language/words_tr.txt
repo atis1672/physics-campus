@@ -424,7 +424,7 @@ tümlenen
 tümlev
 tünelleme
 türetin
-uydurulabilen
+uyarlanabilen
 varyans
 verinizle
 veritabanı

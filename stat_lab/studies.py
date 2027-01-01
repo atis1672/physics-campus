@@ -163,7 +163,7 @@ def _analyse_lattice(spec, rows, lang):
         k, e = power_fit(pts)
         if math.isfinite(k):
             val = -k if key == "m" else k
-            lines.append((f"{name} = {val:.4f} ± {e:.4f} (T_c'de {len(pts)} L ile kuvvet yasası uydurması; kesin {exact:g}, {(val - exact) / e if e > 0 else 0:+.1f} σ)" if tr else
+            lines.append((f"{name} = {val:.4f} ± {e:.4f} (T_c'de {len(pts)} L ile kuvvet yasası uyarlaması; kesin {exact:g}, {(val - exact) / e if e > 0 else 0:+.1f} σ)" if tr else
                           f"{name} = {val:.4f} ± {e:.4f} (power law fitted at T_c over {len(pts)} sizes; exact {exact:g}, {(val - exact) / e if e > 0 else 0:+.1f} σ)"))
     if how:
         if all(h == "direct" for h in how):
@@ -472,7 +472,7 @@ def _analyse_gas(spec, rows, lang):
                 t = np.array([r["x"] for r in low])
                 c = np.array([r["c"] for r in low])
                 a, b, _c5 = np.linalg.lstsq(np.column_stack([t, t ** 3, t ** 5]), c, rcond=None)[0]
-                lines.append((f"{name}T ≤ 0,1 T_F'de C/Nk = a t + b t³ + c t⁵ uydurması: a = {a:.5f}, Sommerfeld π²/2 = {math.pi ** 2 / 2:.5f} "
+                lines.append((f"{name}T ≤ 0,1 T_F'de C/Nk = a t + b t³ + c t⁵ uyarlaması: a = {a:.5f}, Sommerfeld π²/2 = {math.pi ** 2 / 2:.5f} "
                               f"(bağıl fark {a / (math.pi ** 2 / 2) - 1:+.1e}); b = {b:.2f}, kesin −3π⁴/20 = {-3 * math.pi ** 4 / 20:.2f}" if tr else
                               f"{name}fit C/Nk = a t + b t³ + c t⁵ for T ≤ 0.1 T_F: a = {a:.5f}, Sommerfeld π²/2 = {math.pi ** 2 / 2:.5f} "
                               f"(relative difference {a / (math.pi ** 2 / 2) - 1:+.1e}); b = {b:.2f}, exact −3π⁴/20 = {-3 * math.pi ** 4 / 20:.2f}"))
@@ -542,7 +542,7 @@ def _analyse_trap(spec, rows, lang):
         ln.append((f"T = {t:g} T_c", list(x), list(y), None, col, False))
         ln.append(("", list(x), [math.log(Q.TRAP_SHIFT * t ** 2) - v / 3 for v in x], None, col, True))
     if not lines:
-        lines.append(("Sonlu N uydurması için T_c altında aynı sıcaklıkta en az 3 farklı N gerekir (N'yi tarayın ya da seri yapın)." if tr else
+        lines.append(("Sonlu N uyarlaması için T_c altında aynı sıcaklıkta en az 3 farklı N gerekir (N'yi tarayın ya da seri yapın)." if tr else
                       "The finite-N fit needs at least 3 different N at one temperature below T_c (sweep N or make it the series)."))
     return lines, ([("analysis_finite_n.svg", svg_chart("ln(1 − t³ − N₀/N)", "ln N", "ln(1 − t³ − N₀/N)", ln))] if ln else [])
 
@@ -941,7 +941,7 @@ STUDIES = {
         labels={"T": ("T (K)", "T (K)"), "theta": ("θ_D", "θ_D"), "gamma": ("γ", "γ")},
         defaults={"field": "T", "start": 1, "stop": 700, "step": 1, "series": None, "values": "", "repeats": 1, "fields": {}}),
     ("heat", "fit"): Study(
-        quantities=(("gamma", ("γ, düşük T uydurması", "γ, low-T fit"), "mJ mol⁻¹ K⁻²"), ("theta", ("θ_D, düşük T uydurması", "θ_D, low-T fit"), "K"),
+        quantities=(("gamma", ("γ, düşük T uyarlaması", "γ, low-T fit"), "mJ mol⁻¹ K⁻²"), ("theta", ("θ_D, düşük T uyarlaması", "θ_D, low-T fit"), "K"),
                     ("chi2", ("χ²/sd", "χ²/dof"), ""), ("n", ("nokta sayısı", "number of points"), "")),
         measure=_measure_hfit,
         method=("Kullanıcının (T, C, hata) dosyası ya da programın örnek verisi (θ_D = 343 K, γ = 0,695 mJ mol⁻¹ K⁻², %1 gürültü, tohum 1; ölçüm "

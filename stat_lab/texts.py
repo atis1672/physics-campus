@@ -181,7 +181,7 @@ T = {
                   "N₀/N: canonical {c:.5f}, grand canonical {g:.5f}, limit 1 − t³ = {l:.5f}, with the finite-N correction {f:.5f}"),
     "i_trap_c": ("C/Nk: kanonik {c:.4f}, büyük kanonik {g:.4f}", "C/Nk: canonical {c:.4f}, grand canonical {g:.4f}"),
     "i_note_body": ("Hesap: Planck yasası (CODATA sabitleri), tepeler Lambert W ile kesin, toplam ışınım sayısal integralle σT⁴'e karşı. "
-                    "Gösterim: disk cismin renginde, CIE 1931 renk eşleme fonksiyonlarının analitik uydurmasıyla (Wyman ve ark. 2013); parlaklık "
+                    "Gösterim: disk cismin renginde, CIE 1931 renk eşleme fonksiyonlarına uyarlanmış analitik formülle (Wyman ve ark. 2013); parlaklık "
                     "yalnız çevresindeki halede.",
                     "Calculation: Planck's law (CODATA constants), the peaks exactly with Lambert W, the total exitance by numerical "
                     "integration against σT⁴. Picture: the disc in the colour of the body, with the analytic fit of the CIE 1931 colour "
@@ -207,9 +207,9 @@ T = {
     "cap_body": ("kara cisim", "black body"), "cap_TK": ("T = {T:.0f} K", "T = {T:.0f} K"),
     # tab 4: heat capacity
     "heat": ("Isı sığası", "Heat capacity"),
-    "heat_d": ("Katıların ısı sığası (Debye, Einstein, elektronlar), kendi ölçümünüze uydurma ve iki düzeyli sistemin Schottky tepesi.",
+    "heat_d": ("Katıların ısı sığası (Debye, Einstein, elektronlar), kendi ölçümünüze eğri uyarlama ve iki düzeyli sistemin Schottky tepesi.",
                "The heat capacity of solids (Debye, Einstein, electrons), a fit to your own measurement and the Schottky peak of a two-level system."),
-    "k_solid": ("Katı: Debye ve Einstein", "Solid: Debye and Einstein"), "k_fit": ("Ölçüme uydurma", "Fit to a measurement"),
+    "k_solid": ("Katı: Debye ve Einstein", "Solid: Debye and Einstein"), "k_fit": ("Ölçüme uyarlama", "Fit to a measurement"),
     "k_schottky": ("İki düzey: Schottky", "Two levels: Schottky"),
     "h_mat": ("Malzeme", "Material"), "h_own": ("kendi değerlerim", "my own values"), "h_theta": ("Debye θ_D (K)", "Debye θ_D (K)"),
     "h_gamma": ("γ (mJ mol⁻¹ K⁻²)", "γ (mJ mol⁻¹ K⁻²)"), "h_T": ("T (K)", "T (K)"),
@@ -222,12 +222,12 @@ T = {
     "h_err_file": ("Dosya açılamadı: {f}", "The file cannot be opened: {f}"),
     "h_err_rows": ("Dosyada 3'ten az sayı satırı var (T, C ve isteğe bağlı hata sütunları gerekir).",
                    "The file has fewer than 3 rows of numbers (columns T, C and an optional error are needed)."),
-    "h_err_low": ("Düşük T uydurması için sınırın altında en az 3 nokta gerekir: sınırı yükseltin.",
+    "h_err_low": ("Düşük T uyarlaması için sınırın altında en az 3 nokta gerekir: sınırı yükseltin.",
                   "The low-T fit needs at least 3 points below the limit: raise the limit."),
     "h_err_beta": ("T³ terimi negatif çıktı: düşük T sınırını düşürün.", "The T³ term came out negative: lower the low-T limit."),
     "h_err_sigma": ("Hata sütununda 0 ya da negatif değerler var; geriye 3'ten az satır kaldı. Hataları düzeltin ya da sütunu silin.",
                     "The error column has values of 0 or below, and fewer than 3 rows are left. Correct the errors or remove the column."),
-    "h_err_fit": ("Debye eğrisi verilere uydurulamadı.", "The Debye curve could not be fitted to the data."),
+    "h_err_fit": ("Debye eğrisi verilere uyarlanamadı.", "The Debye curve could not be fitted to the data."),
     "h_gap": ("Düzey aralığı Δ/k (K)", "Level spacing Δ/k (K)"), "h_deg": ("Katlılık g₀, g₁", "Degeneracy g₀, g₁"),
     "i_note_solid": ('Hesap: mol atom başına C; Debye modeli kesin integralle, Einstein θ_E = √(3/5) θ_D ile, metalde γT. Gösterim: atomlar yerleri çevresinde titreşir (genlik Einstein ⟨u²⟩ ∝ coth(θ_E/2T) ile, büyütülmüş).',
                      'Calculation: C per mole of atoms; the Debye model by its exact integral, Einstein with θ_E = √(3/5) θ_D, in a metal γT. Picture: the atoms vibrate about their sites (amplitude from the Einstein ⟨u²⟩ ∝ coth(θ_E/2T), enlarged).'),
@@ -245,8 +245,8 @@ T = {
     "i_note_fit": ("Hesap: düşük T'de C/T = γ + βT², bütün eğriye Debye + γT (curve_fit); γ mJ mol⁻¹ K⁻²; hata kovaryanstan (χ²/sd > 1 ise büyütülür). Gösterim: θ_D/2'de örgü.",
                    'Calculation: C/T = γ + βT² at low T, Debye + γT on the whole curve (curve_fit); γ in mJ mol⁻¹ K⁻²; errors from the covariance (widened if χ²/dof > 1). Picture: lattice at θ_D/2.'),
     "i_fit_src": ("Veri: {f}", "Data: {f}"),
-    "i_fit_dropped": ("Hatası 0 ya da negatif olan {n} satır uydurmaya alınmadı.", "{n} row(s) with an error of 0 or below were left out of the fit."),
-    "i_fit_nolow": ("Düşük T doğrusu uydurulamadı: {why}", "No low-T line: {why}"),
+    "i_fit_dropped": ("Hatası 0 ya da negatif olan {n} satır uyarlamaya alınmadı.", "{n} row(s) with an error of 0 or below were left out of the fit."),
+    "i_fit_nolow": ("Düşük T doğrusu uyarlanamadı: {why}", "No low-T line: {why}"),
     "i_fit_example": ('Veri: programın örneği, ölçüm değil (θ_D = 343 K, γ = 0,695, %1 gürültü)',
                       "Data: the program's example, not a measurement (θ_D = 343 K, γ = 0.695, 1 % noise)"),
     "i_fit_low": ('T ≤ {tm:g} K ({n}): γ = {g:.4f} ± {dg:.4f}, θ_D = {th:.1f} ± {dth:.1f} K, χ²/sd {c:.2f}',
@@ -264,18 +264,18 @@ T = {
     "i_sch_s": ("Entropi S/Nk = {s:.5f}; soğukta ln g₀ = {a:.5f}, sıcakta ln(g₀ + g₁) = {b:.5f}, artış ln(1 + g₁/g₀) = {d:.5f}",
                 "Entropy S/Nk = {s:.5f}; cold ln g₀ = {a:.5f}, hot ln(g₀ + g₁) = {b:.5f}, rise ln(1 + g₁/g₀) = {d:.5f}"),
     "p_heat": ("Isı sığası C(T)", "Heat capacity C(T)"), "p_hct": ("Düşük T: C/T ve T²", "Low T: C/T against T²"),
-    "p_loglog": ("Isı sığası, log–log", "Heat capacity, log–log"), "p_fitc": ("Veri ve uydurma", "Data and fit"),
-    "p_ctfit": ("C/T ve T²: düşük T uydurması", "C/T against T²: low-T fit"), "p_resid": ("Uydurmadan sapma", "Deviation from the fit"),
+    "p_loglog": ("Isı sığası, log–log", "Heat capacity, log–log"), "p_fitc": ("Veri ve uyarlama", "Data and fit"),
+    "p_ctfit": ("C/T ve T²: uyarlama", "C/T against T²: low-T fit"), "p_resid": ("Uyarlamadan sapma", "Deviation from the fit"),
     "p_schottky": ("Schottky ısı sığası", "Schottky heat capacity"), "p_pop": ("Düzey nüfusları", "Level populations"),
     "p_entropy": ("Entropi", "Entropy"),
     "l_debye": ("Debye", "Debye"), "l_einstein": ("Einstein (θ_E = {te:.0f} K)", "Einstein (θ_E = {te:.0f} K)"), "l_dulong": ("3R (Dulong–Petit)", "3R (Dulong–Petit)"),
     "l_total": ("Debye + γT", "Debye + γT"), "l_debye_g": ("Debye + γT, kesin", "Debye + γT, exact"), "l_lowlaw": ("γ + βT²", "γ + βT²"),
-    "l_t3": ("βT³", "βT³"), "l_electron": ("γT", "γT"), "l_fitcurve": ("Debye + γT uydurması", "Debye + γT fit"), "l_data": ("veri", "data"),
-    "l_lowfit": ("düşük T uydurması", "low-T fit"), "l_schottky": ("iki düzey", "two levels"),
+    "l_t3": ("βT³", "βT³"), "l_electron": ("γT", "γT"), "l_fitcurve": ("Debye + γT uyarlaması", "Debye + γT fit"), "l_data": ("veri", "data"),
+    "l_lowfit": ("düşük T uyarlaması", "low-T fit"), "l_schottky": ("iki düzey", "two levels"),
     "l_peak": ("tepe", "peak"), "l_lower": ("alt düzey", "lower level"), "l_upper": ("üst düzey", "upper level"), "l_shot": ("ln(g₀ + g₁)", "ln(g₀ + g₁)"), "l_scold": ("ln g₀", "ln g₀"),
-    "q_resid_ax": ("(veri − uydurma)/σ", "(data − fit)/σ"), "q_resid_rel": ("(veri − uydurma)/(%1 · uydurma)", "(data − fit)/(1 % · fit)"),
+    "q_resid_ax": ("(veri − uyarlama)/σ", "(data − fit)/σ"), "q_resid_rel": ("(veri − uyarlama)/(%1 · uyarlama)", "(data − fit)/(1 % · fit)"),
     "q_pop_ax": ("nüfus oranı", "fraction"),
-    "cap_solid": ("katı, θ_D = {th:g} K", "solid, θ_D = {th:g} K"), "cap_T": ("T = {T:.3g} K", "T = {T:.3g} K"), "cap_fit": ("uydurma", "fit"),
+    "cap_solid": ("katı, θ_D = {th:g} K", "solid, θ_D = {th:g} K"), "cap_T": ("T = {T:.3g} K", "T = {T:.3g} K"), "cap_fit": ("uyarlama", "fit"),
     "cap_theta_fit": ("θ_D = {th:.1f} K", "θ_D = {th:.1f} K"), "cap_schottky": ("iki düzey, Δ = {d:g} K", "two levels, Δ = {d:g} K"),
     "cap_up": ("üstte {f:.3f}", "{f:.3f} above"),
     # ---- tab 5: ideal gas
@@ -332,7 +332,7 @@ HELP = ("""KOMUTLAR (Ctrl+K kutusuna yazın ya da 🎤 / Ctrl+Boşluk ile söyle
   rastgele yürüyüş             boyut 3             adım 1000, yürüyücü 5000, Gauss adım
   başlangıca dönüş (Pólya)     difüzyon            yansıtan, soğuran, basamak, tepe
   kuantum gazı, fermi, bose    tuzak, atom 1000    kara cisim, kelvin 3000
-  ısı sığası, debye, bakır      veri, uydurma       schottky, iki düzey
+  ısı sığası, debye, bakır      veri, uyarlama       schottky, iki düzey
   sert diskler, alan kesri 0,3  çevrim, otto, diesel carnot, stirling, hacim oranı 10
   durdur, tekrar, yavaş, hızlı, yakınlaş, uzaklaş, sığdır
   resim kaydet, animasyon kaydet, veri kaydet, rapor kaydet, yeni deney
@@ -424,7 +424,7 @@ T.update({
     "w_dt.tip": ("küçük adım zaman hatasını küçültür; Crank–Nicolson her adımda kararlıdır",
         "a small step makes the error in time smaller; Crank–Nicolson is stable for any step"),
     "q_t.tip": ("T_F: Fermi sıcaklığı", "T_F: the Fermi temperature"),
-    "h_tfit.tip": ("bu sıcaklığın altındaki noktalar γ + βT² doğrusuna uydurulur", "points below this temperature are fitted to γ + βT²"),
+    "h_tfit.tip": ("bu sıcaklığın altındaki noktalara γ + βT² doğrusu uyarlanır", "points below this temperature are fitted to γ + βT²"),
     "h_gamma.tip": ("elektronların ısı sığası katsayısı", "coefficient of the electronic heat capacity"),
     "g_eta.tip": ("disklerin kapladığı alanın payı", "share of the area covered by the disks"),
     "g_per.tip": ("ölçümden önce ve sırasında disk başına ortalama çarpışma", "mean number of collisions per disk"),

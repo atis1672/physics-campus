@@ -2,6 +2,11 @@
 
 ## Yayımlanmadı / Unreleased
 
+- **"Uydur" yerine "uyarla" (pls-49):** eğrinin ölçümlere uydurulması için kullanılan sözcük her yerde "uyarla" oldu: ölçüm tablosundaki düğme "Eğri uyarla", rapor
+  başlığı "Uyarlama", grafikler, deney föyleri ve kuram sayfaları. Bozuk okunan cümleler yeniden kuruldu. Komut araması, yazılı komutlar ve yardım
+  "uydur"u da bulur; imla sınaması programın metinlerinde onu yakalar. Hesaplar değişmedi. /
+  *The Turkish word for fitting a curve is now "uyarla" everywhere: the button of the measurement table, the report, graphs, worksheets and theory
+  pages. The search and the typed commands still take the old word. English texts and the calculations are unchanged.*
 - **"Arayer" ve "dedektör" tek yazım, görev çubuğunda programın simgesi (pls-48):** kristale çarpma deneyinde "ara yer" yerine "arayer" (interstitial);
   az geçen "detektör" ve "algılayıcı" yerine her yerde "dedektör". Arama ve komutlar eski yazımları da bulur, imla sınaması onları yakalar. Kaynak
   klasöründen açılan başlangıç ekranı ve laboratuvarlar Windows görev çubuğunda Python yerine kendi simgeleriyle görünür. Hesaplar değişmedi. /

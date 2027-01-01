@@ -23,9 +23,10 @@ def fold(text: str) -> str:
 
 
 # Turkish words that people also type for a word of the program: the program's stem, folded: the other words
-SAME = {"kutuplan": "polarizasyon polarize polarizör", "salinici": "osilatör", "dedektor": "detektör algılayıcı", "arayer": "ara yer"}
+SAME = {"kutuplan": "polarizasyon polarize polarizör", "salinici": "osilatör", "dedektor": "detektör algılayıcı", "arayer": "ara yer",
+        "uyarla": "uydur uydurma"}
 OWN_WORD = {"polarizasyon": "kutuplanma", "osilatör": "salınıcı", "osilator": "salınıcı", "detektör": "dedektör", "detektor": "dedektör",
-            "algılayıcı": "dedektör", "algilayici": "dedektör", "ara yer": "arayer"}
+            "algılayıcı": "dedektör", "algilayici": "dedektör", "ara yer": "arayer", "uydurul": "uyarlan", "uydur": "uyarla"}
 
 
 def other_words(text: str) -> str:

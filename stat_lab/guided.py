@@ -328,12 +328,12 @@ _GUIDED = (
             "and the measured C_p at high temperature is larger than C_v."),
            check=_debye),
     Guided("cfit", "heat", "fit", {"atoms": "1", "metal": "yes", "tfit": "12"},
-           ("Ölçümden θ_D ve γ: uydurma ve sistematik hata", "θ_D and γ from a measurement: fitting and systematic error"),
-           ("Bir ısı sığası ölçümünden Debye sıcaklığını ve elektronik katsayıyı hatalarıyla bulmak; uydurma aralığının sonucu nasıl "
+           ("Ölçümden θ_D ve γ: uyarlama ve sistematik hata", "θ_D and γ from a measurement: fitting and systematic error"),
+           ("Bir ısı sığası ölçümünden Debye sıcaklığını ve elektronik katsayıyı hatalarıyla bulmak; uyarlama aralığının sonucu nasıl "
             "değiştirdiğini görmek.",
             "Find the Debye temperature and the electronic coefficient with their errors from a heat-capacity measurement, and see how the "
             "fitting range changes the result."),
-           ("Isı sığası: ölçüme uydurma; dosya boş (programın örnek verisi, tohum 1), 1 atom, metal, düşük T sınırı 12 K.",
+           ("Isı sığası: ölçüme uyarlama; dosya boş (programın örnek verisi, tohum 1), 1 atom, metal, düşük T sınırı 12 K.",
             "Heat capacity: fit to a measurement; no file (the program's example data, seed 1), 1 atom, metal, low-T limit 12 K."),
            ("12 K'e kadar 11 noktayla γ = 0,698 ± 0,007, θ_D = 342,9 ± 0,6 K; bütün eğri θ_D = 343,2 ± 0,3 K. Örneğin doğru değerleri "
             "343 K ve 0,695: ikisi de hataları içinde. Sapmalar ±2σ içinde dağılır.",
@@ -437,7 +437,7 @@ PREDICT = {
                "In which colour does the Sun's spectrum peak? How many times weaker does a lamp at 3000 K radiate?"),
     "debye": ("20 K'de bakırın ısı sığası Dulong–Petit değeri 3R'nin yaklaşık yüzde kaçıdır: yarısı mı, onda biri mi, daha mı az?",
               "At 20 K, what fraction of the Dulong–Petit value 3R is the heat capacity of copper: half, a tenth, or less?"),
-    "cfit": ("Düşük T uydurmasına daha yüksek sıcaklıkları da katarsanız θ_D'nin hatası küçülür mü? Sonuç doğruya yaklaşır mı?",
+    "cfit": ("Düşük T uyarlamasına daha yüksek sıcaklıkları da katarsanız θ_D'nin hatası küçülür mü? Sonuç doğruya yaklaşır mı?",
              "If you add higher temperatures to the low-T fit, does the error of θ_D shrink? Does the result come closer to the true value?"),
     "schottky": ("İki düzeyli bir sistemi ısıttıkça ısı sığası sürekli artar mı, bir tepe yapıp azalır mı?",
                  "As you warm a two-level system, does its heat capacity keep growing, or does it peak and fall?"),
@@ -554,7 +554,7 @@ def _a_cfit(f):
     from stat_lab import heat as H
     T, C, s = H.example_data()
     lo = H.low_fit(T, C, s, tmax=float(f["tfit"]))
-    return [(("γ, düşük T uydurması", "γ, low-T fit"), lo["gamma"], "mJ mol⁻¹ K⁻²"), (("θ_D, düşük T uydurması", "θ_D, low-T fit"), lo["theta"], "K"),
+    return [(("γ, düşük T uyarlaması", "γ, low-T fit"), lo["gamma"], "mJ mol⁻¹ K⁻²"), (("θ_D, düşük T uyarlaması", "θ_D, low-T fit"), lo["theta"], "K"),
             (("θ_D hatası", "error of θ_D"), lo["theta_err"], "K")]
 
 

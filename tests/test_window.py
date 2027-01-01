@@ -45,7 +45,9 @@ check("search: polarizasyon and osilatör find Kutuplanma and Harmonik salınıc
 lab = [Entry("det", "tab", ("Dedektör tasarımı", "Detector design")), Entry("int", "tab", ("Boşluk–arayer çifti", "Vacancy–interstitial pair"))]
 check("search: detektör, algılayıcı and ara yer find Dedektör and arayer", [find(q, lab)[0].key for q in ("detektör", "algılayıcı", "dedektör", "ara yer", "arayer", "interstitial")] == ["det"] * 3 + ["int"] * 3)
 from lab_common.words import own_words  # noqa: E402
-check("search: the older spellings become the program's own", [own_words(w) for w in ("detektör", "algılayıcı", "ara yer")] == ["dedektör", "dedektör", "arayer"])
+check("search: the older spellings become the program's own", [own_words(w) for w in ("detektör", "algılayıcı", "ara yer", "uydurma", "Uydur", "uydurulan")] == ["dedektör", "dedektör", "arayer", "uyarlama", "uyarla", "uyarlanan"])
+lab = [Entry("fit", "tab", ("Ölçüme uyarlama", "Fit to a measurement")), Entry("x", "tab", ("Kutuplanma", "Polarisation"))]
+check("search: uydur still finds uyarlama", [e.key for q in ("uydur", "uydurma", "uyarla") for e in find(q, lab)] == ["fit"] * 3)
 check("search: nothing fits", find("qqqq", some) == [])
 bad = [k for k, v in COMMON.items() if any("boyu " in s + " " and "boyunca" not in s for s in v[:1])]
 check("texts: size is 'boyut'", not bad, bad)

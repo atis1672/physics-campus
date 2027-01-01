@@ -13,7 +13,7 @@ from lab_common.student import Student
 TEXTS = {
     "k_title": ("Cevap anahtarı · {lab} · sınıf {c}", "Answer key · {lab} · class {c}"),
     "k_intro": ("Physics Campus {v} ile {d} tarihinde yazıldı. Öğrenciler Deney → Öğrenci bilgisi'ne sınıf kodunu ({c}) ve numaralarını girince bu ayarları ve "
-                "tohumları alır. Ad saklanmaz; yalnız numaralar. Beklenen değerler programın kendi hesabıdır; öğrencinin ölçümü okuma ve uydurma "
+                "tohumları alır. Ad saklanmaz; yalnız numaralar. Beklenen değerler programın kendi hesabıdır; öğrencinin ölçümü okuma ve uyarlama "
                 "belirsizliği kadar farklı olabilir.",
                 "Written by Physics Campus {v} on {d}. Students get these settings and seeds when they enter the class code ({c}) and their number in "
                 "Experiment → Student data. No names are kept, only the numbers. The expected values are the program's own calculation; a student's "
