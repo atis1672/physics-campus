@@ -43,8 +43,8 @@ Göreli olmayan kesin çözüm (karşılaştırma için): x(t) = v_E t + ((v₀�
 v = v_E + w yazılırsa q(E + v_E × B) = 0 olur ve w yalnız B etrafında döner: hareket, v_E ile kayan bir çemberdir. Kılavuz
 merkezin hızı bu nedenle E/B'dir; yük işareti dönme yönünü değiştirir, sürüklenmeyi değiştirmez.
 ### Sayısal yöntem ve hata
-Boris itici (yukarıda). Sürüklenme hızı, konumlar bir dönme süresi boyunca ortalanıp (kılavuz merkez) zamana karşı doğru
-uydurularak bulunur; ortalama penceresi tam bir tur olduğu için dönme kısmı süzülür.
+Boris itici (yukarıda). Sürüklenme hızı, konumlar bir dönme süresi boyunca ortalanıp (kılavuz merkez) zamana karşı bir doğru
+uyarlanarak bulunur; ortalama penceresi tam bir tur olduğu için dönme kısmı süzülür.
 ### Geçerlilik sınırı
 E ≥ cB'de düzgün sürüklenme yoktur (parçacık sürekli hızlanır). Göreli durumda kesin çözüm trokoid değildir; program o zaman
 yalnız E/B ile karşılaştırır.
@@ -256,8 +256,8 @@ denklemine konunca dağınım bağıntısı çıkar. ω²'ye göre ikinci derece
 ### Sayısal yöntem ve hata
 Parçacık-hücre (PIC): yük bulut-hücre (CIC) ağırlığıyla ızgaraya, Poisson FFT ile (ikE_k = ρ_k), alan aynı ağırlıkla parçacıklara,
 zamanda sıçramalı adım (Δt = 0,05/ω_p). Sessiz başlangıç: düzgün kafeste parçacıklar, yalnız birinci kipi başlatan 10⁻⁵ genlikli
-kayma. Büyüme hızı, birinci kipin genliğinin doğrusal evresinde (başlangıç geçişi bittikten sonra, doyumdan önce) ln a(t)'ye doğru
-uydurularak; ayrıca dördüncü derece dağınım denkleminin kökleri NumPy ile bağımsız yol. Toplam (kinetik + alan) enerji doyumdan
+kayma. Büyüme hızı, birinci kipin genliğinin doğrusal evresinde (başlangıç geçişi bittikten sonra, doyumdan önce) ln a(t)'ye bir doğru
+uyarlanarak; ayrıca dördüncü derece dağınım denkleminin kökleri NumPy ile bağımsız yol. Toplam (kinetik + alan) enerji doyumdan
 sonra da 10⁻³ içinde korunur (test böyle sınar).
 ### Geçerlilik sınırı
 Bir boyut, elektrostatik (manyetik alan ve ışık yok), iyonlar hareketsiz; doyumdan sonraki evre (parçacık tuzaklanması, faz uzayında

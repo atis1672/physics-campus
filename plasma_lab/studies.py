@@ -203,7 +203,7 @@ STUDIES = {
     ("orbit", "exb"): Study(
         quantities=(("vd", ("Sürüklenme hızı", "Drift speed"), "m/s"),),
         measure=_measure_exb,
-        method=_m("Göreli Boris itici, altı tur; kılavuz merkezin konumu bir tur üzerinden ortalanır, hızı doğru uydurmasıyla. Kesin E/B.",
+        method=_m("Göreli Boris itici, altı tur; kılavuz merkezin konumu bir tur üzerinden ortalanır, hızı uyarlanan doğrunun eğiminden. Kesin E/B.",
                   "Relativistic Boris push over six turns; the guiding centre averaged over one turn, its speed from a straight-line fit. Exact E/B."),
         sources=_ORB, exact=_exact_exb, analyse=_analyse_exb, numeric=("E", "B", "W"), labels={**_SP, "E": ("E (V/m)", "E (V/m)")},
         defaults={"field": "E", "start": 2000, "stop": 20000, "step": 2000, "repeats": 1}),
